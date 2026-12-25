@@ -1,0 +1,154 @@
+import SwiftUI
+
+struct VideoDetailView: View {
+    let bvid: String
+    let api: BiliAPI
+    let vault: CredentialVault
+    @StateObject private var model: VideoDetailModel
+    @State private var showPlayer = false
+    @State private var expandedDesc = false
+
+    init(bvid: String, api: BiliAPI, vault: CredentialVault) {
+        self.bvid = bvid
+        self.api = api
+        self.vault = vault
+        _model = StateObject(wrappedValue: VideoDetailModel(api: api))
+    }
+
+    var body: some View {
+        ScrollView {
+            if model.loading {
+                ProgressView().padding(.top, 60)
+            } else if let error = model.errorMessage {
+                FeedStateView(message: error) { Task { await model.load(bvid: bvid) } }
+            } else if let detail = model.detail {
+                LazyVStack(alignment: .leading, spacing: 16) {
+                    playerPoster(detail)
+                    header(detail)
+                    if let pages = detail.pages, pages.count > 1 { partSelector(pages) }
+                    if let desc = detail.desc, !desc.isEmpty { description(desc) }
+                    if !model.related.isEmpty { relatedGrid }
+                }
+                .padding(.horizontal, 14)
+                .padding(.bottom, 28)
+            }
+        }
+        .navigationTitle("视频详情")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { await model.load(bvid: bvid) }
+        .fullScreenCover(isPresented: $showPlayer) {
+            VideoPlayerScreen(
+                bvid: bvid,
+                cid: model.selectedCID,
+                aid: model.detail?.aid?.value ?? 0,
+                title: model.detail?.title ?? "",
+                api: api,
+                vault: vault
+            )
+        }
+    }
+
+    private func playerPoster(_ detail: VideoDetail) -> some View {
+        ZStack {
+            PosterImage(url: detail.pic, ratio: 16 / 9, cornerRadius: 16)
+            Button {
+                guard model.selectedCID > 0 else { return }
+                showPlayer = true
+            } label: {
+                Image(systemName: "play.fill")
+                    .font(.system(size: 26))
+                    .foregroundStyle(.white)
+                    .frame(width: 64, height: 64)
+                    .glassSurface(radius: 32)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.top, 10)
+    }
+
+    private func header(_ detail: VideoDetail) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(detail.title ?? "")
+                .font(.headline)
+                .lineLimit(3)
+            HStack(spacing: 14) {
+                MetricText(symbol: "play", value: compactCount(detail.stat?.view?.value ?? 0))
+                MetricText(symbol: "bubble.left", value: compactCount(detail.stat?.danmaku?.value ?? 0))
+                MetricText(symbol: "heart", value: compactCount(detail.stat?.like?.value ?? 0))
+                MetricText(symbol: "star", value: compactCount(detail.stat?.favorite?.value ?? 0))
+            }
+            HStack(spacing: 10) {
+                AsyncImage(url: URL(string: detail.owner?.face ?? "")) { phase in
+                    if case .success(let img) = phase {
+                        img.resizable().scaledToFill()
+                    } else {
+                        Circle().fill(BiliPalette.brandGradient)
+                    }
+                }
+                .frame(width: 38, height: 38)
+                .clipShape(Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(detail.owner?.name ?? "UP主").font(.subheadline.weight(.semibold))
+                    if let pub = detail.pubdate?.value {
+                        Text(Self.formatDate(pub)).font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                PillTag(text: "BiliPai 原生播放", tint: BiliPalette.sky)
+            }
+        }
+    }
+
+    private func partSelector(_ pages: [VideoPage]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("分P · \(pages.count)").font(.subheadline.weight(.semibold))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(pages) { page in
+                        let active = page.cid?.value == model.selectedCID
+                        Button { model.selectPage(page) } label: {
+                            Text(page.part ?? "P\(page.page?.value ?? 1)")
+                                .font(.caption.weight(.medium))
+                                .lineLimit(1)
+                                .foregroundStyle(active ? .white : .primary)
+                                .padding(.horizontal, 12).padding(.vertical, 7)
+                                .background(active ? BiliPalette.rose : Color(.tertiarySystemFill), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+
+    private func description(_ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(text)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .lineLimit(expandedDesc ? nil : 3)
+            Button(expandedDesc ? "收起" : "展开简介") { expandedDesc.toggle() }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(BiliPalette.sky)
+        }
+    }
+
+    private var relatedGrid: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("接下来播放").font(.subheadline.weight(.bold))
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
+                ForEach(model.related.filter { $0.bvid != bvid }) { item in
+                    NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
+                        .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private static func formatDate(_ ts: Int) -> String {
+        let d = Date(timeIntervalSince1970: TimeInterval(ts))
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: d)
+    }
+}

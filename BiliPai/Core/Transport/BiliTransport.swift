@@ -1,0 +1,121 @@
+import Foundation
+
+struct APIEnvelope<T: Decodable>: Decodable {
+    let code: Int
+    let message: String?
+    let data: T?
+}
+
+enum BiliError: LocalizedError {
+    case api(code: Int, message: String)
+    case transport(String)
+    case decoding(String)
+    var errorDescription: String? {
+        switch self {
+        case .api(let code, let message): return "B站接口 \(code)：\(message.isEmpty ? "请求失败" : message)"
+        case .transport(let s): return "网络异常：\(s)"
+        case .decoding(let s): return "数据解析失败：\(s)"
+        }
+    }
+}
+
+/// 唯一网络出口：统一拼参数、签名、注入 Cookie、解信封
+final class BiliTransport {
+    let vault: CredentialVault
+    let signer = WBISigner()
+    private let session: URLSession
+    private let decoder: JSONDecoder
+    private let baseURL = URL(string: "https://api.bilibili.com")!
+
+    init(vault: CredentialVault) {
+        self.vault = vault
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 15
+        config.timeoutIntervalForResource = 30
+        config.requestCachePolicy = .returnCacheDataElseLoad
+        self.session = URLSession(configuration: config)
+        let d = JSONDecoder()
+        d.keyDecodingStrategy = .convertFromSnakeCase
+        self.decoder = d
+    }
+
+    func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
+        try decoder.decode(type, from: data)
+    }
+
+    @discardableResult
+    func request<T: Decodable>(
+        _ path: String,
+        params: [(String, String)] = [],
+        wbi: Bool = false,
+        acceptsNotLoggedIn: Bool = false
+    ) async throws -> T {
+        let finalParams = wbi ? signer.signed(params) : params
+        let url = wbi ? buildWBIURL(path: path, params: finalParams) : buildURL(path: path, params: finalParams)
+        var req = URLRequest(url: url)
+        req.httpMethod = "GET"
+        req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1", forHTTPHeaderField: "User-Agent")
+        req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
+        req.setValue("https://www.bilibili.com", forHTTPHeaderField: "Origin")
+        req.setValue("application/json, text/plain, */*", forHTTPHeaderField: "Accept")
+        let cookie = vault.cookieHeader
+        if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
+
+        let (data, response) = try await session.data(for: req)
+        if let http = response as? HTTPURLResponse {
+            vault.absorbSetCookie(from: http)
+            guard (200..<300).contains(http.statusCode) else {
+                throw BiliError.transport("HTTP \(http.statusCode)")
+            }
+        }
+        let envelope: APIEnvelope<T>
+        do {
+            envelope = try decoder.decode(APIEnvelope<T>.self, from: data)
+        } catch {
+            throw BiliError.decoding(error.localizedDescription)
+        }
+        if envelope.code != 0 && !(acceptsNotLoggedIn && envelope.code == -101) {
+            throw BiliError.api(code: envelope.code, message: envelope.message ?? "")
+        }
+        guard let value = envelope.data else {
+            throw BiliError.decoding("data 为空（code=\(envelope.code)）")
+        }
+        return value
+    }
+
+    func fetchData(_ path: String, params: [(String, String)] = []) async throws -> Data {
+        let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: params) : buildURL(path: path, params: params)
+        var req = URLRequest(url: url)
+        req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", forHTTPHeaderField: "User-Agent")
+        req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
+        let cookie = vault.cookieHeader
+        if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
+        let (data, response) = try await session.data(for: req)
+        if let http = response as? HTTPURLResponse {
+            vault.absorbSetCookie(from: http)
+            guard (200..<300).contains(http.statusCode) else { throw BiliError.transport("HTTP \(http.statusCode)") }
+        }
+        return data
+    }
+
+    private func buildURL(path: String, params: [(String, String)]) -> URL {
+        let clean = path.hasPrefix("/") ? String(path.dropFirst()) : path
+        var comps = URLComponents(url: baseURL.appendingPathComponent(clean), resolvingAgainstBaseURL: false)!
+        comps.queryItems = params.map { URLQueryItem(name: $0.0, value: $0.1) }
+        return comps.url!
+    }
+
+    /// wbi 签名要求 URL 上的编码串与签名串完全一致，直接用 percentEncodedQuery 避免 URLQueryItem 二次编码差异
+    private func buildWBIURL(path: String, params: [(String, String)]) -> URL {
+        let clean = path.hasPrefix("/") ? String(path.dropFirst()) : path
+        var comps = URLComponents(url: baseURL.appendingPathComponent(clean), resolvingAgainstBaseURL: false)!
+        comps.percentEncodedQuery = params.map { "\($0.0)=\(WBISigner.encoded($0.1))" }.joined(separator: "&")
+        return comps.url!
+    }
+
+    private func buildAbsoluteURL(_ string: String, params: [(String, String)]) -> URL {
+        var comps = URLComponents(string: string)!
+        comps.queryItems = (comps.queryItems ?? []) + params.map { URLQueryItem(name: $0.0, value: $0.1) }
+        return comps.url!
+    }
+}

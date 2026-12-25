@@ -1,0 +1,199 @@
+import Foundation
+
+/// 服务端个别字段可能返回字符串或数字，这里统一宽松解码
+struct FlexibleInt: Codable {
+    let value: Int
+    init(_ v: Int = 0) { value = v }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if let i = try? c.decode(Int.self) { value = i }
+        else if let s = try? c.decode(String.self) { value = Int(s) ?? 0 }
+        else { value = 0 }
+    }
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(value)
+    }
+}
+
+struct Owner: Codable {
+    let mid: FlexibleInt?
+    let name: String?
+    let face: String?
+}
+
+struct VideoStat: Codable {
+    let view: FlexibleInt?
+    let danmaku: FlexibleInt?
+    let reply: FlexibleInt?
+    let like: FlexibleInt?
+    let coin: FlexibleInt?
+    let favorite: FlexibleInt?
+    let share: FlexibleInt?
+}
+
+struct FeedItem: Codable, Identifiable {
+    var id: String { bvid ?? "\(aid?.value ?? 0)-\(UUID().uuidString)" }
+    let bvid: String?
+    let aid: FlexibleInt?
+    let cid: FlexibleInt?
+    let title: String?
+    let pic: String?
+    let desc: String?
+    let duration: FlexibleInt?
+    let pubdate: FlexibleInt?
+    let owner: Owner?
+    let stat: VideoStat?
+}
+
+struct VideoPage: Codable, Identifiable {
+    var id: Int { cid?.value ?? page?.value ?? 0 }
+    let cid: FlexibleInt?
+    let page: FlexibleInt?
+    let part: String?
+    let duration: FlexibleInt?
+}
+
+struct VideoDetail: Codable {
+    let bvid: String?
+    let aid: FlexibleInt?
+    let cid: FlexibleInt?
+    let title: String?
+    let pic: String?
+    let desc: String?
+    let duration: FlexibleInt?
+    let pubdate: FlexibleInt?
+    let owner: Owner?
+    let stat: VideoStat?
+    let pages: [VideoPage]?
+    let dynamic: String?
+}
+
+struct DASHStream: Codable {
+    let id: FlexibleInt?
+    let baseUrl: String?
+    let backupUrl: [String]?
+    let bandwidth: FlexibleInt?
+    let codecs: String?
+    let width: FlexibleInt?
+    let height: FlexibleInt?
+    let mimeType: String?
+}
+
+struct DASHManifest: Codable {
+    let video: [DASHStream]?
+    let audio: [DASHStream]?
+}
+
+struct DURLItem: Codable {
+    let url: String?
+    let backupUrl: [String]?
+    let size: FlexibleInt?
+    let length: FlexibleInt?
+}
+
+struct PlaybackSource: Codable {
+    let dash: DASHManifest?
+    let durl: [DURLItem]?
+    let quality: FlexibleInt?
+    let format: String?
+}
+
+struct SearchPayload: Codable {
+    let result: [FeedItem]?
+    let numResults: FlexibleInt?
+}
+
+struct BangumiItem: Codable, Identifiable {
+    var id: Int { seasonId?.value ?? 0 }
+    let seasonId: FlexibleInt?
+    let title: String?
+    let cover: String?
+    let evaluate: String?
+    let score: FlexibleInt?
+    let pubDate: String?
+    let styles: [String]?
+    let areas: [String]?
+    let total: FlexibleInt?
+}
+
+struct BangumiPayload: Codable {
+    let list: [BangumiItem]?
+}
+
+struct DynamicUser: Codable {
+    let uid: FlexibleInt?
+    let uname: String?
+    let face: String?
+}
+
+struct DynamicEntry: Codable, Identifiable {
+    var id: String { dynamicId?.value.map(String.init) ?? UUID().uuidString }
+    let dynamicId: FlexibleInt?
+    let type: String?
+    let timestamp: FlexibleInt?
+    let card: String?
+    let user: DynamicUser?
+}
+
+struct DynamicPayload: Codable {
+    let cards: [DynamicEntry]?
+}
+
+struct HistoryEntry: Codable, Identifiable {
+    var id: String { bvid ?? UUID().uuidString }
+    let bvid: String?
+    let cid: FlexibleInt?
+    let title: String?
+    let pic: String?
+    let viewAt: FlexibleInt?
+    let duration: FlexibleInt?
+    let owner: Owner?
+}
+
+struct HistoryPage: Codable {
+    let list: [HistoryEntry]?
+}
+
+struct FavoriteFolder: Codable, Identifiable {
+    var id: Int { fid?.value ?? 0 }
+    let fid: FlexibleInt?
+    let title: String?
+    let mediaCount: FlexibleInt?
+    let cover: String?
+}
+
+struct FavoritePayload: Codable {
+    let list: [FavoriteFolder]?
+}
+
+struct QRGenerateResult: Codable {
+    let url: String?
+    let qrcodeKey: String?
+}
+
+struct QRPollResult: Codable {
+    let url: String?
+    let refreshToken: String?
+    let timestamp: FlexibleInt?
+    let code: FlexibleInt?
+    let message: String?
+}
+
+struct WBIKeys: Codable {
+    let imgUrl: String?
+    let subUrl: String?
+}
+
+struct NavInfo: Codable {
+    let mid: FlexibleInt?
+    let uname: String?
+    let face: String?
+    let vipType: FlexibleInt?
+    let wbiImg: WBIKeys?
+}
+
+struct FingerprintInfo: Codable {
+    let b3: String?
+    let b4: String?
+}

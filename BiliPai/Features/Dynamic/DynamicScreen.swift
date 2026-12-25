@@ -1,0 +1,108 @@
+import SwiftUI
+
+@MainActor
+final class DynamicModel: ObservableObject {
+    @Published private(set) var items: [DynamicEntry] = []
+    @Published private(set) var loading = false
+    @Published private(set) var errorMessage: String?
+    private let api: BiliAPI
+    init(api: BiliAPI) { self.api = api }
+
+    func load() async {
+        loading = true
+        errorMessage = nil
+        do { items = try await api.dynamics() }
+        catch { errorMessage = error.localizedDescription }
+        loading = false
+    }
+
+    static func parseCard(_ json: String?) -> (text: String, images: [String]) {
+        guard let json, let data = json.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return ("", [])
+        }
+        let desc = (obj["desc"] as? String) ?? (obj["content"] as? String) ?? ""
+        var images: [String] = []
+        if let pics = obj["pictures"] as? [[String: Any]] {
+            images = pics.compactMap { $0["img_src"] as? String }
+        } else if let pic = obj["pic"] as? String, !pic.isEmpty {
+            images = [pic]
+        }
+        return (desc, images)
+    }
+}
+
+struct DynamicScreen: View {
+    let api: BiliAPI
+    @StateObject private var model: DynamicModel
+
+    init(api: BiliAPI) {
+        self.api = api
+        _model = StateObject(wrappedValue: DynamicModel(api: api))
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let error = model.errorMessage {
+                    FeedStateView(message: error) { Task { await model.load() } }
+                    .listRowSeparator(.hidden)
+                } else {
+                    ForEach(model.items) { entry in
+                        dynamicRow(entry)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
+                    }
+                }
+            }
+            .listStyle(.plain)
+            .navigationTitle("动态")
+            .refreshable { await model.load() }
+            .task { if model.items.isEmpty { await model.load() } }
+            .overlay { if model.loading { ProgressView().tint(BiliPalette.rose) } }
+        }
+    }
+
+    private func dynamicRow(_ entry: DynamicEntry) -> some View {
+        let parsed = DynamicModel.parseCard(entry.card)
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                AsyncImage(url: URL(string: entry.user?.face ?? "")) { phase in
+                    if case .success(let img) = phase { img.resizable().scaledToFill() }
+                    else { Circle().fill(BiliPalette.brandGradient) }
+                }
+                .frame(width: 36, height: 36)
+                .clipShape(Circle())
+                Text(entry.user?.uname ?? "哔哩用户")
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                if let ts = entry.timestamp?.value {
+                    Text(Self.relativeTime(ts)).font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            if !parsed.text.isEmpty {
+                Text(parsed.text).font(.footnote).lineLimit(6)
+            }
+            if !parsed.images.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(parsed.images.prefix(4), id: \.self) { url in
+                            PosterImage(url: url, ratio: 1, cornerRadius: 10)
+                                .frame(width: 110)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .glassSurface(radius: 16)
+    }
+
+    private static func relativeTime(_ ts: Int) -> String {
+        let delta = Int(Date().timeIntervalSince1970) - ts
+        if delta < 60 { return "刚刚" }
+        if delta < 3600 { return "\(delta / 60)分钟前" }
+        if delta < 86400 { return "\(delta / 3600)小时前" }
+        return "\(delta / 86400)天前"
+    }
+}

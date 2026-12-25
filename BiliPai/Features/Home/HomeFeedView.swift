@@ -1,0 +1,146 @@
+import SwiftUI
+
+struct HomeFeedView: View {
+    @StateObject private var model: HomeFeedModel
+    let api: BiliAPI
+    let vault: CredentialVault
+
+    init(api: BiliAPI, vault: CredentialVault) {
+        self.api = api
+        self.vault = vault
+        _model = StateObject(wrappedValue: HomeFeedModel(api: api))
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack(spacing: 16) {
+                    channelBar
+                    if model.channel == .recommend && !model.items.isEmpty {
+                        heroCarousel
+                    }
+                    if let error = model.errorMessage, model.items.isEmpty {
+                        FeedStateView(message: error) { Task { await model.reload() } }
+                    } else {
+                        videoGrid
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.bottom, 24)
+            }
+            .navigationTitle("BiliPai")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Image(systemName: "sparkles").foregroundStyle(BiliPalette.rose)
+                }
+            }
+            .refreshable { await model.reload() }
+            .task {
+                if model.items.isEmpty { await model.reload() }
+            }
+            .navigationDestination(for: String.self) { bvid in
+                VideoDetailView(bvid: bvid, api: api, vault: vault)
+            }
+        }
+    }
+
+    private var channelBar: some View {
+        HStack(spacing: 8) {
+            ForEach(HomeChannel.allCases) { channel in
+                Button {
+                    withAnimation(.snappy) {
+                        Task { await model.select(channel) }
+                    }
+                } label: {
+                    Text(channel.rawValue)
+                        .font(.subheadline.weight(model.channel == channel ? .bold : .medium))
+                        .foregroundStyle(model.channel == channel ? .white : .primary)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background {
+                            if model.channel == channel {
+                                Capsule().fill(BiliPalette.brandGradient)
+                            } else {
+                                Capsule().fill(.ultraThinMaterial)
+                            }
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer()
+        }
+        .padding(.top, 4)
+    }
+
+    private var heroCarousel: some View {
+        TabView {
+            ForEach(model.items.prefix(3)) { item in
+                NavigationLink(value: item.bvid ?? "") {
+                    ZStack(alignment: .bottomLeading) {
+                        PosterImage(url: item.pic, ratio: 2.0, cornerRadius: 20)
+                        LinearGradient(colors: [.clear, .black.opacity(0.78)], startPoint: .center, endPoint: .bottom)
+                        VStack(alignment: .leading, spacing: 6) {
+                            PillTag(text: "编辑精选", tint: BiliPalette.rose)
+                            Text(item.title ?? "")
+                                .font(.headline)
+                                .foregroundStyle(.white)
+                                .lineLimit(2)
+                        }
+                        .padding(14)
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .frame(height: 190)
+        .tabViewStyle(.page(indexDisplayMode: .automatic))
+    }
+
+    private var videoGrid: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 14)], spacing: 18) {
+            ForEach(model.items) { item in
+                NavigationLink(value: item.bvid ?? "") {
+                    VideoCard(item: item)
+                }
+                .buttonStyle(.plain)
+                .task {
+                    if item == model.items.last { await model.loadMore() }
+                }
+            }
+        }
+    }
+}
+
+struct VideoCard: View {
+    let item: FeedItem
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ZStack(alignment: .bottomTrailing) {
+                PosterImage(url: item.pic)
+                if let duration = item.duration?.value, duration > 0 {
+                    Text(videoDuration(duration))
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 2)
+                        .background(.black.opacity(0.65), in: Capsule())
+                        .padding(6)
+                }
+            }
+            Text(item.title ?? "")
+                .font(.subheadline.weight(.medium))
+                .lineLimit(2)
+                .foregroundStyle(.primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 6) {
+                Text(item.owner?.name ?? "UP主")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                Spacer()
+                MetricText(symbol: "play", value: compactCount(item.stat?.view?.value ?? 0))
+            }
+        }
+    }
+}

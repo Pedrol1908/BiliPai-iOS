@@ -1,0 +1,95 @@
+import SwiftUI
+
+struct DanmakuLane: Identifiable {
+    let id: Int64
+    let text: String
+    let color: Color
+    let fontSize: CGFloat
+    let start: TimeInterval
+    let end: TimeInterval
+    let lane: Int
+    let style: Int
+
+    static func color(from value: UInt32) -> Color {
+        let r = Double((value >> 16) & 0xFF) / 255.0
+        let g = Double((value >> 8) & 0xFF) / 255.0
+        let b = Double(value & 0xFF) / 255.0
+        return Color(red: r, green: g, blue: b)
+    }
+}
+
+enum DanmakuScheduler {
+    static func build(_ items: [DanmakuItem], width: CGFloat, speed: Double = 1.0) -> [DanmakuLane] {
+        let scrollLanes = max(4, Int((width - 20) / 34))
+        let fixedLanes = 4
+        var scrollFree = Array(repeating: TimeInterval(0), count: scrollLanes)
+        var topFree = Array(repeating: TimeInterval(0), count: fixedLanes)
+        var bottomFree = Array(repeating: TimeInterval(0), count: fixedLanes)
+        var result: [DanmakuLane] = []
+        result.reserveCapacity(items.count)
+
+        for item in items.sorted(by: { $0.progress < $1.progress }) {
+            let start = TimeInterval(item.progress) / 1000.0
+            let size = CGFloat(max(14, min(32, item.fontSize)))
+            let estimated = CGFloat(item.content.count) * size * 0.95
+            let isFixed = item.mode == 4 || item.mode == 5
+            let duration = isFixed ? 4.0 : (width + estimated) / (135.0 * max(0.5, speed))
+            let free = item.mode == 5 ? topFree : (item.mode == 4 ? bottomFree : scrollFree)
+            guard let idx = free.firstIndex(where: { $0 <= start }) else { continue }
+            var updated = free
+            updated[idx] = start + duration * (isFixed ? 1.0 : 0.72)
+            if item.mode == 5 { topFree = updated }
+            else if item.mode == 4 { bottomFree = updated }
+            else { scrollFree = updated }
+            result.append(DanmakuLane(
+                id: item.id,
+                text: item.content,
+                color: DanmakuLane.color(from: item.color),
+                fontSize: size,
+                start: start,
+                end: start + duration,
+                lane: idx,
+                style: item.mode
+            ))
+        }
+        return result
+    }
+}
+
+struct DanmakuCanvas: View {
+    let lanes: [DanmakuLane]
+    let currentTime: TimeInterval
+    let opacity: Double
+
+    var body: some View {
+        Canvas { context, size in
+            let width = size.width
+            for lane in lanes where currentTime >= lane.start && currentTime <= lane.end {
+                let fraction = (currentTime - lane.start) / max(0.01, lane.end - lane.start)
+                let text = Text(lane.text)
+                    .font(.system(size: lane.fontSize, weight: .semibold))
+                    .foregroundColor(lane.color)
+                    .shadow(color: .black.opacity(0.75), radius: 1.2, x: 0.5, y: 0.5)
+                let y: CGFloat
+                let x: CGFloat
+                let anchor: UnitPoint
+                if lane.style == 5 {
+                    y = 30 + CGFloat(lane.lane) * (lane.fontSize + 10)
+                    x = width / 2
+                    anchor = .center
+                } else if lane.style == 4 {
+                    y = size.height - 70 - CGFloat(lane.lane) * (lane.fontSize + 10)
+                    x = width / 2
+                    anchor = .center
+                } else {
+                    y = 30 + CGFloat(lane.lane) * (lane.fontSize + 12)
+                    x = width - (width + 240) * CGFloat(fraction)
+                    anchor = .leading
+                }
+                context.draw(text, at: CGPoint(x: x, y: y), anchor: anchor)
+            }
+        }
+        .opacity(opacity)
+        .allowsHitTesting(false)
+    }
+}

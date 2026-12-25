@@ -1,0 +1,93 @@
+import Foundation
+
+struct AccountProfile: Codable, Equatable {
+    let mid: Int
+    let name: String
+    let avatar: String?
+    let vipType: Int?
+}
+
+/// 登录态与偏好设置的本地持久化中心
+final class CredentialVault: ObservableObject {
+    @Published private(set) var cookies: [String: String] = [:]
+    @Published var profile: AccountProfile?
+    @Published var preferredQuality: Int = 80 { didSet { saveSettings() } }
+    @Published var danmakuEnabled: Bool = true { didSet { saveSettings() } }
+    @Published var danmakuOpacity: Double = 0.9 { didSet { saveSettings() } }
+    @Published var autoPlayNext: Bool = false { didSet { saveSettings() } }
+
+    var isLoggedIn: Bool { cookies["SESSDATA"] != nil }
+    var cookieHeader: String { cookies.map { "\($0.key)=\($0.value)" }.joined(separator: "; ") }
+
+    private let cookieKey = "bilipai.cookies.v1"
+    private let settingsKey = "bilipai.settings.v1"
+    private let profileKey = "bilipai.profile.v1"
+
+    init() {
+        cookies = UserDefaults.standard.dictionary(forKey: cookieKey) as? [String: String] ?? [:]
+        preferredQuality = UserDefaults.standard.object(forKey: settingsKey + ".quality") as? Int ?? 80
+        danmakuEnabled = UserDefaults.standard.object(forKey: settingsKey + ".danmaku") as? Bool ?? true
+        danmakuOpacity = UserDefaults.standard.object(forKey: settingsKey + ".dmOpacity") as? Double ?? 0.9
+        autoPlayNext = UserDefaults.standard.object(forKey: settingsKey + ".autoNext") as? Bool ?? false
+        if let data = UserDefaults.standard.data(forKey: profileKey),
+           let p = try? JSONDecoder().decode(AccountProfile.self, from: data) { profile = p }
+    }
+
+    func setCookie(_ name: String, _ value: String) {
+        guard !name.isEmpty, !value.isEmpty else { return }
+        cookies[name] = value
+        persistCookies()
+    }
+
+    /// 从扫码回调 URL 中提取 SESSDATA / bili_jct / DedeUserID 等
+    func absorbCookies(from url: URL) {
+        guard let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return }
+        for item in items {
+            if let value = item.value, !value.isEmpty {
+                cookies[item.name] = value
+            }
+        }
+        persistCookies()
+    }
+
+    /// 回收响应头 Set-Cookie
+    func absorbSetCookie(from response: HTTPURLResponse) {
+        guard let raw = response.value(forHTTPHeaderField: "Set-Cookie") else { return }
+        for part in raw.split(separator: ",") where part.contains("=") {
+            let pair = part.split(separator: ";", maxSplits: 1).first.map(String.init) ?? String(part)
+            let kv = pair.split(separator: "=", maxSplits: 1)
+            if kv.count == 2 {
+                let k = kv[0].trimmingCharacters(in: .whitespaces)
+                let v = kv[1].trimmingCharacters(in: .whitespaces)
+                if !k.isEmpty && !v.isEmpty { cookies[k] = v }
+            }
+        }
+        persistCookies()
+    }
+
+    func saveProfile(_ profile: AccountProfile?) {
+        self.profile = profile
+        if let profile, let data = try? JSONEncoder().encode(profile) {
+            UserDefaults.standard.set(data, forKey: profileKey)
+        } else {
+            UserDefaults.standard.removeObject(forKey: profileKey)
+        }
+    }
+
+    func signOut() {
+        cookies.removeAll()
+        saveProfile(nil)
+        persistCookies()
+    }
+
+    private func persistCookies() {
+        UserDefaults.standard.set(cookies, forKey: cookieKey)
+    }
+
+    private func saveSettings() {
+        UserDefaults.standard.set(preferredQuality, forKey: settingsKey + ".quality")
+        UserDefaults.standard.set(danmakuEnabled, forKey: settingsKey + ".danmaku")
+        UserDefaults.standard.set(danmakuOpacity, forKey: settingsKey + ".dmOpacity")
+        UserDefaults.standard.set(autoPlayNext, forKey: settingsKey + ".autoNext")
+    }
+}
