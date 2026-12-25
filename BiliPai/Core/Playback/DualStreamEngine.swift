@@ -142,7 +142,7 @@ struct AirPlayRoutePicker: UIViewRepresentable {
     func makeUIView(context: Context) -> AVRoutePickerView {
         let view = AVRoutePickerView()
         view.tintColor = .white
-        view.activeTintColor = BiliPalette.rose
+        view.activeTintColor = UIColor(red: 0.984, green: 0.447, blue: 0.600, alpha: 1)
         return view
     }
     func updateUIView(_ uiView: AVRoutePickerView, context: Context) {}

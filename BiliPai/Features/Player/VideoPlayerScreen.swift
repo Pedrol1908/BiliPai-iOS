@@ -41,9 +41,15 @@ struct VideoPlayerScreen: View {
         _model = StateObject(wrappedValue: PlayerModel(api: api, engine: eng, vault: vault, bvid: bvid, cid: cid, aid: aid))
     }
 
-    private let qualities: [(Int, String)] = [
-        (16, "360P"), (32, "480P"), (64, "720P"),
-        (80, "1080P"), (112, "1080P+"), (116, "4K")
+    private struct QualityOption: Identifiable {
+        let qn: Int
+        let name: String
+        var id: Int { qn }
+    }
+    private let qualities: [QualityOption] = [
+        QualityOption(qn: 16, name: "360P"), QualityOption(qn: 32, name: "480P"),
+        QualityOption(qn: 64, name: "720P"), QualityOption(qn: 80, name: "1080P"),
+        QualityOption(qn: 112, name: "1080P+"), QualityOption(qn: 116, name: "4K")
     ]
 
     var body: some View {
@@ -115,15 +121,15 @@ struct VideoPlayerScreen: View {
             if showingQuality {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(qualities, id: \.0) { qn, name in
+                        ForEach(qualities) { option in
                             Button {
                                 showingQuality = false
-                                Task { await model.switchQuality(qn.0) }
+                                Task { await model.switchQuality(option.qn) }
                             } label: {
-                                Text(name).font(.caption.weight(.semibold))
-                                    .foregroundStyle(model.quality == qn.0 ? .white : .secondary)
+                                Text(option.name).font(.caption.weight(.semibold))
+                                    .foregroundStyle(model.quality == option.qn ? .white : .secondary)
                                     .padding(.horizontal, 12).padding(.vertical, 7)
-                                    .background(model.quality == qn.0 ? BiliPalette.rose.opacity(0.9) : .black.opacity(0.55), in: Capsule())
+                                    .background(model.quality == option.qn ? BiliPalette.rose.opacity(0.9) : .black.opacity(0.55), in: Capsule())
                             }
                         }
                     }
@@ -166,7 +172,7 @@ struct VideoPlayerScreen: View {
     }
 
     private func qualityName(_ qn: Int) -> String {
-        qualities.first { $0.0 == qn }?.1 ?? "\(qn)"
+        qualities.first { $0.qn == qn }?.name ?? "\(qn)"
     }
 
     private func formatTime(_ t: TimeInterval) -> String {
