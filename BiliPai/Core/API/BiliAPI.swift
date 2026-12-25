@@ -122,7 +122,7 @@ final class BiliAPI: ObservableObject {
 
     // MARK: - 发现
     func search(keyword: String, page: Int = 1) async throws -> [FeedItem] {
-        guard transport.signer.isReady else { await refreshWBI() }
+        if !transport.signer.isReady { await refreshWBI() }
         let payload: SearchPayload = try await transport.request("/x/web-interface/wbi/search/type", params: [
             ("search_type", "video"),
             ("keyword", keyword),
