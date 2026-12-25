@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ProfileScreen: View {
     let api: BiliAPI
-    let vault: CredentialVault
+    @ObservedObject var vault: CredentialVault
     @StateObject private var model: ProfileModel
     @State private var showLogin = false
     @State private var showSettings = false

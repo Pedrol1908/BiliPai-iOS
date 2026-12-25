@@ -1,4 +1,5 @@
 import AVFoundation
+import AVKit
 import SwiftUI
 
 /// DASH 音视频双流同步播放引擎；单流 durl 时自动退化为单播放器

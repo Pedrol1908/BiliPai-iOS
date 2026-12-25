@@ -66,10 +66,10 @@ struct DanmakuCanvas: View {
             let width = size.width
             for lane in lanes where currentTime >= lane.start && currentTime <= lane.end {
                 let fraction = (currentTime - lane.start) / max(0.01, lane.end - lane.start)
-                let text = Text(lane.text)
+                let base = Text(lane.text)
                     .font(.system(size: lane.fontSize, weight: .semibold))
-                    .foregroundColor(lane.color)
-                    .shadow(color: .black.opacity(0.75), radius: 1.2, x: 0.5, y: 0.5)
+                let shadowText = base.foregroundColor(.black.opacity(0.8))
+                let coloredText = base.foregroundColor(lane.color)
                 let y: CGFloat
                 let x: CGFloat
                 let anchor: UnitPoint
@@ -86,7 +86,8 @@ struct DanmakuCanvas: View {
                     x = width - (width + 240) * CGFloat(fraction)
                     anchor = .leading
                 }
-                context.draw(text, at: CGPoint(x: x, y: y), anchor: anchor)
+                context.draw(shadowText, at: CGPoint(x: x + 0.8, y: y + 0.8), anchor: anchor)
+                context.draw(coloredText, at: CGPoint(x: x, y: y), anchor: anchor)
             }
         }
         .opacity(opacity)

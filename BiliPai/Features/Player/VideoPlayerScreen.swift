@@ -1,7 +1,7 @@
 import SwiftUI
 import AVKit
 
-final class PiPHolder: NSObject, AVPictureInPictureControllerDelegate {
+final class PiPHolder: NSObject, ObservableObject, AVPictureInPictureControllerDelegate {
     private var controller: AVPictureInPictureController?
     func attach(to layer: AVPlayerLayer) {
         guard AVPictureInPictureController.isPictureInPictureSupported(), controller == nil else { return }

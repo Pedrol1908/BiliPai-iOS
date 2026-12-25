@@ -32,7 +32,8 @@ struct VideoStat: Codable {
     let share: FlexibleInt?
 }
 
-struct FeedItem: Codable, Identifiable {
+struct FeedItem: Codable, Identifiable, Equatable {
+    static func == (lhs: FeedItem, rhs: FeedItem) -> Bool { lhs.bvid == rhs.bvid && lhs.title == rhs.title }
     var id: String { bvid ?? "\(aid?.value ?? 0)-\(UUID().uuidString)" }
     let bvid: String?
     let aid: FlexibleInt?
@@ -128,7 +129,7 @@ struct DynamicUser: Codable {
 }
 
 struct DynamicEntry: Codable, Identifiable {
-    var id: String { dynamicId?.value.map(String.init) ?? UUID().uuidString }
+    var id: String { dynamicId.map { String($0.value) } ?? UUID().uuidString }
     let dynamicId: FlexibleInt?
     let type: String?
     let timestamp: FlexibleInt?

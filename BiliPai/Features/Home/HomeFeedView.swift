@@ -49,7 +49,7 @@ struct HomeFeedView: View {
             ForEach(HomeChannel.allCases) { channel in
                 Button {
                     withAnimation(.snappy) {
-                        Task { await model.select(channel) }
+                        _ = Task { await model.select(channel) }
                     }
                 } label: {
                     Text(channel.rawValue)
