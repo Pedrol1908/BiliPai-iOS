@@ -18,6 +18,9 @@ targets:
     platform: iOS
     sources:
       - path: BiliPai
+    dependencies:
+      - target: BiliPaiWidget
+        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BILIPAI_BASE_BUNDLE_ID)
