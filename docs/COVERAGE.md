@@ -28,7 +28,7 @@
 | `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片 + 关注流双模式 |
 | `login` | `QRLoginSheet.swift`、`CredentialImportSheet.swift` | ✅ 扫码登录 + Cookie 导入 |
 | `personal` / `profile` | `Features/Profile/ProfileScreen.swift` | ✅ 账号/历史/收藏夹/设置/快捷入口 |
-| `audio` | `Features/Audio/ListenVideoModel.swift`、`ListenVideoMode.swift`、`LyricsParser.swift` | ✅ 黑胶/封面、队列、定时关闭、LRC 歌词、锁屏媒体控制；⏳ 在线歌词源/BGM 榜单 |
+| `audio` | `Features/Audio/ListenVideoModel.swift`、`ListenVideoMode.swift`、`LyricsParser.swift` | ✅ 黑胶/封面、队列、定时关闭、LRC 歌词、锁屏媒体控制、**在线歌词（CC 字幕轨转歌词）**、**音乐区排行榜队列** |
 | `comment` | `Features/Comment/CommentSection.swift` | ✅ 最热/最新、评论/回复、点赞、发表评论 |
 | `live` / `livesite` | `Features/Live/LiveScreen.swift` + `LiveDanmakuSocket.swift` | ✅ 分区、直播间、HLS 播放、WebSocket 弹幕 |
 | `message` | `Features/Message/MessageScreen.swift` | ✅ 私信会话、聊天记录、发送消息 |
@@ -48,7 +48,7 @@
 | `onboarding` / `agreement` / `privacy` | `Features/Onboarding/AboutView.swift` | ✅ 关于与隐私说明页 + 同意开关 |
 | `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/外观/规则/缓存清理 |
 | `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板 |
-| `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + **JavaScriptCore 解释执行 JS 过滤插件**（`shouldHide(item)`，持久化/删除）；⏳ 完整 BPX 八大挂载槽 |
+| `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，三个挂载钩子：`shouldHide(item)` 信息流、`filterDanmaku(text)` 弹幕、`filterComment(text)` 评论，支持持久化/删除；⏳ 完整 BPX 协议 |
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
 | `nearby` | — | N/A iOS 用 AirDrop / SharePlay 替代 |
 | `story` | `Features/Story/StoryFeedView.swift` | ✅ 竖屏全屏分页故事流（推荐流，上下滑动切换，点按播放完整视频） |
