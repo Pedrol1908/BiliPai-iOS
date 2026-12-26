@@ -37,7 +37,7 @@ jobs:
   build:
     name: Build unsigned IPA + Simulator smoke test
     if: ${{ github.event_name == 'push' || inputs.sign_mode == 'unsigned' }}
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -149,7 +149,7 @@ jobs:
   signed-ipa:
     name: Build ad-hoc signed IPA
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.sign_mode == 'ad-hoc' }}
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

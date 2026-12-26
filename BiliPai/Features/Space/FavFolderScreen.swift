@@ -1,0 +1,82 @@
+import SwiftUI
+
+@MainActor
+final class FavFolderModel: ObservableObject {
+    @Published private(set) var items: [FeedItem] = []
+    @Published private(set) var loading = false
+    @Published private(set) var errorMessage: String?
+    @Published private(set) var hasMore = true
+    private let api: BiliAPI
+    private let folderID: Int
+    private var page = 1
+
+    init(api: BiliAPI, folderID: Int) { self.api = api; self.folderID = folderID }
+
+    func reload() async {
+        page = 1
+        hasMore = true
+        loading = true
+        errorMessage = nil
+        do {
+            let result = try await api.favoriteMedias(folderID: folderID, page: 1)
+            items = result.items
+            hasMore = result.hasMore
+        } catch { errorMessage = error.localizedDescription }
+        loading = false
+    }
+
+    func loadMore() async {
+        guard !loading, hasMore else { return }
+        loading = true
+        page += 1
+        do {
+            let result = try await api.favoriteMedias(folderID: folderID, page: page)
+            items.append(contentsOf: result.items)
+            hasMore = result.hasMore
+        } catch { errorMessage = error.localizedDescription }
+        loading = false
+    }
+}
+
+struct FavFolderScreen: View {
+    let folder: FavoriteFolder
+    let api: BiliAPI
+    let vault: CredentialVault
+    @StateObject private var model: FavFolderModel
+
+    init(folder: FavoriteFolder, api: BiliAPI, vault: CredentialVault) {
+        self.folder = folder
+        self.api = api
+        self.vault = vault
+        _model = StateObject(wrappedValue: FavFolderModel(api: api, folderID: folder.fid?.value ?? 0))
+    }
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(spacing: 14) {
+                if let error = model.errorMessage, model.items.isEmpty {
+                    FeedStateView(message: error) { Task { await model.reload() } }
+                } else if model.items.isEmpty && !model.loading {
+                    FeedStateView(message: "收藏夹是空的", retry: nil)
+                } else {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
+                        ForEach(model.items) { item in
+                            NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
+                                .buttonStyle(.plain)
+                                .task { if item.bvid == model.items.last?.bvid { await model.loadMore() } }
+                        }
+                    }
+                }
+            }
+            .padding(14)
+        }
+        .navigationTitle(folder.title ?? "收藏夹")
+        .navigationBarTitleDisplayMode(.inline)
+        .refreshable { await model.reload() }
+        .task { if model.items.isEmpty { await model.reload() } }
+        .overlay { if model.loading && model.items.isEmpty { ProgressView().tint(BiliPalette.rose) } }
+        .navigationDestination(for: String.self) { bvid in
+            VideoDetailView(bvid: bvid, api: api, vault: vault)
+        }
+    }
+}

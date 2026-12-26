@@ -142,14 +142,20 @@ struct ProfileScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("我的收藏夹").font(.headline)
             ForEach(model.folders) { folder in
-                HStack {
-                    Image(systemName: "folder.fill").foregroundStyle(BiliPalette.rose)
-                    Text(folder.title ?? "").font(.subheadline)
-                    Spacer()
-                    Text("\(folder.mediaCount?.value ?? 0)").font(.caption).foregroundStyle(.secondary)
+                NavigationLink {
+                    FavFolderScreen(folder: folder, api: api, vault: vault)
+                } label: {
+                    HStack {
+                        Image(systemName: "folder.fill").foregroundStyle(BiliPalette.rose)
+                        Text(folder.title ?? "").font(.subheadline)
+                        Spacer()
+                        Text("\(folder.mediaCount?.value ?? 0)").font(.caption).foregroundStyle(.secondary)
+                        Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
+                    }
+                    .padding(12)
+                    .glassSurface(radius: 12)
                 }
-                .padding(12)
-                .glassSurface(radius: 12)
+                .buttonStyle(.plain)
             }
         }
     }
