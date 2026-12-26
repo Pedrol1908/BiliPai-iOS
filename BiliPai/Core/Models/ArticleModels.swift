@@ -22,7 +22,7 @@ struct ArticlePayload: Codable {
 enum HTMLText {
     static func plain(_ html: String) -> String {
         var text = html
-            .replacingOccurrences(of: "<br\s*/?>", with: "\n", options: .regularExpression)
+            .replacingOccurrences(of: "<br[^>]*>", with: "\n", options: .regularExpression)
             .replacingOccurrences(of: "</p>", with: "\n\n")
         text = text.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
         for (entity, value) in [("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\"")] {
