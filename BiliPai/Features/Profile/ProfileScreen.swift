@@ -102,6 +102,12 @@ struct ProfileScreen: View {
                 quickEntry("clock.arrow.circlepath", "稍后再看", BiliPalette.violet)
             }
             .buttonStyle(.plain)
+            NavigationLink {
+                EsportsScreen(api: api, vault: vault)
+            } label: {
+                quickEntry("trophy.fill", "赛事", .orange)
+            }
+            .buttonStyle(.plain)
         }
     }
 
