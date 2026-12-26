@@ -50,7 +50,7 @@ struct BiliPaiWidgetView: View {
             Spacer(minLength: 0)
         }
         .padding(14)
-        .widgetBackground(Color(.systemBackground))
+        .widgetBackground(.background)
     }
 
     private func chip(_ title: String, _ icon: String) -> some View {
@@ -65,11 +65,11 @@ struct BiliPaiWidgetView: View {
 
 extension View {
     @ViewBuilder
-    func widgetBackground(_ backgroundView: some View) -> some View {
+    func widgetBackground<S: ShapeStyle>(_ style: S) -> some View {
         if #available(iOS 17.0, *) {
-            containerBackground(backgroundView, for: .widget)
+            containerBackground(style, for: .widget)
         } else {
-            background(backgroundView)
+            background(style)
         }
     }
 }
