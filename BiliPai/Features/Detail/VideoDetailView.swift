@@ -36,6 +36,7 @@ struct VideoDetailView: View {
                     if let pages = detail.pages, pages.count > 1 { partSelector(pages) }
                     if let desc = detail.desc, !desc.isEmpty { description(desc) }
                     if let aid = detail.aid?.value, aid > 0 {
+                        VideoNotesSection(api: api, aid: aid)
                         CommentSection(api: api, vault: vault, aid: aid)
                     }
                     if !model.related.isEmpty { relatedGrid }
