@@ -69,6 +69,9 @@ struct SearchScreen: View {
                 LazyVStack(spacing: 16) {
                     categoryBar
                     if model.results.isEmpty && model.users.isEmpty && model.bangumi.isEmpty && !model.loading {
+                        HotSearchList(api: api) { term in
+                            Task { await model.submit(term) }
+                        }
                         searchHistory
                     }
                     if let error = model.errorMessage {
