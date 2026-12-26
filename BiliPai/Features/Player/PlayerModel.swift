@@ -16,6 +16,8 @@ final class PlayerModel: ObservableObject {
     @Published var danmakuToast: String?
     @Published var resumeNotice: String?
     @Published private(set) var onlineCount: Int?
+    @Published private(set) var videoSourceURL: String?
+    @Published private(set) var audioSourceURL: String?
 
     private let api: BiliAPI
     private let engine: DualStreamEngine
@@ -57,6 +59,8 @@ final class PlayerModel: ObservableObject {
             guard let (video, audio) = Self.pickStreams(from: source) else {
                 throw BiliError.decoding("没有可用的播放流")
             }
+            videoSourceURL = video
+            audioSourceURL = audio
             try await engine.load(videoURL: video, audioURL: audio)
             let saved = PlaybackProgressStore.shared.progress(for: progressKey)
             if saved > 5 {

@@ -30,6 +30,7 @@ struct VideoPlayerScreen: View {
     @State private var showingSubtitlePicker = false
     @State private var importingSubtitle = false
     @State private var screenshotToast: String?
+    @State private var showClipStudio = false
     @Environment(\.dismiss) private var dismiss
 
     init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault) {
@@ -106,6 +107,13 @@ struct VideoPlayerScreen: View {
         .fileImporter(isPresented: $importingSubtitle, allowedContentTypes: [.plainText, .data]) { result in
             if case .success(let url) = result { model.importLocalSubtitle(url: url) }
         }
+        .sheet(isPresented: $showClipStudio) {
+            if let videoURL = model.videoSourceURL {
+                ClipStudioSheet(videoURL: videoURL, audioURL: model.audioSourceURL, title: title,
+                                currentTime: engine.currentTime, totalDuration: max(engine.duration, 1),
+                                cookie: vault.cookieHeader)
+            }
+        }
         .task { await model.load() }
         .onDisappear {
             model.saveProgress()
@@ -128,6 +136,10 @@ struct VideoPlayerScreen: View {
                 Button { pip.toggle() } label: {
                     Image(systemName: "pip.enter").foregroundStyle(.white)
                 }
+                Button { showClipStudio = true } label: {
+                    Image(systemName: "scissors").foregroundStyle(model.videoSourceURL != nil ? .white : .white.opacity(0.4))
+                }
+                .disabled(model.videoSourceURL == nil)
                 Button {
                     Task {
                         let ok = await ScreenshotSaver.saveCard(title: title, time: engine.currentTime)
