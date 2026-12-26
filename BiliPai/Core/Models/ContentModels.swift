@@ -155,15 +155,38 @@ struct DynamicPayload: Codable {
     let cards: [DynamicEntry]?
 }
 
+struct HistoryDetail: Codable {
+    let oid: FlexibleInt?
+    let bvid: String?
+    let cid: FlexibleInt?
+    let business: String?
+}
+
 struct HistoryEntry: Codable, Identifiable {
-    var id: String { bvid ?? UUID().uuidString }
+    var id: String { bvid ?? history?.bvid ?? history?.oid.map { "oid-\($0.value)" } ?? "history" }
     let bvid: String?
     let cid: FlexibleInt?
     let title: String?
     let pic: String?
+    let cover: String?
     let viewAt: FlexibleInt?
     let duration: FlexibleInt?
     let owner: Owner?
+    let authorName: String?
+    let history: HistoryDetail?
+    let kid: String?
+
+    var displayBvid: String? { bvid ?? history?.bvid }
+    var displayPic: String? { pic ?? cover }
+    var displayAuthor: String? { owner?.name ?? authorName }
+    var historyKid: String? {
+        if let kid, !kid.isEmpty { return kid }
+        if let oid = history?.oid?.value {
+            let business = history?.business ?? "archive"
+            return "\(business)_\(oid)"
+        }
+        return nil
+    }
 }
 
 struct HistoryPage: Codable {

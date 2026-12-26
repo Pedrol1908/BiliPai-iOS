@@ -5,6 +5,9 @@ struct ArticleScreen: View {
     let api: BiliAPI
     @State private var detail: ArticleDetail?
     @State private var error: String?
+    @State private var liked = false
+    @State private var favorited = false
+    @State private var actionHint: String?
 
     var body: some View {
         ScrollView {
@@ -14,6 +17,7 @@ struct ArticleScreen: View {
                     if let author = detail.author?.name {
                         Text(author).font(.caption).foregroundStyle(.secondary)
                     }
+                    actionBar
                     if let collection = detail.list, let articles = collection.articles, !articles.isEmpty {
                         collectionBar(collection: collection, articles: articles)
                     }
@@ -32,6 +36,49 @@ struct ArticleScreen: View {
         .navigationTitle("专栏")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
+    }
+
+    private var actionBar: some View {
+        HStack(spacing: 12) {
+            Button {
+                Task { await toggleLike() }
+            } label: {
+                Label(liked ? "已点赞" : "点赞", systemImage: liked ? "hand.thumbsup.fill" : "hand.thumbsup")
+                    .font(.caption.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .tint(liked ? BiliPalette.rose : .secondary)
+            Button {
+                Task { await toggleFavorite() }
+            } label: {
+                Label(favorited ? "已收藏" : "收藏", systemImage: favorited ? "star.fill" : "star")
+                    .font(.caption.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .tint(favorited ? BiliPalette.rose : .secondary)
+            if let actionHint {
+                Text(actionHint).font(.caption2).foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+    }
+
+    private func toggleLike() async {
+        guard api.vault.isLoggedIn else { actionHint = "请先登录"; return }
+        do {
+            _ = try await api.setArticleLike(id: articleID, like: !liked)
+            liked.toggle()
+            actionHint = liked ? "已点赞" : "已取消点赞"
+        } catch { actionHint = error.localizedDescription }
+    }
+
+    private func toggleFavorite() async {
+        guard api.vault.isLoggedIn else { actionHint = "请先登录"; return }
+        do {
+            _ = try await api.setArticleFavorite(id: articleID, favorite: !favorited)
+            favorited.toggle()
+            actionHint = favorited ? "已收藏" : "已取消收藏"
+        } catch { actionHint = error.localizedDescription }
     }
 
     /// 合集导航（适配上游 ArticleCollectionNavigation：上一篇/下一篇）

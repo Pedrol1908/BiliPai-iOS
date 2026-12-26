@@ -26,6 +26,21 @@ struct SearchArticle: Codable {
 private struct SearchArticlePayload: Codable { let result: [SearchArticle]? }
 
 extension BiliAPI {
+    /// 专栏点赞 / 取消点赞（上游 likeArticle，type 1=点赞 3=取消）
+    func setArticleLike(id: Int, like: Bool) async throws -> EmptyPayload {
+        try await transport.postForm("/x/article/like", params: [
+            ("id", "\(id)"), ("type", like ? "1" : "3"), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 专栏收藏 / 取消收藏（上游 addFavorite / removeFavorite）
+    func setArticleFavorite(id: Int, favorite: Bool) async throws -> EmptyPayload {
+        let path = favorite ? "/x/article/favorites/add" : "/x/article/favorites/del"
+        return try await transport.postForm(path, params: [
+            ("id", "\(id)"), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
     func searchArticles(keyword: String, page: Int = 1) async throws -> [SearchArticle] {
         if !transport.signer.isReady { await refreshWBI() }
         let payload: SearchArticlePayload = try await transport.request("/x/web-interface/wbi/search/type", params: [

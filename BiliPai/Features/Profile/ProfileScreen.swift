@@ -123,22 +123,37 @@ struct ProfileScreen: View {
 
     private var historySection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("观看历史").font(.headline)
+            HStack {
+                Text("观看历史").font(.headline)
+                Spacer()
+                if !model.history.isEmpty {
+                    Button("清空") { Task { await model.clearHistory() } }
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
             if model.history.isEmpty {
                 Text("暂无历史记录").font(.footnote).foregroundStyle(.secondary)
             } else {
                 ForEach(model.history) { entry in
-                    NavigationLink(value: entry.bvid ?? "") {
-                        HStack(spacing: 10) {
-                            PosterImage(url: entry.pic, ratio: 16 / 9, cornerRadius: 8).frame(width: 96)
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text(entry.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
-                                Text(entry.owner?.name ?? "UP主").font(.caption).foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        NavigationLink(value: entry.displayBvid ?? "") {
+                            HStack(spacing: 10) {
+                                PosterImage(url: entry.displayPic, ratio: 16 / 9, cornerRadius: 8).frame(width: 96)
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text(entry.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
+                                    Text(entry.displayAuthor ?? "UP主").font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
                             }
-                            Spacer()
                         }
+                        .buttonStyle(.plain)
+                        Button {
+                            Task { await model.removeHistory(entry) }
+                        } label: {
+                            Image(systemName: "trash").font(.caption).foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }

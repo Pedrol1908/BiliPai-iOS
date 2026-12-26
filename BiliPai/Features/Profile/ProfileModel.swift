@@ -20,4 +20,19 @@ final class ProfileModel: ObservableObject {
         }
         loading = false
     }
+
+    func removeHistory(_ entry: HistoryEntry) async {
+        guard let kid = entry.historyKid else { return }
+        do {
+            _ = try await api.deleteHistory(kid: kid)
+            history.removeAll { $0.id == entry.id }
+        } catch { }
+    }
+
+    func clearHistory() async {
+        do {
+            _ = try await api.clearHistory()
+            history.removeAll()
+        } catch { }
+    }
 }

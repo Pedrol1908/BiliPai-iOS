@@ -11,7 +11,7 @@ final class StoryModel: ObservableObject {
     func load() async {
         loading = true
         errorMessage = nil
-        do { items = try await api.recommend(index: Int.random(in: 2...9)) }
+        do { items = try await api.storyFeed() }
         catch { errorMessage = error.localizedDescription }
         loading = false
     }

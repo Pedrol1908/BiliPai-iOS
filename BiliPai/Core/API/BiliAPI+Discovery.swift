@@ -69,6 +69,25 @@ extension BiliAPI {
         ])
     }
 
+    /// 竖屏故事流（上游 StoryApi.getStoryFeed）
+    func storyFeed(displayID: Int = 1, pageSize: Int = 20) async throws -> [FeedItem] {
+        let payload: StoryFeedPayload = try await transport.request("/x/v2/feed/index/story", params: [
+            ("display_id", "\(displayID)"), ("fnval", "4048"), ("fnver", "0"), ("force_host", "0"),
+            ("fourk", "1"), ("qn", "32"), ("ps", "\(pageSize)"), ("aid", "0"), ("bvid", "")
+        ])
+        return (payload.items ?? []).map { $0.toFeedItem() }
+    }
+
+    /// 删除单条历史（上游 deleteHistoryItem）
+    func deleteHistory(kid: String) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v2/history/delete", params: [("kid", kid), ("csrf", vault.cookies["bili_jct"] ?? "")])
+    }
+
+    /// 清空全部历史（上游 clearHistory）
+    func clearHistory() async throws -> EmptyPayload {
+        try await transport.postForm("/x/v2/history/clear", params: [("csrf", vault.cookies["bili_jct"] ?? "")])
+    }
+
     /// 点赞/取消点赞动态（上游 likeDynamic，JSON body）
     func likeDynamic(dynamicID: String, liked: Bool) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""
