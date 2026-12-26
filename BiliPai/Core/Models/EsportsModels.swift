@@ -89,3 +89,53 @@ enum EsportsURL {
         return nil
     }
 }
+
+// MARK: - 赛季 / 系列赛 / 积分榜（适配上游 LiveMatchSeason / LiveMatchStanding）
+struct EsportsSeasonInfo: Codable, Identifiable {
+    let id: FlexibleInt?
+    let title: String?
+    let subTitle: String?
+    let logo: String?
+    let stime: FlexibleInt?
+    let etime: FlexibleInt?
+}
+
+struct EsportsSeries: Codable {
+    let id: FlexibleInt?
+    let parentTitle: String?
+    let childTitle: String?
+    let startTime: FlexibleInt?
+    let endTime: FlexibleInt?
+    let description: String?
+}
+
+struct EsportsStandingTeam: Codable, Identifiable {
+    var id: Int { teamId?.value ?? 0 }
+    let teamId: FlexibleInt?
+    let teamName: String?
+    let iconUrl: String?
+    let winTimes: FlexibleInt?
+    let loseTimes: FlexibleInt?
+    let tieTimes: FlexibleInt?
+    let score: FlexibleInt?
+    let rank: FlexibleInt?
+    var iconURL: String? { EsportsURL.image(iconUrl) }
+}
+
+struct EsportsPoint: Codable {
+    let seasonId: FlexibleInt?
+    let seriesId: FlexibleInt?
+    let useTeamGroup: Bool?
+    let totalTeams: [EsportsStandingTeam]?
+}
+
+struct EsportsSeriesEntry: Codable, Identifiable {
+    var id: Int { series?.id?.value ?? 0 }
+    let series: EsportsSeries?
+    let point: EsportsPoint?
+}
+
+struct EsportsSeasonDetail: Codable {
+    let season: EsportsSeasonInfo?
+    let list: [EsportsSeriesEntry]?
+}

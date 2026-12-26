@@ -5,6 +5,7 @@ final class EsportsModel: ObservableObject {
     @Published private(set) var games: [EsportsGame] = []
     @Published var selectedGameID = 0
     @Published private(set) var contests: [EsportsContest] = []
+    @Published private(set) var seasons: [EsportsSeasonInfo] = []
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
     private let api: BiliAPI
@@ -22,6 +23,7 @@ final class EsportsModel: ObservableObject {
             let now = Int(Date().timeIntervalSince1970)
             let data = try await api.esportsSchedule(gameID: selectedGameID, startTime: now - 30 * 86400, endTime: now + 30 * 86400)
             contests = data.contests ?? []
+            seasons = (try? await api.esportsSeasons(gameID: selectedGameID)) ?? []
         } catch { errorMessage = error.localizedDescription }
         loading = false
     }
@@ -39,6 +41,7 @@ struct EsportsScreen: View {
     let vault: CredentialVault
     @StateObject private var model: EsportsModel
     @State private var selectedContest: EsportsContest?
+    @State private var selectedSeason: EsportsSeasonInfo?
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -50,6 +53,7 @@ struct EsportsScreen: View {
         ScrollView {
             LazyVStack(spacing: 14) {
                 gameChips
+                if !model.seasons.isEmpty { seasonChips }
                 if let error = model.errorMessage {
                     FeedStateView(message: error) { Task { await model.load() } }
                 } else if model.contests.isEmpty && !model.loading {
@@ -70,6 +74,31 @@ struct EsportsScreen: View {
         .overlay { if model.loading && model.contests.isEmpty { ProgressView().tint(BiliPalette.rose) } }
         .sheet(item: $selectedContest) { contest in
             MatchDetailSheet(contest: contest, api: api, vault: vault)
+        }
+        .sheet(item: $selectedSeason) { season in
+            SeasonDetailSheet(season: season, api: api)
+        }
+    }
+
+    private var seasonChips: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("赛季积分榜").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(model.seasons) { season in
+                        Button { selectedSeason = season } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: "trophy").font(.caption2)
+                                Text(season.title ?? "赛季").font(.caption).lineLimit(1)
+                            }
+                            .foregroundStyle(.primary)
+                            .padding(.horizontal, 12).padding(.vertical, 7)
+                            .glassSurface(radius: 12)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
         }
     }
 

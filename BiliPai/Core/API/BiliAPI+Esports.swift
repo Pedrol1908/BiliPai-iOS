@@ -14,6 +14,16 @@ extension BiliAPI {
         ])
     }
 
+    /// 赛季列表（上游 getLiveMatchSeasons）
+    func esportsSeasons(gameID: Int) async throws -> [EsportsSeasonInfo] {
+        try await transport.request("/x/esports/match/search/filter", params: [("gid", "\(gameID)")])
+    }
+
+    /// 赛季系列赛与积分榜（上游 getLiveMatchSeason）
+    func esportsSeasonDetail(seasonID: Int) async throws -> EsportsSeasonDetail {
+        try await transport.request("/x/esports/season/series/match/list", params: [("sid", "\(seasonID)")])
+    }
+
     /// 比赛详情（上游 getMatchInfo）
     func matchInfo(cid: Int) async throws -> MatchInfoContest? {
         let data: MatchInfoData = try await transport.request("/x/esports/match/info", params: [
