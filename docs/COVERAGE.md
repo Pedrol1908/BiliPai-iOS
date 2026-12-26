@@ -32,7 +32,7 @@
 | `comment` | `Features/Comment/CommentSection.swift` | ✅ 最热/最新、评论/回复、**楼中楼分页加载（查看全部回复）**、点赞、发表评论、JS 评论净化 |
 | `live` / `livesite` | `Features/Live/LiveScreen.swift` + `LiveDanmakuSocket.swift` | ✅ 分区、直播间、HLS 播放、WebSocket 弹幕（支持 JS 直播弹幕过滤） |
 | `message` | `Features/Message/MessageScreen.swift` | ✅ 私信会话、聊天记录、发送消息（含 csrf / timestamp） |
-| `download` | `Features/Download/DownloadManager.swift` + `DownloadScreen.swift` | ✅ DASH 双流离线下载、进度、本地播放、删除 |
+| `download` | `Features/Download/DownloadManager.swift` + `ResumableFileDownloader.swift` + `DownloadScreen.swift` | ✅ DASH 双流离线下载、**串行下载队列、暂停/恢复/重试、断点续传（URLSessionDownloadDelegate + resumeData 落盘）、批量缓存（收藏夹工具栏「批量缓存」最多 20 个）**、实时进度、本地播放、删除 |
 | `watchlater` | `Features/WatchLater/WatchLaterScreen.swift` | ✅ 列表、添加、移除 |
 | `list`（收藏夹内容） | `Features/Space/FavFolderScreen.swift` + `BiliAPI+Favorite.swift` | ✅ 收藏夹分页视频列表，点击进入播放详情 |
 | `space` | `Features/Space/SpaceScreen.swift` + `FollowListView.swift` | ✅ 资料卡、wbi 投稿列表（`list.vlist` 解码）、UP 主公开动态、关注/粉丝与关注操作 |
