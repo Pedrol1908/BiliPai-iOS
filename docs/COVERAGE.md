@@ -27,7 +27,7 @@
 | `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、新番时间表（按星期切换/更新集数）、番剧详情、评分/简介、选集、追番 |
 | `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片（解析 `desc.user_profile` 作者与时间）+ 关注流双模式 + **动态点赞（JSON body `x/dynamic/feed/dyn/thumb`）** |
 | `login` | `QRLoginSheet.swift`、`CredentialImportSheet.swift` | ✅ 扫码登录 + Cookie 导入 |
-| `personal` / `profile` | `Features/Profile/ProfileScreen.swift` | ✅ 账号/历史/收藏夹/设置/快捷入口 |
+| `personal` / `profile` | `Features/Profile/ProfileScreen.swift` + `ProfileModel.swift` | ✅ 账号/历史（解析 `history.oid/business/cover/author_name`，**单条删除 `x/v2/history/delete` 与清空 `x/v2/history/clear`**）/收藏夹/设置/快捷入口 |
 | `audio` | `Features/Audio/ListenVideoModel.swift`、`ListenVideoMode.swift`、`LyricsParser.swift` | ✅ 黑胶/封面、队列、定时关闭、LRC 歌词、锁屏媒体控制、**在线歌词（CC 字幕轨转歌词）**、**音乐区排行榜队列** |
 | `comment` | `Features/Comment/CommentSection.swift` | ✅ 最热/最新、评论/回复、**楼中楼分页加载（查看全部回复）**、点赞、发表评论、JS 评论净化 |
 | `live` / `livesite` | `Features/Live/LiveScreen.swift` + `LiveDanmakuSocket.swift` | ✅ 分区、直播间、HLS 播放、WebSocket 弹幕（支持 JS 直播弹幕过滤） |
@@ -41,7 +41,7 @@
 | `following` | `Features/Following/FollowingFeedView.swift` | ✅ 关注 UP 主动态流 + 关注/粉丝管理 |
 | `cast` | `AirPlayRoutePicker` | ✅ AirPlay |
 | `aicu` | `Features/Aicu/AISummarySheet.swift` | ✅ AI 视频总结（服务端 summary + 分段大纲时间戳） |
-| `article` | `Features/Article/ArticleScreen.swift` + `HTMLText` + `ArticleCollection` | ✅ 专栏阅读、HTML 转纯文本、**合集导航（上一篇/下一篇，viewinfo data.list）**、搜索专栏分类 |
+| `article` | `Features/Article/ArticleScreen.swift` + `HTMLText` + `ArticleCollection` | ✅ 专栏阅读、HTML 转纯文本、合集导航（上一篇/下一篇，viewinfo data.list）、搜索专栏分类、**点赞（`x/article/like` type 1/3）与收藏（`x/article/favorites/add|del`）** |
 | `screenshot` | `Features/Screenshot/ScreenshotSaver.swift` | ✅ ImageRenderer 截图卡片 + 水印 + 保存相册 |
 | `web` | `Features/Web/WebScreen.swift` | ✅ WKWebView 内嵌浏览器（前进/后退/刷新/进度） |
 | `appfunctions` / `tile` / `widget` / `wear` | `Features/Intents` + `BiliPaiWidget`（WidgetKit appex） | ✅ App Intents 快捷指令 + 主屏小组件；tile/wear iOS 无对应，由小组件/控制中心替代 |
@@ -51,6 +51,6 @@
 | `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，四个挂载钩子：`shouldHide(item)`（首页/搜索/分区/关注流）、`filterDanmaku(text)` 视频弹幕、`filterLiveDanmaku(text)` 直播弹幕、`filterComment(text)` 评论，支持持久化/删除；⏳ 完整 BPX 协议 |
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
 | `nearby` | — | N/A iOS 用 AirDrop / SharePlay 替代 |
-| `story` | `Features/Story/StoryFeedView.swift` | ✅ 竖屏全屏分页故事流（推荐流，上下滑动切换，点按播放完整视频） |
+| `story` | `Features/Story/StoryFeedView.swift` + `StoryModels.swift` | ✅ 竖屏全屏分页故事流，接入上游真实接口 `x/v2/feed/index/story`（`display_id/fnval/ps` 等参数，解析 `cover/player_args/stat`），上下滑动切换，点按播放完整视频 |
 | `matchinfo` | `Features/Esports/EsportsScreen.swift` + `BiliAPI+Esports.swift` | ✅ 电竞赛事：游戏切换（`match/search/game/list`）、±30 天赛程（`match/search/list` 队伍/比分/状态/时间）、比赛详情（`match/info`）、回放视频跳转；入口在「我的」快捷入口「赛事」 |
 | `ugc` | — | ⏳ 上游无独立 feature 源码，待补 |
