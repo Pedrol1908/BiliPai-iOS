@@ -52,5 +52,5 @@
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
 | `nearby` | — | N/A iOS 用 AirDrop / SharePlay 替代 |
 | `story` | `Features/Story/StoryFeedView.swift` | ✅ 竖屏全屏分页故事流（推荐流，上下滑动切换，点按播放完整视频） |
-| `matchinfo` | — | N/A 上游走 gRPC 私有协议（`getMatchInfo`），Web JSON 无对应公开接口 |
+| `matchinfo` | `Features/Esports/EsportsScreen.swift` + `BiliAPI+Esports.swift` | ✅ 电竞赛事：游戏切换（`match/search/game/list`）、±30 天赛程（`match/search/list` 队伍/比分/状态/时间）、比赛详情（`match/info`）、回放视频跳转；入口在「我的」快捷入口「赛事」 |
 | `ugc` | — | ⏳ 上游无独立 feature 源码，待补 |
