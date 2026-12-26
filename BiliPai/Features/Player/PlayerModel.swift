@@ -15,6 +15,7 @@ final class PlayerModel: ObservableObject {
     @Published var danmakuDraft = ""
     @Published var danmakuToast: String?
     @Published var resumeNotice: String?
+    @Published private(set) var onlineCount: Int?
 
     private let api: BiliAPI
     private let engine: DualStreamEngine
@@ -25,6 +26,7 @@ final class PlayerModel: ObservableObject {
     private var canvasWidth: CGFloat = 390
     private var rawDanmaku: [DanmakuItem] = []
     private var progressTimer: Timer?
+    private var lastReportTime: TimeInterval = 0
 
     private var progressKey: String { PlaybackProgressStore.key(bvid: bvid, cid: cid) }
 
@@ -67,6 +69,9 @@ final class PlayerModel: ObservableObject {
             rawDanmaku = rawDanmaku.filter { !JSPluginRuntime.shared.shouldHideDanmaku($0.content) }
             lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
             subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
+            if let info = try? await api.onlineCount(bvid: bvid, cid: cid) {
+                onlineCount = info.total?.value ?? info.count?.value
+            }
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -74,7 +79,11 @@ final class PlayerModel: ObservableObject {
     }
 
     func saveProgress() {
-        PlaybackProgressStore.shared.save(engine.currentTime, for: progressKey)
+        let time = engine.currentTime
+        PlaybackProgressStore.shared.save(time, for: progressKey)
+        guard vault.isLoggedIn, aid > 0, time > 5, abs(time - lastReportTime) >= 15 else { return }
+        lastReportTime = time
+        Task { _ = try? await api.reportHistory(aid: aid, cid: cid, progress: Int(time)) }
     }
 
     private func startProgressTimer() {

@@ -120,6 +120,9 @@ struct VideoPlayerScreen: View {
                     Image(systemName: "chevron.left").font(.title3).foregroundStyle(.white)
                 }
                 Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                if let online = model.onlineCount {
+                    Text("\(compactCount(online))人在看").font(.caption2).foregroundStyle(.white.opacity(0.75))
+                }
                 Spacer()
                 AirPlayRoutePicker().frame(width: 28, height: 28)
                 Button { pip.toggle() } label: {

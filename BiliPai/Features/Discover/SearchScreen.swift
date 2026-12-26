@@ -13,6 +13,7 @@ final class SearchModel: ObservableObject {
     @Published private(set) var hasMore = true
     @Published private(set) var errorMessage: String?
     @Published private(set) var history: [String] = []
+    @Published var suggestions: [String] = []
     private let api: BiliAPI
     private let historyKey = "bilipai.search.history"
     private var page = 1
@@ -66,6 +67,13 @@ final class SearchModel: ObservableObject {
         loadingMore = false
     }
 
+    /// 搜索联想词（上游 getSearchSuggest）
+    func suggest(_ text: String) async {
+        let term = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !term.isEmpty else { suggestions = []; return }
+        suggestions = (try? await api.searchSuggest(term: term)) ?? []
+    }
+
     func selectCategory(_ index: Int) async {
         category = index
         if !keyword.isEmpty { await submit() }
@@ -93,6 +101,9 @@ struct SearchScreen: View {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     categoryBar
+                    if model.category == 0 && !model.suggestions.isEmpty && model.results.isEmpty && !model.loading {
+                        suggestionList
+                    }
                     if model.results.isEmpty && model.users.isEmpty && model.bangumi.isEmpty && model.articles.isEmpty && !model.loading {
                         HotSearchList(api: api) { term in
                             Task { await model.submit(term) }
@@ -150,6 +161,9 @@ struct SearchScreen: View {
             .navigationTitle("搜索")
             .searchable(text: $model.keyword, prompt: "视频、UP主、番剧")
             .onSubmit(of: .search) { Task { await model.submit() } }
+            .onChange(of: model.keyword) { _, newValue in
+                Task { await model.suggest(newValue) }
+            }
             .overlay {
                 if model.loading { ProgressView().tint(BiliPalette.rose) }
             }
@@ -157,6 +171,30 @@ struct SearchScreen: View {
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
             }
         }
+    }
+
+    private var suggestionList: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(Array(model.suggestions.prefix(8).enumerated()), id: \.offset) { _, term in
+                Button {
+                    Task {
+                        model.suggestions = []
+                        await model.submit(term)
+                    }
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(.secondary)
+                        Text(term).font(.subheadline).foregroundStyle(.primary)
+                        Spacer()
+                    }
+                    .padding(.vertical, 8)
+                    .padding(.horizontal, 10)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .glassSurface(radius: 14)
     }
 
     private var categoryBar: some View {

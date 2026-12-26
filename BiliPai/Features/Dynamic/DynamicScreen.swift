@@ -37,6 +37,8 @@ struct DynamicScreen: View {
     let vault: CredentialVault
     @StateObject private var model: DynamicModel
     @State private var mode = 0
+    @State private var likedIDs: Set<String> = []
+    @State private var likeHint: String?
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -88,6 +90,8 @@ struct DynamicScreen: View {
 
     private func dynamicRow(_ entry: DynamicEntry) -> some View {
         let parsed = DynamicModel.parseCard(entry.card)
+        let dynID = entry.id
+        let liked = likedIDs.contains(dynID)
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 AsyncImage(url: URL(string: entry.displayUser?.face ?? "")) { phase in
@@ -115,6 +119,26 @@ struct DynamicScreen: View {
                         }
                     }
                 }
+            }
+            HStack(spacing: 10) {
+                Button {
+                    guard vault.isLoggedIn else { likeHint = "登录后可点赞动态"; return }
+                    guard !dynID.hasPrefix("card-") else { return }
+                    Task {
+                        do {
+                            _ = try await api.likeDynamic(dynamicID: dynID, liked: !liked)
+                            if liked { likedIDs.remove(dynID) } else { likedIDs.insert(dynID) }
+                            likeHint = liked ? "已取消点赞" : "已点赞"
+                        } catch { likeHint = error.localizedDescription }
+                    }
+                } label: {
+                    Label(liked ? "已赞" : "赞", systemImage: liked ? "hand.thumbsup.fill" : "hand.thumbsup")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(liked ? BiliPalette.rose : .secondary)
+                }
+                .buttonStyle(.plain)
+                if let hint = likeHint { Text(hint).font(.caption2).foregroundStyle(.secondary) }
+                Spacer()
             }
         }
         .padding(12)

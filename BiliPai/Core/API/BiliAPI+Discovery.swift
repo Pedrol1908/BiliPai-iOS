@@ -39,3 +39,42 @@ extension BiliAPI {
         return result
     }
 }
+
+struct SuggestTag: Codable { let value: String?; let term: String? }
+struct SuggestResult: Codable { let tag: [SuggestTag]? }
+struct SuggestPayload: Codable { let result: SuggestResult? }
+struct OnlineInfo: Codable { let total: FlexibleInt?; let count: FlexibleInt? }
+
+extension BiliAPI {
+    /// 搜索联想词（上游 getSearchSuggest）
+    func searchSuggest(term: String) async throws -> [String] {
+        guard !term.isEmpty else { return [] }
+        let data = try await transport.fetchData("https://s.search.bilibili.com/main/suggest", params: [
+            ("term", term), ("main_ver", "v1"), ("highlight", term)
+        ])
+        let payload = try transport.decode(SuggestPayload.self, from: data)
+        return (payload.result?.tag ?? []).compactMap { $0.value ?? $0.term }
+    }
+
+    /// 视频当前在线观看人数（上游 getOnlineCount）
+    func onlineCount(bvid: String, cid: Int) async throws -> OnlineInfo {
+        try await transport.request("/x/player/online/total", params: [("bvid", bvid), ("cid", "\(cid)")])
+    }
+
+    /// 上报观看进度到 B 站历史（上游 reportHistory）
+    func reportHistory(aid: Int, cid: Int, progress: Int) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v2/history/report", params: [
+            ("aid", "\(aid)"), ("cid", "\(cid)"), ("progress", "\(progress)"),
+            ("platform", "web"), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 点赞/取消点赞动态（上游 likeDynamic，JSON body）
+    func likeDynamic(dynamicID: String, liked: Bool) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postJSON("/x/dynamic/feed/dyn/thumb", query: [("csrf", csrf), ("csrf_token", csrf)], body: [
+            "dyn_id_str": dynamicID, "up": liked ? 1 : 0,
+            "spmid": "333.1369.0.0", "from_spmid": "333.999.0.0"
+        ])
+    }
+}

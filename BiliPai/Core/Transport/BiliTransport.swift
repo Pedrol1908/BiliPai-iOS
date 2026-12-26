@@ -163,4 +163,28 @@ final class BiliTransport {
         if envelope.code != 0 { throw BiliError.api(code: envelope.code, message: envelope.message ?? "") }
         return envelope.data ?? EmptyPayload()
     }
+
+    /// JSON body POST（动态点赞等新版接口要求 JSON 请求体）
+    @discardableResult
+    func postJSON(_ path: String, query: [(String, String)], body: [String: Any]) async throws -> EmptyPayload {
+        let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: query) : buildURL(path: path, params: query)
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
+        req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", forHTTPHeaderField: "User-Agent")
+        req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
+        let cookie = vault.cookieHeader
+        if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
+        req.httpBody = try JSONSerialization.data(withJSONObject: body, options: [])
+        let (data, response) = try await session.data(for: req)
+        if let http = response as? HTTPURLResponse {
+            vault.absorbSetCookie(from: http)
+            guard (200..<300).contains(http.statusCode) else { throw BiliError.transport("HTTP \(http.statusCode)") }
+        }
+        let envelope: APIEnvelope<EmptyPayload>
+        do { envelope = try decoder.decode(APIEnvelope<EmptyPayload>.self, from: data) }
+        catch { throw BiliError.decoding(error.localizedDescription) }
+        if envelope.code != 0 { throw BiliError.api(code: envelope.code, message: envelope.message ?? "") }
+        return envelope.data ?? EmptyPayload()
+    }
 }
