@@ -6,44 +6,48 @@
 
 | 上游模块 | Swift 对应 | 状态 |
 | --- | --- | --- |
-| `network-core` | `Core/Transport`（BiliTransport / WBISigner / CredentialVault） | ✅ 已适配（含 wbi / Cookie / buvid） |
-| `core-data` | `Core/Models`（含 ExtendedModels）、`Core/API`（含 BiliAPI+Extended） | ✅ 评论/直播/私信/稍后再看/空间/字幕/搜索/下载接口 |
-| `core-player` | `Core/Playback/DualStreamEngine` + `Features/Audio` + `Features/Download` | ✅ DASH 双流、离线播放、听视频、直播 HLS |
-| `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕 + 直播弹幕 + 发送弹幕 |
-| `design-system` / `design-tokens` / `brand-motion` | `Design/Palette` | ✅ 基础；🔄 主题/动效待补 |
+| `network-core` | `Core/Transport`（BiliTransport / WBISigner / CredentialVault） | ✅ wbi / Cookie / buvid / GET / POST 表单 / 绝对地址请求 |
+| `core-data` | `Core/Models/*`、`Core/API/*`（含 +Extended / +Social / +Bangumi / +Article / +Discovery） | ✅ 首页/视频/评论/直播/私信/稍后再看/空间/字幕/搜索/下载/关注/AI总结/番剧/专栏 |
+| `core-player` | `Core/Playback/DualStreamEngine` + `Features/Audio` + `Features/Download` | ✅ DASH 双流、离线播放、听视频、直播 HLS、字幕叠加 |
+| `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 |
+| `design-system` / `design-tokens` / `brand-motion` | `Design/Palette` + `AppearanceSettings` | ✅ 粉蓝渐变、液态玻璃（iOS 26 `glassEffect`）、护眼、主题开关 |
 | `dolby-ffmpeg-decoder` | AVFoundation 系统解码 | ✅ 系统能力替代（无 FFmpeg） |
-| `plugin-sdk` | — | ⏳ iOS 沙盒需另做解释执行 |
+| `plugin-sdk` | `Features/Plugin/RuleFilter` + `Features/Intents` | 🔄 JSON/.bp 规则过滤、App Intents 快捷指令；⏳ QuickJS 沙盒插件 |
 | `miuix-navigation` | SwiftUI NavigationStack / TabView | ✅ 替代 |
-| `settings-core` | `CredentialVault`（Cookie 导入 / 画质 / 弹幕 / 登录持久化） | ✅ 已适配 |
-| `app-tv` / `app-wear` / `baselineprofile` / `ci-lint` / `build-logic` | — | ⏳ 平台专属，按 iOS 对应能力（WidgetKit / CarPlay）替代 |
+| `settings-core` | `CredentialVault` + `AppearanceSettings` | ✅ 登录 / Cookie 导入 / 画质 / 弹幕 / 外观 / 规则 / 缓存 |
+| `app-tv` / `app-wear` / `baselineprofile` / `ci-lint` / `build-logic` | — | ⏳ 平台专属（WidgetKit 已做），CarPlay / watchOS 待补 |
 
 ## 40 个 feature 包
 
 | 上游 feature | iOS Swift 对应 | 状态 |
 | --- | --- | --- |
-| `home` | `Features/Home/HomeFeedView.swift` | ✅ 推荐/热门/排行/轮播/分页 |
-| `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕 |
+| `home` | `Features/Home/HomeFeedView.swift` | ✅ 推荐/热门/排行/轮播/分页/规则过滤 |
+| `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕/截图 |
 | `search` | `Features/Discover/SearchScreen.swift` | ✅ 视频 / UP主 / 番剧三分类 + 搜索历史 |
-| `bangumi` | `Features/Bangumi/BangumiScreen.swift` | ✅ 索引列表 |
-| `dynamic` | `Features/Dynamic/DynamicScreen.swift` | ✅ 动态卡片 |
+| `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、番剧详情、评分/简介、选集、追番 |
+| `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片 + 关注流双模式 |
 | `login` | `QRLoginSheet.swift`、`CredentialImportSheet.swift` | ✅ 扫码登录 + Cookie 导入 |
-| `personal` / `profile` | `Features/Profile/ProfileScreen.swift` | ✅ 账号/历史/收藏夹/设置 |
-| `audio` | `Features/Audio/ListenVideoModel.swift` + `ListenVideoMode.swift` + `LyricsParser.swift` | ✅ 黑胶/封面、队列、定时关闭、LRC 歌词、锁屏媒体控制；⏳ 在线歌词源/BGM 榜单 |
+| `personal` / `profile` | `Features/Profile/ProfileScreen.swift` | ✅ 账号/历史/收藏夹/设置/快捷入口 |
+| `audio` | `Features/Audio/ListenVideoModel.swift`、`ListenVideoMode.swift`、`LyricsParser.swift` | ✅ 黑胶/封面、队列、定时关闭、LRC 歌词、锁屏媒体控制；⏳ 在线歌词源/BGM 榜单 |
 | `comment` | `Features/Comment/CommentSection.swift` | ✅ 最热/最新、评论/回复、点赞、发表评论 |
-| `live` / `livesite` | `Features/Live/LiveScreen.swift` + `LiveDanmakuSocket.swift` | ✅ 分区、直播间、HLS 播放、WebSocket 弹幕（zlib 自解压） |
+| `live` / `livesite` | `Features/Live/LiveScreen.swift` + `LiveDanmakuSocket.swift` | ✅ 分区、直播间、HLS 播放、WebSocket 弹幕 |
 | `message` | `Features/Message/MessageScreen.swift` | ✅ 私信会话、聊天记录、发送消息 |
 | `download` | `Features/Download/DownloadManager.swift` + `DownloadScreen.swift` | ✅ DASH 双流离线下载、进度、本地播放、删除 |
 | `watchlater` | `Features/WatchLater/WatchLaterScreen.swift` | ✅ 列表、添加、移除 |
 | `space` | `Features/Space/SpaceScreen.swift` + `FollowListView.swift` | ✅ 资料卡、wbi 投稿列表、关注/粉丝与关注操作 |
 | `video` (字幕) | `Features/Subtitle/SubtitleParser.swift` + 播放器叠加 | ✅ 在线字幕轨、SRT/VTT 本地导入、时间轴渲染 |
-| `category` / `partition` / `list` | 直播分区 / 首页频道 / 搜索分类 | ✅ 已适配 |
+| `category` / `partition` / `list` | `Features/Category/CategoryScreen.swift` | ✅ 17 个分区频道浏览；首页频道 / 搜索分类 / 直播分区 |
+| `following` | `Features/Following/FollowingFeedView.swift` | ✅ 关注 UP 主动态流 + 关注/粉丝管理 |
 | `cast` | `AirPlayRoutePicker` | ✅ AirPlay |
-| `aicu` / `article` / `ugc` | — | ⏳ |
-| `anime4k` | — | ⏳ iOS 无对应后处理管线 |
-| `appfunctions` / `tile` / `widget` / `wear` | WidgetKit / App Intents | ⏳ |
-| `following` / `matchinfo` / `nearby` | — | ⏳ |
-| `onboarding` / `agreement` / `privacy` | — | ⏳ |
-| `plugin` | `Features/Plugin/RuleFilter.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 关键词/UP主/时长过滤、护眼/主题/玻璃开关；⏳ QuickJS 沙盒 |
-| `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板；⏳ 截图保存 |
+| `aicu` | `Features/Aicu/AISummarySheet.swift` | ✅ AI 视频总结（服务端 summary + 分段大纲时间戳） |
+| `article` | `Features/Article/ArticleScreen.swift` + `HTMLText` | ✅ 专栏阅读、HTML 转纯文本 |
+| `screenshot` | `Features/Screenshot/ScreenshotSaver.swift` | ✅ ImageRenderer 截图卡片 + 水印 + 保存相册 |
+| `web` | `Features/Web/WebScreen.swift` | ✅ WKWebView 内嵌浏览器（前进/后退/刷新/进度） |
+| `appfunctions` / `tile` / `widget` / `wear` | `Features/Intents` + `BiliPaiWidget`（WidgetKit appex） | ✅ App Intents 快捷指令 + 主屏小组件；tile/wear iOS 无对应，由小组件/控制中心替代 |
+| `onboarding` / `agreement` / `privacy` | `Features/Onboarding/AboutView.swift` | ✅ 关于与隐私说明页 + 同意开关 |
 | `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/外观/规则/缓存清理 |
-| `story` / `web` | — | ⏳ |
+| `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板 |
+| `plugin` | `RuleFilter.swift` + `AppearanceSettings.swift` | ✅ 规则过滤；⏳ Kotlin/JS 沙盒插件（iOS 禁止 JIT） |
+| `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
+| `nearby` | — | N/A iOS 用 AirDrop / SharePlay 替代 |
+| `matchinfo` / `story` / `ugc` / `article` 合集 | — | ⏳ 待补 |
