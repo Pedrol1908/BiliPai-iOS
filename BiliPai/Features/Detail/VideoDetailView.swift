@@ -9,6 +9,7 @@ struct VideoDetailView: View {
     @State private var expandedDesc = false
     @State private var actionHint: String?
     @State private var showSpace = false
+    @State private var showSummary = false
 
     init(bvid: String, api: BiliAPI, vault: CredentialVault) {
         self.bvid = bvid
@@ -63,6 +64,11 @@ struct VideoDetailView: View {
                 }
             }
         }
+        .sheet(isPresented: $showSummary) {
+            AISummarySheet(api: api, bvid: bvid, cid: model.selectedCID,
+                           upMid: model.detail?.owner?.mid?.value ?? 0,
+                           title: model.detail?.title ?? "")
+        }
     }
 
     private func actionBar(_ detail: VideoDetail) -> some View {
@@ -94,6 +100,11 @@ struct VideoDetailView: View {
             }
             .buttonStyle(.bordered)
             .tint(BiliPalette.sky)
+            Button { showSummary = true } label: {
+                Label("AI 总结", systemImage: "sparkles").font(.caption.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .tint(BiliPalette.violet)
             if let mid = detail.owner?.mid?.value {
                 Button { showSpace = true } label: {
                     Label("空间", systemImage: "person.crop.circle").font(.caption.weight(.semibold))

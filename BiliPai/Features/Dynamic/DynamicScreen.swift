@@ -34,16 +34,41 @@ final class DynamicModel: ObservableObject {
 
 struct DynamicScreen: View {
     let api: BiliAPI
+    let vault: CredentialVault
     @StateObject private var model: DynamicModel
+    @State private var mode = 0
 
-    init(api: BiliAPI) {
+    init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
+        self.vault = vault
         _model = StateObject(wrappedValue: DynamicModel(api: api))
     }
 
     var body: some View {
         NavigationStack {
-            List {
+            Group {
+                if mode == 1 {
+                    FollowingFeedView(api: api, vault: vault)
+                } else {
+                    dynamicList
+                }
+            }
+            .navigationTitle("动态")
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Picker("动态模式", selection: $mode) {
+                        Text("推荐").tag(0)
+                        Text("关注").tag(1)
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(width: 150)
+                }
+            }
+        }
+    }
+
+    private var dynamicList: some View {
+        List {
                 if let error = model.errorMessage {
                     FeedStateView(message: error) { Task { await model.load() } }
                     .listRowSeparator(.hidden)
@@ -56,11 +81,9 @@ struct DynamicScreen: View {
                 }
             }
             .listStyle(.plain)
-            .navigationTitle("动态")
             .refreshable { await model.load() }
             .task { if model.items.isEmpty { await model.load() } }
             .overlay { if model.loading { ProgressView().tint(BiliPalette.rose) } }
-        }
     }
 
     private func dynamicRow(_ entry: DynamicEntry) -> some View {

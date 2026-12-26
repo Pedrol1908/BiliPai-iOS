@@ -29,6 +29,7 @@ struct VideoPlayerScreen: View {
     @State private var showingQuality = false
     @State private var showingSubtitlePicker = false
     @State private var importingSubtitle = false
+    @State private var screenshotToast: String?
     @Environment(\.dismiss) private var dismiss
 
     init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault) {
@@ -121,6 +122,14 @@ struct VideoPlayerScreen: View {
                 Button { pip.toggle() } label: {
                     Image(systemName: "pip.enter").foregroundStyle(.white)
                 }
+                Button {
+                    Task {
+                        let ok = await ScreenshotSaver.saveCard(title: title, time: engine.currentTime)
+                        screenshotToast = ok ? "已保存截图到相册" : "截图保存失败，请允许相册权限"
+                    }
+                } label: {
+                    Image(systemName: "camera").foregroundStyle(.white)
+                }
                 Button { showingSubtitlePicker.toggle() } label: {
                     Image(systemName: "captions.bubble").foregroundStyle(model.selectedSubtitle != nil || !model.localCues.isEmpty ? BiliPalette.rose : .white)
                 }
@@ -133,6 +142,10 @@ struct VideoPlayerScreen: View {
             .padding(.horizontal, 16)
             .padding(.top, 12)
             .background(LinearGradient(colors: [.black.opacity(0.7), .clear], startPoint: .top, endPoint: .bottom))
+            if let screenshotToast {
+                Text(screenshotToast).font(.caption2).foregroundStyle(.white.opacity(0.9))
+                    .padding(.top, 4)
+            }
 
             Spacer()
 

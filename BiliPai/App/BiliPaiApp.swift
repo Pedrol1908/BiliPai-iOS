@@ -38,7 +38,7 @@ struct RootTabView: View {
             BangumiScreen(api: api, vault: vault)
                 .tabItem { Label("番剧", systemImage: "tv.fill") }
                 .tag(2)
-            DynamicScreen(api: api)
+            DynamicScreen(api: api, vault: vault)
                 .tabItem { Label("动态", systemImage: "bolt.horizontal.fill") }
                 .tag(3)
             ProfileScreen(api: api, vault: vault)
