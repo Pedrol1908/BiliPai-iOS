@@ -9,33 +9,10 @@ struct DownloadScreen: View {
         ScrollView {
             LazyVStack(spacing: 12) {
                 if manager.records.isEmpty {
-                    FeedStateView(message: "暂无离线缓存，可在视频详情页下载", retry: nil)
+                    FeedStateView(message: "暂无离线缓存，可在视频详情页或收藏夹批量缓存", retry: nil)
                 } else {
-                    ForEach(manager.records) { record in
-                        HStack(spacing: 10) {
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text(record.title).font(.subheadline.weight(.medium)).lineLimit(2)
-                                Text(record.completed ? "已缓存 · 可离线播放" : String(format: "下载中 %.0f%%", record.progress * 100))
-                                    .font(.caption).foregroundStyle(record.completed ? .green : .secondary)
-                                if !record.completed {
-                                    ProgressView(value: record.progress).tint(BiliPalette.rose)
-                                }
-                            }
-                            Spacer()
-                            if record.completed, manager.localPlaybackURL(for: record) != nil {
-                                Button { playingRecord = record } label: {
-                                    Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(BiliPalette.rose)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                            Button { manager.delete(record) } label: {
-                                Image(systemName: "trash").foregroundStyle(.secondary)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                        .padding(12)
-                        .glassSurface(radius: 14)
-                    }
+                    summaryBar
+                    ForEach(manager.records) { record in recordRow(record) }
                 }
             }
             .padding(14)
@@ -43,6 +20,70 @@ struct DownloadScreen: View {
         .navigationTitle("离线缓存")
         .sheet(item: $playingRecord) { record in
             OfflinePlayerSheet(url: manager.localPlaybackURL(for: record), title: record.title)
+        }
+    }
+
+    private var summaryBar: some View {
+        let done = manager.records.filter { $0.completed }.count
+        let active = manager.records.filter {
+            let s = manager.status(of: $0)
+            return s == .queued || s == .downloading
+        }.count
+        return HStack(spacing: 12) {
+            Label("已完成 \(done)", systemImage: "checkmark.circle").foregroundStyle(.green)
+            Label("队列中 \(active)", systemImage: "arrow.down.circle").foregroundStyle(BiliPalette.rose)
+            Spacer()
+        }
+        .font(.caption.weight(.semibold))
+        .padding(.horizontal, 4)
+    }
+
+    private func recordRow(_ record: DownloadRecord) -> some View {
+        let status = manager.status(of: record)
+        return HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(record.title).font(.subheadline.weight(.medium)).lineLimit(2)
+                Text(statusText(status, record: record))
+                    .font(.caption)
+                    .foregroundStyle(status == .completed ? .green : (status == .failed ? .orange : .secondary))
+                if status != .completed {
+                    ProgressView(value: record.progress).tint(BiliPalette.rose)
+                }
+            }
+            Spacer()
+            if status == .downloading {
+                Button { manager.pause(record) } label: {
+                    Image(systemName: "pause.circle.fill").font(.title2).foregroundStyle(BiliPalette.sky)
+                }
+                .buttonStyle(.plain)
+            } else if status == .paused || status == .failed {
+                Button { manager.resume(record) } label: {
+                    Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(BiliPalette.rose)
+                }
+                .buttonStyle(.plain)
+            }
+            if status == .completed, manager.localPlaybackURL(for: record) != nil {
+                Button { playingRecord = record } label: {
+                    Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(BiliPalette.rose)
+                }
+                .buttonStyle(.plain)
+            }
+            Button { manager.delete(record) } label: {
+                Image(systemName: "trash").foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(12)
+        .glassSurface(radius: 14)
+    }
+
+    private func statusText(_ status: DownloadStatus, record: DownloadRecord) -> String {
+        switch status {
+        case .queued: return "排队中…"
+        case .downloading: return String(format: "下载中 %.0f%%（可暂停续传）", record.progress * 100)
+        case .paused: return String(format: "已暂停 %.0f%% · 点击继续", record.progress * 100)
+        case .completed: return "已缓存 · 可离线播放"
+        case .failed: return "下载失败 · 点击重试"
         }
     }
 }

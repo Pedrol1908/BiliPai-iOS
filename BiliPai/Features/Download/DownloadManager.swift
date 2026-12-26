@@ -1,12 +1,22 @@
 import Foundation
 import SwiftUI
 
+enum DownloadStatus: String, Codable {
+    case queued, downloading, paused, completed, failed
+}
+
+/// 离线下载管理器：串行队列 + 断点续传 + 暂停/恢复/重试 + 批量入队
+/// 适配上游 ResumableAssetDownloader / DownloadQueuePolicy / DownloadResumePolicy
 @MainActor
 final class DownloadManager: ObservableObject {
     static var shared: DownloadManager?
     @Published private(set) var records: [DownloadRecord] = []
     private let storageKey = "bilipai.downloads.v1"
     private let api: BiliAPI
+    private var activeID: String?
+    private var activeDownloader: ResumableFileDownloader?
+    private var pauseRequested = false
+    private var worker: Task<Void, Never>?
 
     init(api: BiliAPI) {
         self.api = api
@@ -14,6 +24,11 @@ final class DownloadManager: ObservableObject {
            let saved = try? JSONDecoder().decode([DownloadRecord].self, from: data) {
             records = saved
         }
+        // 上次退出时仍在下载的任务改为已暂停，用户可手动继续
+        for idx in records.indices where records[idx].status == DownloadStatus.downloading.rawValue {
+            records[idx].status = DownloadStatus.paused.rawValue
+        }
+        save()
     }
 
     private var directory: URL {
@@ -21,70 +36,213 @@ final class DownloadManager: ObservableObject {
             .appendingPathComponent("BiliPaiOffline", isDirectory: true)
     }
 
+    private var resumeDirectory: URL {
+        directory.appendingPathComponent("resume", isDirectory: true)
+    }
+
+    private func resumeFileURL(_ key: String) -> URL {
+        resumeDirectory.appendingPathComponent("\(key).data")
+    }
+
     func localPlaybackURL(for record: DownloadRecord) -> URL? {
         let url = directory.appendingPathComponent(record.videoPath)
         return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 
-    @discardableResult
-    func enqueue(bvid: String, cid: Int, aid: Int, title: String, quality: Int) async -> String? {
-        guard let source = try? await api.playback(bvid: bvid, cid: cid, quality: quality),
-              let (videoURL, audioURL) = PlayerModel.pickStreams(from: source) else { return nil }
-        let id = "\(bvid)-\(cid)"
-        let videoName = "\(id)-video.mp4"
-        let audioName = "\(id)-audio.m4a"
-        do {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            var record = DownloadRecord(
-                id: id, bvid: bvid, cid: cid, aid: aid, title: title, quality: quality,
-                videoPath: videoName, audioPath: audioURL != nil ? audioName : nil,
-                completed: false, progress: 0.05, createdAt: Date()
-            )
-            records.insert(record, at: 0)
-            save()
-            try await download(videoURL, to: directory.appendingPathComponent(videoName))
-            record.progress = audioURL != nil ? 0.6 : 0.95
-            save()
-            if let audioURL {
-                try await download(audioURL, to: directory.appendingPathComponent(audioName))
-            }
-            record.progress = 1
-            record.completed = true
-            update(record)
-            return id
-        } catch {
-            return nil
-        }
+    func status(of record: DownloadRecord) -> DownloadStatus {
+        if record.completed { return .completed }
+        return DownloadStatus(rawValue: record.status ?? "") ?? .queued
     }
 
+    // MARK: - 入队
+
+    @discardableResult
+    func enqueue(bvid: String, cid: Int, aid: Int, title: String, quality: Int) async -> String? {
+        let id = "\(bvid)-\(cid)"
+        if let existing = records.first(where: { $0.id == id }) {
+            if existing.completed { return id }
+            updateStatus(id: id, to: .queued)
+            startWorkerIfNeeded()
+            return id
+        }
+        guard let source = try? await api.playback(bvid: bvid, cid: cid, quality: quality),
+              let (videoURL, audioURL) = PlayerModel.pickStreams(from: source) else { return nil }
+        let videoName = "\(id)-video.mp4"
+        let audioName = "\(id)-audio.m4a"
+        let record = DownloadRecord(
+            id: id, bvid: bvid, cid: cid, aid: aid, title: title, quality: quality,
+            videoPath: videoName, audioPath: audioURL != nil ? audioName : nil,
+            completed: false, progress: 0, createdAt: Date(),
+            status: DownloadStatus.queued.rawValue,
+            sourceVideoURL: videoURL, sourceAudioURL: audioURL
+        )
+        records.insert(record, at: 0)
+        save()
+        startWorkerIfNeeded()
+        return id
+    }
+
+    /// 批量缓存（适配上游 BatchDownloadQueuePolicy）：按列表顺序入队，最多 limit 个
+    @discardableResult
+    func batchEnqueue(_ items: [FeedItem], quality: Int, limit: Int = 20) async -> Int {
+        var count = 0
+        for item in items.prefix(limit) {
+            guard let bvid = item.bvid else { continue }
+            var cid = item.cid?.value ?? 0
+            var aid = item.aid?.value ?? 0
+            if cid <= 0 || aid <= 0 {
+                if let info = try? await api.detail(bvid: bvid) {
+                    cid = info.cid?.value ?? 0
+                    aid = info.aid?.value ?? 0
+                }
+            }
+            guard cid > 0, aid > 0 else { continue }
+            let id = await enqueue(bvid: bvid, cid: cid, aid: aid, title: item.title ?? bvid, quality: quality)
+            if id != nil { count += 1 }
+        }
+        return count
+    }
+
+    // MARK: - 队列控制
+
+    func pause(_ record: DownloadRecord) {
+        guard record.id == activeID, status(of: record) == .downloading else { return }
+        pauseRequested = true
+        activeDownloader?.pause()
+    }
+
+    func resume(_ record: DownloadRecord) {
+        let s = status(of: record)
+        guard s == .paused || s == .failed else { return }
+        updateStatus(id: record.id, to: .queued)
+        startWorkerIfNeeded()
+    }
+
+    func retry(_ record: DownloadRecord) { resume(record) }
+
     func delete(_ record: DownloadRecord) {
-        let v = directory.appendingPathComponent(record.videoPath)
-        try? FileManager.default.removeItem(at: v)
+        if record.id == activeID {
+            pauseRequested = false
+            activeDownloader?.cancel()
+        }
+        try? FileManager.default.removeItem(at: directory.appendingPathComponent(record.videoPath))
         if let audio = record.audioPath {
             try? FileManager.default.removeItem(at: directory.appendingPathComponent(audio))
         }
+        try? FileManager.default.removeItem(at: resumeFileURL("\(record.id)-video"))
+        try? FileManager.default.removeItem(at: resumeFileURL("\(record.id)-audio"))
         records.removeAll { $0.id == record.id }
         save()
     }
 
-    private func download(_ urlString: String, to destination: URL) async throws {
-        guard let url = URL(string: urlString) else { throw BiliError.transport("无效下载地址") }
-        var req = URLRequest(url: url)
-        req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", forHTTPHeaderField: "User-Agent")
-        req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
-        let cookie = api.transport.vault.cookieHeader
-        if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
-        let (temp, response) = try await URLSession.shared.download(for: req)
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            throw BiliError.transport("下载失败")
+    // MARK: - 串行执行队列
+
+    private func startWorkerIfNeeded() {
+        guard worker == nil else { return }
+        worker = Task { [weak self] in
+            await self?.processQueue()
         }
-        try? FileManager.default.removeItem(at: destination)
-        try FileManager.default.moveItem(at: temp, to: destination)
     }
 
-    private func update(_ record: DownloadRecord) {
-        guard let idx = records.firstIndex(where: { $0.id == record.id }) else { return }
-        records[idx] = record
+    private func processQueue() async {
+        while true {
+            guard let next = records.first(where: { status(of: $0) == .queued }) else { break }
+            await run(next)
+        }
+        worker = nil
+    }
+
+    private func run(_ record: DownloadRecord) async {
+        let id = record.id
+        guard let idx = records.firstIndex(where: { $0.id == id }) else { return }
+        activeID = id
+        pauseRequested = false
+        records[idx].status = DownloadStatus.downloading.rawValue
+        save()
+
+        let downloader = ResumableFileDownloader()
+        activeDownloader = downloader
+        let cookie = api.transport.vault.cookieHeader
+        var headers: [String: String] = [
+            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
+            "Referer": "https://www.bilibili.com/",
+        ]
+        if !cookie.isEmpty { headers["Cookie"] = cookie }
+        var currentTrack = "video"
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: resumeDirectory, withIntermediateDirectories: true)
+            let hasAudio = record.audioPath != nil && record.sourceAudioURL != nil
+
+            // 1) 视频轨
+            let videoDest = directory.appendingPathComponent(record.videoPath)
+            let videoResume = try? Data(contentsOf: resumeFileURL("\(id)-video"))
+            if let videoURL = record.sourceVideoURL {
+                if !FileManager.default.fileExists(atPath: videoDest.path) || videoResume != nil {
+                    try await downloader.download(urlString: videoURL, headers: headers, resumeData: videoResume, destination: videoDest) { [weak self] value in
+                        Task { @MainActor in
+                            self?.setProgress(id: id, value: value * (hasAudio ? 0.6 : 1.0))
+                        }
+                    }
+                    try? FileManager.default.removeItem(at: resumeFileURL("\(id)-video"))
+                }
+            } else if !FileManager.default.fileExists(atPath: videoDest.path) {
+                throw BiliError.transport("缺少下载地址，请重新添加任务")
+            }
+
+            // 2) 音频轨
+            if hasAudio, let audioURL = record.sourceAudioURL {
+                currentTrack = "audio"
+                setProgress(id: id, value: 0.6)
+                let audioDest = directory.appendingPathComponent(record.audioPath ?? "\(id)-audio.m4a")
+                let audioResume = try? Data(contentsOf: resumeFileURL("\(id)-audio"))
+                if !FileManager.default.fileExists(atPath: audioDest.path) || audioResume != nil {
+                    try await downloader.download(urlString: audioURL, headers: headers, resumeData: audioResume, destination: audioDest) { [weak self] value in
+                        Task { @MainActor in
+                            self?.setProgress(id: id, value: 0.6 + value * 0.4)
+                        }
+                    }
+                    try? FileManager.default.removeItem(at: resumeFileURL("\(id)-audio"))
+                }
+            }
+
+            finishRecord(id: id, status: .completed, progress: 1)
+        } catch {
+            // 等待系统回调写入 resumeData
+            try? await Task.sleep(nanoseconds: 300_000_000)
+            if let data = downloader.resumeData {
+                try? data.write(to: resumeFileURL("\(id)-\(currentTrack)"))
+            }
+            let wasPaused = pauseRequested
+            finishRecord(id: id, status: wasPaused ? .paused : .failed, progress: nil)
+        }
+        activeID = nil
+        activeDownloader = nil
+        pauseRequested = false
+    }
+
+    // MARK: - 状态更新
+
+    private func setProgress(id: String, value: Double) {
+        guard let idx = records.firstIndex(where: { $0.id == id }), !records[idx].completed else { return }
+        let clamped = min(max(value, 0), 0.99)
+        if abs(records[idx].progress - clamped) >= 0.01 {
+            records[idx].progress = clamped
+            // 进度刷新不频繁落盘，完成/暂停时统一保存
+        }
+    }
+
+    private func updateStatus(id: String, to status: DownloadStatus) {
+        guard let idx = records.firstIndex(where: { $0.id == id }) else { return }
+        records[idx].status = status.rawValue
+        save()
+    }
+
+    private func finishRecord(id: String, status: DownloadStatus, progress: Double?) {
+        guard let idx = records.firstIndex(where: { $0.id == id }) else { return }
+        records[idx].status = status.rawValue
+        if let progress { records[idx].progress = progress }
+        records[idx].completed = status == .completed
         save()
     }
 

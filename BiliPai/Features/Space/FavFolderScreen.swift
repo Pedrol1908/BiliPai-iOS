@@ -43,6 +43,7 @@ struct FavFolderScreen: View {
     let api: BiliAPI
     let vault: CredentialVault
     @StateObject private var model: FavFolderModel
+    @State private var batchHint: String?
 
     init(folder: FavoriteFolder, api: BiliAPI, vault: CredentialVault) {
         self.folder = folder
@@ -77,6 +78,29 @@ struct FavFolderScreen: View {
         .overlay { if model.loading && model.items.isEmpty { ProgressView().tint(BiliPalette.rose) } }
         .navigationDestination(for: String.self) { bvid in
             VideoDetailView(bvid: bvid, api: api, vault: vault)
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    Task {
+                        guard let manager = DownloadManager.shared else { return }
+                        let count = await manager.batchEnqueue(model.items, quality: 64, limit: 20)
+                        batchHint = count > 0 ? "已加入离线队列 \(count) 个" : "没有可缓存的视频"
+                    }
+                } label: {
+                    Label("批量缓存", systemImage: "arrow.down.to.line")
+                }
+                .disabled(model.items.isEmpty)
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if let batchHint {
+                Text(batchHint)
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .padding(.bottom, 16)
+            }
         }
     }
 }

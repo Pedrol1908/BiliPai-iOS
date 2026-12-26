@@ -268,4 +268,8 @@ struct DownloadRecord: Codable, Identifiable {
     var completed: Bool
     var progress: Double
     let createdAt: Date
+    /// queued / downloading / paused / completed / failed（旧记录为 nil，按 completed 推断）
+    var status: String? = nil
+    var sourceVideoURL: String? = nil
+    var sourceAudioURL: String? = nil
 }
