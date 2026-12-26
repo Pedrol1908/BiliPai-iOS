@@ -78,10 +78,9 @@ struct VideoDetailView: View {
             .tint(BiliPalette.rose)
             Button {
                 Task {
-                    guard let manager = DownloadManager.shared else { return },
-                          model.selectedCID > 0 else { return },
-                          let id = await manager.enqueue(bvid: bvid, cid: model.selectedCID, aid: detail.aid?.value ?? 0,
-                                                        title: detail.title ?? "未命名视频", quality: vault.preferredQuality) {
+                    guard let manager = DownloadManager.shared, model.selectedCID > 0 else { return }
+                    if let id = await manager.enqueue(bvid: bvid, cid: model.selectedCID, aid: detail.aid?.value ?? 0,
+                                                      title: detail.title ?? "未命名视频", quality: vault.preferredQuality) {
                         actionHint = "已加入离线缓存：\(id)"
                     } else {
                         actionHint = "离线下载失败，请检查登录态与网络"
