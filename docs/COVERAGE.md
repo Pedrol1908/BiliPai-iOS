@@ -24,7 +24,7 @@
 | `home` | `Features/Home/HomeFeedView.swift` | ✅ 推荐/热门/排行/轮播/分页/规则过滤 |
 | `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕/截图 |
 | `search` | `Features/Discover/SearchScreen.swift` + `HotSearchList.swift` | ✅ 视频 / UP主 / 番剧三分类 + 搜索历史 + bilibili 热搜榜 |
-| `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、番剧详情、评分/简介、选集、追番 |
+| `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、新番时间表（按星期切换/更新集数）、番剧详情、评分/简介、选集、追番 |
 | `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片 + 关注流双模式 |
 | `login` | `QRLoginSheet.swift`、`CredentialImportSheet.swift` | ✅ 扫码登录 + Cookie 导入 |
 | `personal` / `profile` | `Features/Profile/ProfileScreen.swift` | ✅ 账号/历史/收藏夹/设置/快捷入口 |
@@ -35,7 +35,7 @@
 | `download` | `Features/Download/DownloadManager.swift` + `DownloadScreen.swift` | ✅ DASH 双流离线下载、进度、本地播放、删除 |
 | `watchlater` | `Features/WatchLater/WatchLaterScreen.swift` | ✅ 列表、添加、移除 |
 | `list`（收藏夹内容） | `Features/Space/FavFolderScreen.swift` + `BiliAPI+Favorite.swift` | ✅ 收藏夹分页视频列表，点击进入播放详情 |
-| `space` | `Features/Space/SpaceScreen.swift` + `FollowListView.swift` | ✅ 资料卡、wbi 投稿列表、关注/粉丝与关注操作 |
+| `space` | `Features/Space/SpaceScreen.swift` + `FollowListView.swift` | ✅ 资料卡、wbi 投稿列表、UP 主公开动态、关注/粉丝与关注操作 |
 | `video` (字幕) | `Features/Subtitle/SubtitleParser.swift` + 播放器叠加 | ✅ 在线字幕轨、SRT/VTT 本地导入、时间轴渲染 |
 | `category` / `partition` / `list` | `Features/Category/CategoryScreen.swift` | ✅ 17 个分区频道浏览；首页频道 / 搜索分类 / 直播分区 |
 | `following` | `Features/Following/FollowingFeedView.swift` | ✅ 关注 UP 主动态流 + 关注/粉丝管理 |
