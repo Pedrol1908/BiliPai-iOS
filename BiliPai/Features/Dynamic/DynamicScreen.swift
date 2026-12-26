@@ -90,16 +90,16 @@ struct DynamicScreen: View {
         let parsed = DynamicModel.parseCard(entry.card)
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
-                AsyncImage(url: URL(string: entry.user?.face ?? "")) { phase in
+                AsyncImage(url: URL(string: entry.displayUser?.face ?? "")) { phase in
                     if case .success(let img) = phase { img.resizable().scaledToFill() }
                     else { Circle().fill(BiliPalette.brandGradient) }
                 }
                 .frame(width: 36, height: 36)
                 .clipShape(Circle())
-                Text(entry.user?.uname ?? "哔哩用户")
+                Text(entry.displayUser?.uname ?? "哔哩用户")
                     .font(.subheadline.weight(.semibold))
                 Spacer()
-                if let ts = entry.timestamp?.value {
+                if let ts = entry.displayTimestamp?.value {
                     Text(Self.relativeTime(ts)).font(.caption2).foregroundStyle(.secondary)
                 }
             }

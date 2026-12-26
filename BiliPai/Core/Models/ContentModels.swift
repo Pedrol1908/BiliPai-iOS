@@ -128,13 +128,27 @@ struct DynamicUser: Codable {
     let face: String?
 }
 
+struct DynamicDesc: Codable {
+    let dynamicId: FlexibleInt?
+    let timestamp: FlexibleInt?
+    let userProfile: DynamicUserProfile?
+}
+
+struct DynamicUserProfile: Codable {
+    let info: DynamicUser?
+}
+
 struct DynamicEntry: Codable, Identifiable {
-    var id: String { dynamicId.map { String($0.value) } ?? UUID().uuidString }
+    var id: String { dynamicId.map { String($0.value) } ?? desc?.dynamicId.map { String($0.value) } ?? "card-\(card?.prefix(24) ?? "")" }
     let dynamicId: FlexibleInt?
     let type: String?
     let timestamp: FlexibleInt?
     let card: String?
     let user: DynamicUser?
+    let desc: DynamicDesc?
+
+    var displayUser: DynamicUser? { user ?? desc?.userProfile?.info }
+    var displayTimestamp: FlexibleInt? { timestamp ?? desc?.timestamp }
 }
 
 struct DynamicPayload: Codable {

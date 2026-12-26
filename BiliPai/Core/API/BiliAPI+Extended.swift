@@ -1,6 +1,7 @@
 import Foundation
 
-private struct SpaceMediaList: Codable { let list: [SpaceMediaItem]? }
+private struct SpaceMediaList: Codable { let vlist: [SpaceMediaItem]? }
+private struct SpaceArcList: Codable { let list: SpaceMediaList? }
 private struct SpaceMediaItem: Codable { let bvid: String?; let title: String?; let pic: String?; let play: FlexibleInt?; let created: FlexibleInt?; let author: String? }
 private struct SearchUserPayload: Codable { let result: [SearchUser]? }
 private struct SearchMediaPayload: Codable { let result: [SearchMediaBangumi]? }
@@ -94,6 +95,7 @@ extension BiliAPI {
     func imSend(talkerID: Int, text: String) async throws -> EmptyPayload {
         let contentJSON = "{\"content\":\(Self.quoteJSON(text))}"
         let sender = vault.profile?.mid ?? 0
+        let now = Int(Date().timeIntervalSince1970)
         return try await transport.postForm("https://api.vc.bilibili.com/web_im/v1/web_im/send_msg", params: [
             ("msg[sender_uid]", "\(sender)"),
             ("msg[receiver_id]", "\(talkerID)"),
@@ -101,6 +103,8 @@ extension BiliAPI {
             ("msg[msg_type]", "1"),
             ("msg[content]", contentJSON),
             ("msg[dev_id]", UUID().uuidString),
+            ("msg[timestamp]", "\(now)"),
+            ("csrf", vault.cookies["bili_jct"] ?? ""),
         ])
     }
 
@@ -134,10 +138,10 @@ extension BiliAPI {
 
     func spaceVideos(mid: Int, page: Int = 1) async throws -> [FeedItem] {
         if !transport.signer.isReady { await refreshWBI() }
-        let raw: SpaceMediaList = try await transport.request("/x/space/wbi/arc/search", params: [
+        let raw: SpaceArcList = try await transport.request("/x/space/wbi/arc/search", params: [
             ("mid", "\(mid)"), ("pn", "\(page)"), ("ps", "20")
         ], wbi: true)
-        return (raw.list ?? []).map { item in
+        return (raw.list?.vlist ?? []).map { item in
             FeedItem(bvid: item.bvid, aid: nil, cid: nil, title: item.title, pic: item.pic,
                      desc: nil, duration: nil, pubdate: item.created,
                      owner: Owner(mid: FlexibleInt(mid), name: item.author, face: nil), stat: nil)

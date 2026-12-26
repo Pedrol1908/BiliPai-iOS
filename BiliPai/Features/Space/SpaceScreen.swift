@@ -128,9 +128,9 @@ struct SpaceScreen: View {
                     let parsed = DynamicModel.parseCard(entry.card)
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text(entry.user?.uname ?? model.card?.name ?? "UP主").font(.caption.weight(.semibold))
+                            Text(entry.displayUser?.uname ?? model.card?.name ?? "UP主").font(.caption.weight(.semibold))
                             Spacer()
-                            if let ts = entry.timestamp?.value {
+                            if let ts = entry.displayTimestamp?.value {
                                 Text(Self.relativeTime(ts)).font(.caption2).foregroundStyle(.secondary)
                             }
                         }
