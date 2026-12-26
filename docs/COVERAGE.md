@@ -22,7 +22,7 @@
 | 上游 feature | iOS Swift 对应 | 状态 |
 | --- | --- | --- |
 | `home` | `Features/Home/HomeFeedView.swift` | ✅ 推荐/热门/排行/轮播/分页/规则过滤/「换一换」新一批推荐 |
-| `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕/截图/播放进度记忆与自动续播/**在线观看人数**/**观看进度上报 B 站历史（`x/v2/history/report`）** |
+| `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕/截图/播放进度记忆与自动续播/**在线观看人数**/**观看进度上报 B 站历史（`x/v2/history/report`）**/**视频笔记（`x/note/publish/list/archive`，详情页笔记区 + 打开完整笔记）** |
 | `search` | `Features/Discover/SearchScreen.swift` + `HotSearchList.swift` | ✅ 视频 / UP主 / 番剧 / 专栏四分类 + 搜索历史 + bilibili 热搜榜 + **输入联想词（`s.search.bilibili.com/main/suggest`）** + 视频结果分页加载更多 |
 | `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、新番时间表（按星期切换/更新集数）、番剧详情、评分/简介、选集、追番 |
 | `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片（解析 `desc.user_profile` 作者与时间）+ 关注流双模式 + **动态点赞（JSON body `x/dynamic/feed/dyn/thumb`）** |
