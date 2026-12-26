@@ -10,7 +10,7 @@
 | `core-data` | `Core/Models/*`、`Core/API/*`（含 +Extended / +Social / +Bangumi / +Article / +Discovery） | ✅ 首页/视频/评论/直播/私信/稍后再看/空间/字幕/搜索/下载/关注/AI总结/番剧/专栏 |
 | `core-player` | `Core/Playback/DualStreamEngine` + `Features/Audio` + `Features/Download` | ✅ DASH 双流、离线播放、听视频、直播 HLS、字幕叠加 |
 | `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 |
-| `design-system` / `design-tokens` / `brand-motion` | `Design/Palette` + `AppearanceSettings` | ✅ 粉蓝渐变、液态玻璃（iOS 26 `glassEffect`）、护眼、主题开关 |
+| `design-system` / `design-tokens` / `brand-motion` | `Design/Palette` + `AppearanceSettings` + `AppIcon` | ✅ 粉蓝渐变、液态玻璃（iOS 26 `glassEffect`）、护眼、主题开关、程序生成的 1024 App 图标 |
 | `dolby-ffmpeg-decoder` | AVFoundation 系统解码 | ✅ 系统能力替代（无 FFmpeg） |
 | `plugin-sdk` | `Features/Plugin/RuleFilter` + `Features/Intents` | 🔄 JSON/.bp 规则过滤、App Intents 快捷指令；⏳ QuickJS 沙盒插件 |
 | `miuix-navigation` | SwiftUI NavigationStack / TabView | ✅ 替代 |
@@ -30,7 +30,7 @@
 | `personal` / `profile` | `Features/Profile/ProfileScreen.swift` | ✅ 账号/历史/收藏夹/设置/快捷入口 |
 | `audio` | `Features/Audio/ListenVideoModel.swift`、`ListenVideoMode.swift`、`LyricsParser.swift` | ✅ 黑胶/封面、队列、定时关闭、LRC 歌词、锁屏媒体控制、**在线歌词（CC 字幕轨转歌词）**、**音乐区排行榜队列** |
 | `comment` | `Features/Comment/CommentSection.swift` | ✅ 最热/最新、评论/回复、**楼中楼分页加载（查看全部回复）**、点赞、发表评论、JS 评论净化 |
-| `live` / `livesite` | `Features/Live/LiveScreen.swift` + `LiveDanmakuSocket.swift` | ✅ 分区、直播间、HLS 播放、WebSocket 弹幕 |
+| `live` / `livesite` | `Features/Live/LiveScreen.swift` + `LiveDanmakuSocket.swift` | ✅ 分区、直播间、HLS 播放、WebSocket 弹幕（支持 JS 直播弹幕过滤） |
 | `message` | `Features/Message/MessageScreen.swift` | ✅ 私信会话、聊天记录、发送消息（含 csrf / timestamp） |
 | `download` | `Features/Download/DownloadManager.swift` + `DownloadScreen.swift` | ✅ DASH 双流离线下载、进度、本地播放、删除 |
 | `watchlater` | `Features/WatchLater/WatchLaterScreen.swift` | ✅ 列表、添加、移除 |
@@ -48,7 +48,7 @@
 | `onboarding` / `agreement` / `privacy` | `Features/Onboarding/AboutView.swift` | ✅ 关于与隐私说明页 + 同意开关 |
 | `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/外观/规则/缓存清理/搜索历史清理/播放进度清理 |
 | `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板 |
-| `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，三个挂载钩子：`shouldHide(item)` 信息流、`filterDanmaku(text)` 弹幕、`filterComment(text)` 评论，支持持久化/删除；⏳ 完整 BPX 协议 |
+| `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，四个挂载钩子：`shouldHide(item)`（首页/搜索/分区/关注流）、`filterDanmaku(text)` 视频弹幕、`filterLiveDanmaku(text)` 直播弹幕、`filterComment(text)` 评论，支持持久化/删除；⏳ 完整 BPX 协议 |
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
 | `nearby` | — | N/A iOS 用 AirDrop / SharePlay 替代 |
 | `story` | `Features/Story/StoryFeedView.swift` | ✅ 竖屏全屏分页故事流（推荐流，上下滑动切换，点按播放完整视频） |
