@@ -72,8 +72,9 @@ final class ClipStudioModel: ObservableObject {
         self.title = title
         let total = max(totalDuration.isFinite ? totalDuration : 0, currentTime + 1, 1)
         self.totalDuration = total
-        self.start = min(max(0, currentTime), max(0, total - 1))
-        self.clipDuration = min(30, max(5, total - self.start))
+        let initialStart = min(max(0, currentTime), max(0, total - 1))
+        self.start = initialStart
+        self.clipDuration = min(30, max(5, total - initialStart))
         var h = ["User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", "Referer": "https://www.bilibili.com/"]
         if !cookie.isEmpty { h["Cookie"] = cookie }
         self.headers = h
