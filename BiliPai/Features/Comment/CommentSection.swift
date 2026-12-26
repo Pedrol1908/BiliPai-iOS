@@ -8,6 +8,9 @@ final class CommentModel: ObservableObject {
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
     @Published private(set) var likedIDs: Set<Int> = []
+    @Published private(set) var expandedReplies: [Int: [CommentReply]] = [:]
+    @Published private(set) var loadingReplies: Set<Int> = []
+    private var replyPages: [Int: Int] = [:]
     private let api: BiliAPI
     private let vault: CredentialVault
     let aid: Int
@@ -53,6 +56,28 @@ final class CommentModel: ObservableObject {
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    /// 楼中楼分页加载（适配上游 SubReplyPagingSource）
+    func loadMoreReplies(for comment: CommentReply) async {
+        guard let root = comment.rpid?.value else { return }
+        guard !loadingReplies.contains(root) else { return }
+        loadingReplies.insert(root)
+        let nextPage = replyPages[root] ?? 1
+        do {
+            let payload = try await api.subComments(aid: aid, root: root, page: nextPage)
+            let incoming = (payload.replies ?? []).filter { sub in
+                !JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
+            }
+            var current = expandedReplies[root] ?? (comment.replies ?? [])
+            let existing = Set(current.compactMap { $0.rpid?.value })
+            current.append(contentsOf: incoming.filter { !existing.contains($0.rpid?.value ?? 0) })
+            expandedReplies[root] = current
+            replyPages[root] = nextPage + 1
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        loadingReplies.remove(root)
     }
 
     func toggleLike(_ comment: CommentReply) async {
@@ -143,7 +168,8 @@ struct CommentSection: View {
                 .buttonStyle(.plain)
             }
             Text(comment.content?.message ?? "").font(.footnote)
-            if let replies = comment.replies, !replies.isEmpty {
+            let replies = model.expandedReplies[rpid] ?? comment.replies ?? []
+            if !replies.isEmpty {
                 ForEach(replies) { sub in
                     VStack(alignment: .leading, spacing: 2) {
                         Text((sub.member?.uname ?? "用户") + ": " + (sub.content?.message ?? ""))
@@ -152,6 +178,17 @@ struct CommentSection: View {
                     }
                     .padding(.leading, 12)
                 }
+            }
+            if let total = comment.rcount?.value, total > replies.count {
+                Button {
+                    Task { await model.loadMoreReplies(for: comment) }
+                } label: {
+                    Text(model.loadingReplies.contains(rpid) ? "加载回复中…" : "查看全部 \(total) 条回复")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BiliPalette.sky)
+                }
+                .buttonStyle(.plain)
+                .padding(.leading, 12)
             }
         }
         .padding(12)

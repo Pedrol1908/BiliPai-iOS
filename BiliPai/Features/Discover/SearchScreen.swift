@@ -8,10 +8,13 @@ final class SearchModel: ObservableObject {
     @Published private(set) var bangumi: [SearchMediaBangumi] = []
     @Published var category = 0
     @Published private(set) var loading = false
+    @Published private(set) var loadingMore = false
+    @Published private(set) var hasMore = true
     @Published private(set) var errorMessage: String?
     @Published private(set) var history: [String] = []
     private let api: BiliAPI
     private let historyKey = "bilipai.search.history"
+    private var page = 1
 
     init(api: BiliAPI) {
         self.api = api
@@ -24,6 +27,8 @@ final class SearchModel: ObservableObject {
         keyword = q
         loading = true
         errorMessage = nil
+        page = 1
+        hasMore = true
         history = ([q] + history.filter { $0 != q }).prefix(8).map { $0 }
         UserDefaults.standard.set(history, forKey: historyKey)
         do {
@@ -34,11 +39,28 @@ final class SearchModel: ObservableObject {
                 bangumi = try await api.searchBangumi(keyword: q)
             default:
                 results = try await api.search(keyword: q)
+                hasMore = results.count >= 20
             }
         } catch {
             errorMessage = error.localizedDescription
         }
         loading = false
+    }
+
+    func loadMore() async {
+        guard !loading, !loadingMore, hasMore, category == 0 else { return }
+        loadingMore = true
+        page += 1
+        do {
+            let more = try await api.search(keyword: keyword, page: page)
+            let existing = Set(results.compactMap { $0.bvid })
+            let fresh = more.filter { !existing.contains($0.bvid ?? "") }
+            results.append(contentsOf: fresh)
+            if more.isEmpty || fresh.isEmpty { hasMore = false }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        loadingMore = false
     }
 
     func selectCategory(_ index: Int) async {
@@ -112,9 +134,11 @@ struct SearchScreen: View {
                             ForEach(model.results) { item in
                                 NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
                                     .buttonStyle(.plain)
+                                    .task { if item.bvid == model.results.last?.bvid { await model.loadMore() } }
                             }
                         }
                     }
+                    if model.loadingMore { ProgressView().tint(BiliPalette.rose) }
                 }
                 .padding(14)
             }
