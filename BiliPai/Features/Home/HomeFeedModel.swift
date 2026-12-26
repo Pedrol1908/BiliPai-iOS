@@ -41,6 +41,21 @@ final class HomeFeedModel: ObservableObject {
         loading = false
     }
 
+    /// 首页「换一换」：递增 fresh_idx 拉取新一批推荐
+    func shuffle() async {
+        guard channel == .recommend, !loading else { return }
+        loading = true
+        freshIndex += 1
+        exhausted = false
+        errorMessage = nil
+        do {
+            items = AppearanceSettings.shared.filterStore.apply(to: try await fetch(page: 1))
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        loading = false
+    }
+
     func loadMore() async {
         guard !loading, !exhausted, !items.isEmpty else { return }
         loading = true

@@ -106,6 +106,14 @@ struct AppearanceSettingsSheet: View {
                         settings.clearImageCache()
                         status = "缓存已清理"
                     }
+                    Button("清除搜索历史") {
+                        UserDefaults.standard.removeObject(forKey: "bilipai.search.history")
+                        status = "搜索历史已清除"
+                    }
+                    Button("清除播放进度记忆") {
+                        PlaybackProgressStore.shared.clearAll()
+                        status = "播放进度已清除"
+                    }
                 }
             }
             .navigationTitle("外观与插件规则")

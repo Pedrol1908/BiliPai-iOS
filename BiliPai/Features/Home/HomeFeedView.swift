@@ -102,7 +102,19 @@ struct HomeFeedView: View {
                 }
                 .buttonStyle(.plain)
             }
-            Spacer()
+            if model.channel == .recommend {
+                Spacer()
+                Button {
+                    Task { await model.shuffle() }
+                } label: {
+                    Label("换一换", systemImage: "arrow.triangle.2.circlepath")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BiliPalette.rose)
+                }
+                .buttonStyle(.plain)
+            } else {
+                Spacer()
+            }
         }
         .padding(.top, 4)
     }

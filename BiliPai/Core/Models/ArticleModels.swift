@@ -6,6 +6,17 @@ struct ArticleAuthor: Codable {
     let face: String?
 }
 
+struct ArticleCollectionItem: Codable {
+    let id: FlexibleInt?
+    let title: String?
+}
+
+struct ArticleCollection: Codable {
+    let id: FlexibleInt?
+    let name: String?
+    let articles: [ArticleCollectionItem]?
+}
+
 struct ArticleDetail: Codable {
     let id: FlexibleInt?
     let title: String?
@@ -13,6 +24,15 @@ struct ArticleDetail: Codable {
     let content: String?
     let pub_time: FlexibleInt?
     let author: ArticleAuthor?
+    var list: ArticleCollection?
+}
+
+struct ArticleInfoData: Codable {
+    let list: ArticleCollection?
+}
+
+struct ArticleInfoPayload: Codable {
+    let data: ArticleInfoData?
 }
 
 struct ArticlePayload: Codable {

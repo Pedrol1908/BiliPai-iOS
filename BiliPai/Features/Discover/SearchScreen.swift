@@ -6,6 +6,7 @@ final class SearchModel: ObservableObject {
     @Published private(set) var results: [FeedItem] = []
     @Published private(set) var users: [SearchUser] = []
     @Published private(set) var bangumi: [SearchMediaBangumi] = []
+    @Published private(set) var articles: [SearchArticle] = []
     @Published var category = 0
     @Published private(set) var loading = false
     @Published private(set) var loadingMore = false
@@ -37,6 +38,8 @@ final class SearchModel: ObservableObject {
                 users = try await api.searchUsers(keyword: q)
             case 2:
                 bangumi = try await api.searchBangumi(keyword: q)
+            case 3:
+                articles = try await api.searchArticles(keyword: q)
             default:
                 results = try await api.search(keyword: q)
                 hasMore = results.count >= 20
@@ -90,7 +93,7 @@ struct SearchScreen: View {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     categoryBar
-                    if model.results.isEmpty && model.users.isEmpty && model.bangumi.isEmpty && !model.loading {
+                    if model.results.isEmpty && model.users.isEmpty && model.bangumi.isEmpty && model.articles.isEmpty && !model.loading {
                         HotSearchList(api: api) { term in
                             Task { await model.submit(term) }
                         }
@@ -120,6 +123,8 @@ struct SearchScreen: View {
                             }
                             .buttonStyle(.plain)
                         }
+                    } else if model.category == 3 {
+                        articleList
                     } else if model.category == 2 {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 16) {
                             ForEach(model.bangumi) { item in
@@ -156,7 +161,7 @@ struct SearchScreen: View {
 
     private var categoryBar: some View {
         HStack(spacing: 8) {
-            ForEach([(0, "视频"), (1, "UP主"), (2, "番剧")], id: \.0) { tab in
+            ForEach([(0, "视频"), (1, "UP主"), (2, "番剧"), (3, "专栏")], id: \.0) { tab in
                 Button { Task { await model.selectCategory(tab.0) } } label: {
                     Text(tab.1).font(.caption.weight(.semibold))
                         .foregroundStyle(model.category == tab.0 ? .white : .secondary)
@@ -169,6 +174,31 @@ struct SearchScreen: View {
                 .buttonStyle(.plain)
             }
             Spacer()
+        }
+    }
+
+    private var articleList: some View {
+        VStack(spacing: 10) {
+            ForEach(model.articles.indices, id: \.self) { idx in
+                let article = model.articles[idx]
+                NavigationLink {
+                    ArticleScreen(articleID: article.id?.value ?? 0, api: api)
+                } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(article.title ?? "").font(.subheadline.weight(.semibold)).lineLimit(2)
+                        Text(article.desc ?? "").font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        HStack(spacing: 10) {
+                            Text(article.author ?? "").font(.caption2).foregroundStyle(.secondary)
+                            Spacer()
+                            MetricText(symbol: "eye", value: compactCount(article.view?.value ?? 0))
+                        }
+                    }
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassSurface(radius: 14)
+                }
+                .buttonStyle(.plain)
+            }
         }
     }
 

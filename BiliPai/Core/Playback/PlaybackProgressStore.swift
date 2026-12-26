@@ -30,6 +30,11 @@ final class PlaybackProgressStore {
         persist()
     }
 
+    func clearAll() {
+        map.removeAll()
+        persist()
+    }
+
     private func persist() {
         if let data = try? JSONEncoder().encode(map) {
             UserDefaults.standard.set(data, forKey: key)
