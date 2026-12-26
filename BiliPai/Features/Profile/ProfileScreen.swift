@@ -7,6 +7,7 @@ struct ProfileScreen: View {
     @State private var showLogin = false
     @State private var showSettings = false
     @State private var showCookieImport = false
+    @State private var showAppearance = false
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -25,6 +26,7 @@ struct ProfileScreen: View {
                         if !model.folders.isEmpty { favoriteSection }
                     }
                     settingsShortcut
+                    appearanceShortcut
                 }
                 .padding(14)
             }
@@ -38,6 +40,7 @@ struct ProfileScreen: View {
             .sheet(isPresented: $showCookieImport) {
                 CredentialImportSheet(vault: vault) { showCookieImport = false }
             }
+            .sheet(isPresented: $showAppearance) { AppearanceSettingsSheet() }
             .navigationDestination(for: String.self) { bvid in
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
             }
@@ -152,6 +155,19 @@ struct ProfileScreen: View {
         Button { showSettings = true } label: {
             HStack {
                 Label("播放与弹幕设置", systemImage: "slider.horizontal.3")
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.secondary)
+            }
+            .padding(14)
+            .glassSurface(radius: 14)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var appearanceShortcut: some View {
+        Button { showAppearance = true } label: {
+            HStack {
+                Label("外观与插件规则", systemImage: "paintbrush")
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(.secondary)
             }

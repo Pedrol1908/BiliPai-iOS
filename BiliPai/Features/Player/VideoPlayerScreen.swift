@@ -213,6 +213,17 @@ struct VideoPlayerScreen: View {
                         Text("倍速").font(.caption.weight(.semibold)).foregroundStyle(.white)
                     }
                 }
+                HStack(spacing: 8) {
+                    TextField("发条弹幕…", text: $model.danmakuDraft)
+                        .textFieldStyle(.roundedBorder)
+                    Button { Task { await model.sendDanmaku() } } label: {
+                        Image(systemName: "paperplane.fill").foregroundStyle(BiliPalette.rose)
+                    }
+                    .disabled(model.danmakuDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+                if let toast = model.danmakuToast {
+                    Text(toast).font(.caption2).foregroundStyle(.white.opacity(0.85))
+                }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 16)

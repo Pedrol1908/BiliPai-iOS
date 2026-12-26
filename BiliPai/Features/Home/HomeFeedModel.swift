@@ -34,7 +34,7 @@ final class HomeFeedModel: ObservableObject {
         errorMessage = nil
         loading = true
         do {
-            items = try await fetch(page: 1)
+            items = AppearanceSettings.shared.filterStore.apply(to: try await fetch(page: 1))
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -47,7 +47,7 @@ final class HomeFeedModel: ObservableObject {
         page += 1
         freshIndex += 1
         do {
-            let more = try await fetch(page: page)
+            let more = AppearanceSettings.shared.filterStore.apply(to: try await fetch(page: page))
             if more.isEmpty { exhausted = true }
             else { appendUnique(more) }
         } catch {

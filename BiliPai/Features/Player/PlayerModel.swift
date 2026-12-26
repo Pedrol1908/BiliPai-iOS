@@ -12,6 +12,8 @@ final class PlayerModel: ObservableObject {
     @Published var selectedSubtitle: SubtitleTrack?
     @Published private(set) var subtitleEntries: [SubtitleEntry] = []
     @Published private(set) var localCues: [LocalSubtitleCue] = []
+    @Published var danmakuDraft = ""
+    @Published var danmakuToast: String?
 
     private let api: BiliAPI
     private let engine: DualStreamEngine
@@ -67,8 +69,24 @@ final class PlayerModel: ObservableObject {
         await load()
     }
 
-    func toggleDanmaku() {
-        danmakuVisible.toggle()
+    func sendDanmaku() async {
+        let text = danmakuDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        do {
+            _ = try await api.sendDanmaku(cid: cid, aid: aid, text: text)
+            danmakuDraft = ""
+            danmakuToast = "弹幕已发送"
+            let item = DanmakuItem(id: Int64(Date().timeIntervalSince1970 * 1000), progress: Int(engine.currentTime * 1000),
+                                   mode: 1, fontSize: 25, color: 0xFFFFFF, content: text)
+            rawDanmaku.append(item)
+            rawDanmaku.sort { $0.progress < $1.progress }
+            lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
+        } catch {
+            danmakuToast = error.localizedDescription
+        }
+    }
+
+    func toggleDanmaku() {        danmakuVisible.toggle()
         vault.danmakuEnabled = danmakuVisible
     }
 

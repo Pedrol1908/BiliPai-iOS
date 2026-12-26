@@ -14,7 +14,7 @@ struct VideoDetailView: View {
         self.bvid = bvid
         self.api = api
         self.vault = vault
-        _model = StateObject(wrappedValue: VideoDetailModel(api: api))
+        _model = StateObject(wrappedValue: VideoDetailModel(api: api, vault: vault))
     }
 
     var body: some View {
@@ -28,6 +28,9 @@ struct VideoDetailView: View {
                     playerPoster(detail)
                     header(detail)
                     actionBar(detail)
+                    if let aid = detail.aid?.value {
+                        VideoActionsBar(api: api, vault: vault, bvid: bvid, aid: aid, title: detail.title ?? "", folders: model.folders)
+                    }
                     if let hint = actionHint { Text(hint).font(.caption).foregroundStyle(BiliPalette.sky) }
                     if let pages = detail.pages, pages.count > 1 { partSelector(pages) }
                     if let desc = detail.desc, !desc.isEmpty { description(desc) }

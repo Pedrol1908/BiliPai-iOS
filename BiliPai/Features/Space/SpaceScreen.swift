@@ -55,6 +55,23 @@ struct SpaceScreen: View {
                     .frame(maxWidth: .infinity)
                     .glassSurface(radius: 18)
                 }
+                HStack(spacing: 12) {
+                    NavigationLink {
+                        FollowListView(api: api, vault: vault, mid: mid, mode: 0)
+                    } label: {
+                        Text("关注 \(compactCount(model.card?.attention?.value ?? 0))").font(.caption.weight(.semibold))
+                            .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
+                    }
+                    .buttonStyle(.plain)
+                    NavigationLink {
+                        FollowListView(api: api, vault: vault, mid: mid, mode: 1)
+                    } label: {
+                        Text("粉丝 \(compactCount(model.card?.fans?.value ?? 0))").font(.caption.weight(.semibold))
+                            .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
+                    }
+                    .buttonStyle(.plain)
+                    Spacer()
+                }
                 if let error = model.errorMessage {
                     FeedStateView(message: error) { Task { await model.load() } }
                 } else {

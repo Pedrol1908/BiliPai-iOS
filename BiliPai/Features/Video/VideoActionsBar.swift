@@ -1,0 +1,124 @@
+import SwiftUI
+
+@MainActor
+final class VideoActionsModel: ObservableObject {
+    @Published private(set) var liked = false
+    @Published private(set) var coined = false
+    @Published private(set) var favorited = false
+    @Published var feedback: String?
+    private let api: BiliAPI
+    private let vault: CredentialVault
+    let bvid: String
+    let aid: Int
+    let folders: [FavoriteFolder]
+
+    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, folders: [FavoriteFolder]) {
+        self.api = api
+        self.vault = vault
+        self.bvid = bvid
+        self.aid = aid
+        self.folders = folders
+    }
+
+    private var canInteract: Bool { vault.isLoggedIn }
+
+    func toggleLike() async {
+        guard canInteract else { feedback = "请先登录"; return }
+        do {
+            _ = try await api.likeVideo(bvid: bvid, liked: !liked)
+            liked.toggle()
+            feedback = liked ? "已点赞" : "已取消点赞"
+        } catch { feedback = error.localizedDescription }
+    }
+
+    func coin() async {
+        guard canInteract else { feedback = "请先登录"; return }
+        guard !coined else { feedback = "已投过币"; return }
+        do {
+            _ = try await api.coinVideo(bvid: bvid, multiply: 2)
+            coined = true
+            feedback = "已投 2 枚硬币"
+        } catch { feedback = error.localizedDescription }
+    }
+
+    func favorite(folderID: Int) async {
+        guard canInteract else { feedback = "请先登录"; return }
+        do {
+            _ = try await api.favoriteVideo(bvid: bvid, aid: aid, folderID: folderID)
+            favorited = true
+            feedback = "已加入收藏夹"
+        } catch { feedback = error.localizedDescription }
+    }
+}
+
+struct VideoActionsBar: View {
+    let api: BiliAPI
+    let vault: CredentialVault
+    let bvid: String
+    let aid: Int
+    let title: String
+    let folders: [FavoriteFolder]
+    @StateObject private var model: VideoActionsModel
+    @State private var showShare = false
+    @State private var showFolders = false
+
+    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, title: String, folders: [FavoriteFolder]) {
+        self.api = api
+        self.vault = vault
+        self.bvid = bvid
+        self.aid = aid
+        self.title = title
+        self.folders = folders
+        _model = StateObject(wrappedValue: VideoActionsModel(api: api, vault: vault, bvid: bvid, aid: aid, folders: folders))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 10) {
+                actionButton(model.liked ? "hand.thumbsup.fill" : "hand.thumbsup", "点赞", active: model.liked) {
+                    Task { await model.toggleLike() }
+                }
+                actionButton(model.coined ? "dot.circle.and.cursor" : "yensquare", "投币", active: model.coined) {
+                    Task { await model.coin() }
+                }
+                actionButton(model.favorited ? "star.fill" : "star", "收藏", active: model.favorited) {
+                    if folders.isEmpty { Task { await model.favorite(folderID: 0) } }
+                    else { showFolders = true }
+                }
+                actionButton("square.and.arrow.up", "分享", active: false) { showShare = true }
+                Spacer()
+            }
+            if let feedback = model.feedback {
+                Text(feedback).font(.caption2).foregroundStyle(BiliPalette.sky)
+            }
+        }
+        .sheet(isPresented: $showShare) {
+            ShareSheet(items: [title, VideoShare.url(bvid: bvid)])
+        }
+        .sheet(isPresented: $showFolders) {
+            NavigationStack {
+                List(folders) { folder in
+                    Button(folder.title ?? "收藏夹") {
+                        Task { await model.favorite(folderID: folder.id); showFolders = false }
+                    }
+                }
+                .navigationTitle("选择收藏夹")
+                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("取消") { showFolders = false } } }
+            }
+        }
+    }
+
+    private func actionButton(_ icon: String, _ label: String, active: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 3) {
+                Image(systemName: icon).font(.system(size: 18))
+                Text(label).font(.caption2)
+            }
+            .foregroundStyle(active ? BiliPalette.rose : .primary)
+            .frame(minWidth: 56)
+            .padding(.vertical, 8)
+            .glassSurface(radius: 12)
+        }
+        .buttonStyle(.plain)
+    }
+}

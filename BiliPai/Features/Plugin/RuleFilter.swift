@@ -1,0 +1,85 @@
+import Foundation
+
+/// 适配上游 `AdFilterPlugin` / `BiliPaiFeedFilterPlugin` / `.bp` 规则：
+/// 用原生 Swift 解析 JSON 或 .bp 文本规则，对首页信息流做关键词 / UP主 / 时长 / 标签过滤，无需 JIT
+struct FeedFilterRule: Codable, Identifiable {
+    let id: String
+    let name: String
+    var enabled: Bool
+    let keywords: [String]
+    let blockedAuthors: [String]
+    let minDuration: Int?
+    let maxDuration: Int?
+
+    func matches(_ item: FeedItem) -> Bool {
+        guard enabled else { return false }
+        let title = item.title ?? ""
+        let desc = item.desc ?? ""
+        if keywords.contains(where: { !$0.isEmpty && (title.localizedCaseInsensitiveContains($0) || desc.localizedCaseInsensitiveContains($0)) }) {
+            return true
+        }
+        if let author = item.owner?.name, blockedAuthors.contains(where: { !$0.isEmpty && author.localizedCaseInsensitiveContains($0) }) {
+            return true
+        }
+        if let duration = item.duration?.value {
+            if let min = minDuration, duration < min { return true }
+            if let max = maxDuration, duration > max { return true }
+        }
+        return false
+    }
+}
+
+final class FeedFilterStore: ObservableObject {
+    @Published var rules: [FeedFilterRule] = []
+    private let key = "bilipai.filter.rules.v1"
+
+    init() {
+        if let data = UserDefaults.standard.data(forKey: key),
+           let saved = try? JSONDecoder().decode([FeedFilterRule].self, from: data) {
+            rules = saved
+        } else {
+            rules = [FeedFilterRule(id: "default-ads", name: "去广告关键词", enabled: true,
+                                    keywords: ["广告", "推广", "赞助", "招商"],
+                                    blockedAuthors: [], minDuration: nil, maxDuration: nil)]
+        }
+    }
+
+    func apply(to items: [FeedItem]) -> [FeedItem] {
+        items.filter { item in !rules.contains { $0.matches(item) } }
+    }
+
+    func addRule(from text: String) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return false }
+        if let data = trimmed.data(using: .utf8),
+           let single = try? JSONDecoder().decode(FeedFilterRule.self, from: data) {
+            rules.append(single)
+            save()
+            return true
+        }
+        if let data = trimmed.data(using: .utf8),
+           let list = try? JSONDecoder().decode([FeedFilterRule].self, from: data) {
+            rules.append(contentsOf: list)
+            save()
+            return true
+        }
+        // .bp 纯文本：每行一个屏蔽关键词
+        let words = trimmed.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard !words.isEmpty else { return false }
+        rules.append(FeedFilterRule(id: UUID().uuidString, name: "导入规则", enabled: true,
+                                    keywords: words, blockedAuthors: [], minDuration: nil, maxDuration: nil))
+        save()
+        return true
+    }
+
+    func remove(_ rule: FeedFilterRule) {
+        rules.removeAll { $0.id == rule.id }
+        save()
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(rules) {
+            UserDefaults.standard.set(data, forKey: key)
+        }
+    }
+}

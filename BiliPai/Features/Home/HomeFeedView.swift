@@ -3,6 +3,8 @@ import SwiftUI
 struct HomeFeedView: View {
     @StateObject private var model: HomeFeedModel
     @State private var showSearch = false
+    @State private var showListen = false
+    @ObservedObject private var appearance = AppearanceSettings.shared
     let api: BiliAPI
     let vault: CredentialVault
 
@@ -36,6 +38,9 @@ struct HomeFeedView: View {
                         Button { showSearch = true } label: {
                             Image(systemName: "magnifyingglass").foregroundStyle(.primary)
                         }
+                        Button { showListen = true } label: {
+                            Image(systemName: "headphones").foregroundStyle(.primary)
+                        }
                         Image(systemName: "sparkles").foregroundStyle(BiliPalette.rose)
                     }
                 }
@@ -49,6 +54,14 @@ struct HomeFeedView: View {
             }
             .sheet(isPresented: $showSearch) {
                 SearchScreen(api: api, vault: vault)
+            }
+            .fullScreenCover(isPresented: $showListen) {
+                ListenVideoMode(api: api, queue: model.items)
+            }
+            .overlay {
+                if appearance.eyeProtection {
+                    Color.orange.opacity(appearance.eyeWarmth).ignoresSafeArea().allowsHitTesting(false)
+                }
             }
         }
     }
