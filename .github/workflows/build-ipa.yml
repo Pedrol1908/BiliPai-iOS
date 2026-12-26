@@ -20,6 +20,7 @@ on:
     branches: [main]
     paths:
       - 'BiliPai/**'
+      - 'BiliPaiWidget/**'
       - 'project.yml'
       - '.github/workflows/build-ipa.yml'
 
@@ -56,7 +57,7 @@ jobs:
             -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build-sim \
-            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            BILIPAI_BASE_BUNDLE_ID="$BUNDLE_ID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' \
             build 2>&1 | tee sim-build.log | tail -140
 
@@ -124,7 +125,7 @@ jobs:
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
-            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            BILIPAI_BASE_BUNDLE_ID="$BUNDLE_ID" \
             INFOPLIST_KEY_CFBundleDisplayName="$DISPLAY_NAME" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' \
             build 2>&1 | tee build.log | tail -120
@@ -204,7 +205,7 @@ jobs:
           xcodebuild -project BiliPai.xcodeproj -scheme BiliPai \
             -configuration Release -sdk iphoneos \
             -derivedDataPath build -archivePath build/BiliPai.xcarchive \
-            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            BILIPAI_BASE_BUNDLE_ID="$BUNDLE_ID" \
             INFOPLIST_KEY_CFBundleDisplayName="$DISPLAY_NAME" \
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY='Apple Development' \

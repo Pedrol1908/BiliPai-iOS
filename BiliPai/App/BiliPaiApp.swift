@@ -35,7 +35,7 @@ struct RootTabView: View {
             LiveScreen(api: api)
                 .tabItem { Label("直播", systemImage: "antenna.radiowaves.left.and.right") }
                 .tag(1)
-            BangumiScreen(api: api)
+            BangumiScreen(api: api, vault: vault)
                 .tabItem { Label("番剧", systemImage: "tv.fill") }
                 .tag(2)
             DynamicScreen(api: api)
