@@ -5,7 +5,7 @@ private struct ListPayload<T: Codable>: Codable { let list: [T]? }
 /// 语义化业务接口层
 final class BiliAPI: ObservableObject {
     let transport: BiliTransport
-    private let vault: CredentialVault
+    let vault: CredentialVault
 
     init(vault: CredentialVault) {
         self.vault = vault

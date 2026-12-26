@@ -36,7 +36,8 @@ final class PlayerModel: ObservableObject {
     func setCanvasWidth(_ width: CGFloat) {
         guard abs(width - canvasWidth) > 1 else { return }
         canvasWidth = width
-        rebuildLanes()
+        guard !rawDanmaku.isEmpty else { return }
+        lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
     }
 
     func load() async {
@@ -71,13 +72,6 @@ final class PlayerModel: ObservableObject {
         vault.danmakuEnabled = danmakuVisible
     }
 
-    func setCanvasWidth(_ width: CGFloat) {
-        guard abs(width - canvasWidth) > 1 else { return }
-        canvasWidth = width
-        guard !rawDanmaku.isEmpty else { return }
-        lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
-    }
-
     func selectSubtitle(_ track: SubtitleTrack?) async {
         selectedSubtitle = track
         localCues = []
@@ -94,7 +88,7 @@ final class PlayerModel: ObservableObject {
 
     func currentSubtitleText(at time: TimeInterval) -> String? {
         if let cue = localCues.first(where: { $0.contains(time) }) { return cue.text }
-        if let cue = subtitleEntries.first(where: { (cue.from ?? 0) <= time && time <= (cue.to ?? 0) }) { return cue.content }
+        if let cue = subtitleEntries.first(where: { ($0.from ?? 0) <= time && time <= ($0.to ?? 0) }) { return cue.content }
         return nil
     }
 

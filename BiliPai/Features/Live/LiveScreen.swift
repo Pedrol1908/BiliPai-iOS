@@ -59,7 +59,10 @@ struct LiveScreen: View {
                                     Text(area.name).font(.caption.weight(.semibold))
                                         .foregroundStyle(model.area.id == area.id ? .white : .primary)
                                         .padding(.horizontal, 14).padding(.vertical, 7)
-                                        .background(model.area.id == area.id ? BiliPalette.rose : .ultraThinMaterial, in: Capsule())
+                                        .background {
+                                            if model.area.id == area.id { Capsule().fill(BiliPalette.rose) }
+                                            else { Capsule().fill(.ultraThinMaterial) }
+                                        }
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -140,7 +143,7 @@ struct LiveRoomScreen: View {
                 if let detail = detail?.room_info {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(detail.title ?? room.title ?? "").font(.headline)
-                        Text((detail.area_name ?? "直播") + " · " + compactCount(detail.online?.value ?? 0) + " 人气")
+                        Text("\(detail.area_name ?? "直播") · \(compactCount(detail.online?.value ?? 0)) 人气")
                             .font(.caption).foregroundStyle(.secondary)
                         Text(errorMessage ?? "").font(.caption).foregroundStyle(.orange)
                         Spacer()
@@ -175,7 +178,7 @@ struct LiveRoomScreen: View {
             let p = AVPlayer(url: url)
             p.play()
             player = p
-            socket.onMessage = { text in
+            socket.onMessage = { (text: String) in
                 Task { @MainActor in
                     self.danmaku.append(text)
                     if self.danmaku.count > 40 { self.danmaku.removeFirst(self.danmaku.count - 40) }

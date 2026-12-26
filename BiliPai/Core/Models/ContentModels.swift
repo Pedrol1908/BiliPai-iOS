@@ -1,7 +1,7 @@
 import Foundation
 
 /// 服务端个别字段可能返回字符串或数字，这里统一宽松解码
-struct FlexibleInt: Codable {
+struct FlexibleInt: Codable, Hashable {
     let value: Int
     init(_ v: Int = 0) { value = v }
     init(from decoder: Decoder) throws {

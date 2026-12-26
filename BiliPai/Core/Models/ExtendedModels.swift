@@ -123,7 +123,7 @@ struct LivePlayURLRoot: Codable {
 }
 
 // MARK: - 私信
-struct IMSession: Codable, Identifiable {
+struct IMSession: Codable, Identifiable, Hashable {
     var id: Int { talker_id?.value ?? 0 }
     let talker_id: FlexibleInt?
     let session_type: FlexibleInt?
@@ -132,13 +132,13 @@ struct IMSession: Codable, Identifiable {
     let unread_count: FlexibleInt?
 }
 
-struct IMAccount: Codable {
+struct IMAccount: Codable, Hashable {
     let name: String?
     let face: String?
     let mid: FlexibleInt?
 }
 
-struct IMLastMsg: Codable {
+struct IMLastMsg: Codable, Hashable {
     let content: String?
     let timestamp: FlexibleInt?
 }

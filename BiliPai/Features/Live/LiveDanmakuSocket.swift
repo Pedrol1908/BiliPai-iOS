@@ -2,7 +2,7 @@ import Foundation
 
 /// B 站直播弹幕 WebSocket（wss://broadcastlv.chat.bilibili.com/sub）
 /// 自写二进制包头 + zlib 解压 + DANMU_MSG 解析，零第三方依赖
-final class LiveDanmakuSocket: NSObject, URLSessionWebSocketDelegate {
+final class LiveDanmakuSocket: NSObject, ObservableObject, URLSessionWebSocketDelegate {
     private var session: URLSession?
     private var task: URLSessionWebSocketTask?
     private var heartbeat: Timer?
@@ -64,7 +64,8 @@ final class LiveDanmakuSocket: NSObject, URLSessionWebSocketDelegate {
             guard len > 0, offset + len <= data.count else { break }
             let body = data[data.index(data.startIndex, offsetBy: offset)..<data.index(data.startIndex, offsetBy: offset + len)]
             offset += len
-            let jsonData = (try? (body as NSData).decompressed(using: .zlib)) ?? body
+            let inflated = (try? (body as NSData).decompressed(using: .zlib)) as Data?
+            let jsonData = inflated ?? body
             guard let obj = try? JSONSerialization.jsonObject(with: jsonData) as? [String: Any],
                   let cmd = obj["cmd"] as? String else { continue }
             if cmd == "DANMU_MSG", let info = obj["info"] as? [Any], info.count > 1,

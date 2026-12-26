@@ -134,7 +134,10 @@ struct SearchScreen: View {
                     Text(tab.1).font(.caption.weight(.semibold))
                         .foregroundStyle(model.category == tab.0 ? .white : .secondary)
                         .padding(.horizontal, 14).padding(.vertical, 6)
-                        .background(model.category == tab.0 ? BiliPalette.rose : .ultraThinMaterial, in: Capsule())
+                        .background {
+                            if model.category == tab.0 { Capsule().fill(BiliPalette.rose) }
+                            else { Capsule().fill(.ultraThinMaterial) }
+                        }
                 }
                 .buttonStyle(.plain)
             }
