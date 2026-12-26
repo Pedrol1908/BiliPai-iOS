@@ -28,3 +28,24 @@ struct BangumiSeasonDetail: Codable {
 struct BangumiSeasonPayload: Codable {
     let result: BangumiSeasonDetail?
 }
+
+struct TimelineEpisode: Codable, Identifiable {
+    var id: Int { season_id?.value ?? episode_id?.value ?? 0 }
+    let season_id: FlexibleInt?
+    let episode_id: FlexibleInt?
+    let title: String?
+    let cover: String?
+    let pub_index: String?
+    let pub_ts: FlexibleInt?
+}
+
+struct TimelineDay: Codable, Identifiable {
+    var id: String { date ?? UUID().uuidString }
+    let date: String?
+    let day_of_week: FlexibleInt?
+    let episodes: [TimelineEpisode]?
+}
+
+struct TimelinePayload: Codable {
+    let result: [TimelineDay]?
+}

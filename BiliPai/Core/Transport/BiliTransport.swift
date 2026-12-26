@@ -140,8 +140,9 @@ final class BiliTransport {
         return value
     }
 
+    /// 表单 POST（点赞/投币/收藏/关注/发弹幕等动作接口通常返回 data=null，code=0 即成功）
     @discardableResult
-    func postForm<T: Decodable>(_ path: String, params: [(String, String)]) async throws -> T {
+    func postForm(_ path: String, params: [(String, String)]) async throws -> EmptyPayload {
         let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: []) : buildURL(path: path, params: [])
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
@@ -156,11 +157,10 @@ final class BiliTransport {
             vault.absorbSetCookie(from: http)
             guard (200..<300).contains(http.statusCode) else { throw BiliError.transport("HTTP \(http.statusCode)") }
         }
-        let envelope: APIEnvelope<T>
-        do { envelope = try decoder.decode(APIEnvelope<T>.self, from: data) }
+        let envelope: APIEnvelope<EmptyPayload>
+        do { envelope = try decoder.decode(APIEnvelope<EmptyPayload>.self, from: data) }
         catch { throw BiliError.decoding(error.localizedDescription) }
         if envelope.code != 0 { throw BiliError.api(code: envelope.code, message: envelope.message ?? "") }
-        guard let value = envelope.data else { throw BiliError.decoding("data 为空（code=\(envelope.code)）") }
-        return value
+        return envelope.data ?? EmptyPayload()
     }
 }

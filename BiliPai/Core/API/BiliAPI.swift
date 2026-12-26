@@ -63,10 +63,11 @@ final class BiliAPI: ObservableObject {
 
     // MARK: - 首页
     func recommend(index: Int = 1) async throws -> [FeedItem] {
-        try await transport.request("/x/web-interface/index/top/feed/rcmd", params: [
+        let payload: RcmdPayload = try await transport.request("/x/web-interface/index/top/feed/rcmd", params: [
             ("ps", "12"), ("fresh_type", "3"), ("feed_version", "V8"),
             ("fresh_idx", "\(index)"), ("fresh_idx_1h", "\(index)")
         ])
+        return payload.item ?? []
     }
 
     func popular(page: Int) async throws -> [FeedItem] {
@@ -181,4 +182,8 @@ final class BiliAPI: ObservableObject {
 
 private struct DynamicEnvelope: Codable {
     let cards: [DynamicEntry]?
+}
+
+private struct RcmdPayload: Codable {
+    let item: [FeedItem]?
 }

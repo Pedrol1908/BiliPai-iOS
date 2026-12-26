@@ -34,7 +34,7 @@ struct VideoStat: Codable {
 
 struct FeedItem: Codable, Identifiable, Equatable {
     static func == (lhs: FeedItem, rhs: FeedItem) -> Bool { lhs.bvid == rhs.bvid && lhs.title == rhs.title }
-    var id: String { bvid ?? "\(aid?.value ?? 0)-\(UUID().uuidString)" }
+    var id: String { bvid ?? "aid-\(aid?.value ?? 0)" }
     let bvid: String?
     let aid: FlexibleInt?
     let cid: FlexibleInt?
