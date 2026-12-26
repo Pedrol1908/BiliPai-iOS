@@ -16,7 +16,7 @@ final class FollowingFeedModel: ObservableObject {
         page = 1
         loading = true
         errorMessage = nil
-        do { items = try await api.followingFeed(page: 1) }
+        do { items = AppearanceSettings.shared.filterStore.apply(to: try await api.followingFeed(page: 1)) }
         catch { errorMessage = error.localizedDescription }
         loading = false
     }
@@ -26,7 +26,7 @@ final class FollowingFeedModel: ObservableObject {
         loading = true
         page += 1
         do {
-            let more = try await api.followingFeed(page: page)
+            let more = AppearanceSettings.shared.filterStore.apply(to: try await api.followingFeed(page: page))
             let existing = Set(items.compactMap { $0.bvid })
             items.append(contentsOf: more.filter { !existing.contains($0.bvid ?? "") })
         } catch { errorMessage = error.localizedDescription }

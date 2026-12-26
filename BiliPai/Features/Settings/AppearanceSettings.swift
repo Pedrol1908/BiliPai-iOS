@@ -98,7 +98,7 @@ struct AppearanceSettingsSheet: View {
                             jsPlugins = JSPluginRuntime.shared.pluginNames
                         }
                     }
-                    Text("可用钩子：shouldHide(item) 过滤信息流；filterDanmaku(text) 屏蔽弹幕；filterComment(text) 屏蔽评论（返回 true 即屏蔽）。\n示例：function shouldHide(item) { return item.title.indexOf('广告') >= 0 }").font(.caption2).foregroundStyle(.secondary)
+                    Text("可用钩子：shouldHide(item) 过滤首页/搜索/分区/关注流；filterDanmaku(text) 屏蔽视频弹幕；filterLiveDanmaku(text) 屏蔽直播弹幕；filterComment(text) 屏蔽评论（返回 true 即屏蔽）。\n示例：function shouldHide(item) { return item.title.indexOf('广告') >= 0 }").font(.caption2).foregroundStyle(.secondary)
                     if !jsStatus.isEmpty { Text(jsStatus).font(.caption).foregroundStyle(.secondary) }
                 }
                 Section("存储") {

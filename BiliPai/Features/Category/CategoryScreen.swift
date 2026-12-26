@@ -18,7 +18,7 @@ final class CategoryModel: ObservableObject {
     func load() async {
         loading = true
         errorMessage = nil
-        do { videos = try await api.regionVideos(rid: partition.id) }
+        do { videos = AppearanceSettings.shared.filterStore.apply(to: try await api.regionVideos(rid: partition.id)) }
         catch { errorMessage = error.localizedDescription }
         loading = false
     }

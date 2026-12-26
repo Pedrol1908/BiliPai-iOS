@@ -179,6 +179,7 @@ struct LiveRoomScreen: View {
             p.play()
             player = p
             socket.onMessage = { (text: String) in
+                guard !JSPluginRuntime.shared.shouldHideLiveDanmaku(text) else { return }
                 Task { @MainActor in
                     self.danmaku.append(text)
                     if self.danmaku.count > 40 { self.danmaku.removeFirst(self.danmaku.count - 40) }

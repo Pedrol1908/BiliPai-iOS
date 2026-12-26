@@ -41,7 +41,7 @@ final class SearchModel: ObservableObject {
             case 3:
                 articles = try await api.searchArticles(keyword: q)
             default:
-                results = try await api.search(keyword: q)
+                results = AppearanceSettings.shared.filterStore.apply(to: try await api.search(keyword: q))
                 hasMore = results.count >= 20
             }
         } catch {

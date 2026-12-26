@@ -85,6 +85,11 @@ final class JSPluginRuntime {
         evaluateBoolHook("filterComment", argument: text)
     }
 
+    /// 直播弹幕槽：脚本定义 `function filterLiveDanmaku(text) { return true }` 返回 true 表示屏蔽该条直播弹幕
+    func shouldHideLiveDanmaku(_ text: String) -> Bool {
+        evaluateBoolHook("filterLiveDanmaku", argument: text)
+    }
+
     private func evaluateBoolHook(_ hook: String, argument: String) -> Bool {
         ensureLoaded()
         guard !entries.isEmpty else { return false }
