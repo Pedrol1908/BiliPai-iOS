@@ -49,9 +49,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BILIPAI_BASE_BUNDLE_ID).widget
         PRODUCT_NAME: BiliPaiWidget
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: BiliPaiWidget
-        INFOPLIST_KEY_NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: BiliPaiWidget/Info.plist
         CODE_SIGN_STYLE: Manual
       configs:
         Release:
