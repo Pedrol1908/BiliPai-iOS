@@ -107,7 +107,10 @@ struct VideoPlayerScreen: View {
             if case .success(let url) = result { model.importLocalSubtitle(url: url) }
         }
         .task { await model.load() }
-        .onDisappear { engine.unload() }
+        .onDisappear {
+            model.saveProgress()
+            engine.unload()
+        }
     }
 
     private var controlsOverlay: some View {
@@ -145,6 +148,10 @@ struct VideoPlayerScreen: View {
             if let screenshotToast {
                 Text(screenshotToast).font(.caption2).foregroundStyle(.white.opacity(0.9))
                     .padding(.top, 4)
+            }
+            if let notice = model.resumeNotice {
+                Text(notice).font(.caption2).foregroundStyle(BiliPalette.rose)
+                    .padding(.top, 2)
             }
 
             Spacer()

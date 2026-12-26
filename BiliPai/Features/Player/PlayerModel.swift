@@ -14,6 +14,7 @@ final class PlayerModel: ObservableObject {
     @Published private(set) var localCues: [LocalSubtitleCue] = []
     @Published var danmakuDraft = ""
     @Published var danmakuToast: String?
+    @Published var resumeNotice: String?
 
     private let api: BiliAPI
     private let engine: DualStreamEngine
@@ -23,6 +24,9 @@ final class PlayerModel: ObservableObject {
     private let aid: Int
     private var canvasWidth: CGFloat = 390
     private var rawDanmaku: [DanmakuItem] = []
+    private var progressTimer: Timer?
+
+    private var progressKey: String { PlaybackProgressStore.key(bvid: bvid, cid: cid) }
 
     init(api: BiliAPI, engine: DualStreamEngine, vault: CredentialVault, bvid: String, cid: Int, aid: Int) {
         self.api = api
@@ -52,7 +56,13 @@ final class PlayerModel: ObservableObject {
                 throw BiliError.decoding("没有可用的播放流")
             }
             try await engine.load(videoURL: video, audioURL: audio)
+            let saved = PlaybackProgressStore.shared.progress(for: progressKey)
+            if saved > 5 {
+                engine.seek(to: saved)
+                resumeNotice = "已从上次位置 \(Int(saved))s 继续播放"
+            }
             engine.play()
+            startProgressTimer()
             rawDanmaku = await api.danmakuAll(cid: cid, aid: aid)
             lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
             subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
@@ -60,6 +70,17 @@ final class PlayerModel: ObservableObject {
             errorMessage = error.localizedDescription
         }
         loading = false
+    }
+
+    func saveProgress() {
+        PlaybackProgressStore.shared.save(engine.currentTime, for: progressKey)
+    }
+
+    private func startProgressTimer() {
+        progressTimer?.invalidate()
+        progressTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.saveProgress() }
+        }
     }
 
     func switchQuality(_ qn: Int) async {

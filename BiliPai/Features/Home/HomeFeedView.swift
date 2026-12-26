@@ -5,6 +5,7 @@ struct HomeFeedView: View {
     @State private var showSearch = false
     @State private var showListen = false
     @State private var showCategory = false
+    @State private var showStory = false
     @ObservedObject private var appearance = AppearanceSettings.shared
     let api: BiliAPI
     let vault: CredentialVault
@@ -45,6 +46,9 @@ struct HomeFeedView: View {
                         Button { showCategory = true } label: {
                             Image(systemName: "square.grid.2x2").foregroundStyle(.primary)
                         }
+                        Button { showStory = true } label: {
+                            Image(systemName: "rectangle.portrait.on.rectangle.portrait").foregroundStyle(.primary)
+                        }
                     }
                 }
             }
@@ -60,6 +64,9 @@ struct HomeFeedView: View {
             }
             .fullScreenCover(isPresented: $showListen) {
                 ListenVideoMode(api: api, queue: model.items)
+            }
+            .fullScreenCover(isPresented: $showStory) {
+                StoryFeedView(api: api, vault: vault)
             }
             .sheet(isPresented: $showCategory) {
                 CategoryScreen(api: api, vault: vault)

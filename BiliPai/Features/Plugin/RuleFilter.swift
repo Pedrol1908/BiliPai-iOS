@@ -45,7 +45,9 @@ final class FeedFilterStore: ObservableObject {
     }
 
     func apply(to items: [FeedItem]) -> [FeedItem] {
-        items.filter { item in !rules.contains { $0.matches(item) } }
+        items.filter { item in
+            !rules.contains { $0.matches(item) } && !JSPluginRuntime.shared.shouldHide(item)
+        }
     }
 
     func addRule(from text: String) -> Bool {

@@ -31,6 +31,10 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var filterStore = AppearanceSettings.shared.filterStore
     @State private var ruleText = ""
     @State private var status = ""
+    @State private var jsName = ""
+    @State private var jsScript = ""
+    @State private var jsStatus = ""
+    @State private var jsPlugins: [String] = JSPluginRuntime.shared.pluginNames
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -67,6 +71,35 @@ struct AppearanceSettingsSheet: View {
                         ruleText = ""
                     }
                     if !status.isEmpty { Text(status).font(.caption).foregroundStyle(.secondary) }
+                }
+                Section("JS 过滤插件（JavaScriptCore）") {
+                    ForEach(jsPlugins, id: \.self) { name in
+                        HStack {
+                            Text(name).font(.subheadline)
+                            Spacer()
+                            Button(role: .destructive) {
+                                JSPluginRuntime.shared.remove(name)
+                                jsPlugins = JSPluginRuntime.shared.pluginNames
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                        }
+                    }
+                    TextField("插件名称", text: $jsName)
+                    TextEditor(text: $jsScript)
+                        .frame(minHeight: 90)
+                        .font(.caption.monospaced())
+                    Button("安装 JS 插件") {
+                        let ok = JSPluginRuntime.shared.install(name: jsName, script: jsScript)
+                        jsStatus = ok ? "已安装：shouldHide(item) 过滤已生效" : "脚本无效：需定义 function shouldHide(item) { return true/false }"
+                        if ok {
+                            jsName = ""
+                            jsScript = ""
+                            jsPlugins = JSPluginRuntime.shared.pluginNames
+                        }
+                    }
+                    Text("示例：function shouldHide(item) { return item.title.indexOf('广告') >= 0 }").font(.caption2).foregroundStyle(.secondary)
+                    if !jsStatus.isEmpty { Text(jsStatus).font(.caption).foregroundStyle(.secondary) }
                 }
                 Section("存储") {
                     Button("清理图片缓存", role: .destructive) {
