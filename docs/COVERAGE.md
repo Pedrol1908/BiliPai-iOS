@@ -21,9 +21,9 @@
 
 | 上游 feature | iOS Swift 对应 | 状态 |
 | --- | --- | --- |
-| `home` | `Features/Home/HomeFeedView.swift` | ✅ 推荐/热门/排行/轮播/分页/规则过滤 |
+| `home` | `Features/Home/HomeFeedView.swift` | ✅ 推荐/热门/排行/轮播/分页/规则过滤/「换一换」新一批推荐 |
 | `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕/截图/播放进度记忆与自动续播 |
-| `search` | `Features/Discover/SearchScreen.swift` + `HotSearchList.swift` | ✅ 视频 / UP主 / 番剧三分类 + 搜索历史 + bilibili 热搜榜 + 视频结果分页加载更多 |
+| `search` | `Features/Discover/SearchScreen.swift` + `HotSearchList.swift` | ✅ 视频 / UP主 / 番剧 / 专栏四分类 + 搜索历史 + bilibili 热搜榜 + 视频结果分页加载更多 |
 | `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、新番时间表（按星期切换/更新集数）、番剧详情、评分/简介、选集、追番 |
 | `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片（解析 `desc.user_profile` 作者与时间）+ 关注流双模式 |
 | `login` | `QRLoginSheet.swift`、`CredentialImportSheet.swift` | ✅ 扫码登录 + Cookie 导入 |
@@ -41,16 +41,16 @@
 | `following` | `Features/Following/FollowingFeedView.swift` | ✅ 关注 UP 主动态流 + 关注/粉丝管理 |
 | `cast` | `AirPlayRoutePicker` | ✅ AirPlay |
 | `aicu` | `Features/Aicu/AISummarySheet.swift` | ✅ AI 视频总结（服务端 summary + 分段大纲时间戳） |
-| `article` | `Features/Article/ArticleScreen.swift` + `HTMLText` | ✅ 专栏阅读、HTML 转纯文本 |
+| `article` | `Features/Article/ArticleScreen.swift` + `HTMLText` + `ArticleCollection` | ✅ 专栏阅读、HTML 转纯文本、**合集导航（上一篇/下一篇，viewinfo data.list）**、搜索专栏分类 |
 | `screenshot` | `Features/Screenshot/ScreenshotSaver.swift` | ✅ ImageRenderer 截图卡片 + 水印 + 保存相册 |
 | `web` | `Features/Web/WebScreen.swift` | ✅ WKWebView 内嵌浏览器（前进/后退/刷新/进度） |
 | `appfunctions` / `tile` / `widget` / `wear` | `Features/Intents` + `BiliPaiWidget`（WidgetKit appex） | ✅ App Intents 快捷指令 + 主屏小组件；tile/wear iOS 无对应，由小组件/控制中心替代 |
 | `onboarding` / `agreement` / `privacy` | `Features/Onboarding/AboutView.swift` | ✅ 关于与隐私说明页 + 同意开关 |
-| `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/外观/规则/缓存清理 |
+| `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/外观/规则/缓存清理/搜索历史清理/播放进度清理 |
 | `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板 |
 | `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，三个挂载钩子：`shouldHide(item)` 信息流、`filterDanmaku(text)` 弹幕、`filterComment(text)` 评论，支持持久化/删除；⏳ 完整 BPX 协议 |
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
 | `nearby` | — | N/A iOS 用 AirDrop / SharePlay 替代 |
 | `story` | `Features/Story/StoryFeedView.swift` | ✅ 竖屏全屏分页故事流（推荐流，上下滑动切换，点按播放完整视频） |
 | `matchinfo` | — | N/A 上游走 gRPC 私有协议（`getMatchInfo`），Web JSON 无对应公开接口 |
-| `ugc` / `article` 合集 | — | ⏳ 上游为 gRPC / 私有字段，待补 |
+| `ugc` | — | ⏳ 上游无独立 feature 源码，待补 |
