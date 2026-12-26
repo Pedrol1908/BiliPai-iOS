@@ -118,4 +118,49 @@ final class BiliTransport {
         comps.queryItems = (comps.queryItems ?? []) + params.map { URLQueryItem(name: $0.0, value: $0.1) }
         return comps.url!
     }
+
+    @discardableResult
+    func requestAbsolute<T: Decodable>(_ urlString: String, params: [(String, String)] = []) async throws -> T {
+        let url = buildAbsoluteURL(urlString, params: params)
+        var req = URLRequest(url: url)
+        req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", forHTTPHeaderField: "User-Agent")
+        req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
+        let cookie = vault.cookieHeader
+        if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
+        let (data, response) = try await session.data(for: req)
+        if let http = response as? HTTPURLResponse {
+            vault.absorbSetCookie(from: http)
+            guard (200..<300).contains(http.statusCode) else { throw BiliError.transport("HTTP \(http.statusCode)") }
+        }
+        let envelope: APIEnvelope<T>
+        do { envelope = try decoder.decode(APIEnvelope<T>.self, from: data) }
+        catch { throw BiliError.decoding(error.localizedDescription) }
+        if envelope.code != 0 { throw BiliError.api(code: envelope.code, message: envelope.message ?? "") }
+        guard let value = envelope.data else { throw BiliError.decoding("data 为空（code=\(envelope.code)）") }
+        return value
+    }
+
+    @discardableResult
+    func postForm<T: Decodable>(_ path: String, params: [(String, String)]) async throws -> T {
+        let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: []) : buildURL(path: path, params: [])
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", forHTTPHeaderField: "User-Agent")
+        req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
+        let cookie = vault.cookieHeader
+        if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
+        req.httpBody = Data(params.map { "\($0.0)=\(WBISigner.encoded($0.1))" }.joined(separator: "&").utf8)
+        let (data, response) = try await session.data(for: req)
+        if let http = response as? HTTPURLResponse {
+            vault.absorbSetCookie(from: http)
+            guard (200..<300).contains(http.statusCode) else { throw BiliError.transport("HTTP \(http.statusCode)") }
+        }
+        let envelope: APIEnvelope<T>
+        do { envelope = try decoder.decode(APIEnvelope<T>.self, from: data) }
+        catch { throw BiliError.decoding(error.localizedDescription) }
+        if envelope.code != 0 { throw BiliError.api(code: envelope.code, message: envelope.message ?? "") }
+        guard let value = envelope.data else { throw BiliError.decoding("data 为空（code=\(envelope.code)）") }
+        return value
+    }
 }

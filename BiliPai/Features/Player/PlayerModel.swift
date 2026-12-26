@@ -8,6 +8,10 @@ final class PlayerModel: ObservableObject {
     @Published private(set) var currentQuality = 0
     @Published private(set) var lanes: [DanmakuLane] = []
     @Published var danmakuVisible = true
+    @Published private(set) var subtitleTracks: [SubtitleTrack] = []
+    @Published var selectedSubtitle: SubtitleTrack?
+    @Published private(set) var subtitleEntries: [SubtitleEntry] = []
+    @Published private(set) var localCues: [LocalSubtitleCue] = []
 
     private let api: BiliAPI
     private let engine: DualStreamEngine
@@ -48,6 +52,7 @@ final class PlayerModel: ObservableObject {
             engine.play()
             rawDanmaku = await api.danmakuAll(cid: cid, aid: aid)
             lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
+            subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -66,9 +71,31 @@ final class PlayerModel: ObservableObject {
         vault.danmakuEnabled = danmakuVisible
     }
 
-    private func rebuildLanes() {
+    func setCanvasWidth(_ width: CGFloat) {
+        guard abs(width - canvasWidth) > 1 else { return }
+        canvasWidth = width
         guard !rawDanmaku.isEmpty else { return }
         lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
+    }
+
+    func selectSubtitle(_ track: SubtitleTrack?) async {
+        selectedSubtitle = track
+        localCues = []
+        guard let track, let url = track.subtitle_url else { subtitleEntries = []; return }
+        subtitleEntries = (try? await api.fetchSubtitle(urlString: url)) ?? []
+    }
+
+    func importLocalSubtitle(url: URL) {
+        guard let text = try? String(contentsOf: url, encoding: .utf8) else { return }
+        selectedSubtitle = nil
+        subtitleEntries = []
+        localCues = SubtitleParser.parse(text)
+    }
+
+    func currentSubtitleText(at time: TimeInterval) -> String? {
+        if let cue = localCues.first(where: { $0.contains(time) }) { return cue.text }
+        if let cue = subtitleEntries.first(where: { (cue.from ?? 0) <= time && time <= (cue.to ?? 0) }) { return cue.content }
+        return nil
     }
 
     static func pickStreams(from source: PlaybackSource) -> (String, String?)? {

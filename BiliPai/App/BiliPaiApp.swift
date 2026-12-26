@@ -7,8 +7,10 @@ struct BiliPaiApp: App {
 
     init() {
         let createdVault = CredentialVault()
+        let createdAPI = BiliAPI(vault: createdVault)
         _vault = StateObject(wrappedValue: createdVault)
-        _api = StateObject(wrappedValue: BiliAPI(vault: createdVault))
+        _api = StateObject(wrappedValue: createdAPI)
+        DownloadManager.shared = DownloadManager(api: createdAPI)
     }
 
     var body: some Scene {
@@ -30,8 +32,8 @@ struct RootTabView: View {
             HomeFeedView(api: api, vault: vault)
                 .tabItem { Label("首页", systemImage: "house.fill") }
                 .tag(0)
-            SearchScreen(api: api, vault: vault)
-                .tabItem { Label("发现", systemImage: "magnifyingglass") }
+            LiveScreen(api: api)
+                .tabItem { Label("直播", systemImage: "antenna.radiowaves.left.and.right") }
                 .tag(1)
             BangumiScreen(api: api)
                 .tabItem { Label("番剧", systemImage: "tv.fill") }

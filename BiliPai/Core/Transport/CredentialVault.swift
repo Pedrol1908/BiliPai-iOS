@@ -74,6 +74,19 @@ final class CredentialVault: ObservableObject {
         }
     }
 
+    /// 导入浏览器复制的 Cookie 头（如 "SESSDATA=xxx; bili_jct=yyy"）
+    func absorbCookieHeader(_ raw: String) {
+        for part in raw.split(separator: ";") {
+            let kv = part.split(separator: "=", maxSplits: 1)
+            if kv.count == 2 {
+                let k = kv[0].trimmingCharacters(in: .whitespacesAndNewlines)
+                let v = kv[1].trimmingCharacters(in: .whitespacesAndNewlines)
+                if !k.isEmpty && !v.isEmpty { cookies[k] = v }
+            }
+        }
+        persistCookies()
+    }
+
     func signOut() {
         cookies.removeAll()
         saveProfile(nil)

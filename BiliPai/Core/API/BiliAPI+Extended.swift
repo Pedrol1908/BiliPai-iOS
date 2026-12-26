@@ -1,0 +1,178 @@
+import Foundation
+
+private struct SpaceMediaList: Codable { let list: [SpaceMediaItem]? }
+private struct SpaceMediaItem: Codable { let bvid: String?; let title: String?; let pic: String?; let play: FlexibleInt?; let created: FlexibleInt?; let author: String? }
+private struct SearchUserPayload: Codable { let result: [SearchUser]? }
+private struct SearchMediaPayload: Codable { let result: [SearchMediaBangumi]? }
+
+extension BiliAPI {
+    // MARK: - 评论
+    func comments(aid: Int, sort: Int = 2, page: Int = 1) async throws -> CommentPayload {
+        try await transport.request("/x/v2/reply", params: [
+            ("type", "1"), ("oid", "\(aid)"), ("sort", "\(sort)"), ("pn", "\(page)"), ("ps", "20")
+        ])
+    }
+
+    func subComments(aid: Int, root: Int, page: Int = 1) async throws -> CommentPayload {
+        try await transport.request("/x/v2/reply/reply", params: [
+            ("type", "1"), ("oid", "\(aid)"), ("root", "\(root)"), ("pn", "\(page)"), ("ps", "10")
+        ])
+    }
+
+    func likeComment(aid: Int, rpid: Int, liked: Bool) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm("/x/v2/reply/action", params: [
+            ("csrf", csrf), ("oid", "\(aid)"), ("rpid", "\(rpid)"), ("type", "1"), ("action", liked ? "1" : "0")
+        ])
+    }
+
+    func addComment(aid: Int, text: String, root: Int? = nil, reply: Int? = nil) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        var params = [("csrf", csrf), ("oid", "\(aid)"), ("type", "1"), ("message", text)]
+        if let root { params.append(("root", "\(root)")) }
+        if let reply { params.append(("reply", "\(reply)")) }
+        return try await transport.postForm("/x/v2/reply/add", params: params)
+    }
+
+    // MARK: - 直播
+    func liveRooms(parentArea: Int = 0, page: Int = 1) async throws -> [LiveRoom] {
+        let payload: LiveListPayload = try await transport.requestAbsolute(
+            "https://api.live.bilibili.com/xlive/web-interface/v1/second/getList",
+            params: [("platform", "web"), ("parent_area_id", "\(parentArea)"), ("page", "\(page)")]
+        )
+        return payload.list ?? []
+    }
+
+    func liveRoomDetail(roomID: Int) async throws -> LiveRoomDetail {
+        let payload: LiveRoomDetailPayload = try await transport.requestAbsolute(
+            "https://api.live.bilibili.com/xlive/web-room/v1/index/getInfoByRoom",
+            params: [("room_id", "\(roomID)")]
+        )
+        guard let detail = payload.data else { throw BiliError.decoding("直播间信息为空") }
+        return detail
+    }
+
+    func livePlayURL(roomID: Int, quality: Int = 80) async throws -> String? {
+        let payload: LivePlayURLPayload = try await transport.requestAbsolute(
+            "https://api.live.bilibili.com/xlive/web-room/v2/index/getRoomPlayInfo",
+            params: [
+                ("room_id", "\(roomID)"), ("protocol", "0,1"), ("format", "0,1,2"),
+                ("codec", "0,1"), ("qn", "\(quality)"), ("platform", "web"),
+            ]
+        )
+        for stream in payload.playurl_info?.playurl?.stream ?? [] {
+            guard stream.protocol_name == "http_stream" else { continue }
+            for format in stream.format ?? [] where format.format_name == "flv" || format.format_name == "ts" {
+                for codec in format.codec ?? [] {
+                    if let base = codec.base_url, let info = codec.url_info?.first,
+                       let host = info.host, let extra = info.extra {
+                        return host + base + extra
+                    }
+                }
+            }
+        }
+        return nil
+    }
+
+    // MARK: - 私信
+    func imSessions() async throws -> [IMSession] {
+        let payload: IMSessionPayload = try await transport.requestAbsolute(
+            "https://api.vc.bilibili.com/session_svr/v1/session_svr/get_sessions",
+            params: [("recent_count", "20"), ("session_type", "1")]
+        )
+        return payload.session_list ?? []
+    }
+
+    func imMessages(talkerID: Int, size: Int = 20) async throws -> [IMMessage] {
+        let payload: IMMessagePayload = try await transport.requestAbsolute(
+            "https://api.vc.bilibili.com/svr_sync/v1/svr_sync/fetch_session_msgs",
+            params: [("talker_id", "\(talkerID)"), ("session_type", "1"), ("size", "\(size)")]
+        )
+        return payload.messages ?? []
+    }
+
+    func imSend(talkerID: Int, text: String) async throws -> EmptyPayload {
+        let contentJSON = "{\"content\":\(Self.quoteJSON(text))}"
+        let sender = vault.profile?.mid ?? 0
+        return try await transport.postForm("https://api.vc.bilibili.com/web_im/v1/web_im/send_msg", params: [
+            ("msg[sender_uid]", "\(sender)"),
+            ("msg[receiver_id]", "\(talkerID)"),
+            ("msg[receiver_type]", "1"),
+            ("msg[msg_type]", "1"),
+            ("msg[content]", contentJSON),
+            ("msg[dev_id]", UUID().uuidString),
+        ])
+    }
+
+    private static func quoteJSON(_ text: String) -> String {
+        let data = try? JSONEncoder().encode(text)
+        return data.flatMap { String(data: $0, encoding: .utf8) } ?? "\"\""
+    }
+
+    // MARK: - 稍后再看
+    func watchLaterList() async throws -> [FeedItem] {
+        let payload: WatchLaterPayload = try await transport.request("/x/v2/watchlater")
+        return payload.list ?? []
+    }
+
+    func watchLaterAdd(bvid: String) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v2/watchlater/add", params: [
+            ("bvid", bvid), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    func watchLaterRemove(bvid: String) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v2/watchlater/del", params: [
+            ("bvid", bvid), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    // MARK: - 空间 / 用户
+    func spaceCard(mid: Int) async throws -> SpaceCardPayload {
+        try await transport.request("/x/web-interface/card", params: [("mid", "\(mid)")])
+    }
+
+    func spaceVideos(mid: Int, page: Int = 1) async throws -> [FeedItem] {
+        if !transport.signer.isReady { await refreshWBI() }
+        let raw: SpaceMediaList = try await transport.request("/x/space/wbi/arc/search", params: [
+            ("mid", "\(mid)"), ("pn", "\(page)"), ("ps", "20")
+        ], wbi: true)
+        return (raw.list ?? []).map { item in
+            FeedItem(bvid: item.bvid, aid: nil, cid: nil, title: item.title, pic: item.pic,
+                     desc: nil, duration: nil, pubdate: item.created,
+                     owner: Owner(mid: FlexibleInt(mid), name: item.author, face: nil), stat: nil)
+        }
+    }
+
+    // MARK: - 搜索扩展
+    func searchUsers(keyword: String, page: Int = 1) async throws -> [SearchUser] {
+        if !transport.signer.isReady { await refreshWBI() }
+        let payload: SearchUserPayload = try await transport.request("/x/web-interface/wbi/search/type", params: [
+            ("search_type", "user"), ("keyword", keyword), ("page", "\(page)")
+        ], wbi: true)
+        return payload.result ?? []
+    }
+
+    func searchBangumi(keyword: String, page: Int = 1) async throws -> [SearchMediaBangumi] {
+        if !transport.signer.isReady { await refreshWBI() }
+        let payload: SearchMediaPayload = try await transport.request("/x/web-interface/wbi/search/type", params: [
+            ("search_type", "media_bangumi"), ("keyword", keyword), ("page", "\(page)")
+        ], wbi: true)
+        return payload.result ?? []
+    }
+
+    // MARK: - 字幕
+    func subtitleTracks(bvid: String, cid: Int) async throws -> [SubtitleTrack] {
+        let data: PlayerV2Data = try await transport.request("/x/player/v2", params: [
+            ("bvid", bvid), ("cid", "\(cid)")
+        ])
+        return data.subtitle?.subtitles ?? []
+    }
+
+    func fetchSubtitle(urlString: String) async throws -> [SubtitleEntry] {
+        let absolute = urlString.hasPrefix("//") ? "https:" + urlString : urlString
+        let data = try await transport.fetchData(absolute)
+        let doc = try transport.decode(SubtitleDocument.self, from: data)
+        return doc.body ?? []
+    }
+}

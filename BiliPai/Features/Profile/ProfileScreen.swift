@@ -6,6 +6,7 @@ struct ProfileScreen: View {
     @StateObject private var model: ProfileModel
     @State private var showLogin = false
     @State private var showSettings = false
+    @State private var showCookieImport = false
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -18,6 +19,7 @@ struct ProfileScreen: View {
             ScrollView {
                 LazyVStack(spacing: 18) {
                     accountCard
+                    quickEntries
                     if vault.isLoggedIn {
                         historySection
                         if !model.folders.isEmpty { favoriteSection }
@@ -33,6 +35,9 @@ struct ProfileScreen: View {
                 QRLoginSheet(api: api, vault: vault) { showLogin = false }
             }
             .sheet(isPresented: $showSettings) { settingsSheet }
+            .sheet(isPresented: $showCookieImport) {
+                CredentialImportSheet(vault: vault) { showCookieImport = false }
+            }
             .navigationDestination(for: String.self) { bvid in
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
             }
@@ -69,6 +74,39 @@ struct ProfileScreen: View {
         }
         .padding(16)
         .glassSurface(radius: 20)
+    }
+
+    private var quickEntries: some View {
+        HStack(spacing: 10) {
+            NavigationLink {
+                MessageScreen(api: api, vault: vault)
+            } label: {
+                quickEntry("bubble.left.and.bubble.right", "消息", BiliPalette.rose)
+            }
+            .buttonStyle(.plain)
+            NavigationLink {
+                if let manager = DownloadManager.shared { DownloadScreen(manager: manager) }
+            } label: {
+                quickEntry("arrow.down.circle", "离线缓存", BiliPalette.sky)
+            }
+            .buttonStyle(.plain)
+            NavigationLink {
+                WatchLaterScreen(api: api, vault: vault)
+            } label: {
+                quickEntry("clock.arrow.circlepath", "稍后再看", BiliPalette.violet)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func quickEntry(_ icon: String, _ title: String, _ tint: Color) -> some View {
+        VStack(spacing: 6) {
+            Image(systemName: icon).font(.title3).foregroundStyle(tint)
+            Text(title).font(.caption2).foregroundStyle(.primary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .glassSurface(radius: 14)
     }
 
     private var historySection: some View {
@@ -145,6 +183,7 @@ struct ProfileScreen: View {
                 }
                 Section("账号") {
                     Button("重新扫码登录") { showSettings = false; showLogin = true }
+                    Button("导入 Cookie 登录") { showSettings = false; showCookieImport = true }
                     Button("清除本地登录态", role: .destructive) { vault.signOut() }
                 }
             }

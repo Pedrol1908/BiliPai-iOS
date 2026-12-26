@@ -4,6 +4,9 @@ import SwiftUI
 final class SearchModel: ObservableObject {
     @Published var keyword = ""
     @Published private(set) var results: [FeedItem] = []
+    @Published private(set) var users: [SearchUser] = []
+    @Published private(set) var bangumi: [SearchMediaBangumi] = []
+    @Published var category = 0
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
     @Published private(set) var history: [String] = []
@@ -24,11 +27,23 @@ final class SearchModel: ObservableObject {
         history = ([q] + history.filter { $0 != q }).prefix(8).map { $0 }
         UserDefaults.standard.set(history, forKey: historyKey)
         do {
-            results = try await api.search(keyword: q)
+            switch category {
+            case 1:
+                users = try await api.searchUsers(keyword: q)
+            case 2:
+                bangumi = try await api.searchBangumi(keyword: q)
+            default:
+                results = try await api.search(keyword: q)
+            }
         } catch {
             errorMessage = error.localizedDescription
         }
         loading = false
+    }
+
+    func selectCategory(_ index: Int) async {
+        category = index
+        if !keyword.isEmpty { await submit() }
     }
 
     func clearHistory() {
@@ -52,11 +67,43 @@ struct SearchScreen: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(spacing: 16) {
-                    if model.results.isEmpty && !model.loading {
+                    categoryBar
+                    if model.results.isEmpty && model.users.isEmpty && model.bangumi.isEmpty && !model.loading {
                         searchHistory
                     }
                     if let error = model.errorMessage {
                         FeedStateView(message: error) { Task { await model.submit() } }
+                    } else if model.category == 1 {
+                        ForEach(model.users) { user in
+                            NavigationLink {
+                                SpaceScreen(mid: user.mid?.value ?? 0, api: api, vault: vault)
+                            } label: {
+                                HStack(spacing: 10) {
+                                    AsyncImage(url: URL(string: user.face ?? "")) { phase in
+                                        if case .success(let img) = phase { img.resizable().scaledToFill() }
+                                        else { Circle().fill(BiliPalette.brandGradient) }
+                                    }
+                                    .frame(width: 44, height: 44).clipShape(Circle())
+                                    VStack(alignment: .leading) {
+                                        Text(user.uname ?? "").font(.subheadline.weight(.semibold))
+                                        Text(user.usign ?? "").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                    }
+                                    Spacer()
+                                    MetricText(symbol: "person.2", value: compactCount(user.fans?.value ?? 0))
+                                }
+                                .padding(10).glassSurface(radius: 14)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    } else if model.category == 2 {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 16) {
+                            ForEach(model.bangumi) { item in
+                                VStack(alignment: .leading, spacing: 6) {
+                                    PosterImage(url: item.cover, ratio: 3 / 4, cornerRadius: 12)
+                                    Text(item.title ?? "").font(.caption.weight(.semibold)).lineLimit(2)
+                                }
+                            }
+                        }
                     } else {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
                             ForEach(model.results) { item in
@@ -77,6 +124,21 @@ struct SearchScreen: View {
             .navigationDestination(for: String.self) { bvid in
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
             }
+        }
+    }
+
+    private var categoryBar: some View {
+        HStack(spacing: 8) {
+            ForEach([(0, "视频"), (1, "UP主"), (2, "番剧")], id: \.0) { tab in
+                Button { Task { await model.selectCategory(tab.0) } } label: {
+                    Text(tab.1).font(.caption.weight(.semibold))
+                        .foregroundStyle(model.category == tab.0 ? .white : .secondary)
+                        .padding(.horizontal, 14).padding(.vertical, 6)
+                        .background(model.category == tab.0 ? BiliPalette.rose : .ultraThinMaterial, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer()
         }
     }
 

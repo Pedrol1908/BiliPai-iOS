@@ -7,6 +7,8 @@ struct VideoDetailView: View {
     @StateObject private var model: VideoDetailModel
     @State private var showPlayer = false
     @State private var expandedDesc = false
+    @State private var actionHint: String?
+    @State private var showSpace = false
 
     init(bvid: String, api: BiliAPI, vault: CredentialVault) {
         self.bvid = bvid
@@ -25,8 +27,13 @@ struct VideoDetailView: View {
                 LazyVStack(alignment: .leading, spacing: 16) {
                     playerPoster(detail)
                     header(detail)
+                    actionBar(detail)
+                    if let hint = actionHint { Text(hint).font(.caption).foregroundStyle(BiliPalette.sky) }
                     if let pages = detail.pages, pages.count > 1 { partSelector(pages) }
                     if let desc = detail.desc, !desc.isEmpty { description(desc) }
+                    if let aid = detail.aid?.value, aid > 0 {
+                        CommentSection(api: api, vault: vault, aid: aid)
+                    }
                     if !model.related.isEmpty { relatedGrid }
                 }
                 .padding(.horizontal, 14)
@@ -45,6 +52,52 @@ struct VideoDetailView: View {
                 api: api,
                 vault: vault
             )
+        }
+        .sheet(isPresented: $showSpace) {
+            if let mid = model.detail?.owner?.mid?.value {
+                NavigationStack {
+                    SpaceScreen(mid: mid, api: api, vault: vault)
+                }
+            }
+        }
+    }
+
+    private func actionBar(_ detail: VideoDetail) -> some View {
+        HStack(spacing: 12) {
+            Button {
+                Task {
+                    do {
+                        _ = try await api.watchLaterAdd(bvid: bvid)
+                        actionHint = "已加入稍后再看"
+                    } catch { actionHint = error.localizedDescription }
+                }
+            } label: {
+                Label("稍后再看", systemImage: "clock.arrow.circlepath").font(.caption.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .tint(BiliPalette.rose)
+            Button {
+                Task {
+                    guard let manager = DownloadManager.shared else { return },
+                          model.selectedCID > 0 else { return },
+                          let id = await manager.enqueue(bvid: bvid, cid: model.selectedCID, aid: detail.aid?.value ?? 0,
+                                                        title: detail.title ?? "未命名视频", quality: vault.preferredQuality) {
+                        actionHint = "已加入离线缓存：\(id)"
+                    } else {
+                        actionHint = "离线下载失败，请检查登录态与网络"
+                    }
+                }
+            } label: {
+                Label("离线缓存", systemImage: "arrow.down.circle").font(.caption.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .tint(BiliPalette.sky)
+            if let mid = detail.owner?.mid?.value {
+                Button { showSpace = true } label: {
+                    Label("空间", systemImage: "person.crop.circle").font(.caption.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+            }
         }
     }
 

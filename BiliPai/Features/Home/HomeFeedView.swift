@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeFeedView: View {
     @StateObject private var model: HomeFeedModel
+    @State private var showSearch = false
     let api: BiliAPI
     let vault: CredentialVault
 
@@ -31,7 +32,12 @@ struct HomeFeedView: View {
             .navigationTitle("BiliPai")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Image(systemName: "sparkles").foregroundStyle(BiliPalette.rose)
+                    HStack(spacing: 14) {
+                        Button { showSearch = true } label: {
+                            Image(systemName: "magnifyingglass").foregroundStyle(.primary)
+                        }
+                        Image(systemName: "sparkles").foregroundStyle(BiliPalette.rose)
+                    }
                 }
             }
             .refreshable { await model.reload() }
@@ -40,6 +46,9 @@ struct HomeFeedView: View {
             }
             .navigationDestination(for: String.self) { bvid in
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
+            }
+            .sheet(isPresented: $showSearch) {
+                SearchScreen(api: api, vault: vault)
             }
         }
     }

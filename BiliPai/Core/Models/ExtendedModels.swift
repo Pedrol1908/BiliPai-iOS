@@ -1,0 +1,271 @@
+import Foundation
+
+// MARK: - 评论区
+struct CommentReply: Codable, Identifiable {
+    var id: Int { rpid?.value ?? 0 }
+    let rpid: FlexibleInt?
+    let oid: FlexibleInt?
+    let mid: FlexibleInt?
+    let content: CommentContent?
+    let member: CommentMember?
+    let like: FlexibleInt?
+    let rcount: FlexibleInt?
+    let ctime: FlexibleInt?
+    let floor: FlexibleInt?
+    let replies: [CommentReply]?
+}
+
+struct CommentContent: Codable {
+    let message: String?
+}
+
+struct CommentMember: Codable {
+    let uname: String?
+    let face: String?
+    let level: FlexibleInt?
+    let vipType: FlexibleInt?
+}
+
+struct CommentPage: Codable {
+    let num: FlexibleInt?
+    let size: FlexibleInt?
+    let count: FlexibleInt?
+}
+
+struct CommentPayload: Codable {
+    let replies: [CommentReply]?
+    let page: CommentPage?
+    let topReplies: [CommentReply]?
+}
+
+struct EmptyPayload: Codable {}
+
+// MARK: - 直播
+struct LiveRoom: Codable, Identifiable {
+    var id: Int { roomid?.value ?? 0 }
+    let roomid: FlexibleInt?
+    let uid: FlexibleInt?
+    let uname: String?
+    let title: String?
+    let user_cover: String?
+    let cover: String?
+    let online: FlexibleInt?
+    let area_name: String?
+    let parent_area_name: String?
+    let live_status: FlexibleInt?
+}
+
+struct LiveListPayload: Codable {
+    let list: [LiveRoom]?
+}
+
+struct LiveRoomInfo: Codable {
+    let room_id: FlexibleInt?
+    let title: String?
+    let cover: String?
+    let live_status: FlexibleInt?
+    let online: FlexibleInt?
+    let area_name: String?
+    let uid: FlexibleInt?
+}
+
+struct LiveAnchorInfo: Codable {
+    let base_info: LiveAnchorBase?
+}
+
+struct LiveAnchorBase: Codable {
+    let uname: String?
+    let face: String?
+    let mid: FlexibleInt?
+}
+
+struct LiveRoomDetail: Codable {
+    let room_info: LiveRoomInfo?
+    let anchor_info: LiveAnchorInfo?
+}
+
+struct LiveRoomDetailPayload: Codable {
+    let data: LiveRoomDetail?
+}
+
+struct LiveURLInfo: Codable {
+    let host: String?
+    let extra: String?
+}
+
+struct LiveCodec: Codable {
+    let codec_name: String?
+    let current_qn: FlexibleInt?
+    let url_info: [LiveURLInfo]?
+    let base_url: String?
+}
+
+struct LiveFormat: Codable {
+    let format_name: String?
+    let codec: [LiveCodec]?
+}
+
+struct LiveStream: Codable {
+    let protocol_name: String?
+    let format: [LiveFormat]?
+}
+
+struct LivePlayURLPayload: Codable {
+    let playurl_info: LivePlayURLInfo?
+}
+
+struct LivePlayURLInfo: Codable {
+    let playurl: LivePlayURLRoot?
+}
+
+struct LivePlayURLRoot: Codable {
+    let stream: [LiveStream]?
+}
+
+// MARK: - 私信
+struct IMSession: Codable, Identifiable {
+    var id: Int { talker_id?.value ?? 0 }
+    let talker_id: FlexibleInt?
+    let session_type: FlexibleInt?
+    let account_info: IMAccount?
+    let last_msg: IMLastMsg?
+    let unread_count: FlexibleInt?
+}
+
+struct IMAccount: Codable {
+    let name: String?
+    let face: String?
+    let mid: FlexibleInt?
+}
+
+struct IMLastMsg: Codable {
+    let content: String?
+    let timestamp: FlexibleInt?
+}
+
+struct IMSessionPayload: Codable {
+    let session_list: [IMSession]?
+}
+
+struct IMMessage: Codable, Identifiable {
+    var id: String { msg_seqno.map { String($0.value) } ?? UUID().uuidString }
+    let msg_seqno: FlexibleInt?
+    let sender_uid: FlexibleInt?
+    let timestamp: FlexibleInt?
+    let content: String?
+}
+
+struct IMMessagePayload: Codable {
+    let messages: [IMMessage]?
+}
+
+// MARK: - 稍后再看 / 空间 / 搜索扩展 / 字幕
+struct WatchLaterPayload: Codable {
+    let list: [FeedItem]?
+}
+
+struct SpaceCard: Codable {
+    let mid: FlexibleInt?
+    let name: String?
+    let face: String?
+    let sign: String?
+    let fans: FlexibleInt?
+    let attention: FlexibleInt?
+    let level: FlexibleInt?
+}
+
+struct SpaceCardPayload: Codable {
+    let card: SpaceCard?
+    let archive_count: FlexibleInt?
+}
+
+struct SpaceVideoList: Codable {
+    let vlist: [FeedItem]?
+}
+
+struct SpaceVideoPayload: Codable {
+    let list: SpaceVideoList?
+}
+
+struct SearchUser: Codable, Identifiable {
+    var id: Int { mid?.value ?? 0 }
+    let mid: FlexibleInt?
+    let uname: String?
+    let usign: String?
+    let face: String?
+    let fans: FlexibleInt?
+    let videos: FlexibleInt?
+}
+
+struct SearchMediaBangumi: Codable, Identifiable {
+    var id: Int { season_id?.value ?? 0 }
+    let season_id: FlexibleInt?
+    let title: String?
+    let cover: String?
+    let rating: MediaRating?
+    let pub_date: String?
+}
+
+struct MediaRating: Codable {
+    let score: FlexibleInt?
+}
+
+struct SearchMixedPayload: Codable {
+    let result: [SearchMixedItem]?
+}
+
+struct SearchMixedItem: Codable {
+    let type: String?
+    let data: SearchMixedData?
+}
+
+struct SearchMixedData: Codable {
+    let mid: FlexibleInt?
+    let uname: String?
+    let usign: String?
+    let face: String?
+    let fans: FlexibleInt?
+    let season_id: FlexibleInt?
+    let title: String?
+    let cover: String?
+}
+
+struct SubtitleEntry: Codable {
+    let from: Double?
+    let to: Double?
+    let content: String?
+}
+
+struct SubtitleDocument: Codable {
+    let body: [SubtitleEntry]?
+}
+
+struct SubtitleTrack: Codable, Identifiable {
+    var id: String { subtitle_id ?? lan ?? UUID().uuidString }
+    let subtitle_id: String?
+    let lan: String?
+    let lan_doc: String?
+    let subtitle_url: String?
+}
+
+struct SubtitleInfo: Codable {
+    let subtitles: [SubtitleTrack]?
+}
+
+struct PlayerV2Data: Codable {
+    let subtitle: SubtitleInfo?
+}
+
+struct DownloadRecord: Codable, Identifiable {
+    let id: String
+    let bvid: String
+    let cid: Int
+    let aid: Int
+    let title: String
+    let quality: Int
+    let videoPath: String
+    let audioPath: String?
+    var completed: Bool
+    var progress: Double
+    let createdAt: Date
+}

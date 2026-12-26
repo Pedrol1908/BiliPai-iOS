@@ -27,6 +27,8 @@ struct VideoPlayerScreen: View {
     @StateObject private var pip = PiPHolder()
     @State private var controlsVisible = true
     @State private var showingQuality = false
+    @State private var showingSubtitlePicker = false
+    @State private var importingSubtitle = false
     @Environment(\.dismiss) private var dismiss
 
     init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault) {
@@ -67,6 +69,16 @@ struct VideoPlayerScreen: View {
                             opacity: vault.danmakuOpacity
                         )
                     }
+                    if let cue = model.currentSubtitleText(at: engine.currentTime) {
+                        Text(cue)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(.black.opacity(0.62), in: RoundedRectangle(cornerRadius: 8))
+                            .frame(maxWidth: .infinity, alignment: .center)
+                            .padding(.bottom, 92)
+                            .allowsHitTesting(false)
+                    }
                 }
                 .onAppear { model.setCanvasWidth(geo.size.width) }
                 .onChange(of: geo.size.width) { _, newWidth in model.setCanvasWidth(newWidth) }
@@ -90,6 +102,9 @@ struct VideoPlayerScreen: View {
             }
         }
         .statusBarHidden(true)
+        .fileImporter(isPresented: $importingSubtitle, allowedContentTypes: [.plainText, .data]) { result in
+            if case .success(let url) = result { model.importLocalSubtitle(url: url) }
+        }
         .task { await model.load() }
         .onDisappear { engine.unload() }
     }
@@ -106,6 +121,9 @@ struct VideoPlayerScreen: View {
                 Button { pip.toggle() } label: {
                     Image(systemName: "pip.enter").foregroundStyle(.white)
                 }
+                Button { showingSubtitlePicker.toggle() } label: {
+                    Image(systemName: "captions.bubble").foregroundStyle(model.selectedSubtitle != nil || !model.localCues.isEmpty ? BiliPalette.rose : .white)
+                }
                 Button { showingQuality.toggle() } label: {
                     Text(qualityName(model.currentQuality)).font(.caption.weight(.bold)).foregroundStyle(.white)
                         .padding(.horizontal, 8).padding(.vertical, 4)
@@ -117,6 +135,37 @@ struct VideoPlayerScreen: View {
             .background(LinearGradient(colors: [.black.opacity(0.7), .clear], startPoint: .top, endPoint: .bottom))
 
             Spacer()
+
+            if showingSubtitlePicker {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        Button { showingSubtitlePicker = false; Task { await model.selectSubtitle(nil) } } label: {
+                            Text("关闭字幕").font(.caption.weight(.semibold)).foregroundStyle(.white)
+                                .padding(.horizontal, 12).padding(.vertical, 7)
+                                .background(.black.opacity(0.6), in: Capsule())
+                        }
+                        ForEach(model.subtitleTracks) { track in
+                            Button {
+                                showingSubtitlePicker = false
+                                Task { await model.selectSubtitle(track) }
+                            } label: {
+                                Text(track.lan_doc ?? track.lan ?? "字幕").font(.caption.weight(.semibold))
+                                    .foregroundStyle(model.selectedSubtitle?.id == track.id ? .white : .secondary)
+                                    .padding(.horizontal, 12).padding(.vertical, 7)
+                                    .background(model.selectedSubtitle?.id == track.id ? BiliPalette.rose.opacity(0.9) : .black.opacity(0.55), in: Capsule())
+                            }
+                        }
+                        Button { showingSubtitlePicker = false; importingSubtitle = true } label: {
+                            Label("导入本地 SRT/VTT", systemImage: "folder.open")
+                                .font(.caption.weight(.semibold)).foregroundStyle(.white)
+                                .padding(.horizontal, 12).padding(.vertical, 7)
+                                .background(.black.opacity(0.6), in: Capsule())
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+                .padding(.bottom, 8)
+            }
 
             if showingQuality {
                 ScrollView(.horizontal, showsIndicators: false) {
