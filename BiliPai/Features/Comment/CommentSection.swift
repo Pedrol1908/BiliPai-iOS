@@ -25,7 +25,9 @@ final class CommentModel: ObservableObject {
             let payload = try await api.comments(aid: aid, sort: sort)
             var list = payload.topReplies ?? []
             list.append(contentsOf: payload.replies ?? [])
-            comments = list
+            comments = list.filter { comment in
+                !JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
+            }
         } catch {
             errorMessage = error.localizedDescription
         }

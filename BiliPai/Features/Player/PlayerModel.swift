@@ -64,6 +64,7 @@ final class PlayerModel: ObservableObject {
             engine.play()
             startProgressTimer()
             rawDanmaku = await api.danmakuAll(cid: cid, aid: aid)
+            rawDanmaku = rawDanmaku.filter { !JSPluginRuntime.shared.shouldHideDanmaku($0.content) }
             lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
             subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
         } catch {

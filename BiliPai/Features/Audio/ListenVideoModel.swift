@@ -45,7 +45,7 @@ final class ListenModeModel: ObservableObject {
     private var ticker: Timer?
     private var sleepDeadline: Date?
     private let api: BiliAPI
-    let queue: [FeedItem]
+    @Published var queue: [FeedItem]
     @Published var index = 0
 
     init(api: BiliAPI, queue: [FeedItem]) {
@@ -75,9 +75,30 @@ final class ListenModeModel: ObservableObject {
             p.play()
             isPlaying = true
             startTicker(title: item.title ?? "", artist: item.owner?.name ?? "")
-            if let lrcURL = Bundle.main.url(forResource: "demo", withExtension: "lrc") {
-                lyrics = LyricsParser.parse((try? String(contentsOf: lrcURL)) ?? "")
+            // 在线歌词源：优先使用视频 CC 字幕轨（B 站音乐类视频的歌词通常以字幕形式提供）
+            lyrics = []
+            if let tracks = try? await api.subtitleTracks(bvid: bvid, cid: playCID),
+               let track = tracks.first(where: { ($0.lan ?? "").hasPrefix("zh") }) ?? tracks.first,
+               let urlString = track.subtitle_url,
+               let entries = try? await api.fetchSubtitle(urlString: urlString) {
+                lyrics = entries.compactMap { entry in
+                    guard let from = entry.from, let content = entry.content, !content.isEmpty else { return nil }
+                    return LyricLine(time: from, text: content, translation: nil)
+                }
             }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    /// 音乐区排行榜（rid=3）作为听视频队列
+    func loadMusicRanking() async {
+        do {
+            let items = try await api.ranking(rid: 3)
+            guard !items.isEmpty else { errorMessage = "音乐排行暂时为空"; return }
+            queue = items
+            index = 0
+            await loadCurrent()
         } catch {
             errorMessage = error.localizedDescription
         }

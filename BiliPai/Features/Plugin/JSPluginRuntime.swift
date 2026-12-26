@@ -75,6 +75,28 @@ final class JSPluginRuntime {
         return false
     }
 
+    /// 弹幕增强槽：脚本定义 `function filterDanmaku(text) { return true }` 返回 true 表示屏蔽该弹幕
+    func shouldHideDanmaku(_ text: String) -> Bool {
+        evaluateBoolHook("filterDanmaku", argument: text)
+    }
+
+    /// 评论净化槽：脚本定义 `function filterComment(text) { return true }` 返回 true 表示屏蔽该评论
+    func shouldHideComment(_ text: String) -> Bool {
+        evaluateBoolHook("filterComment", argument: text)
+    }
+
+    private func evaluateBoolHook(_ hook: String, argument: String) -> Bool {
+        ensureLoaded()
+        guard !entries.isEmpty else { return false }
+        for entry in entries {
+            guard entry.context.evaluateScript("typeof \(hook) === 'function'")?.toBool() == true else { continue }
+            guard let fn = entry.context.objectForKeyedSubscript(hook) else { continue }
+            guard let result = fn.call(withArguments: [argument]) else { continue }
+            if result.toBool() { return true }
+        }
+        return false
+    }
+
     private func persist() {
         let list = entries.map { $0.plugin }
         if let data = try? JSONEncoder().encode(list) {

@@ -22,8 +22,9 @@ struct ListenVideoMode: View {
                 HStack {
                     Button { dismiss() } label: { Image(systemName: "chevron.down").font(.title2) }
                     Spacer()
-                    Text("听视频 · \(model.index + 1)/\(queue.count)").font(.caption).foregroundStyle(.secondary)
+                    Text("听视频 · \(model.index + 1)/\(model.queue.count)").font(.caption).foregroundStyle(.secondary)
                     Spacer()
+                    Button { Task { await model.loadMusicRanking() } } label: { Image(systemName: "music.note.list") }
                     Button { importLyrics = true } label: { Image(systemName: "text.bubble") }
                 }
                 Spacer()
