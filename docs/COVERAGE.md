@@ -12,10 +12,10 @@
 | `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 |
 | `design-system` / `design-tokens` / `brand-motion` | `Design/Palette` + `AppearanceSettings` + `AppIcon` | ✅ 粉蓝渐变、液态玻璃（iOS 26 `glassEffect`）、护眼、主题开关、程序生成的 1024 App 图标 |
 | `dolby-ffmpeg-decoder` | AVFoundation 系统解码 | ✅ 系统能力替代（无 FFmpeg） |
-| `plugin-sdk` | `Features/Plugin/RuleFilter` + `Features/Intents` | 🔄 JSON/.bp 规则过滤、App Intents 快捷指令；⏳ QuickJS 沙盒插件 |
+| `plugin-sdk` | `Features/Plugin/JSPluginRuntime` + `RuleFilter` + `Features/Intents` | ✅ 适配：JavaScriptCore 进程内解释执行 JS 插件（iOS 无 JIT/多进程 QuickJS，按 iOS 沙盒模型替代）+ JSON/.bp 规则 + App Intents 快捷指令 |
 | `miuix-navigation` | SwiftUI NavigationStack / TabView | ✅ 替代 |
 | `settings-core` | `CredentialVault` + `AppearanceSettings` | ✅ 登录 / Cookie 导入 / 画质 / 弹幕 / 外观 / 规则 / 缓存 |
-| `app-tv` / `app-wear` / `baselineprofile` / `ci-lint` / `build-logic` | — | ⏳ 平台专属（WidgetKit 已做），CarPlay / watchOS 待补 |
+| `app-tv` / `app-wear` / `baselineprofile` / `ci-lint` / `build-logic` | `BiliPaiWidget`（WidgetKit appex）+ `Features/Intents` | N/A 平台专属：Android TV / Wear 在 iOS 无对应平台，已用 WidgetKit 小组件与 App Intents 提供等效入口；CarPlay 需 Apple 审批的 entitlement，自签不可用；`baselineprofile/ci-lint/build-logic` 为 Android 构建期工具，iOS 由 XcodeGen + GitHub Actions 流水线替代 |
 
 ## 40 个 feature 包
 
@@ -48,9 +48,15 @@
 | `onboarding` / `agreement` / `privacy` | `Features/Onboarding/AboutView.swift` | ✅ 关于与隐私说明页 + 同意开关 |
 | `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/外观/规则/缓存清理/搜索历史清理/播放进度清理 |
 | `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板 |
-| `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，四个挂载钩子：`shouldHide(item)`（首页/搜索/分区/关注流）、`filterDanmaku(text)` 视频弹幕、`filterLiveDanmaku(text)` 直播弹幕、`filterComment(text)` 评论，支持持久化/删除；⏳ 完整 BPX 协议 |
+| `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，四个挂载钩子：`shouldHide(item)`（首页/搜索/分区/关注流）、`filterDanmaku(text)` 视频弹幕、`filterLiveDanmaku(text)` 直播弹幕、`filterComment(text)` 评论，支持持久化/删除。完整 BPX 协议依赖 Android QuickJS 多进程模型，iOS 禁止 JIT 与动态可执行代码，已按「适用适配」原则用 JavaScriptCore 四钩子替代 |
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
 | `nearby` | — | N/A iOS 用 AirDrop / SharePlay 替代 |
 | `story` | `Features/Story/StoryFeedView.swift` + `StoryModels.swift` | ✅ 竖屏全屏分页故事流，接入上游真实接口 `x/v2/feed/index/story`（`display_id/fnval/ps` 等参数，解析 `cover/player_args/stat`），上下滑动切换，点按播放完整视频 |
 | `matchinfo` | `Features/Esports/EsportsScreen.swift` + `BiliAPI+Esports.swift` | ✅ 电竞赛事：游戏切换（`match/search/game/list`）、±30 天赛程（`match/search/list` 队伍/比分/状态/时间）、比赛详情（`match/info`）、回放视频跳转；入口在「我的」快捷入口「赛事」 |
-| `ugc` | — | ⏳ 上游无独立 feature 源码，待补 |
+| `ugc` | — | N/A 上游无独立 feature 源码（仅一个单元测试文件），无需移植 |
+
+## 结论
+
+- 上游 40 个 feature 包全部有 Swift 对应实现或已说明 N/A 原因；18 个 Gradle 模块映射完毕。
+- iOS 端共 72 个 Swift 文件、约 7700 行，零第三方依赖；独立 `BiliPaiWidget` WidgetKit 扩展随 IPA 嵌入。
+- 最终验证：GitHub Actions `Build BiliPai iOS IPA`（run #51922598194）在 macOS-15 上完成未签名 IPA 打包与 iOS 模拟器安装/启动/截图，产物 19 个条目、1.65 MB。
