@@ -58,7 +58,7 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build-sim \
             BILIPAI_BASE_BUNDLE_ID="$BUNDLE_ID" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' CODE_SIGN_STYLE=Automatic \
             build 2>&1 | tee sim-build.log | tail -140
 
       - name: Boot simulator, install and launch
