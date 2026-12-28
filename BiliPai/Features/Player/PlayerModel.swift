@@ -18,6 +18,7 @@ final class PlayerModel: ObservableObject {
     @Published private(set) var onlineCount: Int?
     @Published private(set) var videoSourceURL: String?
     @Published private(set) var audioSourceURL: String?
+    @Published private(set) var currentRate: Double
 
     private let api: BiliAPI
     private let engine: DualStreamEngine
@@ -41,6 +42,7 @@ final class PlayerModel: ObservableObject {
         self.aid = aid
         self.quality = vault.preferredQuality
         self.danmakuVisible = vault.danmakuEnabled
+        self.currentRate = vault.defaultRate
     }
 
     func setCanvasWidth(_ width: CGFloat) {
@@ -68,7 +70,8 @@ final class PlayerModel: ObservableObject {
                 resumeNotice = "已从上次位置 \(Int(saved))s 继续播放"
             }
             engine.play()
-            engine.setRate(Float(vault.defaultRate))
+            currentRate = vault.defaultRate
+            engine.setRate(Float(currentRate))
             startProgressTimer()
             rawDanmaku = await api.danmakuAll(cid: cid, aid: aid)
             rawDanmaku = rawDanmaku.filter {
@@ -84,6 +87,13 @@ final class PlayerModel: ObservableObject {
             errorMessage = error.localizedDescription
         }
         loading = false
+    }
+
+    /// 播放器内切换倍速；开启「记住上次倍速」时同步写入默认倍速
+    func setRate(_ rate: Float) {
+        engine.setRate(rate)
+        currentRate = Double(rate)
+        if vault.rememberLastRate { vault.defaultRate = Double(rate) }
     }
 
     func saveProgress() {

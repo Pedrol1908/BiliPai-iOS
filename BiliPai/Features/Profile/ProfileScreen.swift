@@ -252,6 +252,7 @@ struct ProfileScreen: View {
                         Text("2.0x").tag(2.0)
                     }
                     Toggle("自动连播下一P", isOn: $vault.autoPlayNext)
+                    Toggle("记住上次倍速", isOn: $vault.rememberLastRate)
                 }
                 Section("弹幕") {
                     Toggle("显示弹幕", isOn: $vault.danmakuEnabled)

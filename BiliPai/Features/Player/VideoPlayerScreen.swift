@@ -299,7 +299,15 @@ struct PlayerContent: View {
                     }
                     Menu {
                         ForEach([0.75, 1.0, 1.25, 1.5, 2.0], id: \.self) { rate in
-                            Button("\(rate, specifier: "%.2f")x") { engine.setRate(Float(rate)) }
+                            Button {
+                                model.setRate(Float(rate))
+                            } label: {
+                                if abs(model.currentRate - rate) < 0.01 {
+                                    Label("\(rate, specifier: "%.2f")x", systemImage: "checkmark")
+                                } else {
+                                    Text("\(rate, specifier: "%.2f")x")
+                                }
+                            }
                         }
                     } label: {
                         Text("倍速").font(.caption.weight(.semibold)).foregroundStyle(.white)
