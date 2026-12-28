@@ -179,6 +179,23 @@ extension BiliAPI {
         return payload.result ?? []
     }
 
+    /// 直播搜索（上游 searchLive / buildSearchLiveWebParams）
+    func searchLiveRooms(keyword: String, page: Int = 1, order: String = "online") async throws -> (rooms: [LiveSearchRoom], hasMore: Bool) {
+        if !transport.signer.isReady { await refreshWBI() }
+        var params: [(String, String)] = [
+            ("search_type", "live_room"),
+            ("keyword", keyword),
+            ("page", "\(page)"),
+        ]
+        if order != "online" { params.append(("order", order)) }
+        params.append(contentsOf: [("page_size", "20"), ("platform", "pc"), ("web_location", "1430654")])
+        let payload: LiveSearchPayload = try await transport.request("/x/web-interface/wbi/search/type", params: params, wbi: true)
+        let rooms = payload.result ?? []
+        let numPages = payload.numPages?.value ?? 0
+        let hasMore = numPages > 0 ? page < numPages : rooms.count >= 20
+        return (rooms, hasMore)
+    }
+
     // MARK: - 字幕
     func subtitleTracks(bvid: String, cid: Int) async throws -> [SubtitleTrack] {
         let data: PlayerV2Data = try await transport.request("/x/player/v2", params: [

@@ -47,12 +47,12 @@ struct LiveRoom: Codable, Identifiable {
     let uid: FlexibleInt?
     let uname: String?
     let title: String?
-    let user_cover: String?
+    let userCover: String?
     let cover: String?
     let online: FlexibleInt?
-    let area_name: String?
-    let parent_area_name: String?
-    let live_status: FlexibleInt?
+    let areaName: String?
+    let parentAreaName: String?
+    let liveStatus: FlexibleInt?
 }
 
 struct LiveListPayload: Codable {
@@ -60,12 +60,12 @@ struct LiveListPayload: Codable {
 }
 
 struct LiveRoomInfo: Codable {
-    let room_id: FlexibleInt?
+    let roomId: FlexibleInt?
     let title: String?
     let cover: String?
-    let live_status: FlexibleInt?
+    let liveStatus: FlexibleInt?
     let online: FlexibleInt?
-    let area_name: String?
+    let areaName: String?
     let uid: FlexibleInt?
 }
 

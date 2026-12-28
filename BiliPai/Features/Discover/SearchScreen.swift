@@ -7,6 +7,8 @@ final class SearchModel: ObservableObject {
     @Published private(set) var users: [SearchUser] = []
     @Published private(set) var bangumi: [SearchMediaBangumi] = []
     @Published private(set) var articles: [SearchArticle] = []
+    @Published private(set) var liveRooms: [LiveSearchRoom] = []
+    @Published var liveOrder = "online"
     @Published var category = 0
     @Published private(set) var loading = false
     @Published private(set) var loadingMore = false
@@ -51,6 +53,10 @@ final class SearchModel: ObservableObject {
             case 3:
                 articles = try await api.searchArticles(keyword: q, order: order, categoryId: articleCategory)
                 hasMore = articles.count >= 20
+            case 4:
+                let live = try await api.searchLiveRooms(keyword: q, order: liveOrder)
+                liveRooms = live.rooms
+                hasMore = live.hasMore
             default:
                 let raw = try await api.search(keyword: q, order: order, duration: duration, pubBegin: pubBegin, pubEnd: pubEnd)
                 results = AppearanceSettings.shared.filterStore.apply(to: raw)
@@ -86,6 +92,12 @@ final class SearchModel: ObservableObject {
                 let fresh = more.filter { !existing.contains($0.id?.value ?? -1) }
                 articles.append(contentsOf: fresh)
                 if more.isEmpty || fresh.isEmpty { hasMore = false }
+            case 4:
+                let live = try await api.searchLiveRooms(keyword: keyword, page: page, order: liveOrder)
+                let existing = Set(liveRooms.compactMap { $0.roomid?.value })
+                let fresh = live.rooms.filter { !existing.contains($0.roomid?.value ?? -1) }
+                liveRooms.append(contentsOf: fresh)
+                if live.rooms.isEmpty || fresh.isEmpty { hasMore = false } else { hasMore = live.hasMore }
             default:
                 let more = try await api.search(keyword: keyword, page: page, order: order, duration: duration, pubBegin: pubBegin, pubEnd: pubEnd)
                 let filtered = AppearanceSettings.shared.filterStore.apply(to: more)
@@ -144,6 +156,7 @@ struct SearchScreen: View {
     let api: BiliAPI
     let vault: CredentialVault
     @StateObject private var model: SearchModel
+    @State private var selectedLiveRoom: LiveSearchRoom?
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -160,11 +173,12 @@ struct SearchScreen: View {
                         if model.category == 0 { videoFilterBar }
                         else if model.category == 1 { userFilterBar }
                         else if model.category == 3 { articleFilterBar }
+                        else if model.category == 4 { liveFilterBar }
                     }
                     if model.category == 0 && !model.suggestions.isEmpty && model.results.isEmpty && !model.loading {
                         suggestionList
                     }
-                    if model.results.isEmpty && model.users.isEmpty && model.bangumi.isEmpty && model.articles.isEmpty && !model.loading {
+                    if model.results.isEmpty && model.users.isEmpty && model.bangumi.isEmpty && model.articles.isEmpty && model.liveRooms.isEmpty && !model.loading {
                         HotSearchList(api: api) { term in
                             Task { await model.submit(term) }
                         }
@@ -197,6 +211,8 @@ struct SearchScreen: View {
                         }
                     } else if model.category == 3 {
                         articleList
+                    } else if model.category == 4 {
+                        liveRoomList
                     } else if model.category == 2 {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 16) {
                             ForEach(model.bangumi) { item in
@@ -232,6 +248,9 @@ struct SearchScreen: View {
             .navigationDestination(for: String.self) { bvid in
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
             }
+            .sheet(item: $selectedLiveRoom) { room in
+                LiveRoomScreen(room: room.asLiveRoom, api: api)
+            }
         }
     }
 
@@ -261,7 +280,7 @@ struct SearchScreen: View {
 
     private var categoryBar: some View {
         HStack(spacing: 8) {
-            ForEach([(0, "视频"), (1, "UP主"), (2, "番剧"), (3, "专栏")], id: \.0) { tab in
+            ForEach([(0, "视频"), (1, "UP主"), (2, "番剧"), (3, "专栏"), (4, "直播")], id: \.0) { tab in
                 Button { Task { await model.selectCategory(tab.0) } } label: {
                     Text(tab.1).font(.caption.weight(.semibold))
                         .foregroundStyle(model.category == tab.0 ? .white : .secondary)
@@ -284,6 +303,7 @@ struct SearchScreen: View {
     private static let orderSorts: [(Int, String)] = [(0, "从高到低"), (1, "从低到高")]
     private static let userTypes: [(Int, String)] = [(0, "全部类型"), (1, "仅UP主"), (2, "普通用户"), (3, "认证用户")]
     private static let articleCategories: [(Int, String)] = [(0, "全部分区"), (1, "游戏"), (2, "动画"), (3, "生活"), (16, "轻小说"), (17, "科技"), (28, "影视"), (29, "兴趣")]
+    private static let liveOrders: [(String, String)] = [("online", "人气直播"), ("live_time", "最新开播")]
 
     private func filterChip(_ title: String) -> some View {
         HStack(spacing: 4) {
@@ -406,6 +426,50 @@ struct SearchScreen: View {
                 filterChip(Self.articleCategories.first(where: { $0.0 == model.articleCategory })?.1 ?? "全部分区")
             }
             Spacer(minLength: 0)
+        }
+    }
+
+    private var liveFilterBar: some View {
+        HStack(spacing: 8) {
+            Menu {
+                ForEach(Self.liveOrders, id: \.0) { item in
+                    Button {
+                        model.liveOrder = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.liveOrder == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.liveOrders.first(where: { $0.0 == model.liveOrder })?.1 ?? "人气直播")
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
+    private var liveRoomList: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 12)], spacing: 16) {
+            ForEach(model.liveRooms) { room in
+                Button { selectedLiveRoom = room } label: { liveCard(room) }
+                    .buttonStyle(.plain)
+                    .task { if room.id == model.liveRooms.last?.id { await model.loadMore() } }
+            }
+        }
+    }
+
+    private func liveCard(_ room: LiveSearchRoom) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ZStack(alignment: .topLeading) {
+                PosterImage(url: room.displayCover, ratio: 16 / 9, cornerRadius: 12)
+                PillTag(text: room.isLiving ? "LIVE" : "未开播", tint: room.isLiving ? BiliPalette.rose : .secondary).padding(6)
+            }
+            Text(room.title ?? "直播间").font(.footnote.weight(.semibold)).lineLimit(2)
+            HStack(spacing: 6) {
+                Text(room.uname ?? "主播").font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                Spacer()
+                MetricText(symbol: "eye", value: compactCount(room.online?.value ?? 0))
+            }
+            Text(room.displayArea).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         }
     }
 

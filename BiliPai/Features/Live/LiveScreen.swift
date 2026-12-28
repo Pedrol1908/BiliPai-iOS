@@ -93,7 +93,7 @@ struct LiveScreen: View {
     private func liveCard(_ room: LiveRoom) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             ZStack(alignment: .topLeading) {
-                PosterImage(url: room.user_cover ?? room.cover, ratio: 16 / 9, cornerRadius: 12)
+                PosterImage(url: room.userCover ?? room.cover, ratio: 16 / 9, cornerRadius: 12)
                 PillTag(text: "LIVE", tint: BiliPalette.rose).padding(7)
             }
             Text(room.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
@@ -143,7 +143,7 @@ struct LiveRoomScreen: View {
                 if let detail = detail?.room_info {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(detail.title ?? room.title ?? "").font(.headline)
-                        Text("\(detail.area_name ?? "直播") · \(compactCount(detail.online?.value ?? 0)) 人气")
+                        Text("\(detail.areaName ?? "直播") · \(compactCount(detail.online?.value ?? 0)) 人气")
                             .font(.caption).foregroundStyle(.secondary)
                         Text(errorMessage ?? "").font(.caption).foregroundStyle(.orange)
                         Spacer()
