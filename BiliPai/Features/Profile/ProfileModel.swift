@@ -4,6 +4,8 @@ import SwiftUI
 final class ProfileModel: ObservableObject {
     @Published private(set) var history: [HistoryEntry] = []
     @Published private(set) var folders: [FavoriteFolder] = []
+    @Published var historyKeyword = ""
+    @Published private(set) var searchingHistory = false
     @Published private(set) var loading = false
     private let api: BiliAPI
     private let vault: CredentialVault
@@ -34,5 +36,15 @@ final class ProfileModel: ObservableObject {
             _ = try await api.clearHistory()
             history.removeAll()
         } catch { }
+    }
+
+    /// 搜索观看历史（上游 searchHistory）
+    func searchHistory() async {
+        let keyword = historyKeyword.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard vault.isLoggedIn else { return }
+        guard !keyword.isEmpty else { await load(); return }
+        searchingHistory = true
+        do { history = try await api.searchHistory(keyword: keyword) } catch { }
+        searchingHistory = false
     }
 }

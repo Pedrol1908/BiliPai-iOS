@@ -131,6 +131,17 @@ struct ProfileScreen: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
+            HStack(spacing: 8) {
+                TextField("搜索观看历史", text: $model.historyKeyword)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit { Task { await model.searchHistory() } }
+                Button {
+                    Task { await model.searchHistory() }
+                } label: {
+                    Image(systemName: "magnifyingglass").foregroundStyle(BiliPalette.rose)
+                }
+                if model.searchingHistory { ProgressView().scaleEffect(0.7) }
+            }
             if model.history.isEmpty {
                 Text("暂无历史记录").font(.footnote).foregroundStyle(.secondary)
             } else {
@@ -230,6 +241,15 @@ struct ProfileScreen: View {
                         Text("1080P").tag(80)
                         Text("1080P+").tag(112)
                         Text("4K").tag(116)
+                    }
+                }
+                Section("播放") {
+                    Picker("默认倍速", selection: $vault.defaultRate) {
+                        Text("0.75x").tag(0.75)
+                        Text("1.0x").tag(1.0)
+                        Text("1.25x").tag(1.25)
+                        Text("1.5x").tag(1.5)
+                        Text("2.0x").tag(2.0)
                     }
                 }
                 Section("弹幕") {

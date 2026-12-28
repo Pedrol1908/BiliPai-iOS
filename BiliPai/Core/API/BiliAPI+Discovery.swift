@@ -83,6 +83,14 @@ extension BiliAPI {
         try await transport.postForm("/x/v2/history/delete", params: [("kid", kid), ("csrf", vault.cookies["bili_jct"] ?? "")])
     }
 
+    /// 搜索观看历史（上游 searchHistory）
+    func searchHistory(keyword: String, page: Int = 1) async throws -> [HistoryEntry] {
+        let payload: HistoryPage = try await transport.request("/x/web-interface/history/search", params: [
+            ("pn", "\(page)"), ("keyword", keyword), ("business", "all")
+        ])
+        return payload.list ?? []
+    }
+
     /// 清空全部历史（上游 clearHistory）
     func clearHistory() async throws -> EmptyPayload {
         try await transport.postForm("/x/v2/history/clear", params: [("csrf", vault.cookies["bili_jct"] ?? "")])

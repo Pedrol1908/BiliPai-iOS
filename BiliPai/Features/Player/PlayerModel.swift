@@ -68,6 +68,7 @@ final class PlayerModel: ObservableObject {
                 resumeNotice = "已从上次位置 \(Int(saved))s 继续播放"
             }
             engine.play()
+            engine.setRate(Float(vault.defaultRate))
             startProgressTimer()
             rawDanmaku = await api.danmakuAll(cid: cid, aid: aid)
             rawDanmaku = rawDanmaku.filter { !JSPluginRuntime.shared.shouldHideDanmaku($0.content) }
