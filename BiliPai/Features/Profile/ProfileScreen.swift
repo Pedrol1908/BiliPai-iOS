@@ -271,6 +271,13 @@ struct ProfileScreen: View {
                         Slider(value: $vault.danmakuSpeed, in: 0.5...2.0, step: 0.1)
                     }
                 }
+                Section("评论屏蔽") {
+                    NavigationLink {
+                        CommentBlockSettingsView()
+                    } label: {
+                        Label("评论本地屏蔽规则", systemImage: "hand.raised")
+                    }
+                }
                 Section("账号") {
                     Button("重新扫码登录") { showSettings = false; showLogin = true }
                     Button("导入 Cookie 登录") { showSettings = false; showCookieImport = true }

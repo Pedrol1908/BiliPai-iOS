@@ -31,7 +31,8 @@ final class CommentModel: ObservableObject {
             var list = payload.topReplies ?? []
             list.append(contentsOf: payload.replies ?? [])
             comments = list.filter { comment in
-                !JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
+                !CommentBlockStore.shared.blocks(comment)
+                    && !JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
             }
         } catch {
             errorMessage = error.localizedDescription
@@ -69,7 +70,8 @@ final class CommentModel: ObservableObject {
         do {
             let payload = try await api.subComments(aid: aid, root: root, page: nextPage, type: type)
             let incoming = (payload.replies ?? []).filter { sub in
-                !JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
+                !CommentBlockStore.shared.blocks(sub)
+                    && !JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
             }
             var current = expandedReplies[root] ?? (comment.replies ?? [])
             let existing = Set(current.compactMap { $0.rpid?.value })
