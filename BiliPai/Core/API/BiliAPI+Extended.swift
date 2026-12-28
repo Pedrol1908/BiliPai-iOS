@@ -150,11 +150,24 @@ extension BiliAPI {
     }
 
     // MARK: - 搜索扩展
-    func searchUsers(keyword: String, page: Int = 1) async throws -> [SearchUser] {
+    func searchUsers(
+        keyword: String,
+        page: Int = 1,
+        order: String = "0",
+        orderSort: Int = 0,
+        userType: Int = 0
+    ) async throws -> [SearchUser] {
         if !transport.signer.isReady { await refreshWBI() }
-        let payload: SearchUserPayload = try await transport.request("/x/web-interface/wbi/search/type", params: [
-            ("search_type", "user"), ("keyword", keyword), ("page", "\(page)")
-        ], wbi: true)
+        var params: [(String, String)] = [
+            ("search_type", "bili_user"),
+            ("keyword", keyword),
+            ("page", "\(page)"),
+        ]
+        if order != "0" { params.append(("order", order)) }
+        params.append(("order_sort", "\(orderSort)"))
+        params.append(("user_type", "\(userType)"))
+        params.append(contentsOf: [("page_size", "20"), ("platform", "pc"), ("web_location", "1430654")])
+        let payload: SearchUserPayload = try await transport.request("/x/web-interface/wbi/search/type", params: params, wbi: true)
         return payload.result ?? []
     }
 

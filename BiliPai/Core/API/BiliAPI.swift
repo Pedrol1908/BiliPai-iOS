@@ -124,13 +124,28 @@ final class BiliAPI: ObservableObject {
     }
 
     // MARK: - 发现
-    func search(keyword: String, page: Int = 1) async throws -> [FeedItem] {
+    func search(
+        keyword: String,
+        page: Int = 1,
+        order: String = "totalrank",
+        duration: Int = 0,
+        tids: Int = 0,
+        pubBegin: Int? = nil,
+        pubEnd: Int? = nil
+    ) async throws -> [FeedItem] {
         if !transport.signer.isReady { await refreshWBI() }
-        let payload: SearchPayload = try await transport.request("/x/web-interface/wbi/search/type", params: [
+        var params: [(String, String)] = [
             ("search_type", "video"),
             ("keyword", keyword),
             ("page", "\(page)"),
-        ], wbi: true)
+        ]
+        if order != "totalrank" { params.append(("order", order)) }
+        params.append(("duration", "\(duration)"))
+        if tids != 0 { params.append(("tids", "\(tids)")) }
+        if let pubBegin { params.append(("pubtime_begin_s", "\(pubBegin)")) }
+        if let pubEnd { params.append(("pubtime_end_s", "\(pubEnd)")) }
+        params.append(contentsOf: [("page_size", "20"), ("platform", "pc"), ("web_location", "1430654")])
+        let payload: SearchPayload = try await transport.request("/x/web-interface/wbi/search/type", params: params, wbi: true)
         return payload.result ?? []
     }
 

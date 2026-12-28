@@ -14,6 +14,13 @@ final class SearchModel: ObservableObject {
     @Published private(set) var errorMessage: String?
     @Published private(set) var history: [String] = []
     @Published var suggestions: [String] = []
+    @Published var order = "totalrank"
+    @Published var duration = 0
+    @Published var pubRange = 0
+    @Published var upOrder = "0"
+    @Published var orderSort = 0
+    @Published var userType = 0
+    @Published var articleCategory = 0
     private let api: BiliAPI
     private let historyKey = "bilipai.search.history"
     private var page = 1
@@ -36,16 +43,17 @@ final class SearchModel: ObservableObject {
         do {
             switch category {
             case 1:
-                users = try await api.searchUsers(keyword: q)
+                users = try await api.searchUsers(keyword: q, order: upOrder, orderSort: orderSort, userType: userType)
                 hasMore = users.count >= 20
             case 2:
                 bangumi = try await api.searchBangumi(keyword: q)
                 hasMore = bangumi.count >= 20
             case 3:
-                articles = try await api.searchArticles(keyword: q)
+                articles = try await api.searchArticles(keyword: q, order: order, categoryId: articleCategory)
                 hasMore = articles.count >= 20
             default:
-                results = AppearanceSettings.shared.filterStore.apply(to: try await api.search(keyword: q))
+                let raw = try await api.search(keyword: q, order: order, duration: duration, pubBegin: pubBegin, pubEnd: pubEnd)
+                results = AppearanceSettings.shared.filterStore.apply(to: raw)
                 hasMore = results.count >= 20
             }
         } catch {
@@ -61,7 +69,7 @@ final class SearchModel: ObservableObject {
         do {
             switch category {
             case 1:
-                let more = try await api.searchUsers(keyword: keyword, page: page)
+                let more = try await api.searchUsers(keyword: keyword, page: page, order: upOrder, orderSort: orderSort, userType: userType)
                 let existing = Set(users.compactMap { $0.mid?.value })
                 let fresh = more.filter { !existing.contains($0.mid?.value ?? -1) }
                 users.append(contentsOf: fresh)
@@ -73,15 +81,16 @@ final class SearchModel: ObservableObject {
                 bangumi.append(contentsOf: fresh)
                 if more.isEmpty || fresh.isEmpty { hasMore = false }
             case 3:
-                let more = try await api.searchArticles(keyword: keyword, page: page)
+                let more = try await api.searchArticles(keyword: keyword, page: page, order: order, categoryId: articleCategory)
                 let existing = Set(articles.compactMap { $0.id?.value })
                 let fresh = more.filter { !existing.contains($0.id?.value ?? -1) }
                 articles.append(contentsOf: fresh)
                 if more.isEmpty || fresh.isEmpty { hasMore = false }
             default:
-                let more = try await api.search(keyword: keyword, page: page)
+                let more = try await api.search(keyword: keyword, page: page, order: order, duration: duration, pubBegin: pubBegin, pubEnd: pubEnd)
+                let filtered = AppearanceSettings.shared.filterStore.apply(to: more)
                 let existing = Set(results.compactMap { $0.bvid })
-                let fresh = more.filter { !existing.contains($0.bvid ?? "") }
+                let fresh = filtered.filter { !existing.contains($0.bvid ?? "") }
                 results.append(contentsOf: fresh)
                 if more.isEmpty || fresh.isEmpty { hasMore = false }
             }
@@ -101,6 +110,28 @@ final class SearchModel: ObservableObject {
     func selectCategory(_ index: Int) async {
         category = index
         if !keyword.isEmpty { await submit() }
+    }
+
+    private var pubBegin: Int? {
+        guard pubRange > 0 else { return nil }
+        let seconds: Int
+        switch pubRange {
+        case 1: seconds = 86400
+        case 2: seconds = 7 * 86400
+        case 3: seconds = 30 * 86400
+        default: seconds = 365 * 86400
+        }
+        return Int(Date().timeIntervalSince1970) - seconds
+    }
+
+    private var pubEnd: Int? {
+        pubRange > 0 ? Int(Date().timeIntervalSince1970) : nil
+    }
+
+    /// 筛选条件变更后重新搜索（保留关键词）
+    func reloadForFilter() async {
+        guard !keyword.isEmpty else { return }
+        await submit()
     }
 
     func clearHistory() {
@@ -125,6 +156,11 @@ struct SearchScreen: View {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     categoryBar
+                    if !model.keyword.isEmpty {
+                        if model.category == 0 { videoFilterBar }
+                        else if model.category == 1 { userFilterBar }
+                        else if model.category == 3 { articleFilterBar }
+                    }
                     if model.category == 0 && !model.suggestions.isEmpty && model.results.isEmpty && !model.loading {
                         suggestionList
                     }
@@ -238,6 +274,138 @@ struct SearchScreen: View {
                 .buttonStyle(.plain)
             }
             Spacer()
+        }
+    }
+
+    private static let videoOrders: [(String, String)] = [("totalrank", "综合排序"), ("pubdate", "最新发布"), ("click", "播放最多"), ("dm", "弹幕最多"), ("stow", "收藏最多"), ("scores", "评论最多"), ("attention", "喜欢最多")]
+    private static let durations: [(Int, String)] = [(0, "全部时长"), (1, "10分钟以下"), (2, "10-30分钟"), (3, "30-60分钟"), (4, "60分钟以上")]
+    private static let pubRanges: [(Int, String)] = [(0, "不限时间"), (1, "一天内"), (2, "一周内"), (3, "一月内"), (4, "一年内")]
+    private static let upOrders: [(String, String)] = [("0", "默认排序"), ("fans", "粉丝数"), ("level", "用户等级")]
+    private static let orderSorts: [(Int, String)] = [(0, "从高到低"), (1, "从低到高")]
+    private static let userTypes: [(Int, String)] = [(0, "全部类型"), (1, "仅UP主"), (2, "普通用户"), (3, "认证用户")]
+    private static let articleCategories: [(Int, String)] = [(0, "全部分区"), (1, "游戏"), (2, "动画"), (3, "生活"), (16, "轻小说"), (17, "科技"), (28, "影视"), (29, "兴趣")]
+
+    private func filterChip(_ title: String) -> some View {
+        HStack(spacing: 4) {
+            Text(title).font(.caption.weight(.semibold)).lineLimit(1)
+            Image(systemName: "chevron.down").font(.system(size: 9, weight: .semibold))
+        }
+        .foregroundStyle(.primary)
+        .padding(.horizontal, 10).padding(.vertical, 6)
+        .background(.ultraThinMaterial, in: Capsule())
+    }
+
+    private var videoFilterBar: some View {
+        HStack(spacing: 8) {
+            Menu {
+                ForEach(Self.videoOrders, id: \.0) { item in
+                    Button {
+                        model.order = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.order == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.videoOrders.first(where: { $0.0 == model.order })?.1 ?? "综合排序")
+            }
+            Menu {
+                ForEach(Self.durations, id: \.0) { item in
+                    Button {
+                        model.duration = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.duration == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.durations.first(where: { $0.0 == model.duration })?.1 ?? "全部时长")
+            }
+            Menu {
+                ForEach(Self.pubRanges, id: \.0) { item in
+                    Button {
+                        model.pubRange = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.pubRange == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.pubRanges.first(where: { $0.0 == model.pubRange })?.1 ?? "不限时间")
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
+    private var userFilterBar: some View {
+        HStack(spacing: 8) {
+            Menu {
+                ForEach(Self.upOrders, id: \.0) { item in
+                    Button {
+                        model.upOrder = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.upOrder == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.upOrders.first(where: { $0.0 == model.upOrder })?.1 ?? "默认排序")
+            }
+            Menu {
+                ForEach(Self.orderSorts, id: \.0) { item in
+                    Button {
+                        model.orderSort = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.orderSort == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.orderSorts.first(where: { $0.0 == model.orderSort })?.1 ?? "从高到低")
+            }
+            Menu {
+                ForEach(Self.userTypes, id: \.0) { item in
+                    Button {
+                        model.userType = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.userType == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.userTypes.first(where: { $0.0 == model.userType })?.1 ?? "全部类型")
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
+    private var articleFilterBar: some View {
+        HStack(spacing: 8) {
+            Menu {
+                ForEach(Self.videoOrders, id: \.0) { item in
+                    Button {
+                        model.order = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.order == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.videoOrders.first(where: { $0.0 == model.order })?.1 ?? "综合排序")
+            }
+            Menu {
+                ForEach(Self.articleCategories, id: \.0) { item in
+                    Button {
+                        model.articleCategory = item.0
+                        Task { await model.reloadForFilter() }
+                    } label: {
+                        if model.articleCategory == item.0 { Label(item.1, systemImage: "checkmark") } else { Text(item.1) }
+                    }
+                }
+            } label: {
+                filterChip(Self.articleCategories.first(where: { $0.0 == model.articleCategory })?.1 ?? "全部分区")
+            }
+            Spacer(minLength: 0)
         }
     }
 

@@ -41,11 +41,22 @@ extension BiliAPI {
         ])
     }
 
-    func searchArticles(keyword: String, page: Int = 1) async throws -> [SearchArticle] {
+    func searchArticles(
+        keyword: String,
+        page: Int = 1,
+        order: String = "totalrank",
+        categoryId: Int = 0
+    ) async throws -> [SearchArticle] {
         if !transport.signer.isReady { await refreshWBI() }
-        let payload: SearchArticlePayload = try await transport.request("/x/web-interface/wbi/search/type", params: [
-            ("search_type", "article"), ("keyword", keyword), ("page", "\(page)")
-        ], wbi: true)
+        var params: [(String, String)] = [
+            ("search_type", "article"),
+            ("keyword", keyword),
+            ("page", "\(page)"),
+        ]
+        if order != "totalrank" { params.append(("order", order)) }
+        params.append(("category_id", "\(categoryId)"))
+        params.append(contentsOf: [("page_size", "20"), ("platform", "pc"), ("web_location", "1430654")])
+        let payload: SearchArticlePayload = try await transport.request("/x/web-interface/wbi/search/type", params: params, wbi: true)
         return payload.result ?? []
     }
 }
