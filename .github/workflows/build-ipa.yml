@@ -27,13 +27,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: bilipai-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   # 单个 macOS runner 依次完成：真机未签名 IPA 打包 + iOS 模拟器安装启动截图。
   # 合并为一个 job 是为了避免第二个 job 长时间排队被 GitHub 取消。
   build:
     name: Build unsigned IPA + Simulator smoke test
     if: ${{ github.event_name == 'push' || inputs.sign_mode == 'unsigned' }}
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
