@@ -254,6 +254,9 @@ struct ProfileScreen: View {
                     Toggle("自动连播下一P", isOn: $vault.autoPlayNext)
                     Toggle("记住上次倍速", isOn: $vault.rememberLastRate)
                     Toggle("长按画面 2 倍速", isOn: $vault.longPressSpeed)
+                    Toggle("进入视频自动播放", isOn: $vault.autoPlayOnOpen)
+                    Toggle("继续播放提示", isOn: $vault.showResumeNotice)
+                    Toggle("显示详情页相关推荐", isOn: $vault.showDetailRelatedVideos)
                 }
                 Section("弹幕") {
                     Toggle("显示弹幕", isOn: $vault.danmakuEnabled)

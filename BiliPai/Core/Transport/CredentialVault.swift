@@ -18,6 +18,9 @@ final class CredentialVault: ObservableObject {
     @Published var defaultRate: Double = 1.0 { didSet { saveSettings() } }
     @Published var rememberLastRate: Bool = false { didSet { saveSettings() } }
     @Published var longPressSpeed: Bool = true { didSet { saveSettings() } }
+    @Published var autoPlayOnOpen: Bool = true { didSet { saveSettings() } }
+    @Published var showResumeNotice: Bool = true { didSet { saveSettings() } }
+    @Published var showDetailRelatedVideos: Bool = true { didSet { saveSettings() } }
     @Published var danmakuSpeed: Double = 1.0 { didSet { saveSettings() } }
     @Published var danmakuFontScale: Double = 1.0 { didSet { saveSettings() } }
 
@@ -37,6 +40,9 @@ final class CredentialVault: ObservableObject {
         defaultRate = UserDefaults.standard.object(forKey: settingsKey + ".rate") as? Double ?? 1.0
         rememberLastRate = UserDefaults.standard.object(forKey: settingsKey + ".rememberRate") as? Bool ?? false
         longPressSpeed = UserDefaults.standard.object(forKey: settingsKey + ".longPressSpeed") as? Bool ?? true
+        autoPlayOnOpen = UserDefaults.standard.object(forKey: settingsKey + ".autoPlay") as? Bool ?? true
+        showResumeNotice = UserDefaults.standard.object(forKey: settingsKey + ".resumeNotice") as? Bool ?? true
+        showDetailRelatedVideos = UserDefaults.standard.object(forKey: settingsKey + ".detailRelated") as? Bool ?? true
         danmakuSpeed = UserDefaults.standard.object(forKey: settingsKey + ".dmSpeed") as? Double ?? 1.0
         danmakuFontScale = UserDefaults.standard.object(forKey: settingsKey + ".dmFont") as? Double ?? 1.0
         if let data = UserDefaults.standard.data(forKey: profileKey),
@@ -115,6 +121,9 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(defaultRate, forKey: settingsKey + ".rate")
         UserDefaults.standard.set(rememberLastRate, forKey: settingsKey + ".rememberRate")
         UserDefaults.standard.set(longPressSpeed, forKey: settingsKey + ".longPressSpeed")
+        UserDefaults.standard.set(autoPlayOnOpen, forKey: settingsKey + ".autoPlay")
+        UserDefaults.standard.set(showResumeNotice, forKey: settingsKey + ".resumeNotice")
+        UserDefaults.standard.set(showDetailRelatedVideos, forKey: settingsKey + ".detailRelated")
         UserDefaults.standard.set(danmakuSpeed, forKey: settingsKey + ".dmSpeed")
         UserDefaults.standard.set(danmakuFontScale, forKey: settingsKey + ".dmFont")
     }

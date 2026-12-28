@@ -39,7 +39,7 @@ struct VideoDetailView: View {
                         VideoNotesSection(api: api, aid: aid)
                         CommentSection(api: api, vault: vault, aid: aid)
                     }
-                    if !model.related.isEmpty { relatedGrid }
+                    if vault.showDetailRelatedVideos && !model.related.isEmpty { relatedGrid }
                 }
                 .padding(.horizontal, 14)
                 .padding(.bottom, 28)

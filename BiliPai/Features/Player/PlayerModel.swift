@@ -68,9 +68,13 @@ final class PlayerModel: ObservableObject {
             let saved = PlaybackProgressStore.shared.progress(for: progressKey)
             if saved > 5 {
                 engine.seek(to: saved)
-                resumeNotice = "已从上次位置 \(Int(saved))s 继续播放"
+                if vault.showResumeNotice {
+                    resumeNotice = "已从上次位置 \(Int(saved))s 继续播放"
+                }
             }
-            engine.play()
+            if vault.autoPlayOnOpen {
+                engine.play()
+            }
             currentRate = vault.defaultRate
             engine.setRate(Float(currentRate))
             startProgressTimer()
