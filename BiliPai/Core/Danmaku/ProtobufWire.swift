@@ -209,7 +209,7 @@ enum ProtobufMessage {
 
 extension Array where Element == ProtobufField {
     func pbNumber(_ number: Int) -> Int64 {
-        first(where: { $0.number == number })?.varint ?? 0
+        Int64(bitPattern: first(where: { $0.number == number })?.varint ?? 0)
     }
 
     func pbText(_ number: Int) -> String {
