@@ -40,6 +40,7 @@ struct DynamicScreen: View {
     @State private var likedIDs: Set<String> = []
     @State private var likeHint: String?
     @State private var commentEntry: DynamicEntry?
+    @State private var repostEntry: DynamicEntry?
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -90,6 +91,9 @@ struct DynamicScreen: View {
             .refreshable { await model.load() }
             .task { if model.items.isEmpty { await model.load() } }
             .overlay { if model.loading { ProgressView().tint(BiliPalette.rose) } }
+            .sheet(item: $repostEntry) { entry in
+                RepostSheet(entry: entry, api: api, vault: vault)
+            }
     }
 
     private func dynamicRow(_ entry: DynamicEntry) -> some View {
@@ -146,6 +150,15 @@ struct DynamicScreen: View {
                     commentEntry = entry
                 } label: {
                     Label("评论", systemImage: "bubble.left")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                Button {
+                    guard entry.numericID != nil else { return }
+                    repostEntry = entry
+                } label: {
+                    Label("转发", systemImage: "arrowshape.turn.up.right")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }

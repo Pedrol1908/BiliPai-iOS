@@ -104,4 +104,25 @@ extension BiliAPI {
             "spmid": "333.1369.0.0", "from_spmid": "333.999.0.0"
         ])
     }
+
+    /// 转发动态（上游 repostDynamic：Web JSON dyn_req 协议，scene=4）
+    func repostDynamic(dynamicID: String, content: String) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        let contents: [[String: Any]] = text.isEmpty ? [] : [["raw_text": text, "type": 1, "biz_id": ""]]
+        let body: [String: Any] = [
+            "dyn_req": [
+                "content": ["contents": contents],
+                "scene": 4,
+                "attach_card": NSNull(),
+            ],
+            "web_repost_src": ["dyn_id_str": dynamicID],
+        ]
+        return try await transport.postJSON("/x/dynamic/feed/create/dyn", query: [
+            ("csrf", csrf),
+            ("platform", "web"),
+            ("x-bili-device-req-json", "{\"platform\":\"web\",\"device\":\"pc\"}"),
+            ("x-bili-web-req-json", "{\"spm_id\":\"333.1330\"}"),
+        ], body: body)
+    }
 }
