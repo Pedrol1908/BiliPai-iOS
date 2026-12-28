@@ -5,6 +5,13 @@ final class SpaceModel: ObservableObject {
     @Published private(set) var card: SpaceCard?
     @Published private(set) var videos: [FeedItem] = []
     @Published private(set) var dynamics: [DynamicEntry] = []
+    @Published private(set) var opusItems: [SpaceOpusItem] = []
+    @Published private(set) var opusCollections: [SpaceOpusCollection] = []
+    @Published private(set) var opusLoading = false
+    @Published private(set) var opusError: String?
+    @Published private(set) var opusFilter = "all"
+    private var opusNext = ""
+    private var opusHasMore = true
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
     private let api: BiliAPI
@@ -20,6 +27,39 @@ final class SpaceModel: ObservableObject {
             dynamics = (try? await api.dynamics(hostUID: mid)) ?? []
         } catch { errorMessage = error.localizedDescription }
         loading = false
+    }
+
+    func loadOpus(reset: Bool = false) async {
+        if opusLoading { return }
+        if !reset && !opusHasMore { return }
+        opusLoading = true
+        opusError = nil
+        do {
+            let page = try await api.spaceOpus(mid: mid, next: reset ? "" : opusNext, filter: opusFilter)
+            if reset {
+                opusItems = page.items
+                opusCollections = page.collections
+            } else {
+                let existing = Set(opusItems.map { $0.id })
+                opusItems.append(contentsOf: page.items.filter { !existing.contains($0.id) })
+                if opusCollections.isEmpty { opusCollections = page.collections }
+            }
+            opusNext = page.next
+            opusHasMore = !page.next.isEmpty
+        } catch {
+            opusError = error.localizedDescription
+        }
+        opusLoading = false
+    }
+
+    func selectOpusFilter(_ meta: String) async {
+        guard meta != opusFilter else { return }
+        opusFilter = meta
+        opusItems = []
+        opusCollections = []
+        opusNext = ""
+        opusHasMore = true
+        await loadOpus(reset: true)
     }
 }
 
@@ -45,14 +85,17 @@ struct SpaceScreen: View {
                 Picker("空间内容", selection: $mode) {
                     Text("投稿 \(model.videos.count)").tag(0)
                     Text("动态 \(model.dynamics.count)").tag(1)
+                    Text("图文 \(model.opusItems.count)").tag(2)
                 }
                 .pickerStyle(.segmented)
                 if let error = model.errorMessage, model.videos.isEmpty {
                     FeedStateView(message: error) { Task { await model.load() } }
                 } else if mode == 0 {
                     videoGrid
-                } else {
+                } else if mode == 1 {
                     dynamicList
+                } else {
+                    opusSection
                 }
             }
             .padding(14)
@@ -61,6 +104,11 @@ struct SpaceScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await model.load() }
         .task { await model.load() }
+        .task(id: mode) {
+            if mode == 2 && model.opusItems.isEmpty && !model.opusLoading {
+                await model.loadOpus(reset: true)
+            }
+        }
         .navigationDestination(for: String.self) { bvid in
             VideoDetailView(bvid: bvid, api: api, vault: vault)
         }
@@ -150,6 +198,121 @@ struct SpaceScreen: View {
                     .glassSurface(radius: 14)
                 }
             }
+        }
+    }
+
+    private var opusSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            opusFilterRow
+            if !model.opusCollections.isEmpty { opusCollectionsRow }
+            if let error = model.opusError, model.opusItems.isEmpty {
+                FeedStateView(message: error) { Task { await model.loadOpus(reset: true) } }
+            } else if model.opusItems.isEmpty && model.opusLoading {
+                ProgressView().tint(BiliPalette.rose).padding(.top, 40).frame(maxWidth: .infinity)
+            } else if model.opusItems.isEmpty {
+                Text("暂无图文内容").font(.footnote).foregroundStyle(.secondary).padding(.top, 20).frame(maxWidth: .infinity)
+            } else {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 14) {
+                    ForEach(model.opusItems) { item in
+                        NavigationLink {
+                            opusDestination(item)
+                        } label: {
+                            opusCard(item)
+                        }
+                        .buttonStyle(.plain)
+                        .onAppear {
+                            if item.id == model.opusItems.last?.id {
+                                Task { await model.loadOpus() }
+                            }
+                        }
+                    }
+                }
+                if model.opusLoading {
+                    ProgressView().tint(BiliPalette.rose).padding(.vertical, 8).frame(maxWidth: .infinity)
+                } else if let error = model.opusError {
+                    Text(error).font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private var opusFilterRow: some View {
+        HStack(spacing: 8) {
+            ForEach([("all", "全部"), ("article", "图文"), ("video", "视频")], id: \.0) { item in
+                Button {
+                    Task { await model.selectOpusFilter(item.0) }
+                } label: {
+                    Text(item.1).font(.caption.weight(.semibold))
+                        .foregroundStyle(model.opusFilter == item.0 ? .white : .primary)
+                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .background {
+                            if model.opusFilter == item.0 { Capsule().fill(BiliPalette.rose) }
+                            else { Capsule().fill(.ultraThinMaterial) }
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer()
+        }
+    }
+
+    private var opusCollectionsRow: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("合集").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(model.opusCollections) { col in
+                        VStack(alignment: .leading, spacing: 4) {
+                            if let url = URL(string: col.cover) {
+                                AsyncImage(url: url) { phase in
+                                    if case .success(let img) = phase { img.resizable().scaledToFill() }
+                                    else { Rectangle().fill(.ultraThinMaterial) }
+                                }
+                                .frame(width: 124, height: 70)
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                            }
+                            Text(col.title.isEmpty ? "合集" : col.title).font(.caption.weight(.semibold)).lineLimit(1)
+                            if !col.subtitle.isEmpty {
+                                Text(col.subtitle).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                            }
+                        }
+                        .frame(width: 124, alignment: .leading)
+                        .padding(8)
+                        .glassSurface(radius: 12)
+                    }
+                }
+            }
+        }
+    }
+
+    private func opusCard(_ item: SpaceOpusItem) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let coverURL = item.cover?.url, let url = URL(string: coverURL) {
+                AsyncImage(url: url) { phase in
+                    if case .success(let img) = phase { img.resizable().scaledToFill() }
+                    else { Rectangle().fill(.ultraThinMaterial) }
+                }
+                .frame(height: 110)
+                .frame(maxWidth: .infinity)
+                .clipped()
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+            Text(item.title.isEmpty ? "图文" : item.title).font(.footnote.weight(.semibold)).lineLimit(2)
+            if !item.displayStats.isEmpty {
+                Text(item.displayStats.joined(separator: " · ")).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(radius: 14)
+    }
+
+    @ViewBuilder
+    private func opusDestination(_ item: SpaceOpusItem) -> some View {
+        if let url = URL(string: item.jumpURL) {
+            WebScreen(url: url, title: "图文")
+        } else {
+            EmptyView()
         }
     }
 

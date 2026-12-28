@@ -6,10 +6,12 @@ private struct ListPayload<T: Codable>: Codable { let list: [T]? }
 final class BiliAPI: ObservableObject {
     let transport: BiliTransport
     let vault: CredentialVault
+    let grpc: BiliGrpcClient
 
     init(vault: CredentialVault) {
         self.vault = vault
         self.transport = BiliTransport(vault: vault)
+        self.grpc = BiliGrpcClient(vault: vault)
     }
 
     func bootstrap() async {

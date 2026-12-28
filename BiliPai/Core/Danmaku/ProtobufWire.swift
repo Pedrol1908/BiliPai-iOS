@@ -108,3 +108,121 @@ enum DanmakuSegmentDecoder {
         return DanmakuItem(id: id, progress: progress, mode: mode, fontSize: fontSize, color: color, content: content)
     }
 }
+
+// MARK: - Protobuf 写入与字段解析（供 gRPC 请求/响应使用）
+extension ProtobufReader {
+    mutating func readRaw(_ count: Int) -> Data {
+        let start = offset
+        let end = min(offset + max(0, count), data.count)
+        offset = end
+        guard end > start else { return Data() }
+        let from = data.index(data.startIndex, offsetBy: start)
+        let to = data.index(data.startIndex, offsetBy: end)
+        return Data(data[from..<to])
+    }
+
+    mutating func readField(_ field: (number: Int, wire: Int)) -> ProtobufField {
+        switch field.wire {
+        case 0:
+            return ProtobufField(number: field.number, wire: 0, varint: readVarint() ?? 0, bytes: Data())
+        case 2:
+            return ProtobufField(number: field.number, wire: 2, varint: 0, bytes: readBytes() ?? Data())
+        case 1, 5:
+            let count = field.wire == 1 ? 8 : 4
+            return ProtobufField(number: field.number, wire: field.wire, varint: 0, bytes: readRaw(count))
+        default:
+            skip(wire: field.wire)
+            return ProtobufField(number: field.number, wire: field.wire, varint: 0, bytes: Data())
+        }
+    }
+}
+
+struct ProtobufField {
+    let number: Int
+    let wire: Int
+    let varint: UInt64
+    let bytes: Data
+}
+
+struct ProtobufWriter {
+    private(set) var data = Data()
+
+    private mutating func writeVarint(_ value: UInt64) {
+        var v = value
+        while v >= 0x80 {
+            data.append(UInt8((v & 0x7f) | 0x80))
+            v >>= 7
+        }
+        data.append(UInt8(v))
+    }
+
+    private mutating func tag(_ field: Int, _ wire: Int) {
+        writeVarint(UInt64((field << 3) | wire))
+    }
+
+    mutating func int32(_ field: Int, _ value: Int) {
+        tag(field, 0)
+        writeVarint(UInt64(bitPattern: Int64(value)))
+    }
+
+    mutating func int64(_ field: Int, _ value: Int64) {
+        tag(field, 0)
+        writeVarint(UInt64(bitPattern: value))
+    }
+
+    mutating func string(_ field: Int, _ value: String) {
+        let bytes = Data(value.utf8)
+        tag(field, 2)
+        writeVarint(UInt64(bytes.count))
+        data.append(bytes)
+    }
+
+    mutating func bytes(_ field: Int, _ value: Data) {
+        tag(field, 2)
+        writeVarint(UInt64(value.count))
+        data.append(value)
+    }
+
+    mutating func message(_ field: Int, _ build: (inout ProtobufWriter) -> Void) {
+        var nested = ProtobufWriter()
+        build(&nested)
+        bytes(field, nested.data)
+    }
+
+    static func message(_ build: (inout ProtobufWriter) -> Void) -> Data {
+        var writer = ProtobufWriter()
+        build(&writer)
+        return writer.data
+    }
+}
+
+enum ProtobufMessage {
+    static func fields(_ data: Data) -> [ProtobufField] {
+        var reader = ProtobufReader(data)
+        var out: [ProtobufField] = []
+        while let field = reader.nextField() {
+            out.append(reader.readField(field))
+        }
+        return out
+    }
+}
+
+extension Array where Element == ProtobufField {
+    func pbNumber(_ number: Int) -> Int64 {
+        first(where: { $0.number == number })?.varint ?? 0
+    }
+
+    func pbText(_ number: Int) -> String {
+        guard let field = first(where: { $0.number == number }) else { return "" }
+        return String(data: field.bytes, encoding: .utf8) ?? ""
+    }
+
+    func pbMessage(_ number: Int) -> [ProtobufField] {
+        guard let field = first(where: { $0.number == number }) else { return [] }
+        return ProtobufMessage.fields(field.bytes)
+    }
+
+    func pbMessages(_ number: Int) -> [[ProtobufField]] {
+        filter { $0.number == number }.map { ProtobufMessage.fields($0.bytes) }
+    }
+}
