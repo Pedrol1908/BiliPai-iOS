@@ -27,7 +27,7 @@
 | `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、新番时间表（按星期切换/更新集数）、番剧详情、评分/简介、选集、追番 |
 | `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片（解析 `desc.user_profile` 作者与时间）+ 关注流双模式 + **动态点赞（JSON body `x/dynamic/feed/dyn/thumb`）** |
 | `login` | `QRLoginSheet.swift`、`CredentialImportSheet.swift` | ✅ 扫码登录 + Cookie 导入 |
-| `personal` / `profile` | `Features/Profile/ProfileScreen.swift` + `ProfileModel.swift` | ✅ 账号/历史（解析 `history.oid/business/cover/author_name`，**单条删除 `x/v2/history/delete` 与清空 `x/v2/history/clear`**）/收藏夹/设置/快捷入口 |
+| `personal` / `profile` | `Features/Profile/ProfileScreen.swift` + `ProfileModel.swift` | ✅ 账号/历史（解析 `history.oid/business/cover/author_name`，**单条删除 `x/v2/history/delete` 与清空 `x/v2/history/clear`、历史关键词搜索 `x/web-interface/history/search`**）/收藏夹/设置/快捷入口 |
 | `audio` | `Features/Audio/ListenVideoModel.swift`、`ListenVideoMode.swift`、`LyricsParser.swift` | ✅ 黑胶/封面、队列、定时关闭、LRC 歌词、锁屏媒体控制、**在线歌词（CC 字幕轨转歌词）**、**音乐区排行榜队列** |
 | `comment` | `Features/Comment/CommentSection.swift` | ✅ 最热/最新、评论/回复、**楼中楼分页加载（查看全部回复）**、点赞、发表评论、JS 评论净化 |
 | `live` / `livesite` | `Features/Live/LiveScreen.swift` + `LiveDanmakuSocket.swift` | ✅ 分区、直播间、HLS 播放、WebSocket 弹幕（支持 JS 直播弹幕过滤） |
@@ -46,7 +46,7 @@
 | `web` | `Features/Web/WebScreen.swift` | ✅ WKWebView 内嵌浏览器（前进/后退/刷新/进度） |
 | `appfunctions` / `tile` / `widget` / `wear` | `Features/Intents` + `BiliPaiWidget`（WidgetKit appex） | ✅ App Intents 快捷指令 + 主屏小组件；tile/wear iOS 无对应，由小组件/控制中心替代 |
 | `onboarding` / `agreement` / `privacy` | `Features/Onboarding/AboutView.swift` | ✅ 关于与隐私说明页 + 同意开关 |
-| `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/外观/规则/缓存清理/搜索历史清理/播放进度清理 |
+| `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/**默认倍速（0.75x–2.0x，进播放器自动应用）**/外观/规则/缓存清理/搜索历史清理/播放进度清理 |
 | `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板 |
 | `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，四个挂载钩子：`shouldHide(item)`（首页/搜索/分区/关注流）、`filterDanmaku(text)` 视频弹幕、`filterLiveDanmaku(text)` 直播弹幕、`filterComment(text)` 评论，支持持久化/删除。完整 BPX 协议依赖 Android QuickJS 多进程模型，iOS 禁止 JIT 与动态可执行代码，已按「适用适配」原则用 JavaScriptCore 四钩子替代 |
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
