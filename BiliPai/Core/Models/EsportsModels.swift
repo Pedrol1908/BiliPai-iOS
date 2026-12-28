@@ -139,3 +139,35 @@ struct EsportsSeasonDetail: Codable {
     let season: EsportsSeasonInfo?
     let list: [EsportsSeriesEntry]?
 }
+
+// MARK: - 选手评分（适配上游 getLiveMatchGrades / LiveMatchPlayerGrade）
+struct EsportsPlayerGrade: Codable, Identifiable {
+    var id: String { gradeId ?? "\(playerId?.value ?? 0)" }
+    let gradeId: String?
+    let userScore: FlexibleInt?
+    let playerId: FlexibleInt?
+    let nickname: String?
+    let portrait: String?
+    let position: String?
+    let avgGrade: String?
+    let gradeUsers: FlexibleInt?
+    let kill: FlexibleInt?
+    let death: FlexibleInt?
+    let assist: FlexibleInt?
+    var portraitURL: String? { EsportsURL.image(portrait) }
+}
+
+struct EsportsGradeTeam: Codable {
+    let name: String?
+    let playerGradeDetail: [EsportsPlayerGrade]?
+}
+
+struct EsportsGrades: Codable {
+    let aid: FlexibleInt?
+    let teams: [EsportsGradeTeam]?
+    let homeTeam: EsportsGradeTeam?
+    let awayTeam: EsportsGradeTeam?
+    let currentBo: FlexibleInt?
+    let replayUrl: String?
+    let liveRoom: FlexibleInt?
+}

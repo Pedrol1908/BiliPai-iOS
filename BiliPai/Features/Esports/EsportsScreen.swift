@@ -196,6 +196,7 @@ struct MatchDetailSheet: View {
     let api: BiliAPI
     let vault: CredentialVault
     @StateObject private var model: MatchDetailModel
+    @State private var showGrades = false
     @Environment(\.dismiss) private var dismiss
 
     init(contest: EsportsContest, api: BiliAPI, vault: CredentialVault) {
@@ -218,6 +219,15 @@ struct MatchDetailSheet: View {
                     } else {
                         fallback
                     }
+                    if contest.cid > 0 {
+                        Button { showGrades = true } label: {
+                            Label("查看选手评分", systemImage: "star.bubble")
+                                .font(.subheadline.weight(.semibold))
+                                .padding(.horizontal, 16).padding(.vertical, 9)
+                                .glassSurface(radius: 12)
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
                 .padding(16)
             }
@@ -227,6 +237,9 @@ struct MatchDetailSheet: View {
             .task { await model.load() }
             .navigationDestination(for: String.self) { bvid in
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
+            }
+            .sheet(isPresented: $showGrades) {
+                MatchGradeSheet(contest: contest, api: api)
             }
         }
     }

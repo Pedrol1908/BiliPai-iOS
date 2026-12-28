@@ -24,6 +24,11 @@ extension BiliAPI {
         try await transport.request("/x/esports/season/series/match/list", params: [("sid", "\(seasonID)")])
     }
 
+    /// 选手评分数据（上游 getLiveMatchGrades）
+    func matchGrades(cid: Int, bo: Int = 1) async throws -> EsportsGrades {
+        try await transport.request("/x/esports/grade/info", params: [("cid", "\(cid)"), ("bo", "\(bo)")])
+    }
+
     /// 比赛详情（上游 getMatchInfo）
     func matchInfo(cid: Int) async throws -> MatchInfoContest? {
         let data: MatchInfoData = try await transport.request("/x/esports/match/info", params: [
