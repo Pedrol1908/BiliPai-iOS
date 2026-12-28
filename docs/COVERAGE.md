@@ -52,7 +52,7 @@
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
 | `nearby` | — | N/A iOS 用 AirDrop / SharePlay 替代 |
 | `story` | `Features/Story/StoryFeedView.swift` + `StoryModels.swift` | ✅ 竖屏全屏分页故事流，接入上游真实接口 `x/v2/feed/index/story`（`display_id/fnval/ps` 等参数，解析 `cover/player_args/stat`），上下滑动切换，点按播放完整视频 |
-| `matchinfo` | `Features/Esports/EsportsScreen.swift` + `BiliAPI+Esports.swift` | ✅ 电竞赛事：游戏切换（`match/search/game/list`）、±30 天赛程（`match/search/list` 队伍/比分/状态/时间）、比赛详情（`match/info`）、回放视频跳转、**赛季列表（`match/search/filter?gid=`）与赛季积分榜（`season/series/match/list?sid=`：各阶段系列赛、战队排名/胜负/积分）**、**选手评分查看（`grade/info?cid=&bo=`：双方选手头像/位置/KDA/平均分/评分人数，无数据时给出提示）**；入口在「我的」快捷入口「赛事」 |
+| `matchinfo` | `Features/Esports/EsportsScreen.swift` + `BiliAPI+Esports.swift` | ✅ 电竞赛事：游戏切换（`match/search/game/list`）、±30 天赛程（`match/search/list` 队伍/比分/状态/时间）、比赛详情（`match/info`）、回放视频跳转、**赛季列表（`match/search/filter?gid=`）与赛季积分榜（`season/series/match/list?sid=`：各阶段系列赛、战队排名/胜负/积分）**、**选手评分查看（`grade/info?cid=&bo=`：双方选手头像/位置/KDA/平均分/评分人数，无数据时给出提示）**、**选手评分提交（`POST x/esports/grade/player`：cid/bo/player_id/score/csrf，0/2/4/6/8/10 分制，支持多局切换 `bo`）与带评论评分（`POST x/v2/reply/add`：oid/type=1/plat=1/message/grade_id/grade_score/csrf，≤1000 字）**，提交成功后本地立即回显个人评分并刷新服务端统计，-101/84088 等错误码有中文提示；入口在「我的」快捷入口「赛事」 |
 | `ugc` | — | N/A 上游无独立 feature 源码（仅一个单元测试文件），无需移植 |
 
 ## 结论
