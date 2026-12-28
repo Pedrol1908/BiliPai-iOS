@@ -8,28 +8,29 @@ private struct SearchMediaPayload: Codable { let result: [SearchMediaBangumi]? }
 
 extension BiliAPI {
     // MARK: - 评论
-    func comments(aid: Int, sort: Int = 2, page: Int = 1) async throws -> CommentPayload {
+    /// type=1 视频，type=17 动态（适配上游 DynamicCommentPreviewApi 的 Web 等效）
+    func comments(aid: Int, sort: Int = 2, page: Int = 1, type: Int = 1) async throws -> CommentPayload {
         try await transport.request("/x/v2/reply", params: [
-            ("type", "1"), ("oid", "\(aid)"), ("sort", "\(sort)"), ("pn", "\(page)"), ("ps", "20")
+            ("type", "\(type)"), ("oid", "\(aid)"), ("sort", "\(sort)"), ("pn", "\(page)"), ("ps", "20")
         ])
     }
 
-    func subComments(aid: Int, root: Int, page: Int = 1) async throws -> CommentPayload {
+    func subComments(aid: Int, root: Int, page: Int = 1, type: Int = 1) async throws -> CommentPayload {
         try await transport.request("/x/v2/reply/reply", params: [
-            ("type", "1"), ("oid", "\(aid)"), ("root", "\(root)"), ("pn", "\(page)"), ("ps", "10")
+            ("type", "\(type)"), ("oid", "\(aid)"), ("root", "\(root)"), ("pn", "\(page)"), ("ps", "10")
         ])
     }
 
-    func likeComment(aid: Int, rpid: Int, liked: Bool) async throws -> EmptyPayload {
+    func likeComment(aid: Int, rpid: Int, liked: Bool, type: Int = 1) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""
         return try await transport.postForm("/x/v2/reply/action", params: [
-            ("csrf", csrf), ("oid", "\(aid)"), ("rpid", "\(rpid)"), ("type", "1"), ("action", liked ? "1" : "0")
+            ("csrf", csrf), ("oid", "\(aid)"), ("rpid", "\(rpid)"), ("type", "\(type)"), ("action", liked ? "1" : "0")
         ])
     }
 
-    func addComment(aid: Int, text: String, root: Int? = nil, reply: Int? = nil) async throws -> EmptyPayload {
+    func addComment(aid: Int, text: String, root: Int? = nil, reply: Int? = nil, type: Int = 1) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""
-        var params = [("csrf", csrf), ("oid", "\(aid)"), ("type", "1"), ("message", text)]
+        var params = [("csrf", csrf), ("oid", "\(aid)"), ("type", "\(type)"), ("message", text)]
         if let root { params.append(("root", "\(root)")) }
         if let reply { params.append(("reply", "\(reply)")) }
         return try await transport.postForm("/x/v2/reply/add", params: params)

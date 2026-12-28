@@ -14,18 +14,20 @@ final class CommentModel: ObservableObject {
     private let api: BiliAPI
     private let vault: CredentialVault
     let aid: Int
+    let type: Int
 
-    init(api: BiliAPI, vault: CredentialVault, aid: Int) {
+    init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1) {
         self.api = api
         self.vault = vault
         self.aid = aid
+        self.type = type
     }
 
     func load() async {
         loading = true
         errorMessage = nil
         do {
-            let payload = try await api.comments(aid: aid, sort: sort)
+            let payload = try await api.comments(aid: aid, sort: sort, type: type)
             var list = payload.topReplies ?? []
             list.append(contentsOf: payload.replies ?? [])
             comments = list.filter { comment in
@@ -50,7 +52,7 @@ final class CommentModel: ObservableObject {
             return
         }
         do {
-            _ = try await api.addComment(aid: aid, text: text)
+            _ = try await api.addComment(aid: aid, text: text, type: type)
             draft = ""
             await load()
         } catch {
@@ -65,7 +67,7 @@ final class CommentModel: ObservableObject {
         loadingReplies.insert(root)
         let nextPage = replyPages[root] ?? 1
         do {
-            let payload = try await api.subComments(aid: aid, root: root, page: nextPage)
+            let payload = try await api.subComments(aid: aid, root: root, page: nextPage, type: type)
             let incoming = (payload.replies ?? []).filter { sub in
                 !JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
             }
@@ -85,7 +87,7 @@ final class CommentModel: ObservableObject {
         guard vault.isLoggedIn else { return }
         let liked = likedIDs.contains(rpid)
         do {
-            _ = try await api.likeComment(aid: aid, rpid: rpid, liked: !liked)
+            _ = try await api.likeComment(aid: aid, rpid: rpid, liked: !liked, type: type)
             if liked { likedIDs.remove(rpid) } else { likedIDs.insert(rpid) }
         } catch {
             errorMessage = error.localizedDescription
@@ -97,13 +99,15 @@ struct CommentSection: View {
     let api: BiliAPI
     let vault: CredentialVault
     let aid: Int
+    let type: Int
     @StateObject private var model: CommentModel
 
-    init(api: BiliAPI, vault: CredentialVault, aid: Int) {
+    init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1) {
         self.api = api
         self.vault = vault
         self.aid = aid
-        _model = StateObject(wrappedValue: CommentModel(api: api, vault: vault, aid: aid))
+        self.type = type
+        _model = StateObject(wrappedValue: CommentModel(api: api, vault: vault, aid: aid, type: type))
     }
 
     var body: some View {

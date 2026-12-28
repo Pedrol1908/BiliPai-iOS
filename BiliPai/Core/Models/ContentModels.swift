@@ -149,6 +149,8 @@ struct DynamicEntry: Codable, Identifiable {
 
     var displayUser: DynamicUser? { user ?? desc?.userProfile?.info }
     var displayTimestamp: FlexibleInt? { timestamp ?? desc?.timestamp }
+    /// 动态评论 / 点赞使用的数字 ID
+    var numericID: Int? { dynamicId?.value ?? desc?.dynamicId?.value }
 }
 
 struct DynamicPayload: Codable {

@@ -39,6 +39,7 @@ struct DynamicScreen: View {
     @State private var mode = 0
     @State private var likedIDs: Set<String> = []
     @State private var likeHint: String?
+    @State private var commentEntry: DynamicEntry?
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -65,6 +66,9 @@ struct DynamicScreen: View {
                     .pickerStyle(.segmented)
                     .frame(width: 150)
                 }
+            }
+            .sheet(item: $commentEntry) { entry in
+                DynamicCommentsSheet(entry: entry, api: api, vault: vault)
             }
         }
     }
@@ -135,6 +139,15 @@ struct DynamicScreen: View {
                     Label(liked ? "已赞" : "赞", systemImage: liked ? "hand.thumbsup.fill" : "hand.thumbsup")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(liked ? BiliPalette.rose : .secondary)
+                }
+                .buttonStyle(.plain)
+                Button {
+                    guard entry.numericID != nil else { return }
+                    commentEntry = entry
+                } label: {
+                    Label("评论", systemImage: "bubble.left")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
                 if let hint = likeHint { Text(hint).font(.caption2).foregroundStyle(.secondary) }
