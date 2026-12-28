@@ -251,6 +251,7 @@ struct ProfileScreen: View {
                         Text("1.5x").tag(1.5)
                         Text("2.0x").tag(2.0)
                     }
+                    Toggle("自动连播下一P", isOn: $vault.autoPlayNext)
                 }
                 Section("弹幕") {
                     Toggle("显示弹幕", isOn: $vault.danmakuEnabled)

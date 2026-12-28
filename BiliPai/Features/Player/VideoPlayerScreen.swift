@@ -15,13 +15,58 @@ final class PiPHolder: NSObject, ObservableObject, AVPictureInPictureControllerD
     }
 }
 
+/// 播放器入口：管理分P切换与自动连播下一P（适配上游「自动连播 / 分P」设置）
 struct VideoPlayerScreen: View {
+    let bvid: String
+    let aid: Int
+    let api: BiliAPI
+    let vault: CredentialVault
+    let pages: [VideoPage]
+    private let initialCID: Int
+    @State private var index: Int
+    @State private var currentTitle: String
+
+    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, pages: [VideoPage] = []) {
+        self.bvid = bvid
+        self.aid = aid
+        self.api = api
+        self.vault = vault
+        self.pages = pages
+        self.initialCID = cid
+        let found = pages.firstIndex(where: { $0.cid?.value == cid }) ?? 0
+        _index = State(initialValue: pages.isEmpty ? 0 : found)
+        _currentTitle = State(initialValue: title)
+    }
+
+    private var activeCID: Int {
+        if pages.indices.contains(index), let cid = pages[index].cid?.value { return cid }
+        return initialCID
+    }
+
+    var body: some View {
+        let hasNext = pages.indices.contains(index + 1)
+        PlayerContent(bvid: bvid, cid: activeCID, aid: aid, title: currentTitle, api: api, vault: vault, hasNext: hasNext) {
+            guard pages.indices.contains(index + 1) else { return }
+            index += 1
+            if let part = pages[index].part, !part.isEmpty {
+                currentTitle = part
+            } else {
+                currentTitle = "P\(pages[index].page?.value ?? index + 1)"
+            }
+        }
+        .id(activeCID)
+    }
+}
+
+struct PlayerContent: View {
     let bvid: String
     let cid: Int
     let aid: Int
     let title: String
     let api: BiliAPI
     let vault: CredentialVault
+    let hasNext: Bool
+    let onNext: () -> Void
     @StateObject private var engine = DualStreamEngine()
     @StateObject private var model: PlayerModel
     @StateObject private var pip = PiPHolder()
@@ -33,13 +78,15 @@ struct VideoPlayerScreen: View {
     @State private var showClipStudio = false
     @Environment(\.dismiss) private var dismiss
 
-    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault) {
+    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, hasNext: Bool = false, onNext: @escaping () -> Void = {}) {
         self.bvid = bvid
         self.cid = cid
         self.aid = aid
         self.title = title
         self.api = api
         self.vault = vault
+        self.hasNext = hasNext
+        self.onNext = onNext
         let eng = DualStreamEngine()
         _engine = StateObject(wrappedValue: eng)
         _model = StateObject(wrappedValue: PlayerModel(api: api, engine: eng, vault: vault, bvid: bvid, cid: cid, aid: aid))
@@ -115,6 +162,11 @@ struct VideoPlayerScreen: View {
             }
         }
         .task { await model.load() }
+        .onChange(of: engine.isPlaying) { _, playing in
+            if !playing, engine.duration > 0, engine.currentTime >= engine.duration - 1.0, vault.autoPlayNext, hasNext {
+                onNext()
+            }
+        }
         .onDisappear {
             model.saveProgress()
             engine.unload()
@@ -130,6 +182,11 @@ struct VideoPlayerScreen: View {
                 Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
                 if let online = model.onlineCount {
                     Text("\(compactCount(online))人在看").font(.caption2).foregroundStyle(.white.opacity(0.75))
+                }
+                if hasNext {
+                    Button { onNext() } label: {
+                        Image(systemName: "forward.end.fill").foregroundStyle(.white)
+                    }
                 }
                 Spacer()
                 AirPlayRoutePicker().frame(width: 28, height: 28)

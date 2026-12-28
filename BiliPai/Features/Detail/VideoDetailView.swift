@@ -55,7 +55,8 @@ struct VideoDetailView: View {
                 aid: model.detail?.aid?.value ?? 0,
                 title: model.detail?.title ?? "",
                 api: api,
-                vault: vault
+                vault: vault,
+                pages: model.detail?.pages ?? []
             )
         }
         .sheet(isPresented: $showSpace) {
