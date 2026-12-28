@@ -12,6 +12,7 @@ final class CredentialVault: ObservableObject {
     @Published private(set) var cookies: [String: String] = [:]
     @Published var profile: AccountProfile?
     @Published var preferredQuality: Int = 80 { didSet { saveSettings() } }
+    @Published var autoHighestQuality: Bool = false { didSet { saveSettings() } }
     @Published var danmakuEnabled: Bool = true { didSet { saveSettings() } }
     @Published var danmakuOpacity: Double = 0.9 { didSet { saveSettings() } }
     @Published var autoPlayNext: Bool = false { didSet { saveSettings() } }
@@ -34,6 +35,7 @@ final class CredentialVault: ObservableObject {
     init() {
         cookies = UserDefaults.standard.dictionary(forKey: cookieKey) as? [String: String] ?? [:]
         preferredQuality = UserDefaults.standard.object(forKey: settingsKey + ".quality") as? Int ?? 80
+        autoHighestQuality = UserDefaults.standard.object(forKey: settingsKey + ".autoQuality") as? Bool ?? false
         danmakuEnabled = UserDefaults.standard.object(forKey: settingsKey + ".danmaku") as? Bool ?? true
         danmakuOpacity = UserDefaults.standard.object(forKey: settingsKey + ".dmOpacity") as? Double ?? 0.9
         autoPlayNext = UserDefaults.standard.object(forKey: settingsKey + ".autoNext") as? Bool ?? false
@@ -115,6 +117,7 @@ final class CredentialVault: ObservableObject {
 
     private func saveSettings() {
         UserDefaults.standard.set(preferredQuality, forKey: settingsKey + ".quality")
+        UserDefaults.standard.set(autoHighestQuality, forKey: settingsKey + ".autoQuality")
         UserDefaults.standard.set(danmakuEnabled, forKey: settingsKey + ".danmaku")
         UserDefaults.standard.set(danmakuOpacity, forKey: settingsKey + ".dmOpacity")
         UserDefaults.standard.set(autoPlayNext, forKey: settingsKey + ".autoNext")

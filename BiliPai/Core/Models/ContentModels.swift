@@ -98,6 +98,8 @@ struct PlaybackSource: Codable {
     let durl: [DURLItem]?
     let quality: FlexibleInt?
     let format: String?
+    let acceptQuality: [FlexibleInt]?
+    let acceptDescription: [String]?
 }
 
 struct SearchPayload: Codable {

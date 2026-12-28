@@ -242,6 +242,7 @@ struct ProfileScreen: View {
                         Text("1080P+").tag(112)
                         Text("4K").tag(116)
                     }
+                    Toggle("自动最高画质", isOn: $vault.autoHighestQuality)
                 }
                 Section("播放") {
                     Picker("默认倍速", selection: $vault.defaultRate) {

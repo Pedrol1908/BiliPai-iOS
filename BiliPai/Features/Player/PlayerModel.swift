@@ -31,6 +31,7 @@ final class PlayerModel: ObservableObject {
     private var progressTimer: Timer?
     private var lastReportTime: TimeInterval = 0
     private var savedRateBeforeLongPress: Float?
+    private var manualQuality = false
 
     private var progressKey: String { PlaybackProgressStore.key(bvid: bvid, cid: cid) }
 
@@ -57,8 +58,11 @@ final class PlayerModel: ObservableObject {
         loading = true
         errorMessage = nil
         do {
-            let source = try await api.playback(bvid: bvid, cid: cid, quality: quality)
-            currentQuality = source.quality?.value ?? quality
+            let requestedQuality = (vault.autoHighestQuality && !manualQuality) ? 127 : quality
+            let source = try await api.playback(bvid: bvid, cid: cid, quality: requestedQuality)
+            let actualQuality = source.quality?.value ?? requestedQuality
+            currentQuality = actualQuality
+            if vault.autoHighestQuality && !manualQuality { quality = actualQuality }
             guard let (video, audio) = Self.pickStreams(from: source) else {
                 throw BiliError.decoding("没有可用的播放流")
             }
@@ -131,6 +135,7 @@ final class PlayerModel: ObservableObject {
 
     func switchQuality(_ qn: Int) async {
         guard qn != quality else { return }
+        manualQuality = true
         quality = qn
         vault.preferredQuality = qn
         await load()
