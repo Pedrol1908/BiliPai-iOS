@@ -259,6 +259,16 @@ struct ProfileScreen: View {
                             .font(.caption).foregroundStyle(.secondary)
                         Slider(value: $vault.danmakuOpacity, in: 0.3...1.0)
                     }
+                    VStack(alignment: .leading) {
+                        Text("弹幕字号 \(Int(vault.danmakuFontScale * 100))%")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $vault.danmakuFontScale, in: 0.7...1.5, step: 0.1)
+                    }
+                    VStack(alignment: .leading) {
+                        Text("弹幕速度 \(String(format: "%.1f", vault.danmakuSpeed))x")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $vault.danmakuSpeed, in: 0.5...2.0, step: 0.1)
+                    }
                 }
                 Section("账号") {
                     Button("重新扫码登录") { showSettings = false; showLogin = true }

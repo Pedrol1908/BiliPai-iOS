@@ -37,10 +37,13 @@ final class SearchModel: ObservableObject {
             switch category {
             case 1:
                 users = try await api.searchUsers(keyword: q)
+                hasMore = users.count >= 20
             case 2:
                 bangumi = try await api.searchBangumi(keyword: q)
+                hasMore = bangumi.count >= 20
             case 3:
                 articles = try await api.searchArticles(keyword: q)
+                hasMore = articles.count >= 20
             default:
                 results = AppearanceSettings.shared.filterStore.apply(to: try await api.search(keyword: q))
                 hasMore = results.count >= 20
@@ -52,15 +55,36 @@ final class SearchModel: ObservableObject {
     }
 
     func loadMore() async {
-        guard !loading, !loadingMore, hasMore, category == 0 else { return }
+        guard !loading, !loadingMore, hasMore else { return }
         loadingMore = true
         page += 1
         do {
-            let more = try await api.search(keyword: keyword, page: page)
-            let existing = Set(results.compactMap { $0.bvid })
-            let fresh = more.filter { !existing.contains($0.bvid ?? "") }
-            results.append(contentsOf: fresh)
-            if more.isEmpty || fresh.isEmpty { hasMore = false }
+            switch category {
+            case 1:
+                let more = try await api.searchUsers(keyword: keyword, page: page)
+                let existing = Set(users.compactMap { $0.mid?.value })
+                let fresh = more.filter { !existing.contains($0.mid?.value ?? -1) }
+                users.append(contentsOf: fresh)
+                if more.isEmpty || fresh.isEmpty { hasMore = false }
+            case 2:
+                let more = try await api.searchBangumi(keyword: keyword, page: page)
+                let existing = Set(bangumi.compactMap { $0.season_id?.value })
+                let fresh = more.filter { !existing.contains($0.season_id?.value ?? -1) }
+                bangumi.append(contentsOf: fresh)
+                if more.isEmpty || fresh.isEmpty { hasMore = false }
+            case 3:
+                let more = try await api.searchArticles(keyword: keyword, page: page)
+                let existing = Set(articles.compactMap { $0.id?.value })
+                let fresh = more.filter { !existing.contains($0.id?.value ?? -1) }
+                articles.append(contentsOf: fresh)
+                if more.isEmpty || fresh.isEmpty { hasMore = false }
+            default:
+                let more = try await api.search(keyword: keyword, page: page)
+                let existing = Set(results.compactMap { $0.bvid })
+                let fresh = more.filter { !existing.contains($0.bvid ?? "") }
+                results.append(contentsOf: fresh)
+                if more.isEmpty || fresh.isEmpty { hasMore = false }
+            }
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -133,6 +157,7 @@ struct SearchScreen: View {
                                 .padding(10).glassSurface(radius: 14)
                             }
                             .buttonStyle(.plain)
+                            .task { if user.mid?.value == model.users.last?.mid?.value { await model.loadMore() } }
                         }
                     } else if model.category == 3 {
                         articleList
@@ -143,6 +168,7 @@ struct SearchScreen: View {
                                     PosterImage(url: item.cover, ratio: 3 / 4, cornerRadius: 12)
                                     Text(item.title ?? "").font(.caption.weight(.semibold)).lineLimit(2)
                                 }
+                                .task { if item.season_id?.value == model.bangumi.last?.season_id?.value { await model.loadMore() } }
                             }
                         }
                     } else {
@@ -236,6 +262,7 @@ struct SearchScreen: View {
                     .glassSurface(radius: 14)
                 }
                 .buttonStyle(.plain)
+                .task { if idx == model.articles.count - 1 { await model.loadMore() } }
             }
         }
     }

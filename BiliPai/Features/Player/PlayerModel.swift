@@ -47,7 +47,7 @@ final class PlayerModel: ObservableObject {
         guard abs(width - canvasWidth) > 1 else { return }
         canvasWidth = width
         guard !rawDanmaku.isEmpty else { return }
-        lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
+        lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth, speed: vault.danmakuSpeed, fontScale: vault.danmakuFontScale)
     }
 
     func load() async {
@@ -72,7 +72,7 @@ final class PlayerModel: ObservableObject {
             startProgressTimer()
             rawDanmaku = await api.danmakuAll(cid: cid, aid: aid)
             rawDanmaku = rawDanmaku.filter { !JSPluginRuntime.shared.shouldHideDanmaku($0.content) }
-            lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
+            lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth, speed: vault.danmakuSpeed, fontScale: vault.danmakuFontScale)
             subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
             if let info = try? await api.onlineCount(bvid: bvid, cid: cid) {
                 onlineCount = info.total?.value ?? info.count?.value
@@ -116,7 +116,7 @@ final class PlayerModel: ObservableObject {
                                    mode: 1, fontSize: 25, color: 0xFFFFFF, content: text)
             rawDanmaku.append(item)
             rawDanmaku.sort { $0.progress < $1.progress }
-            lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth)
+            lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth, speed: vault.danmakuSpeed, fontScale: vault.danmakuFontScale)
         } catch {
             danmakuToast = error.localizedDescription
         }

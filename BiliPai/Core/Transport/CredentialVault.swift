@@ -16,6 +16,8 @@ final class CredentialVault: ObservableObject {
     @Published var danmakuOpacity: Double = 0.9 { didSet { saveSettings() } }
     @Published var autoPlayNext: Bool = false { didSet { saveSettings() } }
     @Published var defaultRate: Double = 1.0 { didSet { saveSettings() } }
+    @Published var danmakuSpeed: Double = 1.0 { didSet { saveSettings() } }
+    @Published var danmakuFontScale: Double = 1.0 { didSet { saveSettings() } }
 
     var isLoggedIn: Bool { cookies["SESSDATA"] != nil }
     var cookieHeader: String { cookies.map { "\($0.key)=\($0.value)" }.joined(separator: "; ") }
@@ -31,6 +33,8 @@ final class CredentialVault: ObservableObject {
         danmakuOpacity = UserDefaults.standard.object(forKey: settingsKey + ".dmOpacity") as? Double ?? 0.9
         autoPlayNext = UserDefaults.standard.object(forKey: settingsKey + ".autoNext") as? Bool ?? false
         defaultRate = UserDefaults.standard.object(forKey: settingsKey + ".rate") as? Double ?? 1.0
+        danmakuSpeed = UserDefaults.standard.object(forKey: settingsKey + ".dmSpeed") as? Double ?? 1.0
+        danmakuFontScale = UserDefaults.standard.object(forKey: settingsKey + ".dmFont") as? Double ?? 1.0
         if let data = UserDefaults.standard.data(forKey: profileKey),
            let p = try? JSONDecoder().decode(AccountProfile.self, from: data) { profile = p }
     }
@@ -105,5 +109,7 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(danmakuOpacity, forKey: settingsKey + ".dmOpacity")
         UserDefaults.standard.set(autoPlayNext, forKey: settingsKey + ".autoNext")
         UserDefaults.standard.set(defaultRate, forKey: settingsKey + ".rate")
+        UserDefaults.standard.set(danmakuSpeed, forKey: settingsKey + ".dmSpeed")
+        UserDefaults.standard.set(danmakuFontScale, forKey: settingsKey + ".dmFont")
     }
 }

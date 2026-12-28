@@ -19,7 +19,7 @@ struct DanmakuLane: Identifiable {
 }
 
 enum DanmakuScheduler {
-    static func build(_ items: [DanmakuItem], width: CGFloat, speed: Double = 1.0) -> [DanmakuLane] {
+    static func build(_ items: [DanmakuItem], width: CGFloat, speed: Double = 1.0, fontScale: Double = 1.0) -> [DanmakuLane] {
         let scrollLanes = max(4, Int((width - 20) / 34))
         let fixedLanes = 4
         var scrollFree = Array(repeating: TimeInterval(0), count: scrollLanes)
@@ -30,7 +30,8 @@ enum DanmakuScheduler {
 
         for item in items.sorted(by: { $0.progress < $1.progress }) {
             let start = TimeInterval(item.progress) / 1000.0
-            let size = CGFloat(max(14, min(32, item.fontSize)))
+            let baseSize = Double(max(14, min(32, item.fontSize)))
+            let size = CGFloat(max(12, min(44, baseSize * max(0.5, fontScale))))
             let estimated = CGFloat(item.content.count) * size * 0.95
             let isFixed = item.mode == 4 || item.mode == 5
             let duration = isFixed ? 4.0 : (width + estimated) / (135.0 * max(0.5, speed))
