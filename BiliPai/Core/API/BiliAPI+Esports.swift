@@ -29,6 +29,23 @@ extension BiliAPI {
         try await transport.request("/x/esports/grade/info", params: [("cid", "\(cid)"), ("bo", "\(bo)")])
     }
 
+    /// 提交选手评分（上游 liveMatchGradeFields：POST x/esports/grade/player）
+    func submitMatchGrade(cid: Int, bo: Int, playerID: Int, score: Int) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm("/x/esports/grade/player", params: [
+            ("cid", "\(cid)"), ("bo", "\(bo)"), ("player_id", "\(playerID)"), ("score", "\(score)"), ("csrf", csrf)
+        ])
+    }
+
+    /// 带评论的选手评分（上游 liveMatchGradeCommentFields：POST x/v2/reply/add）
+    func submitMatchGradeComment(aid: Int, gradeID: String, score: Int, message: String) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm("/x/v2/reply/add", params: [
+            ("oid", "\(aid)"), ("type", "1"), ("plat", "1"), ("message", message.trimmingCharacters(in: .whitespacesAndNewlines)),
+            ("grade_id", gradeID), ("grade_score", "\(score)"), ("csrf", csrf)
+        ])
+    }
+
     /// 比赛详情（上游 getMatchInfo）
     func matchInfo(cid: Int) async throws -> MatchInfoContest? {
         let data: MatchInfoData = try await transport.request("/x/esports/match/info", params: [

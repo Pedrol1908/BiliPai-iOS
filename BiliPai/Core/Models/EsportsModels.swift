@@ -140,11 +140,33 @@ struct EsportsSeasonDetail: Codable {
     let list: [EsportsSeriesEntry]?
 }
 
+struct FlexibleBool: Codable, Hashable {
+    let value: Bool
+    init(_ v: Bool = false) { value = v }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if let b = try? c.decode(Bool.self) { value = b }
+        else if let i = try? c.decode(Int.self) { value = i != 0 }
+        else if let s = try? c.decode(String.self) { value = s == "1" || s.lowercased() == "true" }
+        else { value = false }
+    }
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(value)
+    }
+}
+
 // MARK: - 选手评分（适配上游 getLiveMatchGrades / LiveMatchPlayerGrade）
 struct EsportsPlayerGrade: Codable, Identifiable {
-    var id: String { gradeId ?? "\(playerId?.value ?? 0)" }
+    var id: String {
+        if let g = gradeId, !g.isEmpty { return g }
+        return "p-\(playerId?.value ?? 0)-\(nickname ?? "")"
+    }
     let gradeId: String?
-    let userScore: FlexibleInt?
+    let isGrade: FlexibleBool?
+    /// 上游字段 user_grade（convertFromSnakeCase 解码为 userGrade）
+    let userGrade: FlexibleInt?
+    let gradeDistribution: [String]?
     let playerId: FlexibleInt?
     let nickname: String?
     let portrait: String?
@@ -154,7 +176,14 @@ struct EsportsPlayerGrade: Codable, Identifiable {
     let kill: FlexibleInt?
     let death: FlexibleInt?
     let assist: FlexibleInt?
+    var rated: Bool { isGrade?.value ?? false }
+    var userScore: Int? { userGrade?.value }
     var portraitURL: String? { EsportsURL.image(portrait) }
+
+    /// 提交成功后立即回显个人评分（对应上游 withConfirmedRating）
+    func confirmed(score: Int) -> EsportsPlayerGrade {
+        EsportsPlayerGrade(gradeId: gradeId, isGrade: FlexibleBool(true), userGrade: FlexibleInt(score), gradeDistribution: gradeDistribution, playerId: playerId, nickname: nickname, portrait: portrait, position: position, avgGrade: avgGrade, gradeUsers: gradeUsers, kill: kill, death: death, assist: assist)
+    }
 }
 
 struct EsportsGradeTeam: Codable {

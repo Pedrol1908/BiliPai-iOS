@@ -239,7 +239,7 @@ struct MatchDetailSheet: View {
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
             }
             .sheet(isPresented: $showGrades) {
-                MatchGradeSheet(contest: contest, api: api)
+                MatchGradeSheet(contest: contest, api: api, vault: vault)
             }
         }
     }
