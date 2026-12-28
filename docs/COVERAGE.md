@@ -9,7 +9,7 @@
 | `network-core` | `Core/Transport`（BiliTransport / WBISigner / CredentialVault） | ✅ wbi / Cookie / buvid / GET / POST 表单 / 绝对地址请求 |
 | `core-data` | `Core/Models/*`、`Core/API/*`（含 +Extended / +Social / +Bangumi / +Article / +Discovery） | ✅ 首页/视频/评论/直播/私信/稍后再看/空间/字幕/搜索/下载/关注/AI总结/番剧/专栏 |
 | `core-player` | `Core/Playback/DualStreamEngine` + `Features/Audio` + `Features/Download` | ✅ DASH 双流、离线播放、听视频、直播 HLS、字幕叠加 |
-| `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 |
+| `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 + **弹幕字号缩放（70%–150%）与速度（0.5x–2.0x）设置** |
 | `design-system` / `design-tokens` / `brand-motion` | `Design/Palette` + `AppearanceSettings` + `AppIcon` | ✅ 粉蓝渐变、液态玻璃（iOS 26 `glassEffect`）、护眼、主题开关、程序生成的 1024 App 图标 |
 | `dolby-ffmpeg-decoder` | AVFoundation 系统解码 | ✅ 系统能力替代（无 FFmpeg） |
 | `plugin-sdk` | `Features/Plugin/JSPluginRuntime` + `RuleFilter` + `Features/Intents` | ✅ 适配：JavaScriptCore 进程内解释执行 JS 插件（iOS 无 JIT/多进程 QuickJS，按 iOS 沙盒模型替代）+ JSON/.bp 规则 + App Intents 快捷指令 |
@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | `home` | `Features/Home/HomeFeedView.swift` | ✅ 推荐/热门/排行/轮播/分页/规则过滤/「换一换」新一批推荐 |
 | `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕/截图/播放进度记忆与自动续播/**在线观看人数**/**观看进度上报 B 站历史（`x/v2/history/report`）**/**视频笔记（`x/note/publish/list/archive`，详情页笔记区 + 打开完整笔记）**/**视频截取（`Features/Video/ClipStudio.swift`：下载当前 DASH 音视频轨 → AVMutableComposition 拼接起点/时长 → AVAssetExportSession 导出 mp4 → 系统分享）** |
-| `search` | `Features/Discover/SearchScreen.swift` + `HotSearchList.swift` | ✅ 视频 / UP主 / 番剧 / 专栏四分类 + 搜索历史 + bilibili 热搜榜 + **输入联想词（`s.search.bilibili.com/main/suggest`）** + 视频结果分页加载更多 |
+| `search` | `Features/Discover/SearchScreen.swift` + `HotSearchList.swift` | ✅ 视频 / UP主 / 番剧 / 专栏四分类 + 搜索历史 + bilibili 热搜榜 + **输入联想词（`s.search.bilibili.com/main/suggest`）** + **视频/UP主/番剧/专栏全部分类分页加载更多** |
 | `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、新番时间表（按星期切换/更新集数）、番剧详情、评分/简介、选集、追番 |
 | `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片（解析 `desc.user_profile` 作者与时间）+ 关注流双模式 + **动态点赞（JSON body `x/dynamic/feed/dyn/thumb`）** + **动态评论（`DynamicCommentsSheet`：`/x/v2/reply?type=17&oid=<dyn_id>`，评论/回复/点赞/发表全复用 CommentSection，对应上游 DynamicCommentPreviewApi）** |
 | `login` | `QRLoginSheet.swift`、`CredentialImportSheet.swift` | ✅ 扫码登录 + Cookie 导入 |
