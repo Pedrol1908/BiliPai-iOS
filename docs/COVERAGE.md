@@ -9,7 +9,7 @@
 | `network-core` | `Core/Transport`（BiliTransport / WBISigner / CredentialVault） | ✅ wbi / Cookie / buvid / GET / POST 表单 / 绝对地址请求 |
 | `core-data` | `Core/Models/*`、`Core/API/*`（含 +Extended / +Social / +Bangumi / +Article / +Discovery） | ✅ 首页/视频/评论/直播/私信/稍后再看/空间/字幕/搜索/下载/关注/AI总结/番剧/专栏 |
 | `core-player` | `Core/Playback/DualStreamEngine` + `Features/Audio` + `Features/Download` | ✅ DASH 双流、离线播放、听视频、直播 HLS、字幕叠加 |
-| `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 + **弹幕字号缩放（70%–150%）与速度（0.5x–2.0x）设置** |
+| `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 + **弹幕字号缩放（70%–150%）与速度（0.5x–2.0x）设置** + **弹幕关键词本地屏蔽（`DanmakuFilterStore`：不区分大小写、持久化、视频弹幕与直播弹幕同时过滤，与 JS 插件过滤叠加）** |
 | `design-system` / `design-tokens` / `brand-motion` | `Design/Palette` + `AppearanceSettings` + `AppIcon` | ✅ 粉蓝渐变、液态玻璃（iOS 26 `glassEffect`）、护眼、主题开关、程序生成的 1024 App 图标 |
 | `dolby-ffmpeg-decoder` | AVFoundation 系统解码 | ✅ 系统能力替代（无 FFmpeg） |
 | `plugin-sdk` | `Features/Plugin/JSPluginRuntime` + `RuleFilter` + `Features/Intents` | ✅ 适配：JavaScriptCore 进程内解释执行 JS 插件（iOS 无 JIT/多进程 QuickJS，按 iOS 沙盒模型替代）+ JSON/.bp 规则 + App Intents 快捷指令 |
@@ -46,7 +46,7 @@
 | `web` | `Features/Web/WebScreen.swift` | ✅ WKWebView 内嵌浏览器（前进/后退/刷新/进度） |
 | `appfunctions` / `tile` / `widget` / `wear` | `Features/Intents` + `BiliPaiWidget`（WidgetKit appex） | ✅ App Intents 快捷指令 + 主屏小组件；tile/wear iOS 无对应，由小组件/控制中心替代 |
 | `onboarding` / `agreement` / `privacy` | `Features/Onboarding/AboutView.swift` | ✅ 关于与隐私说明页 + 同意开关 |
-| `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` + `CommentBlockSettingsView` + `CommentBlockRules` | ✅ 画质/弹幕/透明度/**默认倍速（0.75x–2.0x，进播放器自动应用）**/**自动连播下一P开关**/弹幕字号与速度/外观/规则/缓存清理/搜索历史清理/播放进度清理；**评论本地屏蔽（对齐上游 CommentBlockRules / CommentBlockPreference：总开关、作者 UID、昵称关键词、精确昵称、评论关键词、@ 提及模式 4 档（不屏蔽/纯@/两人及以上/任意@，忽略「回复 @xx:」前缀）、纯表情/符号评论、作者等级 LV0–LV6 及以下；规则持久化 UserDefaults，CommentSection 顶层评论与楼中楼加载均过滤，与 JS 插件过滤叠加）** |
+| `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` + `CommentBlockSettingsView` + `CommentBlockRules` | ✅ 画质/弹幕/透明度/**默认倍速（0.75x–2.0x，进播放器自动应用）**/**自动连播下一P开关**/弹幕字号与速度/外观/规则/缓存清理/搜索历史清理/播放进度清理；**评论本地屏蔽（对齐上游 CommentBlockRules / CommentBlockPreference：总开关、作者 UID、昵称关键词、精确昵称、评论关键词、@ 提及模式 4 档（不屏蔽/纯@/两人及以上/任意@，忽略「回复 @xx:」前缀）、纯表情/符号评论、作者等级 LV0–LV6 及以下；规则持久化 UserDefaults，CommentSection 顶层评论与楼中楼加载均过滤，与 JS 插件过滤叠加）**/**弹幕关键词屏蔽（`DanmakuFilterSettingsView`：关键词列表增删、总开关、视频+直播生效）** |
 | `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板 |
 | `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，四个挂载钩子：`shouldHide(item)`（首页/搜索/分区/关注流）、`filterDanmaku(text)` 视频弹幕、`filterLiveDanmaku(text)` 直播弹幕、`filterComment(text)` 评论，支持持久化/删除。完整 BPX 协议依赖 Android QuickJS 多进程模型，iOS 禁止 JIT 与动态可执行代码，已按「适用适配」原则用 JavaScriptCore 四钩子替代 |
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |

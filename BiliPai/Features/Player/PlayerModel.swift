@@ -71,7 +71,10 @@ final class PlayerModel: ObservableObject {
             engine.setRate(Float(vault.defaultRate))
             startProgressTimer()
             rawDanmaku = await api.danmakuAll(cid: cid, aid: aid)
-            rawDanmaku = rawDanmaku.filter { !JSPluginRuntime.shared.shouldHideDanmaku($0.content) }
+            rawDanmaku = rawDanmaku.filter {
+                !DanmakuFilterStore.shared.blocks($0.content)
+                    && !JSPluginRuntime.shared.shouldHideDanmaku($0.content)
+            }
             lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth, speed: vault.danmakuSpeed, fontScale: vault.danmakuFontScale)
             subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
             if let info = try? await api.onlineCount(bvid: bvid, cid: cid) {

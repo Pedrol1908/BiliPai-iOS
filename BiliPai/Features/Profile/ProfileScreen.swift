@@ -270,6 +270,11 @@ struct ProfileScreen: View {
                             .font(.caption).foregroundStyle(.secondary)
                         Slider(value: $vault.danmakuSpeed, in: 0.5...2.0, step: 0.1)
                     }
+                    NavigationLink {
+                        DanmakuFilterSettingsView()
+                    } label: {
+                        Label("弹幕关键词屏蔽", systemImage: "text.badge.xmark")
+                    }
                 }
                 Section("评论屏蔽") {
                     NavigationLink {
