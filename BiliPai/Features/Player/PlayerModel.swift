@@ -30,6 +30,7 @@ final class PlayerModel: ObservableObject {
     private var rawDanmaku: [DanmakuItem] = []
     private var progressTimer: Timer?
     private var lastReportTime: TimeInterval = 0
+    private var savedRateBeforeLongPress: Float?
 
     private var progressKey: String { PlaybackProgressStore.key(bvid: bvid, cid: cid) }
 
@@ -94,6 +95,19 @@ final class PlayerModel: ObservableObject {
         engine.setRate(rate)
         currentRate = Double(rate)
         if vault.rememberLastRate { vault.defaultRate = Double(rate) }
+    }
+
+    /// 长按画面临时 2 倍速（不写入「记住上次倍速」的默认值）
+    func beginLongPressSpeed() {
+        guard vault.longPressSpeed, savedRateBeforeLongPress == nil else { return }
+        savedRateBeforeLongPress = Float(currentRate)
+        engine.setRate(2.0)
+    }
+
+    func endLongPressSpeed() {
+        guard let saved = savedRateBeforeLongPress else { return }
+        savedRateBeforeLongPress = nil
+        engine.setRate(saved)
     }
 
     func saveProgress() {

@@ -17,6 +17,7 @@ final class CredentialVault: ObservableObject {
     @Published var autoPlayNext: Bool = false { didSet { saveSettings() } }
     @Published var defaultRate: Double = 1.0 { didSet { saveSettings() } }
     @Published var rememberLastRate: Bool = false { didSet { saveSettings() } }
+    @Published var longPressSpeed: Bool = true { didSet { saveSettings() } }
     @Published var danmakuSpeed: Double = 1.0 { didSet { saveSettings() } }
     @Published var danmakuFontScale: Double = 1.0 { didSet { saveSettings() } }
 
@@ -35,6 +36,7 @@ final class CredentialVault: ObservableObject {
         autoPlayNext = UserDefaults.standard.object(forKey: settingsKey + ".autoNext") as? Bool ?? false
         defaultRate = UserDefaults.standard.object(forKey: settingsKey + ".rate") as? Double ?? 1.0
         rememberLastRate = UserDefaults.standard.object(forKey: settingsKey + ".rememberRate") as? Bool ?? false
+        longPressSpeed = UserDefaults.standard.object(forKey: settingsKey + ".longPressSpeed") as? Bool ?? true
         danmakuSpeed = UserDefaults.standard.object(forKey: settingsKey + ".dmSpeed") as? Double ?? 1.0
         danmakuFontScale = UserDefaults.standard.object(forKey: settingsKey + ".dmFont") as? Double ?? 1.0
         if let data = UserDefaults.standard.data(forKey: profileKey),
@@ -112,6 +114,7 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(autoPlayNext, forKey: settingsKey + ".autoNext")
         UserDefaults.standard.set(defaultRate, forKey: settingsKey + ".rate")
         UserDefaults.standard.set(rememberLastRate, forKey: settingsKey + ".rememberRate")
+        UserDefaults.standard.set(longPressSpeed, forKey: settingsKey + ".longPressSpeed")
         UserDefaults.standard.set(danmakuSpeed, forKey: settingsKey + ".dmSpeed")
         UserDefaults.standard.set(danmakuFontScale, forKey: settingsKey + ".dmFont")
     }

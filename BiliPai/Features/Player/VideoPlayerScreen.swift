@@ -76,6 +76,7 @@ struct PlayerContent: View {
     @State private var importingSubtitle = false
     @State private var screenshotToast: String?
     @State private var showClipStudio = false
+    @State private var longPressActive = false
     @Environment(\.dismiss) private var dismiss
 
     init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, hasNext: Bool = false, onNext: @escaping () -> Void = {}) {
@@ -134,6 +135,17 @@ struct PlayerContent: View {
             }
             .ignoresSafeArea()
             .onTapGesture { withAnimation { controlsVisible.toggle() } }
+            .onLongPressGesture(minimumDuration: 0.3, maximumDistance: 40, pressing: { pressing in
+                if pressing {
+                    if vault.longPressSpeed && !longPressActive {
+                        longPressActive = true
+                        model.beginLongPressSpeed()
+                    }
+                } else if longPressActive {
+                    longPressActive = false
+                    model.endLongPressSpeed()
+                }
+            }, perform: {})
 
             if engine.isLoading || model.loading {
                 ProgressView().tint(.white)
@@ -148,6 +160,16 @@ struct PlayerContent: View {
 
             if controlsVisible {
                 controlsOverlay
+            }
+            if longPressActive {
+                Text("2x 快进中")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(.black.opacity(0.65), in: Capsule())
+                    .padding(.top, 70)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .allowsHitTesting(false)
             }
         }
         .statusBarHidden(true)
@@ -168,6 +190,7 @@ struct PlayerContent: View {
             }
         }
         .onDisappear {
+            if longPressActive { model.endLongPressSpeed() }
             model.saveProgress()
             engine.unload()
         }
