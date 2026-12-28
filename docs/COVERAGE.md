@@ -22,7 +22,7 @@
 | 上游 feature | iOS Swift 对应 | 状态 |
 | --- | --- | --- |
 | `home` | `Features/Home/HomeFeedView.swift` | ✅ 推荐/热门/排行/轮播/分页/规则过滤/「换一换」新一批推荐 |
-| `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕/截图/播放进度记忆与自动续播/**在线观看人数**/**观看进度上报 B 站历史（`x/v2/history/report`）**/**视频笔记（`x/note/publish/list/archive`，详情页笔记区 + 打开完整笔记）**/**视频截取（`Features/Video/ClipStudio.swift`：下载当前 DASH 音视频轨 → AVMutableComposition 拼接起点/时长 → AVAssetExportSession 导出 mp4 → 系统分享）** |
+| `video` | `Features/Detail`、`Features/Player`、`VideoActionsBar` | ✅ 详情/分P/DASH/弹幕/倍速/PiP/AirPlay/点赞/投币/收藏/分享/发弹幕/字幕/截图/播放进度记忆与自动续播/**在线观看人数**/**观看进度上报 B 站历史（`x/v2/history/report`）**/**视频笔记（`x/note/publish/list/archive`，详情页笔记区 + 打开完整笔记）**/**视频截取（`Features/Video/ClipStudio.swift`：下载当前 DASH 音视频轨 → AVMutableComposition 拼接起点/时长 → AVAssetExportSession 导出 mp4 → 系统分享）**/**分P切换与自动连播下一P（`VideoPlayerScreen` 拆为外层分P调度 + `PlayerContent`，播完自动切换并重建播放器，顶栏提供下一P按钮）** |
 | `search` | `Features/Discover/SearchScreen.swift` + `HotSearchList.swift` | ✅ 视频 / UP主 / 番剧 / 专栏四分类 + 搜索历史 + bilibili 热搜榜 + **输入联想词（`s.search.bilibili.com/main/suggest`）** + **视频/UP主/番剧/专栏全部分类分页加载更多** |
 | `bangumi` | `BangumiScreen.swift` + `BangumiDetailScreen.swift` | ✅ 索引列表、新番时间表（按星期切换/更新集数）、番剧详情、评分/简介、选集、追番 |
 | `dynamic` | `Features/Dynamic/DynamicScreen.swift` + `FollowingFeedView` | ✅ 推荐动态卡片（解析 `desc.user_profile` 作者与时间）+ 关注流双模式 + **动态点赞（JSON body `x/dynamic/feed/dyn/thumb`）** + **动态评论（`DynamicCommentsSheet`：`/x/v2/reply?type=17&oid=<dyn_id>`，评论/回复/点赞/发表全复用 CommentSection，对应上游 DynamicCommentPreviewApi）** + **转发动态（`RepostSheet`：`x/dynamic/feed/create/dyn`，Web `dyn_req` JSON 协议 scene=4 + `web_repost_src.dyn_id_str`，可附转发语）** |
@@ -46,7 +46,7 @@
 | `web` | `Features/Web/WebScreen.swift` | ✅ WKWebView 内嵌浏览器（前进/后退/刷新/进度） |
 | `appfunctions` / `tile` / `widget` / `wear` | `Features/Intents` + `BiliPaiWidget`（WidgetKit appex） | ✅ App Intents 快捷指令 + 主屏小组件；tile/wear iOS 无对应，由小组件/控制中心替代 |
 | `onboarding` / `agreement` / `privacy` | `Features/Onboarding/AboutView.swift` | ✅ 关于与隐私说明页 + 同意开关 |
-| `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/**默认倍速（0.75x–2.0x，进播放器自动应用）**/外观/规则/缓存清理/搜索历史清理/播放进度清理 |
+| `settings` | `ProfileScreen.settingsSheet` + `AppearanceSettingsSheet` | ✅ 画质/弹幕/透明度/**默认倍速（0.75x–2.0x，进播放器自动应用）**/**自动连播下一P开关**/弹幕字号与速度/外观/规则/缓存清理/搜索历史清理/播放进度清理 |
 | `share` | `Features/Share/ShareSheet.swift` | ✅ 系统分享面板 |
 | `plugin` | `RuleFilter.swift` + `JSPluginRuntime.swift` + `AppearanceSettings.swift` | ✅ JSON/.bp 规则过滤 + JavaScriptCore 解释执行 JS 插件，四个挂载钩子：`shouldHide(item)`（首页/搜索/分区/关注流）、`filterDanmaku(text)` 视频弹幕、`filterLiveDanmaku(text)` 直播弹幕、`filterComment(text)` 评论，支持持久化/删除。完整 BPX 协议依赖 Android QuickJS 多进程模型，iOS 禁止 JIT 与动态可执行代码，已按「适用适配」原则用 JavaScriptCore 四钩子替代 |
 | `anime4k` | — | N/A iOS 无 GL 后处理管线，由系统硬解 + 原生播放器替代 |
