@@ -138,6 +138,14 @@ struct DynamicUserProfile: Codable {
     let info: DynamicUser?
 }
 
+/// 动态基础信息（上游 DynamicBasic：评论区/互动参数）
+struct DynamicBasicInfo: Codable {
+    let commentIdStr: String?
+    let commentType: FlexibleInt?
+    let ridStr: String?
+    let isOnlyFans: FlexibleBool?
+}
+
 struct DynamicEntry: Codable, Identifiable {
     var id: String { dynamicId.map { String($0.value) } ?? desc?.dynamicId.map { String($0.value) } ?? "card-\(card?.prefix(24) ?? "")" }
     let dynamicId: FlexibleInt?
@@ -146,6 +154,7 @@ struct DynamicEntry: Codable, Identifiable {
     let card: String?
     let user: DynamicUser?
     let desc: DynamicDesc?
+    let basic: DynamicBasicInfo?
 
     var displayUser: DynamicUser? { user ?? desc?.userProfile?.info }
     var displayTimestamp: FlexibleInt? { timestamp ?? desc?.timestamp }

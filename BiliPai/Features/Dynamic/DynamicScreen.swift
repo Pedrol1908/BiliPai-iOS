@@ -1,5 +1,19 @@
 import SwiftUI
 
+private enum DynamicSheet: Identifiable {
+    case comment(DynamicEntry)
+    case repost(DynamicEntry)
+    case reaction(DynamicEntry)
+
+    var id: String {
+        switch self {
+        case .comment(let entry): return "comment-\(entry.id)"
+        case .repost(let entry): return "repost-\(entry.id)"
+        case .reaction(let entry): return "reaction-\(entry.id)"
+        }
+    }
+}
+
 @MainActor
 final class DynamicModel: ObservableObject {
     @Published private(set) var items: [DynamicEntry] = []
@@ -39,8 +53,7 @@ struct DynamicScreen: View {
     @State private var mode = 0
     @State private var likedIDs: Set<String> = []
     @State private var likeHint: String?
-    @State private var commentEntry: DynamicEntry?
-    @State private var repostEntry: DynamicEntry?
+    @State private var activeSheet: DynamicSheet?
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -68,8 +81,15 @@ struct DynamicScreen: View {
                     .frame(width: 150)
                 }
             }
-            .sheet(item: $commentEntry) { entry in
-                DynamicCommentsSheet(entry: entry, api: api, vault: vault)
+            .sheet(item: $activeSheet) { sheet in
+                switch sheet {
+                case .comment(let entry):
+                    DynamicCommentsSheet(entry: entry, api: api, vault: vault)
+                case .repost(let entry):
+                    RepostSheet(entry: entry, api: api, vault: vault)
+                case .reaction(let entry):
+                    DynamicReactionSheet(entry: entry, api: api, vault: vault)
+                }
             }
         }
     }
@@ -91,9 +111,6 @@ struct DynamicScreen: View {
             .refreshable { await model.load() }
             .task { if model.items.isEmpty { await model.load() } }
             .overlay { if model.loading { ProgressView().tint(BiliPalette.rose) } }
-            .sheet(item: $repostEntry) { entry in
-                RepostSheet(entry: entry, api: api, vault: vault)
-            }
     }
 
     private func dynamicRow(_ entry: DynamicEntry) -> some View {
@@ -147,7 +164,7 @@ struct DynamicScreen: View {
                 .buttonStyle(.plain)
                 Button {
                     guard entry.numericID != nil else { return }
-                    commentEntry = entry
+                    activeSheet = .comment(entry)
                 } label: {
                     Label("评论", systemImage: "bubble.left")
                         .font(.caption.weight(.semibold))
@@ -156,9 +173,18 @@ struct DynamicScreen: View {
                 .buttonStyle(.plain)
                 Button {
                     guard entry.numericID != nil else { return }
-                    repostEntry = entry
+                    activeSheet = .repost(entry)
                 } label: {
                     Label("转发", systemImage: "arrowshape.turn.up.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                Button {
+                    guard entry.numericID != nil else { return }
+                    activeSheet = .reaction(entry)
+                } label: {
+                    Label("互动", systemImage: "person.2")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
