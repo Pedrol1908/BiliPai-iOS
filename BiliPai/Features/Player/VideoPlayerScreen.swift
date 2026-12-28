@@ -78,6 +78,7 @@ struct PlayerContent: View {
     @State private var showClipStudio = false
     @State private var longPressActive = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
 
     init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, hasNext: Bool = false, onNext: @escaping () -> Void = {}) {
         self.bvid = bvid
@@ -187,6 +188,11 @@ struct PlayerContent: View {
         .onChange(of: engine.isPlaying) { _, playing in
             if !playing, engine.duration > 0, engine.currentTime >= engine.duration - 1.0, vault.autoPlayNext, hasNext {
                 onNext()
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background && !vault.backgroundPlayback {
+                engine.pause()
             }
         }
         .onDisappear {
