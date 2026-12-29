@@ -77,6 +77,8 @@ struct PlayerContent: View {
     @State private var screenshotToast: String?
     @State private var showClipStudio = false
     @State private var longPressActive = false
+    @State private var seekToast: String?
+    @State private var playerSize: CGSize = .zero
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
 
@@ -131,11 +133,23 @@ struct PlayerContent: View {
                             .allowsHitTesting(false)
                     }
                 }
-                .onAppear { model.setCanvasSize(geo.size) }
-                .onChange(of: geo.size) { _, newSize in model.setCanvasSize(newSize) }
+                .onAppear {
+                    model.setCanvasSize(geo.size)
+                    playerSize = geo.size
+                }
+                .onChange(of: geo.size) { _, newSize in
+                    model.setCanvasSize(newSize)
+                    playerSize = newSize
+                }
             }
             .ignoresSafeArea()
-            .onTapGesture { withAnimation { controlsVisible.toggle() } }
+            .gesture(
+                SpatialTapGesture(count: 2)
+                    .onEnded { value in handleDoubleTap(at: value.location) }
+                    .exclusively(before: SpatialTapGesture(count: 1).onEnded { _ in
+                        withAnimation { controlsVisible.toggle() }
+                    })
+            )
             .onLongPressGesture(minimumDuration: 0.3, maximumDistance: 40, pressing: { pressing in
                 if pressing {
                     if vault.longPressSpeed && !longPressActive {
@@ -161,6 +175,14 @@ struct PlayerContent: View {
 
             if controlsVisible {
                 controlsOverlay
+            }
+            if let toast = seekToast {
+                Text(toast)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(.black.opacity(0.65), in: Capsule())
+                    .allowsHitTesting(false)
             }
             if longPressActive {
                 Text("2x 快进中")
@@ -202,6 +224,25 @@ struct PlayerContent: View {
                 LastPlaybackStore.shared.save(bvid: bvid, cid: cid, aid: aid, title: title, time: engine.currentTime)
             }
             engine.unload()
+        }
+    }
+
+    /// 双击画面左右半区快退/快进 10 秒（适配上游双击快进快退手势）
+    private func handleDoubleTap(at location: CGPoint) {
+        let forward = location.x >= playerSize.width / 2
+        let delta: TimeInterval = 10
+        let target: TimeInterval
+        if forward {
+            let upper = engine.duration > 0 ? engine.duration : engine.currentTime + delta
+            target = min(upper, engine.currentTime + delta)
+        } else {
+            target = max(0, engine.currentTime - delta)
+        }
+        engine.seek(to: target)
+        let message = forward ? "快进 10 秒" : "快退 10 秒"
+        withAnimation { seekToast = message }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            if seekToast == message { withAnimation { seekToast = nil } }
         }
     }
 
