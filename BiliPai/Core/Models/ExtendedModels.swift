@@ -252,8 +252,23 @@ struct SubtitleInfo: Codable {
     let subtitles: [SubtitleTrack]?
 }
 
+/// 视频章节/看点（适配上游 ViewPoint / view_points）
+struct ViewPoint: Codable, Identifiable {
+    var id: Int { from?.value ?? 0 }
+    let content: String?
+    let from: FlexibleInt?
+    let to: FlexibleInt?
+    let imgUrl: String?
+    let logoUrl: String?
+    let type: FlexibleInt?
+}
+
 struct PlayerV2Data: Codable {
     let subtitle: SubtitleInfo?
+    let viewPoints: [ViewPoint]?
+    let lastPlayCid: FlexibleInt?
+    let lastPlayTime: FlexibleInt?
+    let onlineCount: FlexibleInt?
 }
 
 struct DownloadRecord: Codable, Identifiable {

@@ -197,11 +197,14 @@ extension BiliAPI {
     }
 
     // MARK: - 字幕
-    func subtitleTracks(bvid: String, cid: Int) async throws -> [SubtitleTrack] {
-        let data: PlayerV2Data = try await transport.request("/x/player/v2", params: [
+    func playerV2(bvid: String, cid: Int) async throws -> PlayerV2Data {
+        try await transport.request("/x/player/v2", params: [
             ("bvid", bvid), ("cid", "\(cid)")
         ])
-        return data.subtitle?.subtitles ?? []
+    }
+
+    func subtitleTracks(bvid: String, cid: Int) async throws -> [SubtitleTrack] {
+        try await playerV2(bvid: bvid, cid: cid).subtitle?.subtitles ?? []
     }
 
     func fetchSubtitle(urlString: String) async throws -> [SubtitleEntry] {

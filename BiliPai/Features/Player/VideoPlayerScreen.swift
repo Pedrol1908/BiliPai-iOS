@@ -312,6 +312,30 @@ struct PlayerContent: View {
             }
 
             VStack(spacing: 10) {
+                if !model.chapters.isEmpty {
+                    HStack(spacing: 8) {
+                        if let chapter = model.currentChapter(at: engine.currentTime) {
+                            Text(chapter.content ?? "章节")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(.white)
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        Menu {
+                            ForEach(Array(model.chapters.enumerated()), id: \.offset) { idx, chapter in
+                                Button {
+                                    engine.seek(to: TimeInterval(chapter.from?.value ?? 0))
+                                } label: {
+                                    Text("\(idx + 1). \(chapter.content ?? "章节") \(formatTime(TimeInterval(chapter.from?.value ?? 0)))")
+                                }
+                            }
+                        } label: {
+                            Label("章节", systemImage: "list.bullet")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(.white)
+                        }
+                    }
+                }
                 Slider(value: Binding(
                     get: { engine.currentTime },
                     set: { engine.seek(to: $0) }

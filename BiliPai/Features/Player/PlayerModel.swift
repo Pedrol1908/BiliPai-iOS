@@ -9,6 +9,7 @@ final class PlayerModel: ObservableObject {
     @Published private(set) var lanes: [DanmakuLane] = []
     @Published var danmakuVisible = true
     @Published private(set) var subtitleTracks: [SubtitleTrack] = []
+    @Published private(set) var chapters: [ViewPoint] = []
     @Published var selectedSubtitle: SubtitleTrack?
     @Published private(set) var subtitleEntries: [SubtitleEntry] = []
     @Published private(set) var localCues: [LocalSubtitleCue] = []
@@ -120,7 +121,13 @@ final class PlayerModel: ObservableObject {
                 mergeCountThreshold: 2
             ))
             rebuildLanes()
-            subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
+            if let v2 = try? await api.playerV2(bvid: bvid, cid: cid) {
+                chapters = (v2.viewPoints ?? []).sorted { ($0.from?.value ?? 0) < ($1.from?.value ?? 0) }
+                subtitleTracks = v2.subtitle?.subtitles ?? []
+            } else {
+                chapters = []
+                subtitleTracks = []
+            }
             if let info = try? await api.onlineCount(bvid: bvid, cid: cid) {
                 onlineCount = info.total?.value ?? info.count?.value
             }
@@ -148,6 +155,15 @@ final class PlayerModel: ObservableObject {
         guard let saved = savedRateBeforeLongPress else { return }
         savedRateBeforeLongPress = nil
         engine.setRate(saved)
+    }
+
+    /// 当前播放时间所在章节/看点（适配上游 ViewPointSegmentBar / ChapterListPanel）
+    func currentChapter(at time: TimeInterval) -> ViewPoint? {
+        chapters.first { chapter in
+            let from = TimeInterval(chapter.from?.value ?? 0)
+            let to = chapter.to?.value.map { TimeInterval($0) } ?? .greatestFiniteMagnitude
+            return time >= from && time < max(to, from + 1)
+        }
     }
 
     func saveProgress() {
