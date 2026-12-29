@@ -161,7 +161,7 @@ final class PlayerModel: ObservableObject {
     func currentChapter(at time: TimeInterval) -> ViewPoint? {
         for chapter in chapters {
             let from = TimeInterval(chapter.from?.value ?? 0)
-            let to = chapter.to?.value.map { TimeInterval($0) } ?? .greatestFiniteMagnitude
+            let to = (chapter.to?.value).map { TimeInterval($0) } ?? .greatestFiniteMagnitude
             if time >= from && time < max(to, from + 1) { return chapter }
         }
         return nil
