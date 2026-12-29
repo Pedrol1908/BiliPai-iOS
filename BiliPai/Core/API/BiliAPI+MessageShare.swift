@@ -53,6 +53,7 @@ extension BiliAPI {
     }
 
     /// 动态分享卡片内容（适配上游 buildDynamicShareCardContent）
+    @MainActor
     static func dynamicShareCardContent(for entry: DynamicEntry) -> String {
         let parsed = DynamicModel.parseCard(entry.card)
         let body = String(parsed.text.prefix(120))
