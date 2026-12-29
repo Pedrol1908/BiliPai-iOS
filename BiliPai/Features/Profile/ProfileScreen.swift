@@ -286,6 +286,19 @@ struct ProfileScreen: View {
                             .font(.caption).foregroundStyle(.secondary)
                         Slider(value: $vault.danmakuSpeed, in: 0.5...2.0, step: 0.1)
                     }
+                    Toggle("滚动弹幕", isOn: $vault.danmakuAllowScroll)
+                    Toggle("顶部弹幕", isOn: $vault.danmakuAllowTop)
+                    Toggle("底部弹幕", isOn: $vault.danmakuAllowBottom)
+                    Toggle("彩色弹幕", isOn: $vault.danmakuAllowColorful)
+                    Toggle("特殊弹幕", isOn: $vault.danmakuAllowSpecial)
+                    Toggle("合并重复弹幕", isOn: $vault.danmakuMergeDuplicates)
+                    if vault.danmakuMergeDuplicates {
+                        Picker("合并窗口", selection: $vault.danmakuMergeWindow) {
+                            ForEach([5, 10, 15, 30], id: \.self) { sec in
+                                Text("\(sec) 秒").tag(sec)
+                            }
+                        }
+                    }
                     NavigationLink {
                         DanmakuFilterSettingsView()
                     } label: {

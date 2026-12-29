@@ -29,6 +29,13 @@ final class CredentialVault: ObservableObject {
     @Published var showDetailRelatedVideos: Bool = true { didSet { saveSettings() } }
     @Published var danmakuSpeed: Double = 1.0 { didSet { saveSettings() } }
     @Published var danmakuFontScale: Double = 1.0 { didSet { saveSettings() } }
+    @Published var danmakuAllowScroll: Bool = true { didSet { saveSettings() } }
+    @Published var danmakuAllowTop: Bool = true { didSet { saveSettings() } }
+    @Published var danmakuAllowBottom: Bool = true { didSet { saveSettings() } }
+    @Published var danmakuAllowColorful: Bool = true { didSet { saveSettings() } }
+    @Published var danmakuAllowSpecial: Bool = true { didSet { saveSettings() } }
+    @Published var danmakuMergeDuplicates: Bool = true { didSet { saveSettings() } }
+    @Published var danmakuMergeWindow: Int = 15 { didSet { saveSettings() } }
 
     var isLoggedIn: Bool { cookies["SESSDATA"] != nil }
     var cookieHeader: String { cookies.map { "\($0.key)=\($0.value)" }.joined(separator: "; ") }
@@ -57,6 +64,13 @@ final class CredentialVault: ObservableObject {
         showDetailRelatedVideos = UserDefaults.standard.object(forKey: settingsKey + ".detailRelated") as? Bool ?? true
         danmakuSpeed = UserDefaults.standard.object(forKey: settingsKey + ".dmSpeed") as? Double ?? 1.0
         danmakuFontScale = UserDefaults.standard.object(forKey: settingsKey + ".dmFont") as? Double ?? 1.0
+        danmakuAllowScroll = UserDefaults.standard.object(forKey: settingsKey + ".dmScroll") as? Bool ?? true
+        danmakuAllowTop = UserDefaults.standard.object(forKey: settingsKey + ".dmTop") as? Bool ?? true
+        danmakuAllowBottom = UserDefaults.standard.object(forKey: settingsKey + ".dmBottom") as? Bool ?? true
+        danmakuAllowColorful = UserDefaults.standard.object(forKey: settingsKey + ".dmColor") as? Bool ?? true
+        danmakuAllowSpecial = UserDefaults.standard.object(forKey: settingsKey + ".dmSpecial") as? Bool ?? true
+        danmakuMergeDuplicates = UserDefaults.standard.object(forKey: settingsKey + ".dmMerge") as? Bool ?? true
+        danmakuMergeWindow = UserDefaults.standard.object(forKey: settingsKey + ".dmMergeWin") as? Int ?? 15
         if let data = UserDefaults.standard.data(forKey: profileKey),
            let p = try? JSONDecoder().decode(AccountProfile.self, from: data) { profile = p }
     }
@@ -144,5 +158,12 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(showDetailRelatedVideos, forKey: settingsKey + ".detailRelated")
         UserDefaults.standard.set(danmakuSpeed, forKey: settingsKey + ".dmSpeed")
         UserDefaults.standard.set(danmakuFontScale, forKey: settingsKey + ".dmFont")
+        UserDefaults.standard.set(danmakuAllowScroll, forKey: settingsKey + ".dmScroll")
+        UserDefaults.standard.set(danmakuAllowTop, forKey: settingsKey + ".dmTop")
+        UserDefaults.standard.set(danmakuAllowBottom, forKey: settingsKey + ".dmBottom")
+        UserDefaults.standard.set(danmakuAllowColorful, forKey: settingsKey + ".dmColor")
+        UserDefaults.standard.set(danmakuAllowSpecial, forKey: settingsKey + ".dmSpecial")
+        UserDefaults.standard.set(danmakuMergeDuplicates, forKey: settingsKey + ".dmMerge")
+        UserDefaults.standard.set(danmakuMergeWindow, forKey: settingsKey + ".dmMergeWin")
     }
 }

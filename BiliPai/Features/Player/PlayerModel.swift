@@ -87,6 +87,16 @@ final class PlayerModel: ObservableObject {
                 !DanmakuFilterStore.shared.blocks($0.content)
                     && !JSPluginRuntime.shared.shouldHideDanmaku($0.content)
             }
+            rawDanmaku = DanmakuFilterPolicy.apply(rawDanmaku, options: DanmakuFilterPolicy.Options(
+                allowScroll: vault.danmakuAllowScroll,
+                allowTop: vault.danmakuAllowTop,
+                allowBottom: vault.danmakuAllowBottom,
+                allowColorful: vault.danmakuAllowColorful,
+                allowSpecial: vault.danmakuAllowSpecial,
+                mergeDuplicates: vault.danmakuMergeDuplicates,
+                mergeWindowSeconds: vault.danmakuMergeWindow,
+                mergeCountThreshold: 2
+            ))
             lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth, speed: vault.danmakuSpeed, fontScale: vault.danmakuFontScale)
             subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
             if let info = try? await api.onlineCount(bvid: bvid, cid: cid) {
