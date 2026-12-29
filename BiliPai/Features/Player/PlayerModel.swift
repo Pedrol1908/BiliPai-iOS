@@ -159,11 +159,11 @@ final class PlayerModel: ObservableObject {
 
     /// 当前播放时间所在章节/看点（适配上游 ViewPointSegmentBar / ChapterListPanel）
     func currentChapter(at time: TimeInterval) -> ViewPoint? {
-        chapters.first { chapter in
+        chapters.first(where: { chapter in
             let from = TimeInterval(chapter.from?.value ?? 0)
             let to = chapter.to?.value.map { TimeInterval($0) } ?? .greatestFiniteMagnitude
             return time >= from && time < max(to, from + 1)
-        }
+        })
     }
 
     func saveProgress() {
