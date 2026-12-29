@@ -4,12 +4,14 @@ private enum DynamicSheet: Identifiable {
     case comment(DynamicEntry)
     case repost(DynamicEntry)
     case reaction(DynamicEntry)
+    case messageShare(DynamicEntry)
 
     var id: String {
         switch self {
         case .comment(let entry): return "comment-\(entry.id)"
         case .repost(let entry): return "repost-\(entry.id)"
         case .reaction(let entry): return "reaction-\(entry.id)"
+        case .messageShare(let entry): return "message-\(entry.id)"
         }
     }
 }
@@ -89,6 +91,8 @@ struct DynamicScreen: View {
                     RepostSheet(entry: entry, api: api, vault: vault)
                 case .reaction(let entry):
                     DynamicReactionSheet(entry: entry, api: api, vault: vault)
+                case .messageShare(let entry):
+                    DynamicShareToMessageSheet(entry: entry, api: api, vault: vault)
                 }
             }
         }
@@ -185,6 +189,15 @@ struct DynamicScreen: View {
                     activeSheet = .reaction(entry)
                 } label: {
                     Label("互动", systemImage: "person.2")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                Button {
+                    guard entry.numericID != nil else { return }
+                    activeSheet = .messageShare(entry)
+                } label: {
+                    Label("私信", systemImage: "paperplane")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
