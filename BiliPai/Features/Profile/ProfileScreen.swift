@@ -307,6 +307,8 @@ struct ProfileScreen: View {
                     Toggle("底部弹幕", isOn: $vault.danmakuAllowBottom)
                     Toggle("彩色弹幕", isOn: $vault.danmakuAllowColorful)
                     Toggle("特殊弹幕", isOn: $vault.danmakuAllowSpecial)
+                    Toggle("顶部/底部弹幕转为滚动", isOn: $vault.danmakuStaticToScroll)
+                    Toggle("海量弹幕模式", isOn: $vault.danmakuMassiveMode)
                     Toggle("合并重复弹幕", isOn: $vault.danmakuMergeDuplicates)
                     if vault.danmakuMergeDuplicates {
                         Picker("合并窗口", selection: $vault.danmakuMergeWindow) {

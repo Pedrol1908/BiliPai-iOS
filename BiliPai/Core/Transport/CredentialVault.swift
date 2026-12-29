@@ -40,6 +40,8 @@ final class CredentialVault: ObservableObject {
     @Published var danmakuDisplayArea: Double = 0.5 { didSet { saveSettings() } }
     @Published var danmakuLineHeight: Double = 1.2 { didSet { saveSettings() } }
     @Published var danmakuStaticDuration: Double = 4.0 { didSet { saveSettings() } }
+    @Published var danmakuStaticToScroll: Bool = false { didSet { saveSettings() } }
+    @Published var danmakuMassiveMode: Bool = false { didSet { saveSettings() } }
 
     var isLoggedIn: Bool { cookies["SESSDATA"] != nil }
     var cookieHeader: String { cookies.map { "\($0.key)=\($0.value)" }.joined(separator: "; ") }
@@ -79,6 +81,8 @@ final class CredentialVault: ObservableObject {
         danmakuDisplayArea = UserDefaults.standard.object(forKey: settingsKey + ".dmArea") as? Double ?? 0.5
         danmakuLineHeight = UserDefaults.standard.object(forKey: settingsKey + ".dmLine") as? Double ?? 1.2
         danmakuStaticDuration = UserDefaults.standard.object(forKey: settingsKey + ".dmStatic") as? Double ?? 4.0
+        danmakuStaticToScroll = UserDefaults.standard.object(forKey: settingsKey + ".dmStaticToScroll") as? Bool ?? false
+        danmakuMassiveMode = UserDefaults.standard.object(forKey: settingsKey + ".dmMassive") as? Bool ?? false
         if let data = UserDefaults.standard.data(forKey: profileKey),
            let p = try? JSONDecoder().decode(AccountProfile.self, from: data) { profile = p }
     }
@@ -177,5 +181,7 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(danmakuDisplayArea, forKey: settingsKey + ".dmArea")
         UserDefaults.standard.set(danmakuLineHeight, forKey: settingsKey + ".dmLine")
         UserDefaults.standard.set(danmakuStaticDuration, forKey: settingsKey + ".dmStatic")
+        UserDefaults.standard.set(danmakuStaticToScroll, forKey: settingsKey + ".dmStaticToScroll")
+        UserDefaults.standard.set(danmakuMassiveMode, forKey: settingsKey + ".dmMassive")
     }
 }

@@ -70,7 +70,9 @@ final class PlayerModel: ObservableObject {
             fontScale: vault.danmakuFontScale,
             areaRatio: vault.danmakuDisplayArea,
             lineHeight: vault.danmakuLineHeight,
-            staticDuration: vault.danmakuStaticDuration
+            staticDuration: vault.danmakuStaticDuration,
+            staticToScroll: vault.danmakuStaticToScroll,
+            massiveMode: vault.danmakuMassiveMode
         )
     }
 
