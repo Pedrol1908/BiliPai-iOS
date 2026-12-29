@@ -125,4 +125,15 @@ extension BiliAPI {
             ("x-bili-web-req-json", "{\"spm_id\":\"333.1330\"}"),
         ], body: body)
     }
+
+    /// 删除自己的动态（上游 DynamicDeletePolicy / x/dynamic/feed/operate/remove）
+    func deleteDynamic(dynamicID: String, dynType: Int? = nil, ridStr: String? = nil) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        var body: [String: Any] = ["dyn_id_str": dynamicID]
+        if let dynType, dynType > 0 { body["dyn_type"] = dynType }
+        if let ridStr, !ridStr.isEmpty { body["rid_str"] = ridStr }
+        return try await transport.postJSON("/x/dynamic/feed/operate/remove", query: [
+            ("csrf", csrf), ("platform", "web")
+        ], body: body)
+    }
 }

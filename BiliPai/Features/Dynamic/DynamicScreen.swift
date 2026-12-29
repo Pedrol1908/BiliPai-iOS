@@ -56,6 +56,7 @@ struct DynamicScreen: View {
     @State private var likedIDs: Set<String> = []
     @State private var likeHint: String?
     @State private var activeSheet: DynamicSheet?
+    @State private var deleteEntry: DynamicEntry?
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -82,6 +83,17 @@ struct DynamicScreen: View {
                     .pickerStyle(.segmented)
                     .frame(width: 150)
                 }
+            }
+            .alert("要删除这条动态吗？", isPresented: Binding(
+                get: { deleteEntry != nil },
+                set: { if !$0 { deleteEntry = nil } }
+            )) {
+                Button("删除", role: .destructive) {
+                    if let entry = deleteEntry { Task { await deleteDynamic(entry) } }
+                }
+                Button("取消", role: .cancel) { deleteEntry = nil }
+            } message: {
+                Text("动态删除后将无法恢复，请谨慎操作")
             }
             .sheet(item: $activeSheet) { sheet in
                 switch sheet {
@@ -202,12 +214,41 @@ struct DynamicScreen: View {
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
+                if vault.isLoggedIn, let uid = entry.displayUser?.uid?.value, uid == vault.profile?.mid {
+                    Button(role: .destructive) {
+                        deleteEntry = entry
+                    } label: {
+                        Label("删除", systemImage: "trash")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.red)
+                    }
+                    .buttonStyle(.plain)
+                }
                 if let hint = likeHint { Text(hint).font(.caption2).foregroundStyle(.secondary) }
                 Spacer()
             }
         }
         .padding(12)
         .glassSurface(radius: 16)
+    }
+
+    /// 删除自己的动态（适配上游 DynamicDeletePolicy：确认弹窗 → x/dynamic/feed/operate/remove → 重新加载）
+    private func deleteDynamic(_ entry: DynamicEntry) async {
+        guard let id = entry.dynamicId.map({ String($0.value) }) ?? entry.desc?.dynamicId.map({ String($0.value) }), !id.isEmpty else {
+            likeHint = "该动态缺少 ID，无法删除"
+            deleteEntry = nil
+            return
+        }
+        let dynType = BiliAPI.dynamicReactionType(entry.type).map { Int($0) }
+        do {
+            _ = try await api.deleteDynamic(dynamicID: id, dynType: dynType, ridStr: entry.basic?.ridStr)
+            deleteEntry = nil
+            likeHint = "已删除动态"
+            await model.load()
+        } catch {
+            deleteEntry = nil
+            likeHint = error.localizedDescription
+        }
     }
 
     private static func relativeTime(_ ts: Int) -> String {
