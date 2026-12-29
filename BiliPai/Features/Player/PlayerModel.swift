@@ -27,6 +27,7 @@ final class PlayerModel: ObservableObject {
     private let cid: Int
     private let aid: Int
     private var canvasWidth: CGFloat = 390
+    private var canvasHeight: CGFloat = 220
     private var rawDanmaku: [DanmakuItem] = []
     private var progressTimer: Timer?
     private var lastReportTime: TimeInterval = 0
@@ -48,10 +49,29 @@ final class PlayerModel: ObservableObject {
     }
 
     func setCanvasWidth(_ width: CGFloat) {
-        guard abs(width - canvasWidth) > 1 else { return }
-        canvasWidth = width
+        setCanvasSize(CGSize(width: width, height: canvasHeight))
+    }
+
+    func setCanvasSize(_ size: CGSize) {
+        guard abs(size.width - canvasWidth) > 1 || abs(size.height - canvasHeight) > 1 else { return }
+        canvasWidth = max(1, size.width)
+        canvasHeight = max(1, size.height)
         guard !rawDanmaku.isEmpty else { return }
-        lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth, speed: vault.danmakuSpeed, fontScale: vault.danmakuFontScale)
+        rebuildLanes()
+    }
+
+    /// 统一按当前弹幕布局设置重建轨道（速度/字号/显示区域/行高/停留时长）
+    private func rebuildLanes() {
+        lanes = DanmakuScheduler.build(
+            rawDanmaku,
+            width: canvasWidth,
+            height: canvasHeight,
+            speed: vault.danmakuSpeed,
+            fontScale: vault.danmakuFontScale,
+            areaRatio: vault.danmakuDisplayArea,
+            lineHeight: vault.danmakuLineHeight,
+            staticDuration: vault.danmakuStaticDuration
+        )
     }
 
     func load() async {
@@ -97,7 +117,7 @@ final class PlayerModel: ObservableObject {
                 mergeWindowSeconds: vault.danmakuMergeWindow,
                 mergeCountThreshold: 2
             ))
-            lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth, speed: vault.danmakuSpeed, fontScale: vault.danmakuFontScale)
+            rebuildLanes()
             subtitleTracks = (try? await api.subtitleTracks(bvid: bvid, cid: cid)) ?? []
             if let info = try? await api.onlineCount(bvid: bvid, cid: cid) {
                 onlineCount = info.total?.value ?? info.count?.value
@@ -162,7 +182,7 @@ final class PlayerModel: ObservableObject {
                                    mode: 1, fontSize: 25, color: 0xFFFFFF, content: text)
             rawDanmaku.append(item)
             rawDanmaku.sort { $0.progress < $1.progress }
-            lanes = DanmakuScheduler.build(rawDanmaku, width: canvasWidth, speed: vault.danmakuSpeed, fontScale: vault.danmakuFontScale)
+            rebuildLanes()
         } catch {
             danmakuToast = error.localizedDescription
         }

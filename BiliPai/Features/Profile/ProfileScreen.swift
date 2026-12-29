@@ -287,6 +287,21 @@ struct ProfileScreen: View {
                             .font(.caption).foregroundStyle(.secondary)
                         Slider(value: $vault.danmakuSpeed, in: 0.5...2.0, step: 0.1)
                     }
+                    VStack(alignment: .leading) {
+                        Text("弹幕显示区域 \(Int(vault.danmakuDisplayArea * 100))%")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $vault.danmakuDisplayArea, in: 0.125...1.0, step: 0.125)
+                    }
+                    VStack(alignment: .leading) {
+                        Text("弹幕行高 \(String(format: "%.1f", vault.danmakuLineHeight))")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $vault.danmakuLineHeight, in: 1.0...1.8, step: 0.1)
+                    }
+                    VStack(alignment: .leading) {
+                        Text("顶部/底部弹幕停留 \(Int(vault.danmakuStaticDuration)) 秒")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $vault.danmakuStaticDuration, in: 2...10, step: 1)
+                    }
                     Toggle("滚动弹幕", isOn: $vault.danmakuAllowScroll)
                     Toggle("顶部弹幕", isOn: $vault.danmakuAllowTop)
                     Toggle("底部弹幕", isOn: $vault.danmakuAllowBottom)

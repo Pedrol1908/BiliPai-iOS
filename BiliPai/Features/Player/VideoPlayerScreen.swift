@@ -131,8 +131,8 @@ struct PlayerContent: View {
                             .allowsHitTesting(false)
                     }
                 }
-                .onAppear { model.setCanvasWidth(geo.size.width) }
-                .onChange(of: geo.size.width) { _, newWidth in model.setCanvasWidth(newWidth) }
+                .onAppear { model.setCanvasSize(geo.size) }
+                .onChange(of: geo.size) { _, newSize in model.setCanvasSize(newSize) }
             }
             .ignoresSafeArea()
             .onTapGesture { withAnimation { controlsVisible.toggle() } }

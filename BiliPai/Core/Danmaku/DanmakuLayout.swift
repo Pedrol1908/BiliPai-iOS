@@ -9,6 +9,7 @@ struct DanmakuLane: Identifiable {
     let end: TimeInterval
     let lane: Int
     let style: Int
+    let lineHeight: Double
 
     static func color(from value: UInt32) -> Color {
         let r = Double((value >> 16) & 0xFF) / 255.0
@@ -19,9 +20,23 @@ struct DanmakuLane: Identifiable {
 }
 
 enum DanmakuScheduler {
-    static func build(_ items: [DanmakuItem], width: CGFloat, speed: Double = 1.0, fontScale: Double = 1.0) -> [DanmakuLane] {
-        let scrollLanes = max(4, Int((width - 20) / 34))
-        let fixedLanes = 4
+    static func build(
+        _ items: [DanmakuItem],
+        width: CGFloat,
+        height: CGFloat = 220,
+        speed: Double = 1.0,
+        fontScale: Double = 1.0,
+        areaRatio: Double = 0.5,
+        lineHeight: Double = 1.2,
+        staticDuration: Double = 4.0
+    ) -> [DanmakuLane] {
+        let clampedArea = min(max(areaRatio, 0.125), 1.0)
+        let clampedLine = min(max(lineHeight, 1.0), 2.0)
+        let usableHeight = max(40, height * CGFloat(clampedArea))
+        let lanePitch = CGFloat(25 * clampedLine + 6)
+        let scrollLanes = max(1, min(Int((width - 20) / 34), Int(usableHeight / lanePitch)))
+        let fixedLanes = max(1, min(4, Int(usableHeight / lanePitch)))
+        let fixedDuration = min(max(staticDuration, 1.0), 15.0)
         var scrollFree = Array(repeating: TimeInterval(0), count: scrollLanes)
         var topFree = Array(repeating: TimeInterval(0), count: fixedLanes)
         var bottomFree = Array(repeating: TimeInterval(0), count: fixedLanes)
@@ -34,7 +49,7 @@ enum DanmakuScheduler {
             let size = CGFloat(max(12, min(44, baseSize * max(0.5, fontScale))))
             let estimated = CGFloat(item.content.count) * size * 0.95
             let isFixed = item.mode == 4 || item.mode == 5
-            let duration = isFixed ? 4.0 : (width + estimated) / (135.0 * max(0.5, speed))
+            let duration = isFixed ? fixedDuration : (width + estimated) / (135.0 * max(0.5, speed))
             let free = item.mode == 5 ? topFree : (item.mode == 4 ? bottomFree : scrollFree)
             guard let idx = free.firstIndex(where: { $0 <= start }) else { continue }
             var updated = free
@@ -50,7 +65,8 @@ enum DanmakuScheduler {
                 start: start,
                 end: start + duration,
                 lane: idx,
-                style: item.mode
+                style: item.mode,
+                lineHeight: clampedLine
             ))
         }
         return result
@@ -75,15 +91,15 @@ struct DanmakuCanvas: View {
                 let x: CGFloat
                 let anchor: UnitPoint
                 if lane.style == 5 {
-                    y = 30 + CGFloat(lane.lane) * (lane.fontSize + 10)
+                    y = 30 + CGFloat(lane.lane) * (lane.fontSize * CGFloat(lane.lineHeight) + 10)
                     x = width / 2
                     anchor = .center
                 } else if lane.style == 4 {
-                    y = size.height - 70 - CGFloat(lane.lane) * (lane.fontSize + 10)
+                    y = size.height - 70 - CGFloat(lane.lane) * (lane.fontSize * CGFloat(lane.lineHeight) + 10)
                     x = width / 2
                     anchor = .center
                 } else {
-                    y = 30 + CGFloat(lane.lane) * (lane.fontSize + 12)
+                    y = 30 + CGFloat(lane.lane) * (lane.fontSize * CGFloat(lane.lineHeight) + 6)
                     x = width - (width + 240) * CGFloat(fraction)
                     anchor = .leading
                 }

@@ -9,7 +9,7 @@
 | `network-core` | `Core/Transport`（BiliTransport / WBISigner / CredentialVault） | ✅ wbi / Cookie / buvid / GET / POST 表单 / 绝对地址请求 |
 | `core-data` | `Core/Models/*`、`Core/API/*`（含 +Extended / +Social / +Bangumi / +Article / +Discovery） | ✅ 首页/视频/评论/直播/私信/稍后再看/空间/字幕/搜索/下载/关注/AI总结/番剧/专栏 |
 | `core-player` | `Core/Playback/DualStreamEngine` + `Features/Audio` + `Features/Download` | ✅ DASH 双流、离线播放、听视频、直播 HLS、字幕叠加 |
-| `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 + **弹幕字号缩放（70%–150%）与速度（0.5x–2.0x）设置** + **弹幕关键词本地屏蔽（`DanmakuFilterStore`：不区分大小写、持久化、视频弹幕与直播弹幕同时过滤，与 JS 插件过滤叠加）** + **弹幕类型屏蔽与重复合并（`DanmakuFilterPolicy` 对齐上游 DanmakuConfig：滚动/顶部/底部/彩色/特殊弹幕开关，重复弹幕窗口合并默认开启、窗口 5/10/15/30 秒、阈值 2）** |
+| `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 + **弹幕字号缩放（70%–150%）与速度（0.5x–2.0x）设置** + **弹幕关键词本地屏蔽（`DanmakuFilterStore`：不区分大小写、持久化、视频弹幕与直播弹幕同时过滤，与 JS 插件过滤叠加）** + **弹幕类型屏蔽与重复合并（`DanmakuFilterPolicy` 对齐上游 DanmakuConfig：滚动/顶部/底部/彩色/特殊弹幕开关，重复弹幕窗口合并默认开启、窗口 5/10/15/30 秒、阈值 2）** + **弹幕布局参数（对齐上游 DanmakuConfig 默认值：显示区域比例默认 50%（12.5%–100%）、行高默认 1.2（1.0–1.8）、顶部/底部弹幕停留默认 4 秒（2–10 秒）；轨道数按画布真实高度×区域比例计算，Canvas 按行高绘制）** |
 | `design-system` / `design-tokens` / `brand-motion` | `Design/Palette` + `AppearanceSettings` + `AppIcon` | ✅ 粉蓝渐变、液态玻璃（iOS 26 `glassEffect`）、护眼、主题开关、程序生成的 1024 App 图标 |
 | `dolby-ffmpeg-decoder` | AVFoundation 系统解码 | ✅ 系统能力替代（无 FFmpeg） |
 | `plugin-sdk` | `Features/Plugin/JSPluginRuntime` + `RuleFilter` + `Features/Intents` | ✅ 适配：JavaScriptCore 进程内解释执行 JS 插件（iOS 无 JIT/多进程 QuickJS，按 iOS 沙盒模型替代）+ JSON/.bp 规则 + App Intents 快捷指令 |
