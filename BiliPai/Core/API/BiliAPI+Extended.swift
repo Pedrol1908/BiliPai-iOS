@@ -58,6 +58,18 @@ extension BiliAPI {
         return payload.list ?? []
     }
 
+    /// 关注的直播（上游 getFollowedLive：xlive/web-ucenter/user/following）
+    func followedLive(page: Int = 1, pageSize: Int = 20) async throws -> [LiveRoom] {
+        let payload: FollowedLivePayload = try await transport.requestAbsolute(
+            "https://api.live.bilibili.com/xlive/web-ucenter/user/following",
+            params: [
+                ("page", "\(page)"), ("page_size", "\(pageSize)"),
+                ("ignoreRecord", "1"), ("hit_ab", "true")
+            ]
+        )
+        return (payload.list ?? []).map { $0.toLiveRoom() }
+    }
+
     func liveRoomDetail(roomID: Int) async throws -> LiveRoomDetail {
         let payload: LiveRoomDetailPayload = try await transport.requestAbsolute(
             "https://api.live.bilibili.com/xlive/web-room/v1/index/getInfoByRoom",

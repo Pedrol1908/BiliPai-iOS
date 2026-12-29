@@ -32,7 +32,7 @@ struct RootTabView: View {
             HomeFeedView(api: api, vault: vault)
                 .tabItem { Label("首页", systemImage: "house.fill") }
                 .tag(0)
-            LiveScreen(api: api)
+            LiveScreen(api: api, vault: vault)
                 .tabItem { Label("直播", systemImage: "antenna.radiowaves.left.and.right") }
                 .tag(1)
             BangumiScreen(api: api, vault: vault)

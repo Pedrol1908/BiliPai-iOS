@@ -15,10 +15,12 @@ final class LiveModel: ObservableObject {
     @Published private(set) var loadingMore = false
     @Published private(set) var errorMessage: String?
     @Published private(set) var selectedChild: LiveAreaChild?
+    @Published private(set) var followingMode = false
     @Published var sortType = "online"
     private var page = 1
     private var hasMore = true
     private let api: BiliAPI
+    private let vault: CredentialVault
     private let fallbackAreas: [LiveArea] = [
         LiveArea(id: 0, name: "全部"), LiveArea(id: 1, name: "娱乐"),
         LiveArea(id: 2, name: "网游"), LiveArea(id: 3, name: "手游"),
@@ -26,7 +28,10 @@ final class LiveModel: ObservableObject {
         LiveArea(id: 6, name: "电台"), LiveArea(id: 11, name: "电视剧"),
     ]
 
-    init(api: BiliAPI) { self.api = api }
+    init(api: BiliAPI, vault: CredentialVault) {
+        self.api = api
+        self.vault = vault
+    }
 
     /// 父分区：优先使用上游 room/v1/Area/getList 返回的真实分区，接口失败时回退内置列表
     var areas: [LiveArea] {
@@ -62,7 +67,12 @@ final class LiveModel: ObservableObject {
         }
         errorMessage = nil
         do {
-            let incoming = try await api.liveRooms(parentArea: area.id, areaID: selectedChild?.numericID ?? 0, page: page, sortType: sortType)
+            let incoming: [LiveRoom]
+            if followingMode {
+                incoming = try await api.followedLive(page: page, pageSize: 20)
+            } else {
+                incoming = try await api.liveRooms(parentArea: area.id, areaID: selectedChild?.numericID ?? 0, page: page, sortType: sortType)
+            }
             if reset {
                 rooms = incoming
             } else {
@@ -83,9 +93,21 @@ final class LiveModel: ObservableObject {
     }
 
     func selectArea(_ area: LiveArea) async {
-        guard area.id != self.area.id else { return }
+        guard area.id != self.area.id || followingMode else { return }
         self.area = area
         selectedChild = nil
+        followingMode = false
+        await loadRooms(reset: true)
+    }
+
+    /// 切换「关注的直播」（上游 getFollowedLive，需要登录）
+    func setFollowing(_ enabled: Bool) async {
+        guard enabled != followingMode else { return }
+        if enabled && !vault.isLoggedIn {
+            errorMessage = "请先登录后查看关注的直播"
+            return
+        }
+        followingMode = enabled
         await loadRooms(reset: true)
     }
 
@@ -107,9 +129,12 @@ struct LiveScreen: View {
     @StateObject private var model: LiveModel
     @State private var selectedRoom: LiveRoom?
 
-    init(api: BiliAPI) {
+    let vault: CredentialVault
+
+    init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
-        _model = StateObject(wrappedValue: LiveModel(api: api))
+        self.vault = vault
+        _model = StateObject(wrappedValue: LiveModel(api: api, vault: vault))
     }
 
     var body: some View {
@@ -134,7 +159,7 @@ struct LiveScreen: View {
                             }
                         }
                     }
-                    if !model.subAreas.isEmpty { subAreaBar }
+                    if !model.subAreas.isEmpty && !model.followingMode { subAreaBar }
                     sortBar
                     if let error = model.errorMessage, model.rooms.isEmpty {
                         FeedStateView(message: error) { Task { await model.load() } }
@@ -187,13 +212,21 @@ struct LiveScreen: View {
 
     private var sortBar: some View {
         HStack(spacing: 8) {
-            ForEach([("online", "人气"), ("live_time", "最新开播")], id: \.0) { item in
-                Button {
-                    Task { await model.selectSort(item.0) }
-                } label: {
-                    chip(item.1, selected: model.sortType == item.0)
+            Button {
+                Task { await model.setFollowing(!model.followingMode) }
+            } label: {
+                chip(model.followingMode ? "关注中" : "关注", selected: model.followingMode)
+            }
+            .buttonStyle(.plain)
+            if !model.followingMode {
+                ForEach([("online", "人气"), ("live_time", "最新开播")], id: \.0) { item in
+                    Button {
+                        Task { await model.selectSort(item.0) }
+                    } label: {
+                        chip(item.1, selected: model.sortType == item.0)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
             Spacer()
         }
