@@ -7,6 +7,8 @@ struct HomeFeedView: View {
     @State private var showCategory = false
     @State private var showStory = false
     @ObservedObject private var appearance = AppearanceSettings.shared
+    @ObservedObject private var lastPlayback = LastPlaybackStore.shared
+    @State private var resumeEntry: LastPlaybackEntry?
     let api: BiliAPI
     let vault: CredentialVault
 
@@ -21,6 +23,9 @@ struct HomeFeedView: View {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     channelBar
+                    if vault.startupAutoPlay, let last = lastPlayback.entry, !model.items.isEmpty {
+                        resumeCard(last)
+                    }
                     if model.channel == .recommend && !model.items.isEmpty {
                         heroCarousel
                     }
@@ -65,6 +70,9 @@ struct HomeFeedView: View {
             .fullScreenCover(isPresented: $showListen) {
                 ListenVideoMode(api: api, vault: vault, queue: model.items)
             }
+            .fullScreenCover(item: $resumeEntry) { entry in
+                VideoPlayerScreen(bvid: entry.bvid, cid: entry.cid, aid: entry.aid, title: entry.title, api: api, vault: vault, pages: [])
+            }
             .fullScreenCover(isPresented: $showStory) {
                 StoryFeedView(api: api, vault: vault)
             }
@@ -77,6 +85,34 @@ struct HomeFeedView: View {
                 }
             }
         }
+    }
+
+    private func resumeCard(_ entry: LastPlaybackEntry) -> some View {
+        Button {
+            resumeEntry = entry
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(BiliPalette.rose)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("继续播放").font(.caption2.weight(.semibold)).foregroundStyle(BiliPalette.rose)
+                    Text(entry.title).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    Text("上次看到 \(Self.timeText(entry.time))").font(.caption2).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button { lastPlayback.clear() } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(12)
+            .glassSurface(radius: 14)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private static func timeText(_ t: TimeInterval) -> String {
+        let total = max(0, Int(t))
+        return String(format: "%d:%02d", total / 60, total % 60)
     }
 
     private var channelBar: some View {

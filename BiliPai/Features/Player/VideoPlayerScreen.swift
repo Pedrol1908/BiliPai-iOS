@@ -198,6 +198,9 @@ struct PlayerContent: View {
         .onDisappear {
             if longPressActive { model.endLongPressSpeed() }
             model.saveProgress()
+            if engine.currentTime > 5 {
+                LastPlaybackStore.shared.save(bvid: bvid, cid: cid, aid: aid, title: title, time: engine.currentTime)
+            }
             engine.unload()
         }
     }

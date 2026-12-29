@@ -260,6 +260,7 @@ struct ProfileScreen: View {
                     Toggle("播放时暂停其他应用的声音", isOn: $vault.audioFocusEnabled)
                     Toggle("定时结束前渐弱淡出", isOn: $vault.sleepFadeEnabled)
                     Toggle("进入听视频时自动续播", isOn: $vault.listenAutoResume)
+                    Toggle("重新打开后继续播放", isOn: $vault.startupAutoPlay)
                     Picker("淡出时长", selection: $vault.sleepFadeDuration) {
                         ForEach(ListenModeModel.fadePresets, id: \.self) { sec in
                             Text("\(sec) 秒").tag(sec)
