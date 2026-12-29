@@ -22,11 +22,11 @@ final class DualStreamEngine: ObservableObject {
         playerLayer.backgroundColor = UIColor.black.cgColor
     }
 
-    func load(videoURL: String, audioURL: String?) async throws {
+    func load(videoURL: String, audioURL: String?, mixWithOthers: Bool = false) async throws {
         guard let vURL = URL(string: videoURL) else { throw BiliError.transport("视频地址无效") }
         cleanup()
         isLoading = true
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback, options: mixWithOthers ? [.mixWithOthers] : [])
         try? AVAudioSession.sharedInstance().setActive(true)
         let v = AVPlayer(url: vURL)
         v.isMuted = true

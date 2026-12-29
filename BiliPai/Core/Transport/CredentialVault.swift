@@ -21,6 +21,7 @@ final class CredentialVault: ObservableObject {
     @Published var longPressSpeed: Bool = true { didSet { saveSettings() } }
     @Published var autoPlayOnOpen: Bool = true { didSet { saveSettings() } }
     @Published var backgroundPlayback: Bool = true { didSet { saveSettings() } }
+    @Published var audioFocusEnabled: Bool = true { didSet { saveSettings() } }
     @Published var showResumeNotice: Bool = true { didSet { saveSettings() } }
     @Published var showDetailRelatedVideos: Bool = true { didSet { saveSettings() } }
     @Published var danmakuSpeed: Double = 1.0 { didSet { saveSettings() } }
@@ -45,6 +46,7 @@ final class CredentialVault: ObservableObject {
         longPressSpeed = UserDefaults.standard.object(forKey: settingsKey + ".longPressSpeed") as? Bool ?? true
         autoPlayOnOpen = UserDefaults.standard.object(forKey: settingsKey + ".autoPlay") as? Bool ?? true
         backgroundPlayback = UserDefaults.standard.object(forKey: settingsKey + ".bgPlay") as? Bool ?? true
+        audioFocusEnabled = UserDefaults.standard.object(forKey: settingsKey + ".audioFocus") as? Bool ?? true
         showResumeNotice = UserDefaults.standard.object(forKey: settingsKey + ".resumeNotice") as? Bool ?? true
         showDetailRelatedVideos = UserDefaults.standard.object(forKey: settingsKey + ".detailRelated") as? Bool ?? true
         danmakuSpeed = UserDefaults.standard.object(forKey: settingsKey + ".dmSpeed") as? Double ?? 1.0
@@ -128,6 +130,7 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(longPressSpeed, forKey: settingsKey + ".longPressSpeed")
         UserDefaults.standard.set(autoPlayOnOpen, forKey: settingsKey + ".autoPlay")
         UserDefaults.standard.set(backgroundPlayback, forKey: settingsKey + ".bgPlay")
+        UserDefaults.standard.set(audioFocusEnabled, forKey: settingsKey + ".audioFocus")
         UserDefaults.standard.set(showResumeNotice, forKey: settingsKey + ".resumeNotice")
         UserDefaults.standard.set(showDetailRelatedVideos, forKey: settingsKey + ".detailRelated")
         UserDefaults.standard.set(danmakuSpeed, forKey: settingsKey + ".dmSpeed")

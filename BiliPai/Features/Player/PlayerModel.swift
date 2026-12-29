@@ -68,7 +68,7 @@ final class PlayerModel: ObservableObject {
             }
             videoSourceURL = video
             audioSourceURL = audio
-            try await engine.load(videoURL: video, audioURL: audio)
+            try await engine.load(videoURL: video, audioURL: audio, mixWithOthers: !vault.audioFocusEnabled)
             let saved = PlaybackProgressStore.shared.progress(for: progressKey)
             if saved > 5 {
                 engine.seek(to: saved)

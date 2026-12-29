@@ -257,6 +257,7 @@ struct ProfileScreen: View {
                     Toggle("长按画面 2 倍速", isOn: $vault.longPressSpeed)
                     Toggle("进入视频自动播放", isOn: $vault.autoPlayOnOpen)
                     Toggle("后台播放", isOn: $vault.backgroundPlayback)
+                    Toggle("播放时暂停其他应用的声音", isOn: $vault.audioFocusEnabled)
                     Toggle("继续播放提示", isOn: $vault.showResumeNotice)
                     Toggle("显示详情页相关推荐", isOn: $vault.showDetailRelatedVideos)
                 }
