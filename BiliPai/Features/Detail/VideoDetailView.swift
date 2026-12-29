@@ -10,6 +10,7 @@ struct VideoDetailView: View {
     @State private var actionHint: String?
     @State private var showSpace = false
     @State private var showSummary = false
+    @State private var selectedBgm: BgmInfo?
 
     init(bvid: String, api: BiliAPI, vault: CredentialVault) {
         self.bvid = bvid
@@ -35,6 +36,7 @@ struct VideoDetailView: View {
                     if let hint = actionHint { Text(hint).font(.caption).foregroundStyle(BiliPalette.sky) }
                     if let pages = detail.pages, pages.count > 1 { partSelector(pages) }
                     if let desc = detail.desc, !desc.isEmpty { description(desc) }
+                    if !model.bgmList.isEmpty { bgmSection }
                     if let aid = detail.aid?.value, aid > 0 {
                         VideoNotesSection(api: api, aid: aid)
                         CommentSection(api: api, vault: vault, aid: aid)
@@ -70,6 +72,45 @@ struct VideoDetailView: View {
             AISummarySheet(api: api, bvid: bvid, cid: model.selectedCID,
                            upMid: model.detail?.owner?.mid?.value ?? 0,
                            title: model.detail?.title ?? "")
+        }
+        .sheet(item: $selectedBgm) { bgm in
+            BgmDetailSheet(
+                musicId: bgm.musicId ?? "",
+                title: bgm.musicTitle ?? "背景音乐",
+                aid: model.detail?.aid?.value ?? 0,
+                cid: model.selectedCID,
+                api: api,
+                vault: vault
+            )
+        }
+    }
+
+    private var bgmSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("背景音乐").font(.subheadline.weight(.bold))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(model.bgmList) { bgm in
+                        Button {
+                            selectedBgm = bgm
+                        } label: {
+                            HStack(spacing: 8) {
+                                PosterImage(url: bgm.resolvedCoverUrl, ratio: 1, cornerRadius: 8).frame(width: 44, height: 44)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text((bgm.musicTitle?.isEmpty == false) ? (bgm.musicTitle ?? "背景音乐") : "背景音乐")
+                                        .font(.caption.weight(.semibold)).lineLimit(1)
+                                    if let actor = bgm.actor, !actor.isEmpty {
+                                        Text(actor).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                    }
+                                }
+                            }
+                            .padding(8)
+                            .glassSurface(radius: 12)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
         }
     }
 
