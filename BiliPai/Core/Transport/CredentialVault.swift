@@ -22,6 +22,8 @@ final class CredentialVault: ObservableObject {
     @Published var autoPlayOnOpen: Bool = true { didSet { saveSettings() } }
     @Published var backgroundPlayback: Bool = true { didSet { saveSettings() } }
     @Published var audioFocusEnabled: Bool = true { didSet { saveSettings() } }
+    @Published var sleepFadeEnabled: Bool = true { didSet { saveSettings() } }
+    @Published var sleepFadeDuration: Int = 12 { didSet { saveSettings() } }
     @Published var showResumeNotice: Bool = true { didSet { saveSettings() } }
     @Published var showDetailRelatedVideos: Bool = true { didSet { saveSettings() } }
     @Published var danmakuSpeed: Double = 1.0 { didSet { saveSettings() } }
@@ -47,6 +49,8 @@ final class CredentialVault: ObservableObject {
         autoPlayOnOpen = UserDefaults.standard.object(forKey: settingsKey + ".autoPlay") as? Bool ?? true
         backgroundPlayback = UserDefaults.standard.object(forKey: settingsKey + ".bgPlay") as? Bool ?? true
         audioFocusEnabled = UserDefaults.standard.object(forKey: settingsKey + ".audioFocus") as? Bool ?? true
+        sleepFadeEnabled = UserDefaults.standard.object(forKey: settingsKey + ".sleepFade") as? Bool ?? true
+        sleepFadeDuration = UserDefaults.standard.object(forKey: settingsKey + ".sleepFadeSec") as? Int ?? 12
         showResumeNotice = UserDefaults.standard.object(forKey: settingsKey + ".resumeNotice") as? Bool ?? true
         showDetailRelatedVideos = UserDefaults.standard.object(forKey: settingsKey + ".detailRelated") as? Bool ?? true
         danmakuSpeed = UserDefaults.standard.object(forKey: settingsKey + ".dmSpeed") as? Double ?? 1.0
@@ -131,6 +135,8 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(autoPlayOnOpen, forKey: settingsKey + ".autoPlay")
         UserDefaults.standard.set(backgroundPlayback, forKey: settingsKey + ".bgPlay")
         UserDefaults.standard.set(audioFocusEnabled, forKey: settingsKey + ".audioFocus")
+        UserDefaults.standard.set(sleepFadeEnabled, forKey: settingsKey + ".sleepFade")
+        UserDefaults.standard.set(sleepFadeDuration, forKey: settingsKey + ".sleepFadeSec")
         UserDefaults.standard.set(showResumeNotice, forKey: settingsKey + ".resumeNotice")
         UserDefaults.standard.set(showDetailRelatedVideos, forKey: settingsKey + ".detailRelated")
         UserDefaults.standard.set(danmakuSpeed, forKey: settingsKey + ".dmSpeed")

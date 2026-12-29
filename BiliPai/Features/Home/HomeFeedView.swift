@@ -63,7 +63,7 @@ struct HomeFeedView: View {
                 SearchScreen(api: api, vault: vault)
             }
             .fullScreenCover(isPresented: $showListen) {
-                ListenVideoMode(api: api, queue: model.items)
+                ListenVideoMode(api: api, vault: vault, queue: model.items)
             }
             .fullScreenCover(isPresented: $showStory) {
                 StoryFeedView(api: api, vault: vault)

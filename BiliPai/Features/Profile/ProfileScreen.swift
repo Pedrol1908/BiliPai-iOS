@@ -258,6 +258,13 @@ struct ProfileScreen: View {
                     Toggle("进入视频自动播放", isOn: $vault.autoPlayOnOpen)
                     Toggle("后台播放", isOn: $vault.backgroundPlayback)
                     Toggle("播放时暂停其他应用的声音", isOn: $vault.audioFocusEnabled)
+                    Toggle("定时结束前渐弱淡出", isOn: $vault.sleepFadeEnabled)
+                    Picker("淡出时长", selection: $vault.sleepFadeDuration) {
+                        ForEach(ListenModeModel.fadePresets, id: \.self) { sec in
+                            Text("\(sec) 秒").tag(sec)
+                        }
+                    }
+                    .disabled(!vault.sleepFadeEnabled)
                     Toggle("继续播放提示", isOn: $vault.showResumeNotice)
                     Toggle("显示详情页相关推荐", isOn: $vault.showDetailRelatedVideos)
                 }

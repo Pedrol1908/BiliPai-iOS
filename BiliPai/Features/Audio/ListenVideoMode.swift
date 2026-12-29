@@ -3,15 +3,17 @@ import CoreMedia
 
 struct ListenVideoMode: View {
     let api: BiliAPI
+    let vault: CredentialVault
     let queue: [FeedItem]
     @StateObject private var model: ListenModeModel
     @State private var importLyrics = false
     @Environment(\.dismiss) private var dismiss
 
-    init(api: BiliAPI, queue: [FeedItem]) {
+    init(api: BiliAPI, vault: CredentialVault, queue: [FeedItem]) {
         self.api = api
+        self.vault = vault
         self.queue = queue
-        _model = StateObject(wrappedValue: ListenModeModel(api: api, queue: queue))
+        _model = StateObject(wrappedValue: ListenModeModel(api: api, vault: vault, queue: queue))
     }
 
     var body: some View {

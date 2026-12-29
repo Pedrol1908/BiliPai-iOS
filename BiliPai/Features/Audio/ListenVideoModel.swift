@@ -45,12 +45,31 @@ final class ListenModeModel: ObservableObject {
     private var ticker: Timer?
     private var sleepDeadline: Date?
     private let api: BiliAPI
+    private let vault: CredentialVault
     @Published var queue: [FeedItem]
     @Published var index = 0
 
-    init(api: BiliAPI, queue: [FeedItem]) {
+    /// 渐弱淡出参数（对齐上游 SleepTimerFadePolicy：默认 12 秒，范围 3–120 秒，感知平方余弦曲线）
+    static let fadePresets = [5, 12, 20, 30]
+
+    init(api: BiliAPI, vault: CredentialVault, queue: [FeedItem]) {
         self.api = api
+        self.vault = vault
         self.queue = queue
+    }
+
+    static func fadeVolumeFactor(elapsed: TimeInterval, total: TimeInterval) -> Float {
+        guard total > 0 else { return 0 }
+        let progress = min(max(elapsed / total, 0), 1)
+        let cosine = 0.5 * (1 + cos(Double.pi * progress))
+        return Float(min(max(cosine * cosine, 0), 1))
+    }
+
+    /// 倒计时最后阶段的淡出窗口：剩余不足配置时长时按剩余时间等比缩放，关闭淡出返回 0
+    static func fadeWindow(remaining: TimeInterval, enabled: Bool, configured: Int) -> TimeInterval {
+        guard enabled, remaining > 0 else { return 0 }
+        let seconds = min(max(configured, 3), 120)
+        return min(remaining, TimeInterval(seconds))
     }
 
     var current: FeedItem? { queue.indices.contains(index) ? queue[index] : nil }
@@ -129,13 +148,16 @@ final class ListenModeModel: ObservableObject {
     func setSleep(_ minutes: Int) {
         sleepMinutes = minutes
         sleepDeadline = minutes > 0 ? Date().addingTimeInterval(TimeInterval(minutes * 60)) : nil
+        player?.volume = 1.0
     }
 
     func stop() {
         ticker?.invalidate()
         player?.pause()
+        player?.volume = 1.0
         player = nil
         isPlaying = false
+        sleepDeadline = nil
     }
 
     private func startTicker(title: String, artist: String) {
@@ -150,7 +172,20 @@ final class ListenModeModel: ObservableObject {
                 guard let self, let p = self.player else { return }
                 self.elapsed = p.currentTime().seconds
                 if let d = p.currentItem?.duration.seconds, d.isFinite { self.duration = d }
-                if let deadline = self.sleepDeadline, Date() >= deadline { self.stop(); self.sleepMinutes = 0 }
+                if let deadline = self.sleepDeadline {
+                    let remaining = deadline.timeIntervalSinceNow
+                    if remaining <= 0 {
+                        self.stop()
+                        self.sleepMinutes = 0
+                    } else {
+                        let window = Self.fadeWindow(remaining: remaining, enabled: self.vault.sleepFadeEnabled, configured: self.vault.sleepFadeDuration)
+                        if window > 0 {
+                            self.player?.volume = Self.fadeVolumeFactor(elapsed: window - remaining, total: window)
+                        } else {
+                            self.player?.volume = 1.0
+                        }
+                    }
+                }
             }
         }
     }
