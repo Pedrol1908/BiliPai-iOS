@@ -267,6 +267,7 @@ struct LiveRoomScreen: View {
     @State private var detail: LiveRoomDetail?
     @State private var danmaku: [String] = []
     @State private var errorMessage: String?
+    @State private var showRank = false
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -299,6 +300,14 @@ struct LiveRoomScreen: View {
                         Text(detail.title ?? room.title ?? "").font(.headline)
                         Text("\(detail.areaName ?? "直播") · \(compactCount(detail.online?.value ?? 0)) 人气")
                             .font(.caption).foregroundStyle(.secondary)
+                        Button {
+                            showRank = true
+                        } label: {
+                            Label("高能榜", systemImage: "trophy")
+                                .font(.caption.weight(.semibold))
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(BiliPalette.rose)
                         Text(errorMessage ?? "").font(.caption).foregroundStyle(.orange)
                         Spacer()
                     }
@@ -310,6 +319,13 @@ struct LiveRoomScreen: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { Button("关闭") { dismiss() } }
+        }
+        .sheet(isPresented: $showRank) {
+            LiveContributionRankSheet(
+                roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
+                ruid: detail?.room_info?.uid?.value ?? room.uid?.value ?? 0,
+                api: api
+            )
         }
         .task { await load() }
         .onDisappear {

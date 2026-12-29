@@ -70,6 +70,21 @@ extension BiliAPI {
         return (payload.list ?? []).map { $0.toLiveRoom() }
     }
 
+    /// 直播间高能榜（上游 getLiveContributionRank：wbi 签名 + queryContributionRank）
+    func liveContributionRank(roomID: Int, ruid: Int, type: String, switchValue: String, page: Int = 1) async throws -> [LiveContributionRankItem] {
+        if !transport.signer.isReady { await refreshWBI() }
+        let payload: LiveContributionRankPayload = try await transport.requestAbsolute(
+            "https://api.live.bilibili.com/xlive/general-interface/v1/rank/queryContributionRank",
+            params: [
+                ("ruid", "\(ruid)"), ("room_id", "\(roomID)"), ("page", "\(page)"),
+                ("page_size", "100"), ("type", type), ("switch", switchValue),
+                ("platform", "web"), ("web_location", "444.8")
+            ],
+            wbi: true
+        )
+        return payload.item ?? []
+    }
+
     func liveRoomDetail(roomID: Int) async throws -> LiveRoomDetail {
         let payload: LiveRoomDetailPayload = try await transport.requestAbsolute(
             "https://api.live.bilibili.com/xlive/web-room/v1/index/getInfoByRoom",

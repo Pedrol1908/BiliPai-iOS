@@ -120,8 +120,16 @@ final class BiliTransport {
     }
 
     @discardableResult
-    func requestAbsolute<T: Decodable>(_ urlString: String, params: [(String, String)] = []) async throws -> T {
-        let url = buildAbsoluteURL(urlString, params: params)
+    func requestAbsolute<T: Decodable>(_ urlString: String, params: [(String, String)] = [], wbi: Bool = false) async throws -> T {
+        let finalParams = wbi ? signer.signed(params) : params
+        let url: URL
+        if wbi {
+            var comps = URLComponents(string: urlString)!
+            comps.percentEncodedQuery = finalParams.map { "\($0.0)=\(WBISigner.encoded($0.1))" }.joined(separator: "&")
+            url = comps.url!
+        } else {
+            url = buildAbsoluteURL(urlString, params: params)
+        }
         var req = URLRequest(url: url)
         req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", forHTTPHeaderField: "User-Agent")
         req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
