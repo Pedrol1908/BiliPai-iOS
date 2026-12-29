@@ -136,4 +136,20 @@ extension BiliAPI {
             ("csrf", csrf), ("platform", "web")
         ], body: body)
     }
+
+    /// 置顶 / 取消置顶自己的动态（上游 setDynamicTop / removeDynamicTop，JSON body {"dyn_str": id}）
+    func setDynamicTop(dynamicID: String, top: Bool) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        let path = top ? "/x/dynamic/feed/space/set_top" : "/x/dynamic/feed/space/rm_top"
+        return try await transport.postJSON(path, query: [("csrf", csrf)], body: ["dyn_str": dynamicID])
+    }
+
+    /// 设置动态可见范围（上游 setDynamicVisibility：object_id 为 JSON 字符串，action=private_pub 仅自己 / public_pub 公开）
+    func setDynamicVisibility(dynamicID: String, dynType: Int, isPrivate: Bool) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        let objectID = "{\"dyn_id\":\"\(dynamicID)\",\"dyn_type\":\(dynType)}"
+        return try await transport.postJSON("/x/dynamic/feed/dyn/private_pub_setting", query: [
+            ("csrf", csrf), ("platform", "web")
+        ], body: ["object_id": objectID, "action": isPrivate ? "private_pub" : "public_pub"])
+    }
 }

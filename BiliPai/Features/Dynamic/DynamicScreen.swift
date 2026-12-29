@@ -214,13 +214,38 @@ struct DynamicScreen: View {
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
-                if vault.isLoggedIn, let uid = entry.displayUser?.uid?.value, uid == vault.profile?.mid {
-                    Button(role: .destructive) {
-                        deleteEntry = entry
+                if isOwnDynamic(entry) {
+                    Menu {
+                        Button {
+                            Task { await setTop(entry, true) }
+                        } label: {
+                            Label("置顶动态", systemImage: "pin")
+                        }
+                        Button {
+                            Task { await setTop(entry, false) }
+                        } label: {
+                            Label("取消置顶", systemImage: "pin.slash")
+                        }
+                        Button {
+                            Task { await setVisibility(entry, isPrivate: true) }
+                        } label: {
+                            Label("设为仅自己可见", systemImage: "eye.slash")
+                        }
+                        Button {
+                            Task { await setVisibility(entry, isPrivate: false) }
+                        } label: {
+                            Label("设为公开", systemImage: "eye")
+                        }
+                        Divider()
+                        Button(role: .destructive) {
+                            deleteEntry = entry
+                        } label: {
+                            Label("删除", systemImage: "trash")
+                        }
                     } label: {
-                        Label("删除", systemImage: "trash")
+                        Label("更多", systemImage: "ellipsis.circle")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.red)
+                            .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
                 }
@@ -232,9 +257,47 @@ struct DynamicScreen: View {
         .glassSurface(radius: 16)
     }
 
+    private func isOwnDynamic(_ entry: DynamicEntry) -> Bool {
+        guard vault.isLoggedIn, let uid = entry.displayUser?.uid?.value, let mid = vault.profile?.mid else { return false }
+        return uid == mid
+    }
+
+    private func dynamicIDString(_ entry: DynamicEntry) -> String? {
+        let id = entry.dynamicId.map({ String($0.value) }) ?? entry.desc?.dynamicId.map({ String($0.value) }) ?? ""
+        return id.isEmpty ? nil : id
+    }
+
+    /// 置顶 / 取消置顶自己的动态（上游 setDynamicTop / removeDynamicTop）
+    private func setTop(_ entry: DynamicEntry, _ top: Bool) async {
+        guard let id = dynamicIDString(entry) else { likeHint = "该动态缺少 ID"; return }
+        do {
+            _ = try await api.setDynamicTop(dynamicID: id, top: top)
+            likeHint = top ? "已置顶动态" : "已取消置顶"
+            await model.load()
+        } catch {
+            likeHint = error.localizedDescription
+        }
+    }
+
+    /// 设置动态可见范围（上游 setDynamicVisibility）
+    private func setVisibility(_ entry: DynamicEntry, isPrivate: Bool) async {
+        guard let id = dynamicIDString(entry) else { likeHint = "该动态缺少 ID"; return }
+        guard let typeValue = BiliAPI.dynamicReactionType(entry.type), typeValue > 0 else {
+            likeHint = "该动态类型不支持设置可见范围"
+            return
+        }
+        do {
+            _ = try await api.setDynamicVisibility(dynamicID: id, dynType: Int(typeValue), isPrivate: isPrivate)
+            likeHint = isPrivate ? "已设为仅自己可见" : "已设为公开"
+            await model.load()
+        } catch {
+            likeHint = error.localizedDescription
+        }
+    }
+
     /// 删除自己的动态（适配上游 DynamicDeletePolicy：确认弹窗 → x/dynamic/feed/operate/remove → 重新加载）
     private func deleteDynamic(_ entry: DynamicEntry) async {
-        guard let id = entry.dynamicId.map({ String($0.value) }) ?? entry.desc?.dynamicId.map({ String($0.value) }), !id.isEmpty else {
+        guard let id = dynamicIDString(entry) else {
             likeHint = "该动态缺少 ID，无法删除"
             deleteEntry = nil
             return
