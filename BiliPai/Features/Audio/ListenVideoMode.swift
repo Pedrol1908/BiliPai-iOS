@@ -34,6 +34,9 @@ struct ListenVideoMode: View {
                 VStack(spacing: 12) {
                     Text(model.current?.title ?? "").font(.headline).lineLimit(2).multilineTextAlignment(.center)
                     Text(model.current?.owner?.name ?? "").font(.subheadline).foregroundStyle(.secondary)
+                    if let notice = model.resumeNotice {
+                        Text(notice).font(.caption2).foregroundStyle(BiliPalette.rose)
+                    }
                     lyricPreview
                     Slider(value: Binding(get: { model.elapsed }, set: { model.player?.seek(to: CMTime(seconds: $0, preferredTimescale: 600)) }),
                            in: 0...max(1, model.duration))

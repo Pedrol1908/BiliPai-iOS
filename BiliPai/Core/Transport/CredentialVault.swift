@@ -23,6 +23,7 @@ final class CredentialVault: ObservableObject {
     @Published var backgroundPlayback: Bool = true { didSet { saveSettings() } }
     @Published var audioFocusEnabled: Bool = true { didSet { saveSettings() } }
     @Published var sleepFadeEnabled: Bool = true { didSet { saveSettings() } }
+    @Published var listenAutoResume: Bool = true { didSet { saveSettings() } }
     @Published var sleepFadeDuration: Int = 12 { didSet { saveSettings() } }
     @Published var showResumeNotice: Bool = true { didSet { saveSettings() } }
     @Published var showDetailRelatedVideos: Bool = true { didSet { saveSettings() } }
@@ -50,6 +51,7 @@ final class CredentialVault: ObservableObject {
         backgroundPlayback = UserDefaults.standard.object(forKey: settingsKey + ".bgPlay") as? Bool ?? true
         audioFocusEnabled = UserDefaults.standard.object(forKey: settingsKey + ".audioFocus") as? Bool ?? true
         sleepFadeEnabled = UserDefaults.standard.object(forKey: settingsKey + ".sleepFade") as? Bool ?? true
+        listenAutoResume = UserDefaults.standard.object(forKey: settingsKey + ".listenResume") as? Bool ?? true
         sleepFadeDuration = UserDefaults.standard.object(forKey: settingsKey + ".sleepFadeSec") as? Int ?? 12
         showResumeNotice = UserDefaults.standard.object(forKey: settingsKey + ".resumeNotice") as? Bool ?? true
         showDetailRelatedVideos = UserDefaults.standard.object(forKey: settingsKey + ".detailRelated") as? Bool ?? true
@@ -136,6 +138,7 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(backgroundPlayback, forKey: settingsKey + ".bgPlay")
         UserDefaults.standard.set(audioFocusEnabled, forKey: settingsKey + ".audioFocus")
         UserDefaults.standard.set(sleepFadeEnabled, forKey: settingsKey + ".sleepFade")
+        UserDefaults.standard.set(listenAutoResume, forKey: settingsKey + ".listenResume")
         UserDefaults.standard.set(sleepFadeDuration, forKey: settingsKey + ".sleepFadeSec")
         UserDefaults.standard.set(showResumeNotice, forKey: settingsKey + ".resumeNotice")
         UserDefaults.standard.set(showDetailRelatedVideos, forKey: settingsKey + ".detailRelated")

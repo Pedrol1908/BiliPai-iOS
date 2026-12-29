@@ -42,8 +42,11 @@ final class ListenModeModel: ObservableObject {
     @Published var sleepMinutes = 0
     @Published var vinylMode = true
     @Published var errorMessage: String?
+    @Published var resumeNotice: String?
     private var ticker: Timer?
     private var sleepDeadline: Date?
+    private var progressKey: String?
+    private var lastSavedProgress: TimeInterval = 0
     private let api: BiliAPI
     private let vault: CredentialVault
     @Published var queue: [FeedItem]
@@ -76,8 +79,10 @@ final class ListenModeModel: ObservableObject {
 
     func loadCurrent() async {
         guard let item = current, let bvid = item.bvid else { return }
+        saveCurrentProgress()
         player?.pause()
         errorMessage = nil
+        resumeNotice = nil
         do {
             let cid = item.cid?.value ?? 0
             let info = try await api.detail(bvid: bvid)
@@ -91,8 +96,19 @@ final class ListenModeModel: ObservableObject {
             try? AVAudioSession.sharedInstance().setActive(true)
             let p = AVPlayer(url: url)
             player = p
+            progressKey = PlaybackProgressStore.key(bvid: bvid, cid: playCID)
+            lastSavedProgress = 0
             p.play()
             isPlaying = true
+            if vault.listenAutoResume, let key = progressKey {
+                let saved = PlaybackProgressStore.shared.progress(for: key)
+                if saved > 5 {
+                    p.seek(to: CMTime(seconds: saved, preferredTimescale: 600))
+                    elapsed = saved
+                    lastSavedProgress = saved
+                    resumeNotice = "已从上次位置 \(Int(saved))s 继续播放"
+                }
+            }
             startTicker(title: item.title ?? "", artist: item.owner?.name ?? "")
             // 在线歌词源：优先使用视频 CC 字幕轨（B 站音乐类视频的歌词通常以字幕形式提供）
             lyrics = []
@@ -135,12 +151,14 @@ final class ListenModeModel: ObservableObject {
 
     func next() {
         guard index + 1 < queue.count else { return }
+        saveCurrentProgress()
         index += 1
         Task { await loadCurrent() }
     }
 
     func previous() {
         guard index > 0 else { return }
+        saveCurrentProgress()
         index -= 1
         Task { await loadCurrent() }
     }
@@ -152,12 +170,20 @@ final class ListenModeModel: ObservableObject {
     }
 
     func stop() {
+        saveCurrentProgress()
         ticker?.invalidate()
         player?.pause()
         player?.volume = 1.0
         player = nil
         isPlaying = false
         sleepDeadline = nil
+    }
+
+    private func saveCurrentProgress() {
+        guard let p = player, let key = progressKey else { return }
+        let t = p.currentTime().seconds
+        guard t.isFinite, t > 5 else { return }
+        PlaybackProgressStore.shared.save(t, for: key)
     }
 
     private func startTicker(title: String, artist: String) {
@@ -172,6 +198,10 @@ final class ListenModeModel: ObservableObject {
                 guard let self, let p = self.player else { return }
                 self.elapsed = p.currentTime().seconds
                 if let d = p.currentItem?.duration.seconds, d.isFinite { self.duration = d }
+                if self.elapsed > 5, abs(self.elapsed - self.lastSavedProgress) >= 5 {
+                    self.lastSavedProgress = self.elapsed
+                    self.saveCurrentProgress()
+                }
                 if let deadline = self.sleepDeadline {
                     let remaining = deadline.timeIntervalSinceNow
                     if remaining <= 0 {
