@@ -103,7 +103,7 @@ final class ListenModeModel: ObservableObject {
             if vault.listenAutoResume, let key = progressKey {
                 let saved = PlaybackProgressStore.shared.progress(for: key)
                 if saved > 5 {
-                    p.seek(to: CMTime(seconds: saved, preferredTimescale: 600))
+                    p.seek(to: CMTime(seconds: saved, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero) { _ in }
                     elapsed = saved
                     lastSavedProgress = saved
                     resumeNotice = "已从上次位置 \(Int(saved))s 继续播放"
