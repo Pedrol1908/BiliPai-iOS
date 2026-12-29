@@ -37,10 +37,23 @@ extension BiliAPI {
     }
 
     // MARK: - 直播
-    func liveRooms(parentArea: Int = 0, page: Int = 1) async throws -> [LiveRoom] {
+    /// 直播分区列表（上游 getLiveAreaList：room/v1/Area/getList 返回父分区与子分区）
+    func liveAreaList() async throws -> [LiveAreaParent] {
+        try await transport.requestAbsolute("https://api.live.bilibili.com/room/v1/Area/getList")
+    }
+
+    /// 分区直播列表（上游 getLiveSecondAreaList：支持子分区 area_id 与 sort_type=online/live_time）
+    func liveRooms(parentArea: Int = 0, areaID: Int = 0, page: Int = 1, sortType: String = "online") async throws -> [LiveRoom] {
+        var params: [(String, String)] = [
+            ("platform", "web"),
+            ("parent_area_id", "\(parentArea)"),
+            ("page", "\(page)"),
+            ("sort_type", sortType),
+        ]
+        if areaID > 0 { params.append(("area_id", "\(areaID)")) }
         let payload: LiveListPayload = try await transport.requestAbsolute(
             "https://api.live.bilibili.com/xlive/web-interface/v1/second/getList",
-            params: [("platform", "web"), ("parent_area_id", "\(parentArea)"), ("page", "\(page)")]
+            params: params
         )
         return payload.list ?? []
     }

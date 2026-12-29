@@ -9,11 +9,17 @@ struct LiveArea: Identifiable {
 @MainActor
 final class LiveModel: ObservableObject {
     @Published var area: LiveArea = LiveArea(id: 0, name: "全部")
+    @Published private(set) var parents: [LiveAreaParent] = []
     @Published private(set) var rooms: [LiveRoom] = []
     @Published private(set) var loading = false
+    @Published private(set) var loadingMore = false
     @Published private(set) var errorMessage: String?
+    @Published private(set) var selectedChild: LiveAreaChild?
+    @Published var sortType = "online"
+    private var page = 1
+    private var hasMore = true
     private let api: BiliAPI
-    let areas: [LiveArea] = [
+    private let fallbackAreas: [LiveArea] = [
         LiveArea(id: 0, name: "全部"), LiveArea(id: 1, name: "娱乐"),
         LiveArea(id: 2, name: "网游"), LiveArea(id: 3, name: "手游"),
         LiveArea(id: 4, name: "单机"), LiveArea(id: 5, name: "虚拟主播"),
@@ -22,17 +28,77 @@ final class LiveModel: ObservableObject {
 
     init(api: BiliAPI) { self.api = api }
 
+    /// 父分区：优先使用上游 room/v1/Area/getList 返回的真实分区，接口失败时回退内置列表
+    var areas: [LiveArea] {
+        guard !parents.isEmpty else { return fallbackAreas }
+        var list: [LiveArea] = [LiveArea(id: 0, name: "全部")]
+        for parent in parents { list.append(LiveArea(id: parent.id, name: parent.name ?? "分区")) }
+        return list
+    }
+
+    var subAreas: [LiveAreaChild] {
+        guard area.id != 0 else { return [] }
+        return parents.first(where: { $0.id == area.id })?.list ?? []
+    }
+
     func load() async {
         loading = true
         errorMessage = nil
-        do { rooms = try await api.liveRooms(parentArea: area.id) }
-        catch { errorMessage = error.localizedDescription }
+        if parents.isEmpty {
+            parents = (try? await api.liveAreaList()) ?? []
+        }
+        await loadRooms(reset: true)
         loading = false
     }
 
+    private func loadRooms(reset: Bool) async {
+        if reset {
+            page = 1
+            hasMore = true
+            loading = true
+        } else {
+            guard hasMore, !loadingMore else { return }
+            loadingMore = true
+        }
+        errorMessage = nil
+        do {
+            let incoming = try await api.liveRooms(parentArea: area.id, areaID: selectedChild?.numericID ?? 0, page: page, sortType: sortType)
+            if reset {
+                rooms = incoming
+            } else {
+                let existing = Set(rooms.map { $0.id })
+                rooms.append(contentsOf: incoming.filter { !existing.contains($0.id) })
+            }
+            hasMore = incoming.count >= 20
+            if hasMore { page += 1 }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        if reset { loading = false } else { loadingMore = false }
+    }
+
+    func loadMoreIfNeeded(current room: LiveRoom) async {
+        guard room.id == rooms.last?.id, hasMore, !loading, !loadingMore else { return }
+        await loadRooms(reset: false)
+    }
+
     func selectArea(_ area: LiveArea) async {
+        guard area.id != self.area.id else { return }
         self.area = area
-        await load()
+        selectedChild = nil
+        await loadRooms(reset: true)
+    }
+
+    func selectChild(_ child: LiveAreaChild?) async {
+        guard child?.id != selectedChild?.id else { return }
+        selectedChild = child
+        await loadRooms(reset: true)
+    }
+
+    func selectSort(_ type: String) async {
+        guard type != sortType else { return }
+        sortType = type
+        await loadRooms(reset: true)
     }
 }
 
@@ -68,14 +134,22 @@ struct LiveScreen: View {
                             }
                         }
                     }
-                    if let error = model.errorMessage {
+                    if !model.subAreas.isEmpty { subAreaBar }
+                    sortBar
+                    if let error = model.errorMessage, model.rooms.isEmpty {
                         FeedStateView(message: error) { Task { await model.load() } }
                     } else {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 165), spacing: 12)], spacing: 16) {
                             ForEach(model.rooms) { room in
                                 Button { selectedRoom = room } label: { liveCard(room) }
                                 .buttonStyle(.plain)
+                                .task { await model.loadMoreIfNeeded(current: room) }
                             }
+                        }
+                        if model.loadingMore {
+                            ProgressView().tint(BiliPalette.rose).padding(.vertical, 8)
+                        } else if let error = model.errorMessage {
+                            Text(error).font(.caption2).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -88,6 +162,53 @@ struct LiveScreen: View {
                 LiveRoomScreen(room: room, api: api)
             }
         }
+    }
+
+    private var subAreaBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                Button {
+                    Task { await model.selectChild(nil) }
+                } label: {
+                    chip("全部", selected: model.selectedChild == nil)
+                }
+                .buttonStyle(.plain)
+                ForEach(model.subAreas) { child in
+                    Button {
+                        Task { await model.selectChild(child) }
+                    } label: {
+                        chip(child.name ?? "分区", selected: model.selectedChild?.id == child.id)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var sortBar: some View {
+        HStack(spacing: 8) {
+            ForEach([("online", "人气"), ("live_time", "最新开播")], id: \.0) { item in
+                Button {
+                    Task { await model.selectSort(item.0) }
+                } label: {
+                    chip(item.1, selected: model.sortType == item.0)
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer()
+        }
+    }
+
+    private func chip(_ title: String, selected: Bool) -> some View {
+        Text(title)
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(selected ? .white : .primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background {
+                if selected { Capsule().fill(BiliPalette.sky) }
+                else { Capsule().fill(.ultraThinMaterial) }
+            }
     }
 
     private func liveCard(_ room: LiveRoom) -> some View {
