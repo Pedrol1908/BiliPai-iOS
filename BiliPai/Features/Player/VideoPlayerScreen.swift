@@ -1,5 +1,6 @@
 import SwiftUI
 import AVKit
+import UIKit
 
 final class PiPHolder: NSObject, ObservableObject, AVPictureInPictureControllerDelegate {
     private var controller: AVPictureInPictureController?
@@ -78,6 +79,9 @@ struct PlayerContent: View {
     @State private var showClipStudio = false
     @State private var longPressActive = false
     @State private var seekToast: String?
+    @State private var gestureHUD: String?
+    @State private var dragStartValue: Double?
+    @State private var dragKind = ""
     @State private var playerSize: CGSize = .zero
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
@@ -150,6 +154,17 @@ struct PlayerContent: View {
                         withAnimation { controlsVisible.toggle() }
                     })
             )
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 24)
+                    .onChanged { value in handleVerticalDrag(value) }
+                    .onEnded { _ in
+                        dragStartValue = nil
+                        dragKind = ""
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                            withAnimation { gestureHUD = nil }
+                        }
+                    }
+            )
             .onLongPressGesture(minimumDuration: 0.3, maximumDistance: 40, pressing: { pressing in
                 if pressing {
                     if vault.longPressSpeed && !longPressActive {
@@ -182,6 +197,15 @@ struct PlayerContent: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .background(.black.opacity(0.65), in: Capsule())
+                    .allowsHitTesting(false)
+            }
+            if let hud = gestureHUD {
+                Text(hud)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(.black.opacity(0.65), in: Capsule())
+                    .offset(y: 38)
                     .allowsHitTesting(false)
             }
             if longPressActive {
@@ -224,6 +248,26 @@ struct PlayerContent: View {
                 LastPlaybackStore.shared.save(bvid: bvid, cid: cid, aid: aid, title: title, time: engine.currentTime)
             }
             engine.unload()
+        }
+    }
+
+    /// 视频区域上下拖动调节亮度/音量（左半区亮度、右半区音量；适配上游播放器垂直滑动手势）
+    private func handleVerticalDrag(_ value: DragGesture.Value) {
+        guard abs(value.translation.height) > abs(value.translation.width) else { return }
+        if dragStartValue == nil {
+            let leftSide = value.startLocation.x < playerSize.width / 2
+            dragKind = leftSide ? "brightness" : "volume"
+            dragStartValue = leftSide ? Double(UIScreen.main.brightness) : Double(engine.volume)
+        }
+        let span = max(1, Double(playerSize.height))
+        let delta = Double(-value.translation.height) / span * 1.2
+        let updated = min(1, max(0, (dragStartValue ?? 0) + delta))
+        if dragKind == "brightness" {
+            UIScreen.main.brightness = CGFloat(updated)
+            gestureHUD = "亮度 \(Int(updated * 100))%"
+        } else {
+            engine.volume = Float(updated)
+            gestureHUD = "音量 \(Int(updated * 100))%"
         }
     }
 
