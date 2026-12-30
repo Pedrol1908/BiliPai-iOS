@@ -15,8 +15,30 @@ struct CommentReply: Codable, Identifiable {
     let replies: [CommentReply]?
 }
 
+/// 宽松标量（字符串/数字/布尔皆可解码，用于评论 URL extra 字段）
+struct FlexibleScalar: Codable {
+    let string: String?
+    init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if let s = try? c.decode(String.self) { string = s }
+        else if let i = try? c.decode(Int.self) { string = String(i) }
+        else if let b = try? c.decode(Bool.self) { string = b ? "1" : "0" }
+        else { string = nil }
+    }
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(string)
+    }
+}
+
+struct CommentContentURL: Codable {
+    let isGoods: FlexibleBool?
+    let extra: [String: FlexibleScalar]?
+}
+
 struct CommentContent: Codable {
     let message: String?
+    let urls: [String: CommentContentURL]?
 }
 
 struct CommentMember: Codable {

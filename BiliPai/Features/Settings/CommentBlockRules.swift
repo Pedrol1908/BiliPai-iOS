@@ -34,6 +34,7 @@ final class CommentBlockStore: ObservableObject {
     static let shared = CommentBlockStore()
 
     @Published var enabled: Bool { didSet { save() } }
+    @Published var blockGoodsReply: Bool { didSet { save() } }
     @Published var mentionMode: Int { didSet { save() } }
     @Published var pureEmotionOnly: Bool { didSet { save() } }
     @Published var maxBlockedLevel: Int { didSet { save() } }
@@ -47,6 +48,7 @@ final class CommentBlockStore: ObservableObject {
 
     private init() {
         enabled = defaults.object(forKey: prefix + "enabled") as? Bool ?? true
+        blockGoodsReply = defaults.object(forKey: prefix + "blockGoodsReply") as? Bool ?? false
         mentionMode = defaults.object(forKey: prefix + "mentionMode") as? Int ?? 0
         pureEmotionOnly = defaults.object(forKey: prefix + "pureEmotion") as? Bool ?? false
         maxBlockedLevel = defaults.object(forKey: prefix + "maxLevel") as? Int ?? -1
@@ -58,6 +60,7 @@ final class CommentBlockStore: ObservableObject {
 
     private func save() {
         defaults.set(enabled, forKey: prefix + "enabled")
+        defaults.set(blockGoodsReply, forKey: prefix + "blockGoodsReply")
         defaults.set(mentionMode, forKey: prefix + "mentionMode")
         defaults.set(pureEmotionOnly, forKey: prefix + "pureEmotion")
         defaults.set(maxBlockedLevel, forKey: prefix + "maxLevel")
@@ -143,8 +146,22 @@ final class CommentBlockStore: ObservableObject {
         return Array(set)
     }
 
+    /// 带货评论判定（对齐上游 GoodsReplyFilter.isGoodsReply：含高能带货链接，或 URL 标记 is_goods / extra 含带货字段）
+    static func isGoodsReply(_ comment: CommentReply) -> Bool {
+        guard let content = comment.content else { return false }
+        if let message = content.message, message.contains("https://gaoneng.bilibili.com/tetris") { return true }
+        for url in (content.urls ?? [:]).values {
+            if url.isGoods?.value == true { return true }
+            if let extra = url.extra, extra["goods_cm_control"]?.string == "1" || extra["goods_item_id"] != nil || extra["goods_prefetched_cache"] != nil {
+                return true
+            }
+        }
+        return false
+    }
+
     func blocks(_ comment: CommentReply) -> Bool {
-        blocks(
+        if blockGoodsReply && Self.isGoodsReply(comment) { return true }
+        return blocks(
             mid: comment.mid?.value,
             nickname: comment.member?.uname ?? "",
             body: comment.content?.message ?? "",
