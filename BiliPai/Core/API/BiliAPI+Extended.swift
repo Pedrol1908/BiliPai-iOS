@@ -85,6 +85,33 @@ extension BiliAPI {
         return payload.item ?? []
     }
 
+    /// 直播间点赞（上游 clickLike / likeReportV3：wbi 签名表单，字段 click_time/room_id/uid/anchor_id/web_location/csrf）
+    func likeLiveRoom(roomID: Int, anchorID: Int, clickTime: Int = Int(Date().timeIntervalSince1970)) async throws -> EmptyPayload {
+        if !transport.signer.isReady { await refreshWBI() }
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        guard let uid = vault.profile?.mid ?? Int(vault.cookies["DedeUserID"] ?? ""), csrf.isEmpty == false else {
+            throw BiliError.api(code: -101, message: "请先登录")
+        }
+        var params: [(String, String)] = [
+            ("click_time", "\(clickTime)"), ("room_id", "\(roomID)"), ("uid", "\(uid)"),
+            ("web_location", "444.8"), ("csrf", csrf)
+        ]
+        if anchorID > 0 { params.append(("anchor_id", "\(anchorID)")) }
+        return try await transport.postForm(
+            "https://api.live.bilibili.com/xlive/app-ucenter/v1/like_info_v3/like/likeReportV3",
+            params: params, wbi: true
+        )
+    }
+
+    /// 进房上报（上游 reportRoomEntry / roomEntryAction：写入直播观看历史）
+    func reportLiveRoomEntry(roomID: Int) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm(
+            "https://api.live.bilibili.com/xlive/web-room/v1/index/roomEntryAction",
+            params: [("room_id", "\(roomID)"), ("platform", "pc"), ("csrf", csrf), ("csrf_token", csrf)]
+        )
+    }
+
     func liveRoomDetail(roomID: Int) async throws -> LiveRoomDetail {
         let payload: LiveRoomDetailPayload = try await transport.requestAbsolute(
             "https://api.live.bilibili.com/xlive/web-room/v1/index/getInfoByRoom",

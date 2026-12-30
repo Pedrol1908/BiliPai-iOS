@@ -150,7 +150,8 @@ final class BiliTransport {
 
     /// 表单 POST（点赞/投币/收藏/关注/发弹幕等动作接口通常返回 data=null，code=0 即成功）
     @discardableResult
-    func postForm(_ path: String, params: [(String, String)]) async throws -> EmptyPayload {
+    func postForm(_ path: String, params: [(String, String)], wbi: Bool = false) async throws -> EmptyPayload {
+        let finalParams = wbi ? signer.signed(params) : params
         let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: []) : buildURL(path: path, params: [])
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
@@ -159,7 +160,7 @@ final class BiliTransport {
         req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
         let cookie = vault.cookieHeader
         if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
-        req.httpBody = Data(params.map { "\($0.0)=\(WBISigner.encoded($0.1))" }.joined(separator: "&").utf8)
+        req.httpBody = Data(finalParams.map { "\($0.0)=\(WBISigner.encoded($0.1))" }.joined(separator: "&").utf8)
         let (data, response) = try await session.data(for: req)
         if let http = response as? HTTPURLResponse {
             vault.absorbSetCookie(from: http)

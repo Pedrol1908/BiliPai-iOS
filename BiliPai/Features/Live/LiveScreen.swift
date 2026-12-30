@@ -184,7 +184,7 @@ struct LiveScreen: View {
             .refreshable { await model.load() }
             .task { if model.rooms.isEmpty { await model.load() } }
             .sheet(item: $selectedRoom) { room in
-                LiveRoomScreen(room: room, api: api)
+                LiveRoomScreen(room: room, api: api, vault: vault)
             }
         }
     }
@@ -263,10 +263,13 @@ struct LiveScreen: View {
 struct LiveRoomScreen: View {
     let room: LiveRoom
     let api: BiliAPI
+    let vault: CredentialVault
     @State private var player: AVPlayer?
     @State private var detail: LiveRoomDetail?
     @State private var danmaku: [String] = []
     @State private var errorMessage: String?
+    @State private var likeMessage: String?
+    @State private var liked = false
     @State private var showRank = false
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
@@ -300,14 +303,27 @@ struct LiveRoomScreen: View {
                         Text(detail.title ?? room.title ?? "").font(.headline)
                         Text("\(detail.areaName ?? "直播") · \(compactCount(detail.online?.value ?? 0)) 人气")
                             .font(.caption).foregroundStyle(.secondary)
-                        Button {
-                            showRank = true
-                        } label: {
-                            Label("高能榜", systemImage: "trophy")
-                                .font(.caption.weight(.semibold))
+                        HStack(spacing: 10) {
+                            Button {
+                                showRank = true
+                            } label: {
+                                Label("高能榜", systemImage: "trophy")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(BiliPalette.rose)
+                            Button {
+                                Task { await likeLive(roomID: detail.roomId?.value ?? room.roomid?.value ?? 0) }
+                            } label: {
+                                Label(liked ? "已点赞" : "点赞", systemImage: liked ? "hand.thumbsup.fill" : "hand.thumbsup")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(BiliPalette.rose)
                         }
-                        .buttonStyle(.bordered)
-                        .tint(BiliPalette.rose)
+                        if let likeMessage {
+                            Text(likeMessage).font(.caption2).foregroundStyle(BiliPalette.rose)
+                        }
                         Text(errorMessage ?? "").font(.caption).foregroundStyle(.orange)
                         Spacer()
                     }
@@ -335,10 +351,27 @@ struct LiveRoomScreen: View {
         }
     }
 
+    /// 点赞直播间（上游 clickLike / likeReportV3，WBI 签名表单）
+    private func likeLive(roomID: Int) async {
+        guard roomID > 0 else { return }
+        guard vault.isLoggedIn else { likeMessage = "请先登录后点赞"; return }
+        do {
+            let anchorID = detail?.room_info?.uid?.value ?? room.uid?.value ?? 0
+            _ = try await api.likeLiveRoom(roomID: roomID, anchorID: anchorID)
+            liked = true
+            likeMessage = "已点赞直播间"
+        } catch {
+            likeMessage = error.localizedDescription
+        }
+    }
+
     private func load() async {
         let roomID = room.roomid?.value ?? 0
         do {
             detail = try await api.liveRoomDetail(roomID: roomID)
+            if vault.isLoggedIn {
+                Task { _ = try? await api.reportLiveRoomEntry(roomID: roomID) }
+            }
             guard let urlString = try await api.livePlayURL(roomID: roomID), let url = URL(string: urlString) else {
                 errorMessage = "当前直播间暂无可用 HLS 流"
                 return
