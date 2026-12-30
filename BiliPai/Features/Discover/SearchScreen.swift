@@ -112,6 +112,12 @@ final class SearchModel: ObservableObject {
         loadingMore = false
     }
 
+    /// 视频结果滚动到末尾时自动加载下一页（拆出辅助方法，降低 SwiftUI body 类型检查复杂度）
+    func loadMoreIfNeeded(_ item: FeedItem) async {
+        guard item.bvid == results.last?.bvid else { return }
+        await loadMore()
+    }
+
     /// 搜索联想词（上游 getSearchSuggest）
     func suggest(_ text: String) async {
         let term = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -228,7 +234,7 @@ struct SearchScreen: View {
                             ForEach(model.results) { item in
                                 NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
                                     .buttonStyle(.plain)
-                                    .task { if item.bvid == model.results.last?.bvid { await model.loadMore() } }
+                                    .task { await model.loadMoreIfNeeded(item) }
                             }
                         }
                     }
