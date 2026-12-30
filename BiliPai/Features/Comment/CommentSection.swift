@@ -10,6 +10,8 @@ final class CommentModel: ObservableObject {
     @Published private(set) var likedIDs: Set<Int> = []
     @Published private(set) var expandedReplies: [Int: [CommentReply]] = [:]
     @Published private(set) var loadingReplies: Set<Int> = []
+    @Published private(set) var translations: [Int: String] = [:]
+    @Published private(set) var translating: Set<Int> = []
     private var replyPages: [Int: Int] = [:]
     private let api: BiliAPI
     private let vault: CredentialVault
@@ -82,6 +84,28 @@ final class CommentModel: ObservableObject {
             errorMessage = error.localizedDescription
         }
         loadingReplies.remove(root)
+    }
+
+    /// 评论翻译（适配上游 CommentGrpcRepository.translateReply：再点一次恢复原文）
+    func toggleTranslation(_ comment: CommentReply) async {
+        guard let rpid = comment.rpid?.value, rpid > 0 else { return }
+        if translations[rpid] != nil {
+            translations.removeValue(forKey: rpid)
+            return
+        }
+        guard !translating.contains(rpid) else { return }
+        translating.insert(rpid)
+        errorMessage = nil
+        do {
+            if let text = try await api.translateReply(type: type, oid: aid, rpid: rpid), !text.isEmpty {
+                translations[rpid] = text
+            } else {
+                errorMessage = "该评论暂无可用翻译"
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        translating.remove(rpid)
     }
 
     func toggleLike(_ comment: CommentReply) async {
@@ -166,6 +190,16 @@ struct CommentSection: View {
                     }
                 }
                 Spacer()
+                Button { Task { await model.toggleTranslation(comment) } } label: {
+                    if model.translating.contains(rpid) {
+                        ProgressView().controlSize(.mini)
+                    } else {
+                        Text(model.translations[rpid] == nil ? "翻译" : "原文")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(BiliPalette.sky)
+                    }
+                }
+                .buttonStyle(.plain)
                 Button { Task { await model.toggleLike(comment) } } label: {
                     Label(compactCount(comment.like?.value ?? 0), systemImage: model.likedIDs.contains(rpid) ? "hand.thumbsup.fill" : "hand.thumbsup")
                         .font(.caption2)
@@ -174,6 +208,9 @@ struct CommentSection: View {
                 .buttonStyle(.plain)
             }
             Text(comment.content?.message ?? "").font(.footnote)
+            if let translated = model.translations[rpid] {
+                Text(translated).font(.footnote).foregroundStyle(BiliPalette.sky)
+            }
             let replies = model.expandedReplies[rpid] ?? comment.replies ?? []
             if !replies.isEmpty {
                 ForEach(replies) { sub in

@@ -170,6 +170,20 @@ struct ProtobufWriter {
         writeVarint(UInt64(bitPattern: value))
     }
 
+    /// packed repeated int64（length-delimited 内连续 varint）
+    mutating func packedInt64(_ field: Int, _ values: [Int64]) {
+        var packed = Data()
+        for value in values {
+            var v = UInt64(bitPattern: value)
+            while v >= 0x80 {
+                packed.append(UInt8((v & 0x7f) | 0x80))
+                v >>= 7
+            }
+            packed.append(UInt8(v))
+        }
+        bytes(field, packed)
+    }
+
     mutating func string(_ field: Int, _ value: String) {
         let bytes = Data(value.utf8)
         tag(field, 2)
