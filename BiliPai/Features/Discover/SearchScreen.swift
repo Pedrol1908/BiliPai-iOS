@@ -118,6 +118,20 @@ final class SearchModel: ObservableObject {
         await loadMore()
     }
 
+    func loadMoreIfNeeded(user: SearchUser) async {
+        guard user.mid?.value == users.last?.mid?.value else { return }
+        await loadMore()
+    }
+
+    func loadMoreIfNeeded(bangumi item: SearchMediaBangumi) async {
+        guard item.season_id?.value == bangumi.last?.season_id?.value else { return }
+        await loadMore()
+    }
+
+    var hasAnyResults: Bool {
+        !results.isEmpty || !users.isEmpty || !bangumi.isEmpty || !articles.isEmpty || !liveRooms.isEmpty
+    }
+
     /// 搜索联想词（上游 getSearchSuggest）
     func suggest(_ text: String) async {
         let term = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -175,69 +189,17 @@ struct SearchScreen: View {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     categoryBar
-                    if !model.keyword.isEmpty {
-                        if model.category == 0 { videoFilterBar }
-                        else if model.category == 1 { userFilterBar }
-                        else if model.category == 3 { articleFilterBar }
-                        else if model.category == 4 { liveFilterBar }
-                    }
+                    filterBar
                     if model.category == 0 && !model.suggestions.isEmpty && model.results.isEmpty && !model.loading {
                         suggestionList
                     }
-                    if model.results.isEmpty && model.users.isEmpty && model.bangumi.isEmpty && model.articles.isEmpty && model.liveRooms.isEmpty && !model.loading {
+                    if !model.hasAnyResults && !model.loading {
                         HotSearchList(api: api) { term in
                             Task { await model.submit(term) }
                         }
                         searchHistory
                     }
-                    if let error = model.errorMessage {
-                        FeedStateView(message: error) { Task { await model.submit() } }
-                    } else if model.category == 1 {
-                        ForEach(model.users) { user in
-                            NavigationLink {
-                                SpaceScreen(mid: user.mid?.value ?? 0, api: api, vault: vault)
-                            } label: {
-                                HStack(spacing: 10) {
-                                    AsyncImage(url: URL(string: user.face ?? "")) { phase in
-                                        if case .success(let img) = phase { img.resizable().scaledToFill() }
-                                        else { Circle().fill(BiliPalette.brandGradient) }
-                                    }
-                                    .frame(width: 44, height: 44).clipShape(Circle())
-                                    VStack(alignment: .leading) {
-                                        Text(user.uname ?? "").font(.subheadline.weight(.semibold))
-                                        Text(user.usign ?? "").font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                                    }
-                                    Spacer()
-                                    MetricText(symbol: "person.2", value: compactCount(user.fans?.value ?? 0))
-                                }
-                                .padding(10).glassSurface(radius: 14)
-                            }
-                            .buttonStyle(.plain)
-                            .task { if user.mid?.value == model.users.last?.mid?.value { await model.loadMore() } }
-                        }
-                    } else if model.category == 3 {
-                        articleList
-                    } else if model.category == 4 {
-                        liveRoomList
-                    } else if model.category == 2 {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 16) {
-                            ForEach(model.bangumi) { item in
-                                VStack(alignment: .leading, spacing: 6) {
-                                    PosterImage(url: item.cover, ratio: 3 / 4, cornerRadius: 12)
-                                    Text(item.title ?? "").font(.caption.weight(.semibold)).lineLimit(2)
-                                }
-                                .task { if item.season_id?.value == model.bangumi.last?.season_id?.value { await model.loadMore() } }
-                            }
-                        }
-                    } else {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
-                            ForEach(model.results) { item in
-                                NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
-                                    .buttonStyle(.plain)
-                                    .task { await model.loadMoreIfNeeded(item) }
-                            }
-                        }
-                    }
+                    categoryContent
                     if model.loadingMore { ProgressView().tint(BiliPalette.rose) }
                 }
                 .padding(14)
@@ -255,7 +217,90 @@ struct SearchScreen: View {
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
             }
             .sheet(item: $selectedLiveRoom) { room in
-                LiveRoomScreen(room: room.asLiveRoom, api: api)
+                LiveRoomScreen(room: room.asLiveRoom, api: api, vault: vault)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var filterBar: some View {
+        if !model.keyword.isEmpty {
+            switch model.category {
+            case 0: videoFilterBar
+            case 1: userFilterBar
+            case 3: articleFilterBar
+            case 4: liveFilterBar
+            default: EmptyView()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var categoryContent: some View {
+        if let error = model.errorMessage {
+            FeedStateView(message: error) { Task { await model.submit() } }
+        } else if model.category == 1 {
+            userList
+        } else if model.category == 2 {
+            bangumiGrid
+        } else if model.category == 3 {
+            articleList
+        } else if model.category == 4 {
+            liveRoomList
+        } else {
+            resultsGrid
+        }
+    }
+
+    private var userList: some View {
+        VStack(spacing: 10) {
+            ForEach(model.users) { user in
+                NavigationLink {
+                    SpaceScreen(mid: user.mid?.value ?? 0, api: api, vault: vault)
+                } label: {
+                    userRow(user)
+                }
+                .buttonStyle(.plain)
+                .task { await model.loadMoreIfNeeded(user: user) }
+            }
+        }
+    }
+
+    private func userRow(_ user: SearchUser) -> some View {
+        HStack(spacing: 10) {
+            AsyncImage(url: URL(string: user.face ?? "")) { phase in
+                if case .success(let img) = phase { img.resizable().scaledToFill() }
+                else { Circle().fill(BiliPalette.brandGradient) }
+            }
+            .frame(width: 44, height: 44).clipShape(Circle())
+            VStack(alignment: .leading) {
+                Text(user.uname ?? "").font(.subheadline.weight(.semibold))
+                Text(user.usign ?? "").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+            Spacer()
+            MetricText(symbol: "person.2", value: compactCount(user.fans?.value ?? 0))
+        }
+        .padding(10).glassSurface(radius: 14)
+    }
+
+    private var bangumiGrid: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 16) {
+            ForEach(model.bangumi) { item in
+                VStack(alignment: .leading, spacing: 6) {
+                    PosterImage(url: item.cover, ratio: 3 / 4, cornerRadius: 12)
+                    Text(item.title ?? "").font(.caption.weight(.semibold)).lineLimit(2)
+                }
+                .task { await model.loadMoreIfNeeded(bangumi: item) }
+            }
+        }
+    }
+
+    private var resultsGrid: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
+            ForEach(model.results) { item in
+                NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
+                    .buttonStyle(.plain)
+                    .task { await model.loadMoreIfNeeded(item) }
             }
         }
     }
