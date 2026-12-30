@@ -110,7 +110,7 @@ struct LiveContributionRankSheet: View {
 
     private func row(_ item: LiveContributionRankItem) -> some View {
         HStack(spacing: 10) {
-            Text(item.rank?.value.map { "\($0)" } ?? "-")
+            Text((item.rank?.value).map { "\($0)" } ?? "-")
                 .font(.caption.weight(.bold).monospacedDigit())
                 .foregroundStyle((item.rank?.value ?? 0) <= 3 ? BiliPalette.rose : .secondary)
                 .frame(width: 28, alignment: .trailing)
