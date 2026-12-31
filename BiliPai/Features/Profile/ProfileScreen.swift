@@ -14,6 +14,21 @@ struct ProfileScreen: View {
     @State private var selectingHistory = false
     @State private var selectedHistoryIDs: Set<String> = []
     @State private var showBatchHistoryConfirm = false
+    @State private var folderQuery = ""
+
+    private var trimmedFolderQuery: String { folderQuery.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private var filteredFolders: [FavoriteFolder] {
+        let q = trimmedFolderQuery
+        guard !q.isEmpty else { return model.folders }
+        return model.folders.filter { ($0.title ?? "").localizedCaseInsensitiveContains(q) || ($0.intro ?? "").localizedCaseInsensitiveContains(q) }
+    }
+
+    private var filteredCollectedFolders: [FavoriteFolder] {
+        let q = trimmedFolderQuery
+        guard !q.isEmpty else { return model.collectedFolders }
+        return model.collectedFolders.filter { ($0.title ?? "").localizedCaseInsensitiveContains(q) || ($0.intro ?? "").localizedCaseInsensitiveContains(q) }
+    }
     @ObservedObject private var speedOptions = SpeedOptionsStore.shared
     @ObservedObject private var cdnPref = CdnPreferenceStore.shared
 
@@ -31,7 +46,7 @@ struct ProfileScreen: View {
                     quickEntries
                     if vault.isLoggedIn {
                         historySection
-                        if !model.folders.isEmpty { favoriteSection }
+                        if !model.folders.isEmpty || !model.collectedFolders.isEmpty { favoriteSection }
                     }
                     settingsShortcut
                     appearanceShortcut
@@ -247,7 +262,19 @@ struct ProfileScreen: View {
             if let folderError = model.folderError {
                 Text(folderError).font(.caption).foregroundStyle(.orange)
             }
-            ForEach(model.folders) { folder in
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(.secondary)
+                TextField("搜索收藏夹", text: $folderQuery).font(.caption)
+                if !folderQuery.isEmpty {
+                    Button { folderQuery = "" } label: { Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(.secondary) }.buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 10).padding(.vertical, 6)
+            .background(.ultraThinMaterial, in: Capsule())
+            if filteredFolders.isEmpty && filteredCollectedFolders.isEmpty && !trimmedFolderQuery.isEmpty {
+                Text("没有匹配的收藏夹").font(.footnote).foregroundStyle(.secondary)
+            }
+            ForEach(filteredFolders) { folder in
                 HStack(spacing: 6) {
                     NavigationLink {
                         FavFolderScreen(folder: folder, api: api, vault: vault)
@@ -283,9 +310,9 @@ struct ProfileScreen: View {
                 .padding(12)
                 .glassSurface(radius: 12)
             }
-            if !model.collectedFolders.isEmpty {
+            if !filteredCollectedFolders.isEmpty {
                 Text("收藏的收藏夹").font(.subheadline.weight(.semibold)).padding(.top, 6)
-                ForEach(model.collectedFolders) { folder in
+                ForEach(filteredCollectedFolders) { folder in
                     HStack(spacing: 6) {
                         NavigationLink {
                             FavFolderScreen(folder: folder, api: api, vault: vault)
