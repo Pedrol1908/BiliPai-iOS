@@ -10,6 +10,7 @@ enum HomeChannel: String, CaseIterable, Identifiable {
 @MainActor
 final class HomeFeedModel: ObservableObject {
     @Published var channel: HomeChannel = .recommend
+    @Published private(set) var rankingRid = 0
     @Published private(set) var items: [FeedItem] = []
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
@@ -24,6 +25,13 @@ final class HomeFeedModel: ObservableObject {
     func select(_ channel: HomeChannel) async {
         guard channel != self.channel else { return }
         self.channel = channel
+        await reload()
+    }
+
+    /// 切换排行榜分区（上游 ranking/v2 rid）
+    func selectRanking(rid: Int) async {
+        guard channel == .ranking, rid != rankingRid else { return }
+        rankingRid = rid
         await reload()
     }
 
@@ -75,7 +83,7 @@ final class HomeFeedModel: ObservableObject {
         switch channel {
         case .recommend: return try await api.recommend(index: freshIndex)
         case .popular: return try await api.popular(page: page)
-        case .ranking: return page == 1 ? (try await api.ranking()) : []
+        case .ranking: return page == 1 ? (try await api.ranking(rid: rankingRid)) : []
         }
     }
 

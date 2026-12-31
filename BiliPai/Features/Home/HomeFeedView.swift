@@ -257,11 +257,41 @@ struct HomeFeedView: View {
                         .foregroundStyle(BiliPalette.rose)
                 }
                 .buttonStyle(.plain)
+            } else if model.channel == .ranking {
+                Spacer()
+                Menu {
+                    ForEach(Self.rankingOptions, id: \.0) { option in
+                        Button {
+                            Task { await model.selectRanking(rid: option.0) }
+                        } label: {
+                            if model.rankingRid == option.0 {
+                                Label(option.1, systemImage: "checkmark")
+                            } else {
+                                Text(option.1)
+                            }
+                        }
+                    }
+                } label: {
+                    Label(Self.rankingName(model.rankingRid), systemImage: "chart.bar")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BiliPalette.rose)
+                }
             } else {
                 Spacer()
             }
         }
         .padding(.top, 4)
+    }
+
+    private static let rankingOptions: [(Int, String)] = [
+        (0, "全站"), (1, "动画"), (13, "番剧"), (167, "国创"), (3, "音乐"), (129, "舞蹈"),
+        (4, "游戏"), (36, "知识"), (188, "科技"), (234, "运动"), (223, "汽车"), (160, "生活"),
+        (211, "美食"), (217, "动物"), (119, "鬼畜"), (155, "时尚"), (5, "娱乐"), (181, "影视"),
+        (177, "纪录片"), (23, "电影"), (11, "电视剧")
+    ]
+
+    private static func rankingName(_ rid: Int) -> String {
+        rankingOptions.first(where: { $0.0 == rid })?.1 ?? "全站"
     }
 
     private var heroCarousel: some View {
