@@ -64,6 +64,7 @@ struct DynamicScreen: View {
     @State private var activeSheet: DynamicSheet?
     @State private var deleteEntry: DynamicEntry?
     @State private var showComposer = false
+    @State private var shareImageEntry: DynamicEntry?
     @State private var editingID: String?
     @State private var editingText = ""
 
@@ -117,6 +118,9 @@ struct DynamicScreen: View {
                 DynamicComposerSheet(api: api, vault: vault, editingID: editingID, initialText: editingText) {
                     Task { await model.load() }
                 }
+            }
+            .sheet(item: $shareImageEntry) { entry in
+                DynamicShareImageSheet(entry: entry)
             }
             .sheet(item: $activeSheet) { sheet in
                 switch sheet {
@@ -287,6 +291,13 @@ struct DynamicScreen: View {
         }
         .padding(12)
         .glassSurface(radius: 16)
+        .contextMenu {
+            Button {
+                shareImageEntry = entry
+            } label: {
+                Label("生成分享图片", systemImage: "photo")
+            }
+        }
     }
 
     private func isOwnDynamic(_ entry: DynamicEntry) -> Bool {
