@@ -947,6 +947,16 @@ VERIFIED_PORTS = {
     "video/VideoOpenRequest.kt": ("Features/Player/VideoOpenRequest.swift", "视频入口模型、系统卡片转场竖屏修正与字典序列化"),
     "video/danmaku/DanmakuMerger.kt": ("Features/Detail/DanmakuMerger.swift", "按内容分组与固定时间窗口聚类合并重复弹幕并标记 xN 计数"),
     "comment/CommentPagingSession.kt": ("Features/Detail/CommentPagingPolicy.swift", "评论分页请求推进、防环与分页状态发布"),
+    "video/ui/components/PlayerPopupGeometry.kt": ("Features/Player/PlayerPopupGeometry.swift", "弹窗锚点收回安全区、视口高度与按布局方向/锚点计算偏移"),
+    "video/ui/components/EpisodeListNavigationActions.kt": ("Features/Detail/EpisodeListNavigationPolicy.swift", "合集/分P 回顶回底预跳索引、边界回弹参数与按钮可用性"),
+    "video/ui/section/PlaybackResumeFeedback.kt": ("Features/Detail/PlaybackResumeFeedbackPolicy.swift", "恢复播放提示展示门控、2 秒截止时间与底部内边距"),
+    "live/components/LiveChatAutoFollow.kt": ("Features/Live/LiveChatAutoFollowPolicy.swift", "直播聊天自动跟随门控、手动滚动跟随状态与长消息末尾溢出"),
+    "video/ui/pager/PortraitPlaybackHistory.kt": ("Features/Player/PortraitPlaybackHistoryState.swift", "竖屏分页播放历史条目状态（隐私/账号隔离、首播时间、进度去重与失败回滚）"),
+    "audio/screen/AudioNowPlayingWindowSnapshot.kt": ("Features/Player/AudioNowPlayingWindowSnapshotPolicy.swift", "播放条快照像素边界取整、窗口裁剪与 80% 可见度门控"),
+    "video/screen/VideoDetailPlaybackSessionEffects.kt": ("Features/Detail/VideoDetailPlaybackEventPolicy.swift", "播放器 Toast 路由（恢复提示/点赞公告/2 秒弹窗）与本地弹幕回执校验"),
+    "video/ui/overlay/CommandDanmakuOverlayState.kt": ("Features/Detail/CommandDanmakuOverlayState.swift", "互动弹幕投票/评分会话状态（已关闭、选择、提交中与评分汇总）"),
+    "video/screen/CollapsedPlayerControls.kt": ("Features/Detail/CollapsedPlayerControlsPolicy.swift", "折叠播放器动作判定（重播/暂停/继续/立即播放）与叠加层播放态"),
+    "video/ui/section/PartResumeNoticeChip.kt": ("Features/Detail/PartResumeNoticePolicy.swift", "分P续播提示左滑阈值、5 秒自动隐藏与仅允许向左拖出"),
 }
 
 FEATURE_AREA = {
