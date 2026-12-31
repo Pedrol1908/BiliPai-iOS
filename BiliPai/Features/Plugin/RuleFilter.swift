@@ -50,6 +50,15 @@ final class FeedFilterStore: ObservableObject {
         }
     }
 
+    /// 文本/作者命中已启用过滤规则（适配上游 ContentFilterScope.DYNAMIC 等非 FeedItem 内容）
+    func blocksText(_ text: String, author: String? = nil) -> Bool {
+        for rule in rules where rule.enabled {
+            if !text.isEmpty, rule.keywords.contains(where: { !$0.isEmpty && text.localizedCaseInsensitiveContains($0) }) { return true }
+            if let author, !author.isEmpty, rule.blockedAuthors.contains(where: { !$0.isEmpty && author.localizedCaseInsensitiveContains($0) }) { return true }
+        }
+        return false
+    }
+
     func addRule(from text: String) -> Bool {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return false }

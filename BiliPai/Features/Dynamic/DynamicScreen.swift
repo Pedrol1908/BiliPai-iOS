@@ -27,7 +27,13 @@ final class DynamicModel: ObservableObject {
     func load() async {
         loading = true
         errorMessage = nil
-        do { items = try await api.dynamics() }
+        do {
+            let raw = try await api.dynamics()
+            items = raw.filter { entry in
+                let parsed = DynamicModel.parseCard(entry.card)
+                return !AppearanceSettings.shared.filterStore.blocksText(parsed.text, author: entry.displayUser?.uname)
+            }
+        }
         catch { errorMessage = error.localizedDescription }
         loading = false
     }
