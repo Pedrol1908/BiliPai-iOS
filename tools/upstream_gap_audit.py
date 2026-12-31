@@ -315,6 +315,38 @@ VERIFIED_PORTS = {
         "Features/Live/LivePlaybackPreferencesPolicy.swift",
         "直播清晰度选项、CDN 主机归一化校验与替换 CDN 主机保留路径鉴权参数",
     ),
+    "onboarding/OnboardingMotionPolicy.kt": (
+        "Features/Onboarding/OnboardingMotionPolicy.swift",
+        "引导页分页/浮动/光晕/卡片动效规格与减少动态效果模式",
+    ),
+    "onboarding/UserAgreementPolicy.kt": (
+        "Features/Onboarding/UserAgreementPolicy.swift",
+        "使用约定条款、频道链接与全部勾选确认条件",
+    ),
+    "web/BilibiliToyWebPolicy.kt": (
+        "Features/Web/BilibiliToyWebPolicy.swift",
+        "Toy 页面 URL 识别、UA 标记拼接与 toy.navigate/window.open 桥接 shim",
+    ),
+    "settings/SystemBrightnessPermissionPolicy.kt": (
+        "Features/Settings/SystemBrightnessPermissionPolicy.swift",
+        "系统亮度开关启用/禁用/请求权限动作与归一化",
+    ),
+    "profile/SplashWallpaperRandomPoolPolicy.kt": (
+        "Features/Profile/SplashWallpaperRandomPoolPolicy.swift",
+        "开屏壁纸 URL 协议归一化、用户选择 URI 判断与去重可见池",
+    ),
+    "profile/OfficialWallpaperSelectionPolicy.kt": (
+        "Features/Profile/OfficialWallpaperSelectionPolicy.swift",
+        "官方壁纸缩略图/详情图 URL 选择与归一化",
+    ),
+    "download/DownloadTaskPresentationPolicy.kt": (
+        "Features/Download/DownloadTaskPresentationPolicy.swift",
+        "剧集标签为空或与标题重复时返回 nil 的次级文案解析",
+    ),
+    "download/OfflineVideoRoutingPolicy.kt": (
+        "Features/Download/OfflineVideoRoutingPolicy.swift",
+        "无网络时按 bvid/cid 从已完成下载任务选择离线播放任务",
+    ),
 }
 
 FEATURE_AREA = {

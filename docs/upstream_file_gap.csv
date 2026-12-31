@@ -231,7 +231,7 @@ download,download/DownloadSponsorSnapshot.kt,1718,open,,Features/Download,,无�
 download,download/DownloadStoragePolicy.kt,5633,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadSubtitleAssetService.kt,9916,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTask.kt,4899,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadTaskPresentationPolicy.kt,366,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadTaskPresentationPolicy.kt,366,ported_verified,Features/Download/DownloadTaskPresentationPolicy.swift,Features/Download,,剧集标签为空或与标题重复时返回 nil 的次级文案解析
 download,download/DownloadTaskProgressPolicy.kt,1172,ported_verified,Features/Download/DownloadProgressPolicy.swift,Features/Download,,进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新
 download,download/DownloadTelemetry.kt,2971,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTrackIntegrity.kt,3430,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -244,7 +244,7 @@ download,download/OfflinePlaybackSessionPolicy.kt,1440,open,,Features/Download,,
 download,download/OfflineSponsorPlayback.kt,6088,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/OfflineVideoPlaybackPolicy.kt,5047,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/OfflineVideoPlayerScreen.kt,169305,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/OfflineVideoRoutingPolicy.kt,593,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/OfflineVideoRoutingPolicy.kt,593,ported_verified,Features/Download/OfflineVideoRoutingPolicy.swift,Features/Download,,无网络时按 bvid/cid 从已完成下载任务选择离线播放任务
 download,download/ResumableAssetDownloader.kt,17357,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicAccountCachePolicy.kt,244,ported_verified,Features/Dynamic/DynamicAccountCachePolicy.swift,Features/Dynamic,,按账号 mid 隔离动态缓存存储名（无账号时 guest）
 dynamic,dynamic/DynamicAuthorSearchPolicy.kt,1995,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -820,10 +820,10 @@ onboarding,onboarding/FirstLaunchSetupStages.kt,50928,open,,Features/Onboarding 
 onboarding,onboarding/FirstLaunchSetupStore.kt,1623,open,,Features/Onboarding + Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 onboarding,onboarding/OnboardingBottomSheet.kt,35105,open,,Features/Onboarding + Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 onboarding,onboarding/OnboardingHeroIconPolicy.kt,1368,open,,Features/Onboarding + Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-onboarding,onboarding/OnboardingMotionPolicy.kt,2057,open,,Features/Onboarding + Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+onboarding,onboarding/OnboardingMotionPolicy.kt,2057,ported_verified,Features/Onboarding/OnboardingMotionPolicy.swift,Features/Onboarding + Features/Settings,,引导页分页/浮动/光晕/卡片动效规格与减少动态效果模式
 onboarding,onboarding/OnboardingScreen.kt,11533,open,,Features/Onboarding + Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 onboarding,onboarding/OnboardingSettingsGuidePolicy.kt,7517,open,,Features/Onboarding + Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-onboarding,onboarding/UserAgreementPolicy.kt,2503,name_match_candidate,Features/Agreement/UserAgreementStore.swift,Features/Onboarding + Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
+onboarding,onboarding/UserAgreementPolicy.kt,2503,ported_verified,Features/Onboarding/UserAgreementPolicy.swift,Features/Onboarding + Features/Settings,,使用约定条款、频道链接与全部勾选确认条件
 partition,partition/PartitionScreen.kt,109385,open,,Features/Category,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 personal,personal/CompletionKeepsakeCardRenderer.kt,13217,open,,Features/Profile/PersonalRecapView,,无直接同名 Swift 文件，需按功能缺口逐项核销
 personal,personal/CompletionKeepsakePolicy.kt,5747,open,,Features/Profile/PersonalRecapView,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -923,7 +923,7 @@ profile,profile/AccountLedgerScreen.kt,9723,open,,Features/Profile,android_compo
 profile,profile/AccountLedgerViewModel.kt,2703,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/AccountPurposeGlassDialog.kt,7385,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/HomeWallpaperAdjustmentSheet.kt,12814,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-profile,profile/OfficialWallpaperSelectionPolicy.kt,420,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+profile,profile/OfficialWallpaperSelectionPolicy.kt,420,ported_verified,Features/Profile/OfficialWallpaperSelectionPolicy.swift,Features/Profile,,官方壁纸缩略图/详情图 URL 选择与归一化
 profile,profile/OfficialWallpaperSheet.kt,22106,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileAccountHeader.kt,1472,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileAccountRepository.kt,6761,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -949,7 +949,7 @@ profile,profile/ProfileSpaceTabsHost.kt,3464,open,,Features/Profile,,无直接�
 profile,profile/ProfileViewModel.kt,69196,name_match_candidate,Features/Profile/ProfileModel.swift;Features/Profile/ProfileScreen.swift,Features/Profile,,stem 文件名/词干匹配；仅作候选，未逐行核验
 profile,profile/SplashWallpaperPickerSheet.kt,33245,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/SplashWallpaperPreviewPolicy.kt,536,ported_verified,Features/Profile/SplashWallpaperPreviewPolicy.swift,Features/Profile,,开屏壁纸预览按设备/窗口匹配或默认平板 16:10、手机 9:18 比例
-profile,profile/SplashWallpaperRandomPoolPolicy.kt,1313,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+profile,profile/SplashWallpaperRandomPoolPolicy.kt,1313,ported_verified,Features/Profile/SplashWallpaperRandomPoolPolicy.swift,Features/Profile,,开屏壁纸 URL 协议归一化、用户选择 URI 判断与去重可见池
 profile,profile/WallpaperAdjustmentSheet.kt,26341,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/WallpaperImageImport.kt,5842,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 screenshot,screenshot/AppScreenshotCapture.kt,8432,open,,Features/Screenshot + Features/Video/PostcardStudio,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1113,7 +1113,7 @@ settings,settings/SkinDetailPreviewOverlay.kt,55805,open,,Features/Settings,andr
 settings,settings/SpacePrivacyPolicy.kt,3600,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SpacePrivacyViewModel.kt,4474,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SplashRandomPoolPreviewPolicy.kt,619,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/SystemBrightnessPermissionPolicy.kt,695,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SystemBrightnessPermissionPolicy.kt,695,ported_verified,Features/Settings/SystemBrightnessPermissionPolicy.swift,Features/Settings,,系统亮度开关启用/禁用/请求权限动作与归一化
 settings,settings/TelemetryDisclosurePolicy.kt,4170,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ThemeCustomColorPickerDialog.kt,27365,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ThemeHomePreview.kt,11781,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1865,7 +1865,7 @@ wear,wear/WearRemoteProtocol.kt,2897,open,,无（Wear OS，iOS 无对应）,andr
 web,web/AnnualReportChild.kt,2290,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/AnnualReportPolicy.kt,2209,ported_verified,Features/Web/AnnualReportPolicy.swift,Features/Web + Features/Plugin,,年度报告活动期判断、URL 白名单、会话匹配与内嵌文档；已在活动期于 ProfileScreen 展示入口并打开官方页面
 web,web/AnnualReportWindow.kt,13929,open,,Features/Web + Features/Plugin,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
-web,web/BilibiliToyWebPolicy.kt,3979,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+web,web/BilibiliToyWebPolicy.kt,3979,ported_verified,Features/Web/BilibiliToyWebPolicy.swift,Features/Web + Features/Plugin,,Toy 页面 URL 识别、UA 标记拼接与 toy.navigate/window.open 桥接 shim
 web,web/BrowserWebView.kt,8252,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/ExternalWebFallback.kt,11070,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/InstantArticlePolicy.kt,2179,ported_verified,Features/Web/InstantArticlePolicy.swift,Features/Web + Features/Plugin,,外链资源扩展/交互路径过滤与极简阅读视频站、问卷站排除判断
