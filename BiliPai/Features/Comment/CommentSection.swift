@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import PhotosUI
 
 @MainActor
 final class CommentModel: ObservableObject {
@@ -48,15 +49,32 @@ final class CommentModel: ObservableObject {
         await load()
     }
 
-    func send() async {
+    /// 发表评论，支持附带最多 4 张图片（先调用 uploadDynamicImage 上传，再以 pictures JSON 字段提交）
+    func send(images: [UIImage] = []) async {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return }
+        guard !text.isEmpty || !images.isEmpty else { return }
         guard vault.isLoggedIn else {
             errorMessage = "请先扫码登录后再发表评论"
             return
         }
+        errorMessage = nil
         do {
-            _ = try await api.addComment(aid: aid, text: text, type: type)
+            var picturePayload: String?
+            if !images.isEmpty {
+                var uploaded: [DynamicUploadImageData] = []
+                for (idx, image) in images.enumerated() {
+                    guard let data = image.jpegData(compressionQuality: 0.85) else { continue }
+                    let item = try await api.uploadDynamicImage(data: data, fileName: "comment_\(idx).jpg", mimeType: "image/jpeg")
+                    uploaded.append(item)
+                }
+                let payload = uploaded.map { img -> [String: Any] in
+                    ["img_src": img.imageUrl ?? "", "img_width": img.imageWidth ?? 0, "img_height": img.imageHeight ?? 0, "img_size": img.imgSize ?? 0]
+                }
+                if let data = try? JSONSerialization.data(withJSONObject: payload), let encoded = String(data: data, encoding: .utf8) {
+                    picturePayload = encoded
+                }
+            }
+            _ = try await api.addComment(aid: aid, text: text.isEmpty ? " " : text, type: type, pictures: picturePayload)
             draft = ""
             await load()
         } catch {
@@ -128,6 +146,10 @@ struct CommentSection: View {
     let aid: Int
     let type: Int
     @StateObject private var model: CommentModel
+    @State private var selectedItems: [PhotosPickerItem] = []
+    @State private var selectedImages: [UIImage] = []
+    @State private var loadingImages = false
+    @State private var sending = false
 
     init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1) {
         self.api = api
@@ -170,12 +192,45 @@ struct CommentSection: View {
                 }
             }
             HStack(spacing: 8) {
+                PhotosPicker(selection: $selectedItems, maxSelectionCount: 4, matching: .images) {
+                    Image(systemName: "photo.on.rectangle").foregroundStyle(BiliPalette.sky)
+                }
+                if loadingImages { ProgressView().scaleEffect(0.7) }
+                Text("最多 4 张图片").font(.caption2).foregroundStyle(.secondary)
+                Spacer()
+            }
+            if !selectedImages.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Array(selectedImages.enumerated()), id: \.offset) { idx, image in
+                            ZStack(alignment: .topTrailing) {
+                                Image(uiImage: image).resizable().scaledToFill()
+                                    .frame(width: 60, height: 60)
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                                Button {
+                                    guard selectedImages.indices.contains(idx) else { return }
+                                    selectedImages.remove(at: idx)
+                                } label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .font(.caption2)
+                                        .foregroundStyle(.white, .black.opacity(0.6))
+                                }
+                                .buttonStyle(.plain)
+                                .padding(2)
+                            }
+                        }
+                    }
+                }
+            }
+            HStack(spacing: 8) {
                 TextField("发一条友善的评论…", text: $model.draft)
                     .textFieldStyle(.roundedBorder)
-                Button { Task { await model.send() } } label: {
-                    Image(systemName: "paperplane.fill").foregroundStyle(BiliPalette.rose)
+                Button { Task { await sendComment() } } label: {
+                    if sending { ProgressView().scaleEffect(0.7) } else {
+                        Image(systemName: "paperplane.fill").foregroundStyle(BiliPalette.rose)
+                    }
                 }
-                .disabled(model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .disabled(sending || (model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && selectedImages.isEmpty))
             }
             if model.loading && model.comments.isEmpty {
                 ProgressView().frame(maxWidth: .infinity)
@@ -184,6 +239,46 @@ struct CommentSection: View {
             }
         }
         .task { await model.load() }
+        .onChange(of: selectedItems) { _, items in
+            guard !items.isEmpty else { return }
+            Task { await loadSelectedImages(items) }
+        }
+    }
+
+    private func loadSelectedImages(_ items: [PhotosPickerItem]) async {
+        loadingImages = true
+        let remaining = max(0, 4 - selectedImages.count)
+        var loaded: [UIImage] = []
+        for item in items.prefix(remaining) {
+            if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
+                loaded.append(Self.resizedImage(image, maxDimension: 1200))
+            }
+        }
+        selectedImages.append(contentsOf: loaded)
+        selectedItems = []
+        loadingImages = false
+    }
+
+    private static func resizedImage(_ image: UIImage, maxDimension: CGFloat) -> UIImage {
+        let size = image.size
+        let maxSide = max(size.width, size.height)
+        guard maxSide > maxDimension, maxSide > 0 else { return image }
+        let scale = maxDimension / maxSide
+        let newSize = CGSize(width: max(1, size.width * scale), height: max(1, size.height * scale))
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: newSize, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: newSize))
+        }
+    }
+
+    private func sendComment() async {
+        guard !sending else { return }
+        sending = true
+        let images = selectedImages
+        await model.send(images: images)
+        if model.errorMessage == nil { selectedImages = [] }
+        sending = false
     }
 
     private func commentRow(_ comment: CommentReply) -> some View {

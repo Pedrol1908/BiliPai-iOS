@@ -28,11 +28,13 @@ extension BiliAPI {
         ])
     }
 
-    func addComment(aid: Int, text: String, root: Int? = nil, reply: Int? = nil, type: Int = 1) async throws -> EmptyPayload {
+    func addComment(aid: Int, text: String, root: Int? = nil, reply: Int? = nil, type: Int = 1, pictures: String? = nil, syncToDynamic: Bool = false) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""
-        var params = [("csrf", csrf), ("oid", "\(aid)"), ("type", "\(type)"), ("message", text)]
+        var params = [("csrf", csrf), ("oid", "\(aid)"), ("type", "\(type)"), ("plat", "1"), ("message", text)]
         if let root { params.append(("root", "\(root)")) }
         if let reply { params.append(("reply", "\(reply)")) }
+        if let pictures, !pictures.isEmpty { params.append(("pictures", pictures)) }
+        if syncToDynamic { params.append(("sync_to_dynamic", "1")) }
         return try await transport.postForm("/x/v2/reply/add", params: params)
     }
 
