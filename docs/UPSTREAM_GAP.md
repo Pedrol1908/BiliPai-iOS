@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**447**
+- 已核销（ported_verified）：**453**
 - 同名/词干候选（name_match_candidate）：**125**
-- 未核销缺口（open + name_match_candidate）：**1441**
+- 未核销缺口（open + name_match_candidate）：**1435**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -19,20 +19,20 @@
 | `anime4k` | 16 | 5 | 0 | 11 | 16 | 无（GPU 着色器，需 Metal/AVFoundation 评估） |
 | `appfunctions` | 2 | 1 | 1 | 1 | 1 | Features/Intents |
 | `article` | 25 | 9 | 5 | 16 | 7 | Features/Article + Core/API/BiliAPI+Article |
-| `audio` | 79 | 18 | 10 | 61 | 14 | Features/Audio |
+| `audio` | 79 | 19 | 10 | 60 | 14 | Features/Audio |
 | `bangumi` | 48 | 11 | 5 | 37 | 15 | Features/Bangumi |
-| `cast` | 9 | 3 | 0 | 6 | 9 | 系统 AirPlay/ShareSheet（无独立投屏实现） |
+| `cast` | 9 | 4 | 0 | 5 | 9 | 系统 AirPlay/ShareSheet（无独立投屏实现） |
 | `category` | 1 | 0 | 1 | 1 | 1 | Features/Category |
 | `comment` | 11 | 1 | 0 | 10 | 3 | Features/Comment + BiliAPI+CommentTranslate |
 | `common` | 2 | 2 | 0 | 0 | 0 | Core/Models + Core/Transport（分散） |
 | `download` | 46 | 21 | 2 | 25 | 9 | Features/Download |
-| `dynamic` | 100 | 23 | 9 | 77 | 28 | Features/Dynamic |
+| `dynamic` | 100 | 24 | 9 | 76 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 73 | 10 | 153 | 47 | Features/Home |
+| `home` | 226 | 74 | 10 | 152 | 47 | Features/Home |
 | `list` | 48 | 20 | 4 | 28 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 20 | 7 | 70 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
-| `login` | 27 | 10 | 0 | 17 | 5 | Features/Login + Features/Profile/QRLoginSheet |
+| `login` | 27 | 12 | 0 | 15 | 5 | Features/Login + Features/Profile/QRLoginSheet |
 | `matchinfo` | 2 | 0 | 0 | 2 | 1 | Features/Esports/SeasonDetailSheet |
 | `message` | 40 | 5 | 3 | 35 | 23 | Features/Message + Features/Share |
 | `nearby` | 20 | 0 | 0 | 20 | 3 | 无（近场互传未迁移） |
@@ -84,6 +84,7 @@
 | `audio/lyrics/LyricsDisplayPolicy.kt` | `Features/Audio/LyricsDisplayPolicy.swift` | 歌词展示投影、活跃行/稳定行、卡拉OK词尾钳制与伪副行过滤 |
 | `audio/lyrics/LyricsHighlightPolicy.kt` | `Features/Audio/LyricsHighlightPolicy.swift` | 歌词 span/行进度与逐字高亮 alpha 插值 |
 | `audio/lyrics/LyricsTimelinePolicy.kt` | `Features/Audio/LyricsTimelinePolicy.swift` | 歌词时间线归并、辅助歌词 650ms 对齐、当前行二分与聚焦滚动偏移 |
+| `audio/lyrics/LyricsWordAlignmentPolicy.kt` | `Features/Audio/LyricsWordAlignmentPolicy.swift` | 逐字歌词行配对、分段线性时间映射与字幕词时间按字符分配 |
 | `audio/lyrics/halcyon/HalcyonLyricSettings.kt` | `Features/Audio/HalcyonLyricSettings.swift` | Halcyon 歌词延迟/流速度/模糊/字号/字重等默认值常量 |
 | `audio/lyrics/halcyon/HalcyonLyricTextHelpers.kt` | `Features/Audio/HalcyonLyricTextHelpers.swift` | 注音需求、RTL 方向与 CJK/假名/谚文字符判断 |
 | `audio/player/AudioLibraryPolicy.kt` | `Features/Audio/AudioLibraryPolicy.swift` | 音频库 mediaId 定位、请求索引回退与快照选择 |
@@ -112,6 +113,7 @@
 | `cast/LocalNetworkAccessPolicy.kt` | `Features/Plugin/LocalNetworkAccessPolicy.swift` | 本地网络权限需求分档与授权检查 |
 | `cast/OutputSwitcherRoutePolicy.kt` | `Features/Settings/OutputSwitcherRoutePolicy.swift` | DLNA/近场路由 ID、设备类型、发现门控与失败原因 |
 | `cast/SsdpDevicePresentationPolicy.kt` | `Features/Plugin/SsdpDevicePresentationPolicy.swift` | SSDP 渲染器广告识别/偏好、设备去重与可见设备标题/副标题解析 |
+| `cast/SsdpLocalNetworkPolicy.kt` | `Features/Settings/SsdpLocalNetworkPolicy.swift` | SSDP/DLNA 本地网络评分、候选绑定选择与发现消息判定 |
 | `comment/CommentLikeFeedback.kt` | `Features/Comment/CommentLikeFeedbackPolicy.swift` | 失败始终提示、成功按提示条开关显示；已接入 CommentModel.toggleLike、评论页提示与评论屏蔽设置开关 |
 | `common/ListLoadError.kt` | `Design/Palette.swift` | iOS 等效为 FeedStateView（错误消息 + 重试按钮），已在首页/搜索/下载等列表复用 |
 | `common/VideoLazyKeyPolicy.kt` | `Features/Common/VideoLazyKeyPolicy.swift` | 按 bvid/id/aid/cid 身份 + 位置索引生成唯一懒加载 key；已接入 HomeFeedView 推荐视频网格 |
@@ -139,6 +141,7 @@
 | `dynamic/DynamicAccountCachePolicy.kt` | `Features/Dynamic/DynamicAccountCachePolicy.swift` | 按账号 mid 隔离动态缓存存储名（无账号时 guest） |
 | `dynamic/DynamicAuthorSearchPolicy.kt` | `Features/Dynamic/DynamicAuthorSearchPolicy.swift` | 动态关注 UP 搜索预填、拼音匹配、排序与联想模型 |
 | `dynamic/DynamicBackToTopPolicy.kt` | `Features/Dynamic/DynamicBackToTopPolicy.swift` | 动态页回到顶部/刷新动作计划与回到顶部按钮显示阈值 |
+| `dynamic/DynamicCommentReplyPolicy.kt` | `Features/Dynamic/DynamicCommentReplyPolicy.swift` | 动态评论回复目标、删除/替换与点赞/点踩本地状态 |
 | `dynamic/DynamicDeferredStartupPolicy.kt` | `Features/Dynamic/DynamicDeferredStartupPolicy.swift` | 动态启动占位状态与延迟缓存应用门控 |
 | `dynamic/DynamicDeletePolicy.kt` | `Features/Dynamic/DynamicDeletePolicy.swift` | 三点菜单删除动作解析、参数回退与删除弹窗默认文案 |
 | `dynamic/DynamicForwardCountPolicy.kt` | `Features/Dynamic/DynamicForwardCountPolicy.swift` | 转发确认后本地动态卡片计数乐观 +1 |
@@ -165,6 +168,7 @@
 | `following/FollowingUserPresentationPolicy.kt` | `Features/Following/FollowingUserPresentationPolicy.swift` | 关注时间标签与认证徽章展示 |
 | `home/HomeAvatarActionPolicy.kt` | `Features/Home/HomeAvatarActionPolicy.swift` | 首页头像打开抽屉/个人页/登录动作 |
 | `home/HomeCardEnterAnimationPolicy.kt` | `Features/Home/HomeCardEnterAnimationPolicy.swift` | 卡片挂载进场动画门控与共享过渡协同 |
+| `home/HomeCategoryContentState.kt` | `Features/Home/HomeCategoryContentState.swift` | 首页分类/热门子分类内容缓存、镜像同步与当前内容投影 |
 | `home/HomeCoverPrefetchLedger.kt` | `Features/Home/HomeCoverPrefetchLedger.swift` | 容量 256 的封面预取 LRU 记录，命中刷新访问顺序 |
 | `home/HomeCoverRequestPolicy.kt` | `Features/Home/HomeCoverRequestPolicy.swift` | 4:3 官方封面优先、32px 桶宽请求规格/缓存键与图片 URL 规格 |
 | `home/HomeDockBackdropReusePolicy.kt` | `Features/Home/HomeDockBackdropReusePolicy.swift` | 首页背景/导航 Dock 复用 Haze 的纯布尔协调规则 |
@@ -279,9 +283,11 @@
 | `login/BiliPaiTransferChunks.kt` | `Features/Login/BiliPaiTransferChunks.swift` | 设备传输二维码分块 Base64URL 编码拆分、解析与校验合并 |
 | `login/BilibiliLoginQr.kt` | `Features/Login/BilibiliLoginQr.swift` | 解析网页/TV 登录二维码链接、校验 32 位 hex key 与生成确认页/来源地址 |
 | `login/GeetestConfigPolicy.kt` | `Features/Login/GeetestConfigPolicy.swift` | 解析极验配置 JSON、错误原因与补全 gt/challenge/offline/product 等字段 |
+| `login/LoginAppAuthPolicy.kt` | `Features/Settings/LoginAppAuthPolicy.swift` | Android-HD 短信/密码登录参数构建（appkey/设备/预编码字段） |
 | `login/LoginCaptchaRetryPolicy.kt` | `Features/Login/LoginCaptchaRetryPolicy.swift` | 解析 -105 重试 URL 中 recaptcha_token/gee_gt/gee_challenge 并解码 |
 | `login/LoginCookieImportPolicy.kt` | `Features/Login/LoginCookieImportPolicy.swift` | 解析 Cookie/Set-Cookie 头、去除引号、提取 SESSDATA/bili_jct/buvid3/DedeUserID；已接入 CredentialVault.absorbCookieHeader |
 | `login/LoginPhonePolicy.kt` | `Features/Login/LoginPhonePolicy.swift` | 国际地区兜底列表、号码位数范围校验、地区过滤/默认地区、短信 cid 与验证码弹窗布局 |
+| `login/LoginRiskPolicy.kt` | `Features/Settings/LoginRiskPolicy.swift` | 密码登录风控挑战识别、风控 URL 解析、安全中心短信与 OAuth 参数 |
 | `login/LoginUtils.kt` | `Features/Login/LoginUtils.swift` | Web 登录页布局优化注入 JS 常量 |
 | `login/PiliPlusLoginIdentityPolicy.kt` | `Features/Settings/PiliPlusLoginIdentityPolicy.swift` | Android-HD 登录身份 buvid/deviceId 生成与随机串 |
 | `login/PiliPlusLoginIdentityStore.kt` | `Features/Settings/PiliPlusLoginIdentityStore.swift` | buvid 本地持久化与 deviceId 进程级缓存 |
@@ -542,7 +548,7 @@
 - `article/ArticleCollectionScreen.kt`（4397 B） [platform_hint: android_compose_ui]
 - …其余 8 个见 CSV
 
-### `audio`（未核销 61 / 共 79）
+### `audio`（未核销 60 / 共 79）
 
 - `audio/screen/MusicPlayerContent.kt`（348622 B）
 - `audio/screen/ListenVideoScreen.kt`（106780 B） [platform_hint: android_compose_ui]
@@ -552,7 +558,7 @@
 - `audio/screen/AudioNowPlayingBar.kt`（53309 B） [platform_hint: android_compose_ui]
 - `audio/screen/ExternalPlaylistImportDialog.kt`（51475 B） [platform_hint: android_compose_ui]
 - `audio/screen/Music3DCoverFlow.kt`（43800 B）
-- …其余 53 个见 CSV
+- …其余 52 个见 CSV
 
 ### `bangumi`（未核销 37 / 共 48）
 
@@ -566,14 +572,13 @@
 - `bangumi/BangumiViewModel.kt`（32670 B）
 - …其余 29 个见 CSV
 
-### `cast`（未核销 6 / 共 9）
+### `cast`（未核销 5 / 共 9）
 
 - `cast/SsdpCastClient.kt`（27795 B） [platform_hint: android_media]
 - `cast/BiliPaiMediaRoute2ProviderService.kt`（15676 B） [platform_hint: android_service]
 - `cast/LocalProxyServer.kt`（15430 B） [platform_hint: android_media]
 - `cast/DeviceListDialog.kt`（13952 B） [platform_hint: android_compose_ui]
 - `cast/SsdpDiscovery.kt`（12897 B） [platform_hint: android_media]
-- `cast/SsdpLocalNetworkPolicy.kt`（3647 B） [platform_hint: android_media]
 
 ### `category`（未核销 1 / 共 1）
 
@@ -603,7 +608,7 @@
 - `download/DownloadWorker.kt`（13145 B）
 - …其余 17 个见 CSV
 
-### `dynamic`（未核销 77 / 共 100）
+### `dynamic`（未核销 76 / 共 100）
 
 - `dynamic/DynamicViewModel.kt`（195287 B）
 - `dynamic/components/ImagePreviewDialog.kt`（185959 B） [platform_hint: android_compose_ui]
@@ -613,7 +618,7 @@
 - `dynamic/components/DynamicPublishComposer.kt`（53134 B）
 - `dynamic/components/DynamicCommentSheet.kt`（50845 B） [platform_hint: android_compose_ui]
 - `dynamic/components/DynamicRichTextPolicy.kt`（49401 B）
-- …其余 69 个见 CSV
+- …其余 68 个见 CSV
 
 ### `following`（未核销 7 / 共 11）
 
@@ -625,7 +630,7 @@
 - `following/FanManagementViewModel.kt`（3201 B）
 - `following/RemoveFanConfirmDialog.kt`（1140 B） [platform_hint: android_compose_ui]
 
-### `home`（未核销 153 / 共 226）
+### `home`（未核销 152 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -635,7 +640,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 145 个见 CSV
+- …其余 144 个见 CSV
 
 ### `list`（未核销 28 / 共 48）
 
@@ -668,7 +673,7 @@
 - `livesite/LiveSite.kt`（2055 B）
 - `livesite/LiveSiteRegistry.kt`（363 B）
 
-### `login`（未核销 17 / 共 27）
+### `login`（未核销 15 / 共 27）
 
 - `login/LoginScreen.kt`（77182 B） [platform_hint: android_compose_ui]
 - `login/LoginViewModel.kt`（52574 B）
@@ -678,7 +683,7 @@
 - `login/CaptchaManager.kt`（18495 B）
 - `login/BiliPaiTransferSession.kt`（9317 B）
 - `login/OfficialQrAuthorizationService.kt`（9282 B） [platform_hint: android_service]
-- …其余 9 个见 CSV
+- …其余 7 个见 CSV
 
 ### `matchinfo`（未核销 2 / 共 2）
 

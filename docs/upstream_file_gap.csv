@@ -76,7 +76,7 @@ audio,audio/lyrics/LyricsNetworkProviders.kt,11463,open,,Features/Audio,android_
 audio,audio/lyrics/LyricsParser.kt,6878,name_match_candidate,Features/Audio/LyricsParser.swift,Features/Audio,,exact 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/lyrics/LyricsRepository.kt,11676,name_match_candidate,Features/Audio/LyricsParser.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/lyrics/LyricsTimelinePolicy.kt,2894,ported_verified,Features/Audio/LyricsTimelinePolicy.swift,Features/Audio,,歌词时间线归并、辅助歌词 650ms 对齐、当前行二分与聚焦滚动偏移
-audio,audio/lyrics/LyricsWordAlignmentPolicy.kt,8225,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/LyricsWordAlignmentPolicy.kt,8225,ported_verified,Features/Audio/LyricsWordAlignmentPolicy.swift,Features/Audio,,逐字歌词行配对、分段线性时间映射与字幕词时间按字符分配
 audio,audio/lyrics/halcyon/AppleCoverFlowBackground.kt,17226,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/AppleMusicInterludes.kt,8903,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/AppleMusicKaraokeText.kt,62203,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -185,7 +185,7 @@ cast,cast/OutputSwitcherRoutePolicy.kt,3200,ported_verified,Features/Settings/Ou
 cast,cast/SsdpCastClient.kt,27795,open,,系统 AirPlay/ShareSheet（无独立投屏实现）,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
 cast,cast/SsdpDevicePresentationPolicy.kt,2745,ported_verified,Features/Plugin/SsdpDevicePresentationPolicy.swift,系统 AirPlay/ShareSheet（无独立投屏实现）,android_media,SSDP 渲染器广告识别/偏好、设备去重与可见设备标题/副标题解析
 cast,cast/SsdpDiscovery.kt,12897,open,,系统 AirPlay/ShareSheet（无独立投屏实现）,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
-cast,cast/SsdpLocalNetworkPolicy.kt,3647,open,,系统 AirPlay/ShareSheet（无独立投屏实现）,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
+cast,cast/SsdpLocalNetworkPolicy.kt,3647,ported_verified,Features/Settings/SsdpLocalNetworkPolicy.swift,系统 AirPlay/ShareSheet（无独立投屏实现）,android_media,SSDP/DLNA 本地网络评分、候选绑定选择与发现消息判定
 category,category/CategoryScreen.kt,23058,name_match_candidate,Features/Category/CategoryScreen.swift,Features/Category,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 comment,comment/CommentDetailScreen.kt,14654,open,,Features/Comment + BiliAPI+CommentTranslate,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/CommentDetailViewModel.kt,41218,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -251,7 +251,7 @@ dynamic,dynamic/DynamicAuthorSearchPolicy.kt,1995,ported_verified,Features/Dynam
 dynamic,dynamic/DynamicBackToTopPolicy.kt,1060,ported_verified,Features/Dynamic/DynamicBackToTopPolicy.swift,Features/Dynamic,,动态页回到顶部/刷新动作计划与回到顶部按钮显示阈值
 dynamic,dynamic/DynamicBottomBarScrollPolicy.kt,1752,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicCommentLoadPolicy.kt,10249,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicCommentReplyPolicy.kt,6175,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicCommentReplyPolicy.kt,6175,ported_verified,Features/Dynamic/DynamicCommentReplyPolicy.swift,Features/Dynamic,,动态评论回复目标、删除/替换与点赞/点踩本地状态
 dynamic,dynamic/DynamicContentFilterProjection.kt,2439,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicDeferredStartupPolicy.kt,647,ported_verified,Features/Dynamic/DynamicDeferredStartupPolicy.swift,Features/Dynamic,,动态启动占位状态与延迟缓存应用门控
 dynamic,dynamic/DynamicDeletePolicy.kt,1657,ported_verified,Features/Dynamic/DynamicDeletePolicy.swift,Features/Dynamic,,三点菜单删除动作解析、参数回退与删除弹窗默认文案
@@ -363,7 +363,7 @@ home,home/HomeAvatarActionPolicy.kt,422,ported_verified,Features/Home/HomeAvatar
 home,home/HomeBatchDownload.kt,5783,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeCardEnterAnimationPolicy.kt,1380,ported_verified,Features/Home/HomeCardEnterAnimationPolicy.swift,Features/Home,,卡片挂载进场动画门控与共享过渡协同
 home,home/HomeCardReturnFlags.kt,1224,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeCategoryContentState.kt,3639,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeCategoryContentState.kt,3639,ported_verified,Features/Home/HomeCategoryContentState.swift,Features/Home,,首页分类/热门子分类内容缓存、镜像同步与当前内容投影
 home,home/HomeCategoryPage.kt,118891,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeCategoryPager.kt,1830,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeComponents.kt,4646,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -736,12 +736,12 @@ login,login/BilibiliLoginQr.kt,2191,ported_verified,Features/Login/BilibiliLogin
 login,login/CaptchaManager.kt,18495,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/CaptchaWebActivity.kt,3175,open,,Features/Login + Features/Profile/QRLoginSheet,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/GeetestConfigPolicy.kt,1451,ported_verified,Features/Login/GeetestConfigPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析极验配置 JSON、错误原因与补全 gt/challenge/offline/product 等字段
-login,login/LoginAppAuthPolicy.kt,3652,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/LoginAppAuthPolicy.kt,3652,ported_verified,Features/Settings/LoginAppAuthPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,Android-HD 短信/密码登录参数构建（appkey/设备/预编码字段）
 login,login/LoginCaptchaRetryPolicy.kt,1465,ported_verified,Features/Login/LoginCaptchaRetryPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析 -105 重试 URL 中 recaptcha_token/gee_gt/gee_challenge 并解码
 login,login/LoginComponents.kt,43337,open,,Features/Login + Features/Profile/QRLoginSheet,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginCookieImportPolicy.kt,1432,ported_verified,Features/Login/LoginCookieImportPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析 Cookie/Set-Cookie 头、去除引号、提取 SESSDATA/bili_jct/buvid3/DedeUserID；已接入 CredentialVault.absorbCookieHeader
 login,login/LoginPhonePolicy.kt,6892,ported_verified,Features/Login/LoginPhonePolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,国际地区兜底列表、号码位数范围校验、地区过滤/默认地区、短信 cid 与验证码弹窗布局
-login,login/LoginRiskPolicy.kt,3234,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/LoginRiskPolicy.kt,3234,ported_verified,Features/Settings/LoginRiskPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,密码登录风控挑战识别、风控 URL 解析、安全中心短信与 OAuth 参数
 login,login/LoginScreen.kt,77182,open,,Features/Login + Features/Profile/QRLoginSheet,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginUtils.kt,981,ported_verified,Features/Login/LoginUtils.swift,Features/Login + Features/Profile/QRLoginSheet,,Web 登录页布局优化注入 JS 常量
 login,login/LoginViewModel.kt,52574,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销

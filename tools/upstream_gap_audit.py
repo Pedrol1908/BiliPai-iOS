@@ -745,6 +745,12 @@ VERIFIED_PORTS = {
     "personal/CompletionKeepsakeStore.kt": ("Features/Profile/CompletionKeepsakeStore.swift", "本地完结纪念短评存储（按账号 mid 隔离，最多 120 条）"),
     "audio/screen/MusicPlayerVisualPolicy.kt": ("Features/Audio/MusicPlayerVisualPolicy.swift", "音乐播放器分页/播放模式图标/歌词聚焦/液态玻璃与封面流变换"),
     "bangumi/BangumiHubBlurPolicy.kt": ("Features/Bangumi/BangumiHubBlurPolicy.swift", "追番 Hub 顶栏/底栏磨砂捕获时机（骨架屏分支不捕获）"),
+    "login/LoginAppAuthPolicy.kt": ("Features/Settings/LoginAppAuthPolicy.swift", "Android-HD 短信/密码登录参数构建（appkey/设备/预编码字段）"),
+    "login/LoginRiskPolicy.kt": ("Features/Settings/LoginRiskPolicy.swift", "密码登录风控挑战识别、风控 URL 解析、安全中心短信与 OAuth 参数"),
+    "audio/lyrics/LyricsWordAlignmentPolicy.kt": ("Features/Audio/LyricsWordAlignmentPolicy.swift", "逐字歌词行配对、分段线性时间映射与字幕词时间按字符分配"),
+    "dynamic/DynamicCommentReplyPolicy.kt": ("Features/Dynamic/DynamicCommentReplyPolicy.swift", "动态评论回复目标、删除/替换与点赞/点踩本地状态"),
+    "cast/SsdpLocalNetworkPolicy.kt": ("Features/Settings/SsdpLocalNetworkPolicy.swift", "SSDP/DLNA 本地网络评分、候选绑定选择与发现消息判定"),
+    "home/HomeCategoryContentState.kt": ("Features/Home/HomeCategoryContentState.swift", "首页分类/热门子分类内容缓存、镜像同步与当前内容投影"),
 }
 
 FEATURE_AREA = {
