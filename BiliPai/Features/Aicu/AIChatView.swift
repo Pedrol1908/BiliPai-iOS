@@ -1,0 +1,193 @@
+import Foundation
+import SwiftUI
+
+struct AIChatMessage: Identifiable, Equatable {
+    let id = UUID()
+    let role: String
+    var content: String
+}
+
+enum AIChatError: LocalizedError {
+    case invalidURL
+    case invalidResponse
+    case http(Int, String)
+
+    var errorDescription: String? {
+        switch self {
+        case .invalidURL: return "AI 接口地址无效"
+        case .invalidResponse: return "AI 返回格式无法解析"
+        case .http(let code, let body): return body.isEmpty ? "AI 请求失败（HTTP \(code)）" : "AI 请求失败（HTTP \(code)）：\(body)"
+        }
+    }
+}
+
+@MainActor
+final class AIChatModel: ObservableObject {
+    @Published private(set) var messages: [AIChatMessage] = []
+    @Published var input = ""
+    @Published private(set) var sending = false
+    @Published var errorMessage: String?
+    private let settings = AIChatSettings.shared
+
+    func send() async {
+        let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, !sending else { return }
+        guard !settings.baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !settings.model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            errorMessage = "请先在 AI 模型设置中填写接口地址与模型"
+            return
+        }
+        input = ""
+        messages.append(AIChatMessage(role: "user", content: text))
+        sending = true
+        errorMessage = nil
+        defer { sending = false }
+        do {
+            let reply = try await request(messages: messages)
+            messages.append(AIChatMessage(role: "assistant", content: reply))
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    func clear() {
+        messages = []
+        errorMessage = nil
+    }
+
+    private func request(messages: [AIChatMessage]) async throws -> String {
+        var base = settings.baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !base.hasSuffix("/") { base += "/" }
+        guard let url = URL(string: base + "chat/completions") else { throw AIChatError.invalidURL }
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.timeoutInterval = 60
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        let key = settings.apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !key.isEmpty { req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization") }
+        var payload: [[String: String]] = []
+        let sys = settings.systemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !sys.isEmpty { payload.append(["role": "system", "content": sys]) }
+        for msg in messages { payload.append(["role": msg.role, "content": msg.content]) }
+        let body: [String: Any] = ["model": settings.model, "messages": payload, "stream": false]
+        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let (data, response) = try await URLSession.shared.data(for: req)
+        guard let http = response as? HTTPURLResponse else { throw AIChatError.invalidResponse }
+        guard (200..<300).contains(http.statusCode) else {
+            let text = String(data: data, encoding: .utf8) ?? ""
+            throw AIChatError.http(http.statusCode, String(text.prefix(200)))
+        }
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let choices = json["choices"] as? [[String: Any]],
+              let first = choices.first,
+              let message = first["message"] as? [String: Any],
+              let content = message["content"] as? String else {
+            throw AIChatError.invalidResponse
+        }
+        return content
+    }
+}
+
+/// AI 对话页（OpenAI 兼容 chat/completions）
+struct AIChatView: View {
+    @StateObject private var model = AIChatModel()
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                LazyVStack(spacing: 10) {
+                    if model.messages.isEmpty {
+                        Text("配置 AI 模型后即可开始对话")
+                            .font(.footnote).foregroundStyle(.secondary).padding(.top, 40)
+                    }
+                    ForEach(model.messages) { msg in
+                        chatBubble(msg)
+                    }
+                    if model.sending {
+                        HStack(spacing: 6) {
+                            ProgressView().scaleEffect(0.8)
+                            Text("AI 正在思考…").font(.caption2).foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .padding(14)
+            }
+            if let error = model.errorMessage {
+                Text(error).font(.caption).foregroundStyle(.orange).padding(.horizontal, 12).padding(.bottom, 4)
+            }
+            HStack(spacing: 8) {
+                TextField("向 AI 提问…", text: $model.input, axis: .vertical)
+                    .lineLimit(1...4)
+                    .textFieldStyle(.roundedBorder)
+                Button { Task { await model.send() } } label: {
+                    if model.sending { ProgressView().scaleEffect(0.7) } else {
+                        Image(systemName: "paperplane.fill").foregroundStyle(BiliPalette.rose)
+                    }
+                }
+                .disabled(model.sending || model.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            .padding(12)
+        }
+        .navigationTitle("AI 对话")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("清空") { model.clear() }.disabled(model.messages.isEmpty || model.sending)
+            }
+        }
+    }
+
+    private func chatBubble(_ msg: AIChatMessage) -> some View {
+        HStack {
+            if msg.role == "user" { Spacer(minLength: 40) }
+            Text(msg.content)
+                .font(.footnote)
+                .padding(10)
+                .background(msg.role == "user" ? BiliPalette.rose.opacity(0.18) : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12))
+                .textSelection(.enabled)
+            if msg.role != "user" { Spacer(minLength: 40) }
+        }
+    }
+}
+
+/// AI 模型设置页（OpenAI / DeepSeek / Ollama 预设）
+struct AISettingsView: View {
+    @ObservedObject private var settings = AIChatSettings.shared
+
+    var body: some View {
+        Form {
+            Section("模型接口") {
+                TextField("接口地址（OpenAI 兼容 /v1）", text: $settings.baseURL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                SecureField("API Key", text: $settings.apiKey)
+                TextField("模型名称", text: $settings.model)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                TextField("系统提示词", text: $settings.systemPrompt, axis: .vertical)
+                    .lineLimit(2...5)
+            }
+            Section("预设") {
+                Button("OpenAI（gpt-4o-mini）") {
+                    settings.baseURL = "https://api.openai.com/v1"
+                    settings.model = "gpt-4o-mini"
+                }
+                Button("DeepSeek（deepseek-chat）") {
+                    settings.baseURL = "https://api.deepseek.com/v1"
+                    settings.model = "deepseek-chat"
+                }
+                Button("Ollama 本地（llama3.1）") {
+                    settings.baseURL = "http://localhost:11434/v1"
+                    settings.model = "llama3.1"
+                }
+            }
+            Section("说明") {
+                Text("API Key 仅保存在本机 UserDefaults，不会随设置备份导出。接口需兼容 /chat/completions。")
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("AI 模型设置")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}

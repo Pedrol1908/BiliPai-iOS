@@ -330,6 +330,18 @@ struct AppearanceSettingsSheet: View {
                         Toggle("发送弹幕 / 表情", isOn: $haptics.danmakuEnabled)
                     }
                 }
+                Section("AI 助手") {
+                    NavigationLink {
+                        AIChatView()
+                    } label: {
+                        Label("AI 对话", systemImage: "sparkles")
+                    }
+                    NavigationLink {
+                        AISettingsView()
+                    } label: {
+                        Label("AI 模型设置", systemImage: "gearshape.2")
+                    }
+                }
                 Section("系统") {
                     NavigationLink {
                         PermissionSettingsView()
