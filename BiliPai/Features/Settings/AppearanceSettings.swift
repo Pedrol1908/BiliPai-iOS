@@ -401,6 +401,11 @@ struct AppearanceSettingsSheet: View {
                         Label("过滤记录", systemImage: "line.3.horizontal.decrease.circle")
                     }
                     NavigationLink {
+                        BlockedListView()
+                    } label: {
+                        Label("UP 主黑名单", systemImage: "person.crop.circle.badge.xmark")
+                    }
+                    NavigationLink {
                         DiagnosticsView()
                     } label: {
                         Label("诊断信息", systemImage: "stethoscope")

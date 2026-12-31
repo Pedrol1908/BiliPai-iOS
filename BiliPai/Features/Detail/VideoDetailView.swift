@@ -14,6 +14,7 @@ struct VideoDetailView: View {
     @ObservedObject private var displayPrefs = ContentDisplayPreferences.shared
     @State private var ownerFollowing = false
     @State private var ownerFollowLoading = false
+    @ObservedObject private var blockedUps = BlockedUpStore.shared
     @State private var showListen = false
 
     init(bvid: String, api: BiliAPI, vault: CredentialVault) {
@@ -385,6 +386,20 @@ struct VideoDetailView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(ownerFollowing ? .secondary : BiliPalette.rose)
                     .disabled(ownerFollowLoading)
+                    Button {
+                        if blockedUps.isBlocked(mid) {
+                            blockedUps.remove(mid: mid)
+                            actionHint = "已取消拉黑 UP 主"
+                        } else {
+                            blockedUps.add(mid: mid, name: detail.owner?.name ?? "UP主", face: detail.owner?.face)
+                            actionHint = "已加入 UP 主黑名单"
+                        }
+                    } label: {
+                        Image(systemName: blockedUps.isBlocked(mid) ? "person.crop.circle.badge.xmark.fill" : "person.crop.circle.badge.xmark")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(blockedUps.isBlocked(mid) ? Color.secondary : BiliPalette.rose)
                 }
                 PillTag(text: "BiliPai 原生播放", tint: BiliPalette.sky)
             }

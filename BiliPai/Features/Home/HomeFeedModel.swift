@@ -81,12 +81,14 @@ final class HomeFeedModel: ObservableObject {
 
     /// 应用信息流过滤规则与本地「不感兴趣」隐藏，并记录被过滤内容
     private func applyFilters(_ items: [FeedItem]) -> [FeedItem] {
-        let kept = AppearanceSettings.shared.filterStore.apply(to: items).filter { !FeedDismissStore.shared.isHidden($0.bvid) }
+        let kept = AppearanceSettings.shared.filterStore.apply(to: items).filter { !FeedDismissStore.shared.isHidden($0.bvid) && !BlockedUpStore.shared.isBlocked($0.owner?.mid?.value) }
         let keptIDs = Set(kept.map { $0.id })
         for item in items where !keptIDs.contains(item.id) {
             let reason: String
             if FeedDismissStore.shared.isHidden(item.bvid) {
                 reason = "不感兴趣"
+            } else if BlockedUpStore.shared.isBlocked(item.owner?.mid?.value) {
+                reason = "UP 主黑名单"
             } else if let rule = AppearanceSettings.shared.filterStore.rules.first(where: { $0.enabled && $0.matches(item) }) {
                 reason = "规则：\(rule.name)"
             } else {

@@ -39,12 +39,15 @@ final class CommentModel: ObservableObject {
             for comment in list {
                 let blocked = CommentBlockStore.shared.blocks(comment)
                 let jsBlocked = JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
-                if blocked || jsBlocked {
-                    FilterHistoryStore.shared.record(kind: "评论", reason: blocked ? "评论屏蔽规则" : "JS 过滤器", text: comment.content?.message ?? "", author: comment.member?.uname ?? "")
+                let blockedUp = BlockedUpStore.shared.isBlocked(comment.mid?.value)
+                if blocked || jsBlocked || blockedUp {
+                    let reason = blockedUp ? "UP 主黑名单" : (blocked ? "评论屏蔽规则" : "JS 过滤器")
+                    FilterHistoryStore.shared.record(kind: "评论", reason: reason, text: comment.content?.message ?? "", author: comment.member?.uname ?? "")
                 }
             }
             comments = list.filter { comment in
-                !CommentBlockStore.shared.blocks(comment)
+                !BlockedUpStore.shared.isBlocked(comment.mid?.value)
+                    && !CommentBlockStore.shared.blocks(comment)
                     && !JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
             }
         } catch {
@@ -119,12 +122,15 @@ final class CommentModel: ObservableObject {
             for sub in rawReplies {
                 let blocked = CommentBlockStore.shared.blocks(sub)
                 let jsBlocked = JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
-                if blocked || jsBlocked {
-                    FilterHistoryStore.shared.record(kind: "评论", reason: blocked ? "评论屏蔽规则" : "JS 过滤器", text: sub.content?.message ?? "", author: sub.member?.uname ?? "")
+                let blockedUp = BlockedUpStore.shared.isBlocked(sub.mid?.value)
+                if blocked || jsBlocked || blockedUp {
+                    let reason = blockedUp ? "UP 主黑名单" : (blocked ? "评论屏蔽规则" : "JS 过滤器")
+                    FilterHistoryStore.shared.record(kind: "评论", reason: reason, text: sub.content?.message ?? "", author: sub.member?.uname ?? "")
                 }
             }
             let incoming = rawReplies.filter { sub in
-                !CommentBlockStore.shared.blocks(sub)
+                !BlockedUpStore.shared.isBlocked(sub.mid?.value)
+                    && !CommentBlockStore.shared.blocks(sub)
                     && !JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
             }
             var current = expandedReplies[root] ?? (comment.replies ?? [])
