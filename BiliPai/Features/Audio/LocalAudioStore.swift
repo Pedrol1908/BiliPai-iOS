@@ -86,6 +86,55 @@ final class LocalAudioStore: ObservableObject {
         await importFiles(urls)
     }
 
+    /// 导入 M3U/M3U8/PLS 歌单中指向本机文件的音频条目（忽略远程 URL）
+    func importPlaylist(_ playlistURL: URL) async {
+        errorMessage = nil
+        let accessing = playlistURL.startAccessingSecurityScopedResource()
+        defer { if accessing { playlistURL.stopAccessingSecurityScopedResource() } }
+        guard let text = (try? String(contentsOf: playlistURL, encoding: .utf8)) ?? (try? String(contentsOf: playlistURL, encoding: .utf16)) else {
+            errorMessage = "无法读取歌单文件"
+            return
+        }
+        let baseDir = playlistURL.deletingLastPathComponent()
+        var entries: [String] = []
+        for rawLine in text.components(separatedBy: .newlines) {
+            let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !line.isEmpty else { continue }
+            if line.hasPrefix("#") {
+                if let range = line.range(of: "#EXT") { _ = range }
+                continue
+            }
+            if line.lowercased().hasPrefix("file" ) && line.contains("=") {
+                if let value = line.split(separator: "=", maxSplits: 1).last {
+                    entries.append(String(value).trimmingCharacters(in: .whitespacesAndNewlines))
+                }
+                continue
+            }
+            entries.append(line)
+        }
+        var urls: [URL] = []
+        for entry in entries {
+            let lower = entry.lowercased()
+            if lower.hasPrefix("http://") || lower.hasPrefix("https://") { continue }
+            let candidate: URL
+            if let parsed = URL(string: entry), parsed.isFileURL {
+                candidate = parsed
+            } else if entry.hasPrefix("/") {
+                candidate = URL(fileURLWithPath: entry)
+            } else {
+                candidate = baseDir.appendingPathComponent(entry)
+            }
+            if FileManager.default.fileExists(atPath: candidate.path), Self.supportedExtensions.contains(candidate.pathExtension.lowercased()) {
+                urls.append(candidate)
+            }
+        }
+        guard !urls.isEmpty else {
+            errorMessage = "歌单内没有找到本机可导入的音频文件"
+            return
+        }
+        await importFiles(urls)
+    }
+
     func remove(_ track: LocalAudioTrack) {
         try? FileManager.default.removeItem(at: track.url)
         tracks.removeAll { $0.id == track.id }

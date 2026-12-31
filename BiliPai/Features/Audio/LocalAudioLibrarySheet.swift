@@ -158,6 +158,12 @@ struct LocalAudioLibrarySheet: View {
     @ObservedObject private var store = LocalAudioStore.shared
     @State private var showImporter = false
     @State private var showFolderImporter = false
+    @State private var showPlaylistImporter = false
+
+    private var playlistTypes: [UTType] {
+        let types = ["m3u", "m3u8", "pls"].compactMap { UTType(filenameExtension: $0) }
+        return types.isEmpty ? [.plainText] : types
+    }
     @State private var playTracks: [LocalAudioTrack] = []
     @State private var playIndex = 0
     @State private var showPlayer = false
@@ -251,6 +257,7 @@ struct LocalAudioLibrarySheet: View {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button { showImporter = true } label: { Image(systemName: "plus") }
                     Button { showFolderImporter = true } label: { Image(systemName: "folder.badge.plus") }
+                    Button { showPlaylistImporter = true } label: { Image(systemName: "music.note.list") }
                 }
             }
             .task { await store.load() }
@@ -260,6 +267,11 @@ struct LocalAudioLibrarySheet: View {
             .fileImporter(isPresented: $showFolderImporter, allowedContentTypes: [.folder], allowsMultipleSelection: false) { result in
                 if case .success(let urls) = result, let folder = urls.first {
                     Task { await store.importFolder(folder) }
+                }
+            }
+            .fileImporter(isPresented: $showPlaylistImporter, allowedContentTypes: playlistTypes, allowsMultipleSelection: false) { result in
+                if case .success(let urls) = result, let playlist = urls.first {
+                    Task { await store.importPlaylist(playlist) }
                 }
             }
             .sheet(isPresented: $showPlayer) {
