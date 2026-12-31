@@ -272,6 +272,7 @@ struct LiveRoomScreen: View {
     @State private var liked = false
     @State private var showRank = false
     @State private var showVote = false
+    @State private var showEmoticons = false
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -329,6 +330,14 @@ struct LiveRoomScreen: View {
                             }
                             .buttonStyle(.bordered)
                             .tint(BiliPalette.rose)
+                            Button {
+                                showEmoticons = true
+                            } label: {
+                                Label("表情", systemImage: "face.smiling")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(BiliPalette.rose)
                         }
                         if let likeMessage {
                             Text(likeMessage).font(.caption2).foregroundStyle(BiliPalette.rose)
@@ -354,6 +363,12 @@ struct LiveRoomScreen: View {
         }
         .sheet(isPresented: $showVote) {
             LiveVoteSheet(
+                roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
+                api: api
+            )
+        }
+        .sheet(isPresented: $showEmoticons) {
+            LiveEmoticonSheet(
                 roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
                 api: api
             )
