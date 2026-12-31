@@ -81,6 +81,7 @@ struct DynamicScreen: View {
     @State private var editingID: String?
     @State private var editingText = ""
     @State private var query = ""
+    @State private var expandedDynamicIDs: Set<String> = []
 
     private var filteredItems: [DynamicEntry] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -187,6 +188,8 @@ struct DynamicScreen: View {
         let parsed = DynamicModel.parseCard(entry.card)
         let dynID = entry.id
         let liked = likedIDs.contains(dynID)
+        let expanded = expandedDynamicIDs.contains(dynID)
+        let isLong = parsed.text.count > 90 || parsed.text.filter { $0 == "\n" }.count > 3
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 AsyncImage(url: URL(string: entry.displayUser?.face ?? "")) { phase in
@@ -203,7 +206,16 @@ struct DynamicScreen: View {
                 }
             }
             if !parsed.text.isEmpty {
-                Text(parsed.text).font(.footnote).lineLimit(6)
+                Text(parsed.text).font(.footnote).lineLimit(expanded ? nil : 6)
+                if isLong {
+                    Button(expanded ? "收起" : "展开全文") {
+                        if expanded { expandedDynamicIDs.remove(dynID) }
+                        else { expandedDynamicIDs.insert(dynID) }
+                    }
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(BiliPalette.rose)
+                    .buttonStyle(.plain)
+                }
             }
             if !parsed.images.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
