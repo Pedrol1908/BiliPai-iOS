@@ -1011,6 +1011,17 @@ VERIFIED_PORTS = {
     "anime4k/Anime4KConfig.kt": ("Features/Player/Anime4KConfigPolicy.swift", "画质增强配置、FSR 锐化档位/目标尺寸、Anime4K 输入尺寸与散热降级"),
     "share/ShareImageDocument.kt": ("Features/Share/ShareImageDocumentModels.swift", "评论/动态分享图片文档模型与块装配（作者/文本/图片/投票/卡片/转发防环）"),
     "video/screen/VideoDetailWholeCardReturn.kt": ("Features/Detail/VideoDetailWholeCardReturnPolicy.swift", "整卡返回像素快照几何兼容判定与交接透明度"),
+    "bangumi/BangumiDashManifestPolicy.kt": ("Features/Bangumi/BangumiDashManifestPolicy.swift", "为 web/PUGV DASH URL 生成设备内 MPD 的参数决策（保留缺失 segment_base 的音频轨）"),
+    "dynamic/DynamicContentFilterProjection.kt": ("Features/Dynamic/DynamicContentFilterProjection.swift", "动态时间线与用户投稿共用屏蔽规则判定（黑名单用户/关键词/过滤范围）"),
+    "home/components/TopChromeColorPolicy.kt": ("Features/Home/TopChromeColorPolicy.swift", "顶部渐隐保留背景色，45% 背景混合与 12 次二分回退保证前景文字对比度"),
+    "live/LiveListTabColorPolicy.kt": ("Features/Live/LiveListTabColorPolicy.swift", "直播列表 Tab 配色完全由主题色派生（选中/未选中容器与内容色）"),
+    "search/SearchSelectionChipColorPolicy.kt": ("Features/Discover/SearchSelectionChipColorPolicy.swift", "搜索筛选芯片选中实心强调色、未选中 surfaceVariant 半透明（默认 0.6）"),
+    "space/SpaceSelectionChipColorPolicy.kt": ("Features/Discover/SpaceSelectionChipColorPolicy.swift", "空间筛选芯片与关注按钮配色（已关注/本人中性，未关注实心主色 CTA）"),
+    "settings/SettingsSiblingIconPalettePolicy.kt": ("Features/Settings/SettingsSiblingIconPalettePolicy.swift", "设置页同级条目七彩入口色板、floorMod 取色与中性色回退"),
+    "video/screen/TabletDanmakuChromeState.kt": ("Features/Detail/TabletDanmakuChromeState.swift", "平板/大屏弹幕开关状态与切换结果（关闭时清空弹幕）"),
+    "live/LiveFollowRowState.kt": ("Features/Live/LiveFollowRowState.swift", "关注横栏位置与已处理刷新轮次保存，重挂载不重复消费旧刷新状态"),
+    "video/viewmodel/RelatedVideoFilter.kt": ("Features/Detail/RelatedVideoFilter.swift", "保留推荐接口尺寸信息与条目身份，同时复用视频过滤规则及过滤后的顺序"),
+    "video/danmaku/BasDanmakuFilterPolicy.kt": ("Features/Detail/BasDanmakuFilterPolicy.swift", "BAS 弹幕显示判定（特殊弹幕开关、权重过滤、彩色过滤与屏蔽规则）"),
 }
 
 FEATURE_AREA = {

@@ -131,7 +131,7 @@ audio,audio/viewmodel/ListenVideoViewModel.kt,25183,name_match_candidate,Feature
 audio,audio/viewmodel/MusicViewModel.kt,17339,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiCardTransition.kt,1982,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiCurrentPlaybackTracker.kt,852,ported_verified,Features/Bangumi/BangumiCurrentPlaybackTracker.swift,Features/Bangumi,,详情与播放器共享当前番剧/剧集身份
-bangumi,bangumi/BangumiDashManifestPolicy.kt,1774,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/BangumiDashManifestPolicy.kt,1774,ported_verified,Features/Bangumi/BangumiDashManifestPolicy.swift,Features/Bangumi,,为 web/PUGV DASH URL 生成设备内 MPD 的参数决策（保留缺失 segment_base 的音频轨）
 bangumi,bangumi/BangumiDetailHeroBackdrop.kt,3416,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiDetailScreen.kt,85028,name_match_candidate,Features/Bangumi/BangumiDetailScreen.swift,Features/Bangumi,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/BangumiEntryNavigation.kt,478,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -252,7 +252,7 @@ dynamic,dynamic/DynamicBackToTopPolicy.kt,1060,ported_verified,Features/Dynamic/
 dynamic,dynamic/DynamicBottomBarScrollPolicy.kt,1752,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicCommentLoadPolicy.kt,10249,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicCommentReplyPolicy.kt,6175,ported_verified,Features/Dynamic/DynamicCommentReplyPolicy.swift,Features/Dynamic,,动态评论回复目标、删除/替换与点赞/点踩本地状态
-dynamic,dynamic/DynamicContentFilterProjection.kt,2439,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicContentFilterProjection.kt,2439,ported_verified,Features/Dynamic/DynamicContentFilterProjection.swift,Features/Dynamic,,动态时间线与用户投稿共用屏蔽规则判定（黑名单用户/关键词/过滤范围）
 dynamic,dynamic/DynamicDeferredStartupPolicy.kt,647,ported_verified,Features/Dynamic/DynamicDeferredStartupPolicy.swift,Features/Dynamic,,动态启动占位状态与延迟缓存应用门控
 dynamic,dynamic/DynamicDeletePolicy.kt,1657,ported_verified,Features/Dynamic/DynamicDeletePolicy.swift,Features/Dynamic,,三点菜单删除动作解析、参数回退与删除弹窗默认文案
 dynamic,dynamic/DynamicDetailScreen.kt,55196,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -523,7 +523,7 @@ home,home/components/SideBar.kt,33801,name_match_candidate,Features/Home/SideBar
 home,home/components/SideBarMotionSpec.kt,3429,ported_verified,Features/Home/SideBarMotionSpec.swift,Features/Home,,导航图标跨选缩放/抬升/摇摆与弹簧参数
 home,home/components/SideBarRendererPolicy.kt,4893,ported_verified,Features/Home/SideBarRendererPolicy.swift,Features/Home,,首页侧边栏渲染器决策、液态玻璃几何、选中进度与点击动作
 home,home/components/TopBar.kt,171840,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/TopChromeColorPolicy.kt,2067,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/TopChromeColorPolicy.kt,2067,ported_verified,Features/Home/TopChromeColorPolicy.swift,Features/Home,,顶部渐隐保留背景色，45% 背景混合与 12 次二分回退保证前景文字对比度
 home,home/components/TopTabMaterialIconPolicy.kt,1759,ported_verified,Features/Home/TopTabMaterialIconPolicy.swift,Features/Home,,顶部栏目 key/中文标签到 SF Symbol 的固定映射
 home,home/components/TopTabStylePolicy.kt,28372,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/VerticalPhoneDock.kt,78372,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -652,7 +652,7 @@ live,live/LiveDanmakuSettingsPolicy.kt,3220,ported_verified,Features/Live/LiveDa
 live,live/LiveDraftPreviewPolicy.kt,966,ported_verified,Features/Live/LiveDraftPreviewPolicy.swift,Features/Live,,直播草稿可预览文字表情资源与文本分段
 live,live/LiveFeedbackDialog.kt,4623,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveFirstFrameIcon.kt,1235,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveFollowRowState.kt,1175,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveFollowRowState.kt,1175,ported_verified,Features/Live/LiveFollowRowState.swift,Features/Live,,关注横栏位置与已处理刷新轮次保存，重挂载不重复消费旧刷新状态
 live,live/LiveFollowingScreen.kt,13107,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveGridPagination.kt,1009,ported_verified,Features/Live/LiveGridPaginationPolicy.swift,Features/Live,,直播网格分页触发阈值（最后可见项进入末尾 4 项内）
 live,live/LiveHomeAreaSelectionPolicy.kt,2516,ported_verified,Features/Live/LiveHomeAreaSelectionPolicy.swift,Features/Live,,直播首页推荐/关注/分区索引映射、分区条目回退与房间查询参数
@@ -660,7 +660,7 @@ live,live/LiveHomeCategoryIndicatorPolicy.kt,2767,ported_verified,Features/Live/
 live,live/LiveHomeSelectableChip.kt,3015,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveHomeSkeleton.kt,4726,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveListScreen.kt,79112,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveListTabColorPolicy.kt,970,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveListTabColorPolicy.kt,970,ported_verified,Features/Live/LiveListTabColorPolicy.swift,Features/Live,,直播列表 Tab 配色完全由主题色派生（选中/未选中容器与内容色）
 live,live/LiveMatchBracketPolicy.kt,2236,ported_verified,Features/Esports/LiveMatchBracketPolicy.swift,Features/Live,,淘汰赛括号节点/连线/列行布局（64 节点/深度 8 截断）与评分标签
 live,live/LiveMatchGradeDialog.kt,9706,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveMatchGradeInteractionPolicy.kt,2159,ported_verified,Features/Esports/LiveMatchGradeInteractionPolicy.swift,Features/Live,,赛事选手评分/评论字段、评论查询分页 JSON 与已确认个人评分合并
@@ -978,7 +978,7 @@ search,search/SearchResultPageContent.kt,79885,open,,Features/Discover,,无直�
 search,search/SearchResultPageHost.kt,498,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchScreen.kt,204364,name_match_candidate,Features/Discover/SearchScreen.swift,Features/Discover,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 search,search/SearchScreenState.kt,3444,name_match_candidate,Features/Discover/SearchScreen.swift,Features/Discover,,stem 文件名/词干匹配；仅作候选，未逐行核验
-search,search/SearchSelectionChipColorPolicy.kt,939,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
+search,search/SearchSelectionChipColorPolicy.kt,939,ported_verified,Features/Discover/SearchSelectionChipColorPolicy.swift,Features/Discover,,搜索筛选芯片选中实心强调色、未选中 surfaceVariant 半透明（默认 0.6）
 search,search/SearchStateHosts.kt,4407,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchSuggestPage.kt,24384,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchTabletLayoutPolicy.kt,4018,ported_verified,Features/Discover/SearchTabletLayoutPolicy.swift,Features/Discover,,搜索宽屏内容最大宽度、网格列/卡宽与分栏布局策略
@@ -1105,7 +1105,7 @@ settings,settings/SettingsSectionFocus.kt,1691,open,,Features/Settings,,无直�
 settings,settings/SettingsSelectionComponents.kt,1845,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsSemanticIconPolicy.kt,39361,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsSharedContainerSource.kt,18161,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/SettingsSiblingIconPalettePolicy.kt,1912,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsSiblingIconPalettePolicy.kt,1912,ported_verified,Features/Settings/SettingsSiblingIconPalettePolicy.swift,Features/Settings,,设置页同级条目七彩入口色板、floorMod 取色与中性色回退
 settings,settings/SettingsTextCopyPreference.kt,1477,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsViewModel.kt,66526,name_match_candidate,Features/Settings/SettingsScreenPolicy.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/SettingsVisualSpec.kt,621,ported_verified,Features/Settings/SettingsVisualSpec.swift,Features/Settings,,设置页视觉尺寸规范（水平边距/分组间距/圆角/图标气泡等）与滚动宿主枚举
@@ -1260,7 +1260,7 @@ space,space/SpaceProfileExtras.kt,14268,open,,Features/Space,,无直接同名 Sw
 space,space/SpaceRealNameDialog.kt,5332,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceScreen.kt,362016,name_match_candidate,Features/Space/SpaceScreen.swift,Features/Space,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 space,space/SpaceScrollPolicy.kt,2264,ported_verified,Features/Space/SpaceScrollPolicy.swift,Features/Space,,空间顶部吸顶条件、头部收尾进度与分页头部对齐
-space,space/SpaceSelectionChipColorPolicy.kt,1708,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
+space,space/SpaceSelectionChipColorPolicy.kt,1708,ported_verified,Features/Discover/SpaceSelectionChipColorPolicy.swift,Features/Space,,空间筛选芯片与关注按钮配色（已关注/本人中性，未关注实心主色 CTA）
 space,space/SpaceShopCard.kt,2844,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceSupporterPolicy.kt,1734,ported_verified,Features/Space/SpaceSupporterPolicy.swift,Features/Space,,空间头部充电/大航海支持者分组与前 3 头像展示数据
 space,space/SpaceSupporterScreens.kt,18738,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1308,7 +1308,7 @@ video,video/companion/VideoCompanionSnapshotModels.kt,1915,ported_verified,Featu
 video,video/companion/VideoFreeAiChatController.kt,52190,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/companion/VideoFreeAiChatSheet.kt,47013,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/controller/QualityManager.kt,9717,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/danmaku/BasDanmakuFilterPolicy.kt,2677,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/danmaku/BasDanmakuFilterPolicy.kt,2677,ported_verified,Features/Detail/BasDanmakuFilterPolicy.swift,Features/Detail + Features/Player + Features/Video,,BAS 弹幕显示判定（特殊弹幕开关、权重过滤、彩色过滤与屏蔽规则）
 video,video/danmaku/CommandDanmakuPolicy.kt,18954,name_match_candidate,Features/Detail/CommandDanmakuOverlayState.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/danmaku/CommunityDanmakuPackPolicy.kt,13733,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/danmaku/DanmakuAdaptiveContrastPolicy.kt,7266,ported_verified,Features/Detail/DanmakuAdaptiveContrastPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕自动对比度调色板、像素亮度采样与亮/暗背景迟滞判定
@@ -1425,7 +1425,7 @@ video,video/screen/PortraitInWindowFullscreenMotion.kt,20917,open,,Features/Deta
 video,video/screen/PortraitPagerEntryMotion.kt,4531,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/RelatedReadingPosition.kt,3419,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/StackedPlayerViewport.kt,5417,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/TabletDanmakuChromeState.kt,2423,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/TabletDanmakuChromeState.kt,2423,ported_verified,Features/Detail/TabletDanmakuChromeState.swift,Features/Detail + Features/Player + Features/Video,,平板/大屏弹幕开关状态与切换结果（关闭时清空弹幕）
 video,video/screen/TabletOwnerUploadsPane.kt,5912,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/TabletOwnerUploadsViewModel.kt,3729,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/TabletVideoInfoEntrancePolicy.kt,1219,ported_verified,Features/Detail/TabletVideoInfoEntrancePolicy.swift,Features/Detail + Features/Player + Features/Video,,平板视频信息入场动效按 MotionTier/系统减少动态效果选择规格
@@ -1832,7 +1832,7 @@ video,video/viewmodel/FavoriteSaveUiPolicy.kt,906,ported_verified,Features/Playe
 video,video/viewmodel/PlaybackCompletionPolicy.kt,2661,ported_verified,Features/Player/PlaybackCompletionPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放完成行为到结束动作映射、自动续播优先级、重复模式与评论交互抑制
 video,video/viewmodel/PlaybackResumeNoticePolicy.kt,2816,ported_verified,Features/Detail/PlaybackResumeNoticePolicy.swift,Features/Detail + Features/Player + Features/Video,,续播位置提示条件/到达判定、分P续播提示模型与解析
 video,video/viewmodel/PlayerToastPolicy.kt,755,ported_verified,Features/Player/PlayerToastPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器提示/清晰度居中高亮提示模型
-video,video/viewmodel/RelatedVideoFilter.kt,2329,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/RelatedVideoFilter.kt,2329,ported_verified,Features/Detail/RelatedVideoFilter.swift,Features/Detail + Features/Player + Features/Video,,保留推荐接口尺寸信息与条目身份，同时复用视频过滤规则及过滤后的顺序
 video,video/viewmodel/RelatedVideoPublicationGate.kt,753,ported_verified,Features/Player/RelatedVideoPublicationGate.swift,Features/Detail + Features/Player + Features/Video,,相关推荐等待主加载/发布许可并校验请求仍为当前代次
 video,video/viewmodel/ReplyPreviewReactionViewModel.kt,3705,ported_verified,Features/Detail/ReplyPreviewReactionViewModel.swift,Features/Detail + Features/Player + Features/Video,,预览/详情共用点赞点踩缓存（512 条 LRU、乐观更新、失败回滚与 pending 去重）
 video,video/viewmodel/ReplyTranslationViewModel.kt,3383,ported_verified,Features/Detail/ReplyTranslationViewModel.swift,Features/Detail + Features/Player + Features/Video,,会话级评论翻译缓存（256 条 LRU、开关切显示、pending 去重与异步翻译结果写入）
