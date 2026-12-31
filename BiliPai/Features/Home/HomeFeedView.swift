@@ -8,6 +8,8 @@ struct HomeFeedView: View {
     @State private var showStory = false
     @ObservedObject private var appearance = AppearanceSettings.shared
     @ObservedObject private var lastPlayback = LastPlaybackStore.shared
+    @ObservedObject private var sleepReminder = SleepReminderSettings.shared
+    @State private var sleepClock = Date()
     @State private var resumeEntry: LastPlaybackEntry?
     let api: BiliAPI
     let vault: CredentialVault
@@ -23,6 +25,9 @@ struct HomeFeedView: View {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     channelBar
+                    if sleepReminder.shouldShow(now: sleepClock) {
+                        sleepReminderBanner
+                    }
                     if vault.startupAutoPlay, let last = lastPlayback.entry, !model.items.isEmpty {
                         resumeCard(last)
                     }
@@ -58,6 +63,9 @@ struct HomeFeedView: View {
                 }
             }
             .refreshable { await model.reload() }
+            .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { date in
+                sleepClock = date
+            }
             .task {
                 if model.items.isEmpty { await model.reload() }
             }
@@ -85,6 +93,38 @@ struct HomeFeedView: View {
                 }
             }
         }
+    }
+
+    private var sleepReminderBanner: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "moon.stars.fill")
+                .font(.title3)
+                .foregroundStyle(BiliPalette.sky)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("夜深了，该休息啦").font(.subheadline.weight(.semibold))
+                Text("已到提醒时间 \(sleepReminder.bedtimeText)，放下手机早点休息吧")
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 4)
+            VStack(alignment: .trailing, spacing: 6) {
+                if appearance.themeMode != "dark" {
+                    Button("切换深色") {
+                        appearance.themeMode = "dark"
+                    }
+                    .font(.caption2.weight(.semibold))
+                    .buttonStyle(.bordered)
+                    .tint(BiliPalette.sky)
+                }
+                Button("今晚不再提醒") {
+                    sleepReminder.dismissTonight()
+                }
+                .font(.caption2)
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+            }
+        }
+        .padding(12)
+        .glassSurface(radius: 14)
     }
 
     private func resumeCard(_ entry: LastPlaybackEntry) -> some View {

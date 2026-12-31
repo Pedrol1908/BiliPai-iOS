@@ -186,6 +186,7 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var haptics = HapticSettings.shared
     @ObservedObject var incognito = IncognitoSettings.shared
     @ObservedObject var privacyLock = PrivacyLockManager.shared
+    @ObservedObject var sleepReminder = SleepReminderSettings.shared
     @ObservedObject var tabBar = TabBarSettings.shared
     @ObservedObject var webdavStore = WebDavBackupStore.shared
     @ObservedObject var subtitleDisplay = SubtitleDisplaySettings.shared
@@ -437,6 +438,18 @@ struct AppearanceSettingsSheet: View {
                         PermissionSettingsView()
                     } label: {
                         Label("权限管理", systemImage: "lock.shield")
+                    }
+                }
+                Section("睡眠提醒") {
+                    Toggle("深夜睡眠提醒", isOn: $sleepReminder.enabled)
+                    if sleepReminder.enabled {
+                        Picker("提醒开始时间", selection: $sleepReminder.bedtimeMinutesOfDay) {
+                            ForEach(SleepReminderSettings.presets, id: \.0) { item in
+                                Text(item.1).tag(item.0)
+                            }
+                        }
+                        Text("在设定时间至次日 05:00 之间进入首页时显示提醒，每晚可点击「今晚不再提醒」关闭。")
+                            .font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 Section("离线下载") {
