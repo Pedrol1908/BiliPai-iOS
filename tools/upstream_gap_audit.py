@@ -763,6 +763,9 @@ VERIFIED_PORTS = {
     "home/HomeNotInterestedPolicy.kt": ("Features/Home/HomeNotInterestedPolicy.swift", "不感兴趣动作/撤销恢复/反馈关键词提取与本地过滤"),
     "video/playback/coordinator/PlaybackCoordinator.kt": ("Features/Player/PlaybackCoordinator.swift", "播完动作决策/执行、续播建议刷新与消费"),
     "video/viewmodel/VideoComposerViewModel.kt": ("Features/Detail/VideoComposerViewModel.swift", "视频评论/弹幕草稿状态、主体绑定与发送事件"),
+    "audio/lyrics/BiliSubtitleLyricsPolicy.kt": ("Features/Audio/BiliSubtitleLyricsPolicy.swift", "B站字幕转歌词文档、主副字幕对齐、歌词/字幕取舍与时间轴对齐评分"),
+    "bangumi/policy/BangumiUiPolicy.kt": ("Features/Bangumi/BangumiUiPolicy.swift", "番剧字号/播放器内边距/全屏与方向/分集分页窗口与顺序映射"),
+    "home/HomeTopCategoryPolicy.kt": ("Features/Home/HomeTopCategoryPolicy.swift", "首页顶栏标签数量上限/默认与自定义排序/订阅入口与键/文案"),
 }
 
 FEATURE_AREA = {

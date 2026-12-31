@@ -66,7 +66,7 @@ audio,audio/local/LocalAudioScanner.kt,22462,open,,Features/Audio,,无直接同�
 audio,audio/local/LocalAudioTagReader.kt,25008,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/local/LocalAudioViewModel.kt,9260,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/local/MixedPlaylistSheets.kt,22467,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/lyrics/BiliSubtitleLyricsPolicy.kt,8107,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/BiliSubtitleLyricsPolicy.kt,8107,ported_verified,Features/Audio/BiliSubtitleLyricsPolicy.swift,Features/Audio,,B站字幕转歌词文档、主副字幕对齐、歌词/字幕取舍与时间轴对齐评分
 audio,audio/lyrics/FileLyricsCache.kt,2574,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/LyricsDisplayPolicy.kt,6412,ported_verified,Features/Audio/LyricsDisplayPolicy.swift,Features/Audio,,歌词展示投影、活跃行/稳定行、卡拉OK词尾钳制与伪副行过滤
 audio,audio/lyrics/LyricsHighlightPolicy.kt,1499,ported_verified,Features/Audio/LyricsHighlightPolicy.swift,Features/Audio,,歌词 span/行进度与逐字高亮 alpha 插值
@@ -156,7 +156,7 @@ bangumi,bangumi/policy/BangumiHubPolicy.kt,11975,open,,Features/Bangumi,,无直�
 bangumi,bangumi/policy/BangumiPlaybackUrlPolicy.kt,309,ported_verified,Features/Bangumi/BangumiPlaybackUrlPolicy.swift,Features/Bangumi,,收集番剧 Durl 可播放 URL（主 URL 或首个非空备用 URL）
 bangumi,bangumi/policy/BangumiResumePolicy.kt,4189,ported_verified,Features/Bangumi/BangumiResumePolicy.swift,Features/Bangumi,,番剧集选择、续播位置与心跳上报条件
 bangumi,bangumi/policy/BangumiSeasonActionPolicy.kt,3281,ported_verified,Features/Bangumi/BangumiSeasonActionPolicy.swift,Features/Bangumi,,番剧动作 seasonId、元信息 chips、限制标签、评论/弹幕权限与扩展内容标题
-bangumi,bangumi/policy/BangumiUiPolicy.kt,6071,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/policy/BangumiUiPolicy.kt,6071,ported_verified,Features/Bangumi/BangumiUiPolicy.swift,Features/Bangumi,,番剧字号/播放器内边距/全屏与方向/分集分页窗口与顺序映射
 bangumi,bangumi/policy/CourseNavigationPolicy.kt,816,ported_verified,Features/Bangumi/CourseNavigationPolicy.swift,Features/Bangumi,,从课程链接解析 seasonId/epId（ss/season/season_id 与 ep/ep_id）
 bangumi,bangumi/policy/MyFollowPolicy.kt,3322,ported_verified,Features/Bangumi/MyFollowPolicy.swift,Features/Bangumi,,我的追番类型/请求类型、各列表项稳定业务 key 与 Kotlin hashCode 对齐的懒加载 key
 bangumi,bangumi/policy/MyFollowStatsDetailPolicy.kt,1133,ported_verified,Features/Bangumi/MyFollowStatsDetailPolicy.swift,Features/Bangumi,,当前类型总数、已加载数量/进度与追番/追剧占比计算；已接入我的追番页加载进度显示
@@ -434,7 +434,7 @@ home,home/HomeStartupFeedStore.kt,3413,ported_verified,Features/Home/HomeStartup
 home,home/HomeStateProjection.kt,1287,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeSystemBarsPolicy.kt,1645,ported_verified,Features/Home/HomeSystemBarsPolicy.swift,Features/Home,,首页顶层系统栏接管与状态栏深色图标（采样亮度/前景亮度/皮肤颜色模式/强制色调）判定
 home,home/HomeTodayWatchHost.kt,4498,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeTopCategoryPolicy.kt,8172,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeTopCategoryPolicy.kt,8172,ported_verified,Features/Home/HomeTopCategoryPolicy.swift,Features/Home,,首页顶栏标签数量上限/默认与自定义排序/订阅入口与键/文案
 home,home/HomeTopContentSpacingPolicy.kt,2099,ported_verified,Features/Home/HomeTopContentSpacingPolicy.swift,Features/Home,,顶部搜索行高度/标签间距、滚动距离与 MD3 非玻璃 12dp 收紧量
 home,home/HomeTopTabGesturePolicy.kt,1662,ported_verified,Features/Home/HomeTopTabGesturePolicy.swift,Features/Home,,顶部标签拖拽折叠/展开阈值、自动折叠状态与折叠手柄高度
 home,home/HomeTopTabRevealPolicy.kt,1055,ported_verified,Features/Home/HomeTopTabRevealPolicy.swift,Features/Home,,首页隐藏顶部分类时有效高度与统一面板/非统一面板顶栏高度计算
