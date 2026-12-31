@@ -23,8 +23,8 @@ anime4k,anime4k/gl/Fsr1Shaders.kt,12308,open,,无（GPU 着色器，需 Metal/AV
 anime4k,anime4k/gl/GlProgramBinaryCache.kt,7118,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 anime4k,anime4k/gl/MpvAnime4KShader.kt,7570,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 anime4k,anime4k/gl/QuadRenderUtils.kt,1544,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
-appfunctions,appfunctions/BiliPaiAppFunctionPolicy.kt,8070,open,,Features/Intents,,无直接同名 Swift 文件，需按功能缺口逐项核销
-appfunctions,appfunctions/BiliPaiAppFunctionService.kt,15636,open,,Features/Intents,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+appfunctions,appfunctions/BiliPaiAppFunctionPolicy.kt,8070,ported_verified,Features/Intents/BiliPaiAppFunctionPolicy.swift,Features/Intents,,功能 ID/参数解析与 100 字截断、隐私交付门控、单次回调分发器、稍后再看/听视频结果模型；已接入 SearchBiliPaiIntent 查询参数校验
+appfunctions,appfunctions/BiliPaiAppFunctionService.kt,15636,name_match_candidate,Features/Intents/BiliPaiAppFunctionPolicy.swift,Features/Intents,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
 article,article/ArticleCollectionEntry.kt,14319,open,,Features/Article + Core/API/BiliAPI+Article,,无直接同名 Swift 文件，需按功能缺口逐项核销
 article,article/ArticleCollectionNavigation.kt,4639,open,,Features/Article + Core/API/BiliAPI+Article,,无直接同名 Swift 文件，需按功能缺口逐项核销
 article,article/ArticleCollectionNavigationPolicy.kt,1226,open,,Features/Article + Core/API/BiliAPI+Article,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1872,7 +1872,7 @@ web,web/InstantArticlePolicy.kt,2179,open,,Features/Web + Features/Plugin,,无�
 web,web/InstantArticleScreen.kt,18677,open,,Features/Web + Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/InstantArticleViewModel.kt,3851,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/IsolatedWebBrowserActivity.kt,36070,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-web,web/LinkOpenGate.kt,590,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+web,web/LinkOpenGate.kt,590,ported_verified,Features/Web/LinkOpenGate.swift,Features/Web + Features/Plugin,,800ms 点击窗口 + pending 互斥的外链打开闸门；已接入 WebScreen 外链打开回调，打开完成后释放
 web,web/LinkPreviewPresentationPolicy.kt,4469,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/PublicWebFallbackActivity.kt,16873,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/PublicWebLinkPreviews.kt,39491,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销

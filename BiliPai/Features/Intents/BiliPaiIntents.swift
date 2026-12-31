@@ -16,7 +16,13 @@ struct SearchBiliPaiIntent: AppIntent {
     init() { self.keyword = "" }
     init(keyword: String) { self.keyword = keyword }
     func perform() async throws -> some IntentResult {
-        let query = keyword.trimmingCharacters(in: .whitespacesAndNewlines)
+        let result = BiliPaiAppFunctionPolicy.parseRequest(
+            functionId: BiliPaiAppFunctionPolicy.searchContentID,
+            queryParam: keyword
+        )
+        guard case .valid(.searchContent(let query)) = result else {
+            throw BiliPaiAppFunctionError.invalidArgument
+        }
         await MainActor.run { DeepLinkRouter.shared.searchKeyword = query }
         return .result()
     }

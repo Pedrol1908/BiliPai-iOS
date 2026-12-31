@@ -60,6 +60,7 @@ private struct WebContainer: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate {
         let parent: WebContainer
+        private let linkOpenGate = LinkOpenGate()
         private var progressObservation: NSKeyValueObservation?
         init(_ parent: WebContainer) { self.parent = parent }
 
@@ -87,8 +88,12 @@ private struct WebContainer: UIViewRepresentable {
                 }
             case .openExternal(let raw):
                 decisionHandler(.cancel)
-                if let externalURL = URL(string: raw) {
-                    DispatchQueue.main.async { UIApplication.shared.open(externalURL) }
+                let nowMs = Int64(Date().timeIntervalSince1970 * 1000)
+                guard linkOpenGate.tryAcquire(now: nowMs), let externalURL = URL(string: raw) else { return }
+                DispatchQueue.main.async { [weak self] in
+                    UIApplication.shared.open(externalURL) { _ in
+                        self?.linkOpenGate.release()
+                    }
                 }
             }
         }

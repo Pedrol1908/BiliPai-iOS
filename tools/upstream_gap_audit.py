@@ -99,6 +99,14 @@ VERIFIED_PORTS = {
         "Features/Dynamic/DynamicTimePolicy.swift",
         "优先使用发布秒级时间戳格式化为刚刚/分钟/小时/天前，缺失时回退原始文本；已接入 DynamicScreen 作者时间显示",
     ),
+    "appfunctions/BiliPaiAppFunctionPolicy.kt": (
+        "Features/Intents/BiliPaiAppFunctionPolicy.swift",
+        "功能 ID/参数解析与 100 字截断、隐私交付门控、单次回调分发器、稍后再看/听视频结果模型；已接入 SearchBiliPaiIntent 查询参数校验",
+    ),
+    "web/LinkOpenGate.kt": (
+        "Features/Web/LinkOpenGate.swift",
+        "800ms 点击窗口 + pending 互斥的外链打开闸门；已接入 WebScreen 外链打开回调，打开完成后释放",
+    ),
 }
 
 FEATURE_AREA = {

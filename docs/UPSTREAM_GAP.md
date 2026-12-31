@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**20**
-- 同名/词干候选（name_match_candidate）：**83**
-- 未核销缺口（open + name_match_candidate）：**1868**
+- 已核销（ported_verified）：**22**
+- 同名/词干候选（name_match_candidate）：**84**
+- 未核销缺口（open + name_match_candidate）：**1866**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -17,7 +17,7 @@
 | `agreement` | 4 | 4 | 0 | 0 | 0 | Features/Agreement |
 | `aicu` | 4 | 0 | 0 | 4 | 1 | Features/Aicu |
 | `anime4k` | 16 | 0 | 0 | 16 | 16 | 无（GPU 着色器，需 Metal/AVFoundation 评估） |
-| `appfunctions` | 2 | 0 | 0 | 2 | 1 | Features/Intents |
+| `appfunctions` | 2 | 1 | 1 | 1 | 1 | Features/Intents |
 | `article` | 25 | 0 | 0 | 25 | 7 | Features/Article + Core/API/BiliAPI+Article |
 | `audio` | 79 | 0 | 9 | 79 | 14 | Features/Audio |
 | `bangumi` | 48 | 0 | 5 | 48 | 15 | Features/Bangumi |
@@ -52,7 +52,7 @@
 | `video` | 580 | 0 | 13 | 580 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
-| `web` | 20 | 2 | 2 | 18 | 4 | Features/Web + Features/Plugin |
+| `web` | 20 | 3 | 2 | 17 | 4 | Features/Web + Features/Plugin |
 | `widget` | 5 | 0 | 0 | 5 | 5 | BiliPaiWidget（WidgetKit） |
 
 ## 本轮已核销（agreement）
@@ -63,6 +63,7 @@
 | `agreement/UserAgreementStore.kt` | `Features/Agreement/UserAgreementStore.swift` | acceptedVersion 持久化、requiresAgreement、isNewSince、accept/revokeForTesting 对照实现 |
 | `agreement/UserAgreementTelemetryPolicy.kt` | `Features/Agreement/UserAgreementTelemetryPolicy.swift` | 偏好读取/持久化与 shouldEnableStartupTelemetry 对照实现；iOS 当前不自动上传 |
 | `agreement/UserAgreementText.kt` | `Features/Agreement/UserAgreementText.swift` | 逐节转写 6 节协议文案，按 iOS 本地存储与无第三方遥测 SDK 的实际情况改写隐私说明；版本 2 |
+| `appfunctions/BiliPaiAppFunctionPolicy.kt` | `Features/Intents/BiliPaiAppFunctionPolicy.swift` | 功能 ID/参数解析与 100 字截断、隐私交付门控、单次回调分发器、稍后再看/听视频结果模型；已接入 SearchBiliPaiIntent 查询参数校验 |
 | `comment/CommentLikeFeedback.kt` | `Features/Comment/CommentLikeFeedbackPolicy.swift` | 失败始终提示、成功按提示条开关显示；已接入 CommentModel.toggleLike、评论页提示与评论屏蔽设置开关 |
 | `common/ListLoadError.kt` | `Design/Palette.swift` | iOS 等效为 FeedStateView（错误消息 + 重试按钮），已在首页/搜索/下载等列表复用 |
 | `common/VideoLazyKeyPolicy.kt` | `Features/Common/VideoLazyKeyPolicy.swift` | 按 bvid/id/aid/cid 身份 + 位置索引生成唯一懒加载 key；已接入 HomeFeedView 推荐视频网格 |
@@ -78,6 +79,7 @@
 | `watchlater/WatchLaterLayoutPolicy.kt` | `Features/WatchLater/WatchLaterLayoutPolicy.swift` | 列表最大宽度 480 与自适应列数计算；已接入 WatchLaterScreen 最大宽度约束 |
 | `watchlater/WatchLaterPlaybackPolicy.kt` | `Features/WatchLater/WatchLaterPlaybackPolicy.swift` | 筛选（全部/未看完）、6 种排序、已看完判定、播放目标解析与管理操作文案；已接入 WatchLaterScreen 筛选/排序/清理已看完 |
 | `web/AnnualReportPolicy.kt` | `Features/Web/AnnualReportPolicy.swift` | 年度报告活动期判断、URL 白名单、会话匹配与内嵌文档；已在活动期于 ProfileScreen 展示入口并打开官方页面 |
+| `web/LinkOpenGate.kt` | `Features/Web/LinkOpenGate.swift` | 800ms 点击窗口 + pending 互斥的外链打开闸门；已接入 WebScreen 外链打开回调，打开完成后释放 |
 | `web/WebViewNavigationPolicy.kt` | `Features/Web/WebViewNavigationPolicy.swift` | 外链打开、站内放行、创作者周报/音乐详情/空间子页白名单、bilibili 深链转网页 URL；已接入 WebScreen WKWebView 导航决策 |
 
 ## 各 feature 待转写缺口（按文件字节数取前 8 个未核销文件）
@@ -101,10 +103,9 @@
 - `anime4k/gl/Anime4KDisplayPolicy.kt`（2138 B） [platform_hint: gl_renderer]
 - …其余 8 个见 CSV
 
-### `appfunctions`（未核销 2 / 共 2）
+### `appfunctions`（未核销 1 / 共 2）
 
 - `appfunctions/BiliPaiAppFunctionService.kt`（15636 B） [platform_hint: android_service]
-- `appfunctions/BiliPaiAppFunctionPolicy.kt`（8070 B）
 
 ### `article`（未核销 25 / 共 25）
 
@@ -439,7 +440,7 @@
 - `wear/BiliPaiWearableListenerService.kt`（7606 B） [platform_hint: android_service]
 - `wear/WearRemoteProtocol.kt`（2897 B） [platform_hint: android_service]
 
-### `web`（未核销 18 / 共 20）
+### `web`（未核销 17 / 共 20）
 
 - `web/PublicWebLinkPreviews.kt`（39491 B）
 - `web/IsolatedWebBrowserActivity.kt`（36070 B）
@@ -449,7 +450,7 @@
 - `web/AnnualReportWindow.kt`（13929 B） [platform_hint: android_compat]
 - `web/ExternalWebFallback.kt`（11070 B）
 - `web/BrowserWebView.kt`（8252 B）
-- …其余 10 个见 CSV
+- …其余 9 个见 CSV
 
 ### `widget`（未核销 5 / 共 5）
 
