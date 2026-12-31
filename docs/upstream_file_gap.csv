@@ -198,8 +198,8 @@ comment,comment/dualengine/DualEngineModelStore.kt,17929,open,,Features/Comment 
 comment,comment/dualengine/DualEngineOrtLoader.kt,7699,open,,Features/Comment + BiliAPI+CommentTranslate,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/dualengine/DualEngineRuntime.kt,1060,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/visibility/PostedCommentVisibility.kt,5080,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
-common,common/ListLoadError.kt,1304,open,,Core/Models + Core/Transport（分散）,,无直接同名 Swift 文件，需按功能缺口逐项核销
-common,common/VideoLazyKeyPolicy.kt,580,open,,Core/Models + Core/Transport（分散）,,无直接同名 Swift 文件，需按功能缺口逐项核销
+common,common/ListLoadError.kt,1304,ported_verified,Design/Palette.swift,Core/Models + Core/Transport（分散）,,iOS 等效为 FeedStateView（错误消息 + 重试按钮），已在首页/搜索/下载等列表复用
+common,common/VideoLazyKeyPolicy.kt,580,ported_verified,Features/Common/VideoLazyKeyPolicy.swift,Core/Models + Core/Transport（分散）,,按 bvid/id/aid/cid 身份 + 位置索引生成唯一懒加载 key；已接入 HomeFeedView 推荐视频网格
 download,download/BatchDownloadCandidateLoader.kt,2383,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/BatchDownloadCandidatePolicy.kt,10887,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/BatchDownloadDialog.kt,24296,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销

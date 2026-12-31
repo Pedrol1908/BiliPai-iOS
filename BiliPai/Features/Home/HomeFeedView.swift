@@ -318,9 +318,28 @@ struct HomeFeedView: View {
         .tabViewStyle(.page(indexDisplayMode: .automatic))
     }
 
+    private struct KeyedHomeFeedItem: Identifiable {
+        let id: String
+        let item: FeedItem
+    }
+
+    private var keyedItems: [KeyedHomeFeedItem] {
+        model.items.enumerated().map { index, item in
+            let key = VideoLazyKeyPolicy.resolveIndexedVideoLazyKey(
+                namespace: "home",
+                index: index,
+                bvid: item.bvid,
+                aid: Int64(item.aid?.value ?? 0),
+                cid: Int64(item.cid?.value ?? 0)
+            )
+            return KeyedHomeFeedItem(id: key, item: item)
+        }
+    }
+
     private var videoGrid: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 14)], spacing: 18) {
-            ForEach(model.items) { item in
+            ForEach(keyedItems) { keyed in
+                let item = keyed.item
                 if selectingHome {
                     Button {
                         if selectedHomeIDs.contains(item.id) { selectedHomeIDs.remove(item.id) } else { selectedHomeIDs.insert(item.id) }

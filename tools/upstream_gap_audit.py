@@ -55,6 +55,14 @@ VERIFIED_PORTS = {
         "Features/Download/DownloadProgressUpdateGate.swift",
         "进度单调递增、相同值去重、200ms 最小更新间隔（完成/总量变化除外）；已接入 ResumableFileDownloader 进度回调",
     ),
+    "common/VideoLazyKeyPolicy.kt": (
+        "Features/Common/VideoLazyKeyPolicy.swift",
+        "按 bvid/id/aid/cid 身份 + 位置索引生成唯一懒加载 key；已接入 HomeFeedView 推荐视频网格",
+    ),
+    "common/ListLoadError.kt": (
+        "Design/Palette.swift",
+        "iOS 等效为 FeedStateView（错误消息 + 重试按钮），已在首页/搜索/下载等列表复用",
+    ),
 }
 
 FEATURE_AREA = {
