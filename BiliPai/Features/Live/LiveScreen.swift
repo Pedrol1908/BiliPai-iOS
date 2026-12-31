@@ -279,6 +279,7 @@ struct LiveRoomScreen: View {
     @State private var sendingDanmaku = false
     @State private var followingAnchor = false
     @State private var showLiveShare = false
+    @State private var showLiveMessageShare = false
     @State private var superChats: [LiveSuperChatMessage] = []
     @State private var liveQuality = 80
     @StateObject private var socket = LiveDanmakuSocket()
@@ -444,10 +445,25 @@ struct LiveRoomScreen: View {
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
-                Button { showLiveShare = true } label: {
+                Menu {
+                    Button { showLiveShare = true } label: {
+                        Label("系统分享", systemImage: "square.and.arrow.up")
+                    }
+                    Button { showLiveMessageShare = true } label: {
+                        Label("分享到私信", systemImage: "paperplane")
+                    }
+                } label: {
                     Image(systemName: "square.and.arrow.up")
                 }
             }
+        }
+        .sheet(isPresented: $showLiveMessageShare) {
+            let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
+            let title = detail?.room_info?.title ?? room.title ?? "直播间"
+            let cover = detail?.room_info?.cover ?? room.userCover ?? room.cover
+            let author = detail?.anchor_info?.base_info?.uname ?? room.uname ?? "主播"
+            let authorID = detail?.anchor_info?.base_info?.mid?.value ?? detail?.room_info?.uid?.value ?? room.uid?.value ?? 0
+            LiveShareToMessageSheet(api: api, vault: vault, roomID: roomID, title: title, coverURL: cover, author: author, authorID: authorID)
         }
         .sheet(isPresented: $showLiveShare) {
             let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0

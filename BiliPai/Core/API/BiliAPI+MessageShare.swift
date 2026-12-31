@@ -52,6 +52,25 @@ extension BiliAPI {
         return ProtobufMessage.fields(response).pbNumber(1)
     }
 
+    /// 直播间分享卡片内容（上游 buildLiveSharePayload：messageType=14，卡片含 cover/sourceID/title/url/authorID/source/desc/author）
+    static func liveShareCardContent(roomID: Int, title: String, coverURL: String?, author: String?, authorID: Int) -> String {
+        let url = "https://live.bilibili.com/\(roomID)"
+        let cleanTitle = title.isEmpty ? "直播间" : title
+        let card: [String: Any] = [
+            "cover": coverURL ?? "",
+            "sourceID": "\(roomID)",
+            "title": cleanTitle,
+            "url": url,
+            "authorID": "\(authorID)",
+            "source": "直播",
+            "desc": cleanTitle,
+            "author": author ?? ""
+        ]
+        guard let data = try? JSONSerialization.data(withJSONObject: card, options: []),
+              let text = String(data: data, encoding: .utf8) else { return "{}" }
+        return text
+    }
+
     /// 视频分享卡片内容（source=2 视频，含 bvid/标题/封面/UP主）
     static func videoShareCardContent(bvid: String, title: String, coverURL: String?, author: String?) -> String {
         var card: [String: Any] = [
