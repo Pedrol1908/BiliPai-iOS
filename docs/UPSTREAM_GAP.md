@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**33**
+- 已核销（ported_verified）：**42**
 - 同名/词干候选（name_match_candidate）：**87**
-- 未核销缺口（open + name_match_candidate）：**1855**
+- 未核销缺口（open + name_match_candidate）：**1846**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -29,8 +29,8 @@
 | `dynamic` | 100 | 2 | 7 | 98 | 28 | Features/Dynamic |
 | `following` | 11 | 0 | 0 | 11 | 4 | Features/Following + Features/Space/FollowListView |
 | `home` | 226 | 0 | 2 | 226 | 47 | Features/Home |
-| `list` | 48 | 0 | 3 | 48 | 13 | Features/Space/FavFolderScreen + Features/Profile |
-| `live` | 90 | 0 | 7 | 90 | 29 | Features/Live |
+| `list` | 48 | 1 | 3 | 47 | 13 | Features/Space/FavFolderScreen + Features/Profile |
+| `live` | 90 | 3 | 7 | 87 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
 | `login` | 27 | 0 | 0 | 27 | 5 | Features/Login + Features/Profile/QRLoginSheet |
 | `matchinfo` | 2 | 0 | 0 | 2 | 1 | Features/Esports/SeasonDetailSheet |
@@ -44,7 +44,7 @@
 | `profile` | 34 | 0 | 3 | 34 | 10 | Features/Profile |
 | `screenshot` | 8 | 0 | 0 | 8 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
 | `search` | 32 | 0 | 3 | 32 | 6 | Features/Discover |
-| `settings` | 232 | 0 | 17 | 232 | 63 | Features/Settings |
+| `settings` | 232 | 5 | 17 | 227 | 63 | Features/Settings |
 | `share` | 10 | 0 | 0 | 10 | 4 | Features/Share |
 | `space` | 36 | 0 | 3 | 36 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
@@ -84,6 +84,15 @@
 | `download/DownloadTaskProgressPolicy.kt` | `Features/Download/DownloadProgressPolicy.swift` | 进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新 |
 | `dynamic/DynamicAccountCachePolicy.kt` | `Features/Dynamic/DynamicAccountCachePolicy.swift` | 按账号 mid 隔离动态缓存存储名（无账号时 guest） |
 | `dynamic/components/DynamicTimePolicy.kt` | `Features/Dynamic/DynamicTimePolicy.swift` | 优先使用发布秒级时间戳格式化为刚刚/分钟/小时/天前，缺失时回退原始文本；已接入 DynamicScreen 作者时间显示 |
+| `list/CommonListBackToTopPolicy.kt` | `Features/Common/CommonListBackToTopPolicy.swift` | 通用列表回到顶部按钮显示阈值 |
+| `live/LiveDanmakuInteractionPolicy.kt` | `Features/Live/LiveDanmakuInteractionPolicy.swift` | 直播弹幕互动归属房间解析 |
+| `live/LivePlayerGesturePolicy.kt` | `Features/Live/LivePlayerGesturePolicy.swift` | 直播手势策略与拖动切换全屏阈值判断 |
+| `live/LivePlayerPipPolicy.kt` | `Features/Live/LivePlayerPipPolicy.swift` | 直播画中画按钮显示与后台/画中画暂停判定 |
+| `settings/AppThemeMode.kt` | `Features/Settings/AppThemeMode.swift` | 跟随系统/浅色/深色枚举、存储值互转与 fromValue |
+| `settings/AppUpdateAutoCheckGate.kt` | `Features/Settings/AppUpdateAutoCheckGate.swift` | 同进程内自动更新检查单次门控；已提供 AppUpdateModel.autoCheckIfNeeded 接入 |
+| `settings/AppearanceUiPresetSegmentPolicy.kt` | `Features/Settings/AppearanceUiPresetSegmentPolicy.swift` | Material3/Miuix 界面风格分段选项 |
+| `settings/DarkThemeStyle.kt` | `Features/Settings/DarkThemeStyle.swift` | 深色主题样式普通黑/AMOLED 纯黑枚举与 fromValue |
+| `settings/webdav/WebDavBackupAutoSchedulePolicy.kt` | `Features/Settings/WebDavBackupAutoSchedulePolicy.swift` | WebDAV 自动备份 24h 间隔/2h 弹性与配置完整性判断 |
 | `story/StoryFeedPolicy.kt` | `Features/Story/StoryFeedPolicy.swift` | 故事流 aid/bvid/id 身份去重、合并与续页 aid 推导；已通过 storyFeedItems 接入 StoryModel 加载与去重 |
 | `watchlater/WatchLaterLayoutPolicy.kt` | `Features/WatchLater/WatchLaterLayoutPolicy.swift` | 列表最大宽度 480 与自适应列数计算；已接入 WatchLaterScreen 最大宽度约束 |
 | `watchlater/WatchLaterPlaybackPolicy.kt` | `Features/WatchLater/WatchLaterPlaybackPolicy.swift` | 筛选（全部/未看完）、6 种排序、已看完判定、播放目标解析与管理操作文案；已接入 WatchLaterScreen 筛选/排序/清理已看完 |
@@ -229,7 +238,7 @@
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
 - …其余 218 个见 CSV
 
-### `list`（未核销 48 / 共 48）
+### `list`（未核销 47 / 共 48）
 
 - `list/CommonListScreen.kt`（304373 B） [platform_hint: android_compose_ui]
 - `list/ListViewModel.kt`（87159 B）
@@ -239,9 +248,9 @@
 - `list/FavoriteFolderEditorDialog.kt`（22564 B） [platform_hint: android_compose_ui]
 - `list/FavoriteFolderCardList.kt`（19790 B）
 - `list/HistoryRecapCard.kt`（18322 B） [platform_hint: android_compose_ui]
-- …其余 40 个见 CSV
+- …其余 39 个见 CSV
 
-### `live`（未核销 90 / 共 90）
+### `live`（未核销 87 / 共 90）
 
 - `live/LivePlayerScreen.kt`（175844 B） [platform_hint: android_compose_ui]
 - `live/LivePlayerViewModel.kt`（103426 B）
@@ -251,7 +260,7 @@
 - `live/components/LiveInteractionSheets.kt`（27412 B）
 - `live/LiveAreaDetailScreen.kt`（23785 B） [platform_hint: android_compose_ui]
 - `live/LiveAreaScreen.kt`（22868 B） [platform_hint: android_compose_ui]
-- …其余 82 个见 CSV
+- …其余 79 个见 CSV
 
 ### `livesite`（未核销 4 / 共 4）
 
@@ -381,7 +390,7 @@
 - `search/SearchTopBar.kt`（24324 B） [platform_hint: android_compose_ui]
 - …其余 24 个见 CSV
 
-### `settings`（未核销 232 / 共 232）
+### `settings`（未核销 227 / 共 232）
 
 - `settings/screen/PlaybackSettingsScreen.kt`（300210 B） [platform_hint: android_compose_ui]
 - `settings/highlights/UpdateHighlightPolicy.kt`（220870 B）
@@ -391,7 +400,7 @@
 - `settings/SettingsAssistantScreen.kt`（135569 B） [platform_hint: android_compose_ui]
 - `settings/SettingsAdditionalDirectory.kt`（125586 B）
 - `settings/SettingsAssistantViewModel.kt`（105763 B）
-- …其余 224 个见 CSV
+- …其余 219 个见 CSV
 
 ### `share`（未核销 10 / 共 10）
 

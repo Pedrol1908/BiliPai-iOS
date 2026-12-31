@@ -585,7 +585,7 @@ home,home/subscription/SubscriptionFeedFilterPolicy.kt,4523,open,,Features/Home,
 home,home/subscription/SubscriptionFeedPage.kt,171412,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/CommonListAlignedRows.kt,1006,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/CommonListAppearancePolicy.kt,9281,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
-list,list/CommonListBackToTopPolicy.kt,318,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/CommonListBackToTopPolicy.kt,318,ported_verified,Features/Common/CommonListBackToTopPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表回到顶部按钮显示阈值
 list,list/CommonListHeaderLayoutPolicy.kt,566,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/CommonListMotionSpec.kt,271,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/CommonListPaginationPolicy.kt,2942,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -647,7 +647,7 @@ live,live/LiveDanmakuAdvancedSettings.kt,7028,open,,Features/Live,,无直接同�
 live,live/LiveDanmakuDraftPolicy.kt,957,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveDanmakuFilterPolicy.kt,2989,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveDanmakuInfoPolicy.kt,822,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveDanmakuInteractionPolicy.kt,409,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveDanmakuInteractionPolicy.kt,409,ported_verified,Features/Live/LiveDanmakuInteractionPolicy.swift,Features/Live,,直播弹幕互动归属房间解析
 live,live/LiveDanmakuSettingsPolicy.kt,3220,name_match_candidate,Features/Live/LiveDanmakuSettingsSheet.swift,Features/Live,,stem 文件名/词干匹配；仅作候选，未逐行核验
 live,live/LiveDraftPreviewPolicy.kt,966,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveFeedbackDialog.kt,4623,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -673,8 +673,8 @@ live,live/LiveMatchViewModel.kt,7198,open,,Features/Live,,无直接同名 Swift 
 live,live/LiveMessageEmoteResourcePolicy.kt,2324,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LivePlaybackPolicy.kt,13508,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LivePlaybackPreferencesPolicy.kt,1972,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LivePlayerGesturePolicy.kt,694,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LivePlayerPipPolicy.kt,506,open,,Features/Live,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LivePlayerGesturePolicy.kt,694,ported_verified,Features/Live/LivePlayerGesturePolicy.swift,Features/Live,,直播手势策略与拖动切换全屏阈值判断
+live,live/LivePlayerPipPolicy.kt,506,ported_verified,Features/Live/LivePlayerPipPolicy.swift,Features/Live,android_media,直播画中画按钮显示与后台/画中画暂停判定
 live,live/LivePlayerScreen.kt,175844,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LivePlayerViewModel.kt,103426,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveRealtimeMessagePolicy.kt,22437,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1005,13 +1005,13 @@ settings,settings/AnimationSettingsPolicy.kt,1901,open,,Features/Settings,,无�
 settings,settings/AppLanguage.kt,1380,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppLanguageLocalePolicy.kt,805,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppSegmentedControl.kt,4845,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/AppThemeMode.kt,610,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/AppUpdateAutoCheckGate.kt,334,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/AppThemeMode.kt,610,ported_verified,Features/Settings/AppThemeMode.swift,Features/Settings,,跟随系统/浅色/深色枚举、存储值互转与 fromValue
+settings,settings/AppUpdateAutoCheckGate.kt,334,ported_verified,Features/Settings/AppUpdateAutoCheckGate.swift,Features/Settings,,同进程内自动更新检查单次门控；已提供 AppUpdateModel.autoCheckIfNeeded 接入
 settings,settings/AppearanceRecipeDialog.kt,6380,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppearanceRecipeStore.kt,4466,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppearanceThemeSegmentPolicy.kt,16169,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppearanceUiPresetDescriptionPolicy.kt,737,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/AppearanceUiPresetSegmentPolicy.kt,456,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/AppearanceUiPresetSegmentPolicy.kt,456,ported_verified,Features/Settings/AppearanceUiPresetSegmentPolicy.swift,Features/Settings,,Material3/Miuix 界面风格分段选项
 settings,settings/AssistantDynamicDigest.kt,5893,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AssistantIntelligentUi.kt,44990,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AssistantMarkdownComponents.kt,27213,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1031,7 +1031,7 @@ settings,settings/CommentBlockPreference.kt,11265,open,,Features/Settings,,无�
 settings,settings/ContentDisplayPreferences.kt,25421,name_match_candidate,Features/Settings/ContentDisplayPreferences.swift,Features/Settings,,exact 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/ContentDisplayPreferencesUi.kt,19077,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/DarkThemeSchedule.kt,1132,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/DarkThemeStyle.kt,563,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/DarkThemeStyle.kt,563,ported_verified,Features/Settings/DarkThemeStyle.swift,Features/Settings,,深色主题样式普通黑/AMOLED 纯黑枚举与 fromValue
 settings,settings/DonateDialog.kt,29803,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/DonationDialogContainer.kt,11044,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/DonationPreviewContainer.kt,6837,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1218,7 +1218,7 @@ settings,settings/update/AppUpdateUiPolicy.kt,1025,open,,Features/Settings,,无�
 settings,settings/update/Material3AppUpdateDialog.kt,12577,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/MiuixAppUpdateDialog.kt,12861,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/webdav/WebDavAutoBackupWorker.kt,2623,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/webdav/WebDavBackupAutoSchedulePolicy.kt,436,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/webdav/WebDavBackupAutoSchedulePolicy.kt,436,ported_verified,Features/Settings/WebDavBackupAutoSchedulePolicy.swift,Features/Settings,,WebDAV 自动备份 24h 间隔/2h 弹性与配置完整性判断
 settings,settings/webdav/WebDavBackupPolicy.kt,7979,name_match_candidate,Features/Settings/WebDavBackupView.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/webdav/WebDavBackupScreen.kt,35710,name_match_candidate,Features/Settings/WebDavBackupView.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/webdav/WebDavBackupService.kt,16790,name_match_candidate,Features/Settings/WebDavBackupView.swift,Features/Settings,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验

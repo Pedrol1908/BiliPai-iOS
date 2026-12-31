@@ -12,6 +12,12 @@ final class AppUpdateModel: ObservableObject {
         (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.0"
     }
 
+    /// 同一进程内自动检查更新只执行一次（对齐上游 AppUpdateAutoCheckGate）。
+    func autoCheckIfNeeded() async {
+        guard AppUpdateAutoCheckGate.shared.tryMarkChecked() else { return }
+        await check()
+    }
+
     func check() async {
         guard !checking else { return }
         checking = true

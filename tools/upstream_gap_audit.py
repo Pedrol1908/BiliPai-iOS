@@ -151,6 +151,42 @@ VERIFIED_PORTS = {
         "Features/Aicu/AicuConsentPolicy.swift",
         "Aicu 免责声明文案/版本、前台可见计时器与 Liquid Tabs 启用条件",
     ),
+    "settings/AppUpdateAutoCheckGate.kt": (
+        "Features/Settings/AppUpdateAutoCheckGate.swift",
+        "同进程内自动更新检查单次门控；已提供 AppUpdateModel.autoCheckIfNeeded 接入",
+    ),
+    "settings/webdav/WebDavBackupAutoSchedulePolicy.kt": (
+        "Features/Settings/WebDavBackupAutoSchedulePolicy.swift",
+        "WebDAV 自动备份 24h 间隔/2h 弹性与配置完整性判断",
+    ),
+    "settings/DarkThemeStyle.kt": (
+        "Features/Settings/DarkThemeStyle.swift",
+        "深色主题样式普通黑/AMOLED 纯黑枚举与 fromValue",
+    ),
+    "settings/AppThemeMode.kt": (
+        "Features/Settings/AppThemeMode.swift",
+        "跟随系统/浅色/深色枚举、存储值互转与 fromValue",
+    ),
+    "settings/AppearanceUiPresetSegmentPolicy.kt": (
+        "Features/Settings/AppearanceUiPresetSegmentPolicy.swift",
+        "Material3/Miuix 界面风格分段选项",
+    ),
+    "live/LiveDanmakuInteractionPolicy.kt": (
+        "Features/Live/LiveDanmakuInteractionPolicy.swift",
+        "直播弹幕互动归属房间解析",
+    ),
+    "live/LivePlayerPipPolicy.kt": (
+        "Features/Live/LivePlayerPipPolicy.swift",
+        "直播画中画按钮显示与后台/画中画暂停判定",
+    ),
+    "live/LivePlayerGesturePolicy.kt": (
+        "Features/Live/LivePlayerGesturePolicy.swift",
+        "直播手势策略与拖动切换全屏阈值判断",
+    ),
+    "list/CommonListBackToTopPolicy.kt": (
+        "Features/Common/CommonListBackToTopPolicy.swift",
+        "通用列表回到顶部按钮显示阈值",
+    ),
 }
 
 FEATURE_AREA = {
