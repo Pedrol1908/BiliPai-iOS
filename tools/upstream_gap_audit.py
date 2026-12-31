@@ -462,6 +462,17 @@ VERIFIED_PORTS = {
     "plugin/CdnFallbackRace.kt": ("Features/Plugin/CdnFallbackRace.swift", "并发校验候选 CDN，首个通过者胜出并取消其余/超时"),
     "video/ui/overlay/PlaybackOrderSelectionSheetPolicy.kt": ("Features/Player/PlaybackOrderSelectionSheetPolicy.swift", "播放完成行为选项顺序"),
     "video/viewmodel/SubReplyPageRequest.kt": ("Features/Detail/SubReplyPageRequest.swift", "楼中楼分页下一页请求与失败重试请求保留"),
+    "video/ui/components/InputOverlayLayoutPolicy.kt": ("Features/Detail/InputOverlayLayoutPolicy.swift", "宽窗口底部输入弹层最大宽度 640dp"),
+    "video/ui/components/EpisodeSheetLayoutPolicy.kt": ("Features/Detail/EpisodeSheetLayoutPolicy.swift", "选集弹层按横竖屏 0.85/0.6 比例与 480/560 上限计算高度"),
+    "video/ui/overlay/SubtitleControlModel.kt": ("Features/Detail/SubtitleControlModel.swift", "字幕控制 UI 状态与回调模型"),
+    "video/ui/feedback/TripleActionMotionSpec.kt": ("Features/Detail/TripleActionMotionSpec.swift", "三连庆祝动效时长规格与减少动态效果模式"),
+    "video/screen/VideoCommentPerformancePolicy.kt": ("Features/Detail/VideoCommentPerformancePolicy.swift", "评论预加载阈值与播放/滚动时轻量渲染"),
+    "video/screen/TabletVideoInfoEntrancePolicy.kt": ("Features/Detail/TabletVideoInfoEntrancePolicy.swift", "平板视频信息入场动效按 MotionTier/系统减少动态效果选择规格"),
+    "home/HomeVideoClickRequest.kt": ("Features/Home/HomeVideoClickRequest.swift", "首页视频点击请求模型、分类路由与竖屏缓存回退"),
+    "settings/SplashRandomPoolPreviewPolicy.kt": ("Features/Settings/SplashRandomPoolPreviewPolicy.swift", "开屏随机池预览去重/截取前 3 个"),
+    "settings/SettingsEntranceMotionPolicy.kt": ("Features/Settings/SettingsEntranceMotionPolicy.swift", "设置卡片动效等级与入口启动条件"),
+    "video/viewmodel/VideoInteractionStatusRetry.kt": ("Features/Detail/VideoInteractionStatusRetry.swift", "互动状态查询重试 3 次、递增延迟与 8 秒超时"),
+    "home/components/cards/VideoCardCoverOverlayTextPolicy.kt": ("Features/Home/VideoCardCoverOverlayTextPolicy.swift", "封面叠字轻阴影透明度/偏移/模糊半径"),
 }
 
 FEATURE_AREA = {
