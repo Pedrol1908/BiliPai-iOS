@@ -206,6 +206,9 @@ struct AISettingsView: View {
     @State private var testing = false
     @State private var testMessage: String?
     @State private var testOK: Bool?
+    @State private var exportWithKey = false
+    @State private var showShare = false
+    @State private var backupStatus: String?
 
     var body: some View {
         Form {
@@ -250,6 +253,30 @@ struct AISettingsView: View {
                         .foregroundStyle(testOK == true ? Color.green : Color.red)
                 }
             }
+            Section("配置备份") {
+                Toggle("导出时包含 API Key", isOn: $exportWithKey)
+                Button {
+                    showShare = true
+                } label: {
+                    Label("分享 AI 配置 JSON", systemImage: "square.and.arrow.up")
+                }
+                Button {
+                    guard let text = UIPasteboard.general.string else {
+                        backupStatus = "剪贴板为空"
+                        return
+                    }
+                    if let error = settings.importJSON(text) {
+                        backupStatus = "导入失败：\(error)"
+                    } else {
+                        backupStatus = "已从剪贴板导入 AI 配置"
+                    }
+                } label: {
+                    Label("从剪贴板导入配置", systemImage: "doc.on.clipboard")
+                }
+                if let backupStatus {
+                    Text(backupStatus).font(.caption).foregroundStyle(.secondary)
+                }
+            }
             Section("说明") {
                 Text("API Key 仅保存在本机 UserDefaults，不会随设置备份导出。接口需兼容 /chat/completions。")
                     .font(.caption2).foregroundStyle(.secondary)
@@ -257,6 +284,9 @@ struct AISettingsView: View {
         }
         .navigationTitle("AI 模型设置")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showShare) {
+            ShareSheet(items: [settings.exportJSON(includeAPIKey: exportWithKey)])
+        }
     }
 
     @MainActor
