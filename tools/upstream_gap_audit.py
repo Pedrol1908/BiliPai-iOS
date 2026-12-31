@@ -473,6 +473,20 @@ VERIFIED_PORTS = {
     "settings/SettingsEntranceMotionPolicy.kt": ("Features/Settings/SettingsEntranceMotionPolicy.swift", "设置卡片动效等级与入口启动条件"),
     "video/viewmodel/VideoInteractionStatusRetry.kt": ("Features/Detail/VideoInteractionStatusRetry.swift", "互动状态查询重试 3 次、递增延迟与 8 秒超时"),
     "home/components/cards/VideoCardCoverOverlayTextPolicy.kt": ("Features/Home/VideoCardCoverOverlayTextPolicy.swift", "封面叠字轻阴影透明度/偏移/模糊半径"),
+    "space/SpaceChargeBadgePolicy.kt": ("Features/Space/SpaceChargeBadgePolicy.swift", "空间视频充电专属角标判定"),
+    "dynamic/components/ImagePreviewFeedbackPolicy.kt": ("Features/Dynamic/ImagePreviewFeedbackPolicy.swift", "图片预览保存开始/成功/失败触感等级"),
+    "settings/screen/CommentArchivePolicy.kt": ("Features/Settings/CommentArchivePolicy.swift", "由评论 oid/type 生成视频/专栏/动态原内容地址"),
+    "settings/DonationQrResource.kt": ("Features/Settings/DonationQrResource.swift", "赞赏码渠道枚举与资源名映射"),
+    "home/TodayWatchStartupRevealPolicy.kt": ("Features/Home/TodayWatchStartupRevealPolicy.swift", "冷启动 20s 窗口内今日推荐单自动曝光等待/曝光/跳过判定"),
+    "home/TodayWatchCandidatePoolPolicy.kt": ("Features/Home/TodayWatchCandidatePoolPolicy.swift", "候选池签名、本地+扩展候选合并去重与 10 分钟缓存复用/代次校验"),
+    "video/screen/DetailRelatedVisibility.kt": ("Features/Detail/DetailRelatedVisibility.swift", "详情相关推荐等待偏好/隐藏/可见状态解析"),
+    "video/viewmodel/AiSummaryRetryPolicy.kt": ("Features/Detail/AiSummaryRetryPolicy.swift", "AI 总结重试延迟序列、后台至少 15s 与可重试失败上限 2 次"),
+    "video/ui/components/CircularGesturePercentMotionPolicy.kt": ("Features/Detail/CircularGesturePercentMotionPolicy.swift", "圆形手势百分比变化速度决定动效时长与模糊半径，及输入速度跟踪"),
+    "video/screen/VideoFavoriteActionPolicy.kt": ("Features/Detail/VideoFavoriteActionPolicy.swift", "长按/听视频始终开收藏夹选择，其余按快捷收藏设置分流"),
+    "video/ui/feedback/TripleActionVisualStatePolicy.kt": ("Features/Detail/TripleActionVisualStatePolicy.swift", "三连本地点赞/投币数/收藏状态与已投满/最多投失败视为已投"),
+    "audio/lyrics/LyricsHighlightPolicy.kt": ("Features/Audio/LyricsHighlightPolicy.swift", "歌词 span/行进度与逐字高亮 alpha 插值"),
+    "video/ui/components/CommentMentionInsertPolicy.kt": ("Features/Comment/CommentMentionInsertPolicy.swift", "识别光标前 @ 查询并替换/插入单个或多个 @提及"),
+    "video/ui/components/VideoAspectRatioPreferenceMapper.kt": ("Features/Detail/VideoAspectRatioPreferenceMapper.swift", "全屏宽高比偏好与播放器宽高比 9 种枚举互转"),
 }
 
 FEATURE_AREA = {
