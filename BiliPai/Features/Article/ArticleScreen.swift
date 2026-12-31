@@ -8,6 +8,7 @@ struct ArticleScreen: View {
     @State private var liked = false
     @State private var favorited = false
     @State private var actionHint: String?
+    @State private var showShare = false
 
     var body: some View {
         ScrollView {
@@ -37,6 +38,19 @@ struct ArticleScreen: View {
         }
         .navigationTitle("专栏")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showShare = true } label: { Image(systemName: "square.and.arrow.up") }
+            }
+        }
+        .sheet(isPresented: $showShare) {
+            TextShareToMessageSheet(
+                api: api,
+                vault: api.vault,
+                title: "分享专栏",
+                content: "\(detail?.title ?? "B站专栏")\nhttps://www.bilibili.com/read/cv\(articleID)"
+            )
+        }
         .task { await load() }
     }
 
