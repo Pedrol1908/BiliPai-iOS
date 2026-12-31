@@ -58,17 +58,20 @@ struct VideoActionsBar: View {
     let aid: Int
     let title: String
     let folders: [FavoriteFolder]
+    let coverURL: String?
     @StateObject private var model: VideoActionsModel
     @State private var showShare = false
+    @State private var showShareOptions = false
     @State private var showFolders = false
 
-    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, title: String, folders: [FavoriteFolder]) {
+    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, title: String, folders: [FavoriteFolder], coverURL: String? = nil) {
         self.api = api
         self.vault = vault
         self.bvid = bvid
         self.aid = aid
         self.title = title
         self.folders = folders
+        self.coverURL = coverURL
         _model = StateObject(wrappedValue: VideoActionsModel(api: api, vault: vault, bvid: bvid, aid: aid, folders: folders))
     }
 
@@ -85,11 +88,16 @@ struct VideoActionsBar: View {
                     if folders.isEmpty { Task { await model.favorite(folderID: 0) } }
                     else { showFolders = true }
                 }
-                actionButton("square.and.arrow.up", "分享", active: false) { showShare = true }
+                actionButton("square.and.arrow.up", "分享", active: false) { showShareOptions = true }
                 Spacer()
             }
             if let feedback = model.feedback {
                 Text(feedback).font(.caption2).foregroundStyle(BiliPalette.sky)
+            }
+        }
+        .sheet(isPresented: $showShareOptions) {
+            VideoShareOptionsSheet(bvid: bvid, title: title, coverURL: coverURL) {
+                showShare = true
             }
         }
         .sheet(isPresented: $showShare) {
