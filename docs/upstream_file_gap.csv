@@ -372,7 +372,7 @@ home,home/HomeCoverPrefetchLedger.kt,2092,ported_verified,Features/Home/HomeCove
 home,home/HomeCoverPreloadDeviceProfile.kt,4315,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeCoverPreloadScheduler.kt,1779,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeCoverPreloadWindowPolicy.kt,11700,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeCoverRequestPolicy.kt,3058,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeCoverRequestPolicy.kt,3058,ported_verified,Features/Home/HomeCoverRequestPolicy.swift,Features/Home,,4:3 官方封面优先、32px 桶宽请求规格/缓存键与图片 URL 规格
 home,home/HomeDockBackdropReusePolicy.kt,3693,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeDrawerGesturePolicy.kt,1061,ported_verified,Features/Home/HomeDrawerGesturePolicy.swift,Features/Home,,抽屉打开状态手势启用与首分页右滑打开抽屉条件
 home,home/HomeDrawerLogoutPolicy.kt,207,ported_verified,Features/Home/HomeDrawerLogoutPolicy.swift,Features/Home,,退出回调缺失时回退个人页点击
@@ -888,7 +888,7 @@ plugin,plugin/SponsorFeedBadge.kt,12811,open,,Features/Plugin,,无直接同名 S
 plugin,plugin/SubscriptionFeedPlugin.kt,34503,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/TodayWatchControls.kt,561,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/TodayWatchPlugin.kt,37665,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/TodayWatchTasteInsightPolicy.kt,3433,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/TodayWatchTasteInsightPolicy.kt,3433,ported_verified,Features/Home/TodayWatchTasteInsightPolicy.swift,Features/Plugin,,今日推荐口味洞察：偏好 UP Top5、负反馈关键词/UP 与最近不感兴趣视频
 plugin,plugin/VideoTagFilter.kt,13620,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxActionMenus.kt,10480,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxComposerPanelContent.kt,25185,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1118,7 +1118,7 @@ settings,settings/TelemetryDisclosurePolicy.kt,4170,open,,Features/Settings,,无
 settings,settings/ThemeCustomColorPickerDialog.kt,27365,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ThemeHomePreview.kt,11781,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ThemeOptionPreviewThumb.kt,8307,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/ThemePreferencePolicy.kt,3343,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/ThemePreferencePolicy.kt,3343,ported_verified,Features/Settings/ThemePreferencePolicy.swift,Features/Settings,,主题模式/AMOLED 旧值兼容、MD3 取色来源与自定义十六进制色值归一化/校验
 settings,settings/ThemePresentationQuickBar.kt,3622,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ThemePreviewCoverArt.kt,2764,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ThemeStylePalettePreview.kt,2433,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1137,7 +1137,7 @@ settings,settings/diagnostics/StartupRecoveryActivity.kt,6113,open,,Features/Set
 settings,settings/highlights/UpdateHighlightPolicy.kt,220870,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/highlights/UpdateHighlightsHost.kt,43137,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/policy/AppearanceSettingsLayoutPolicy.kt,589,ported_verified,Features/Settings/AppearanceSettingsLayoutPolicy.swift,Features/Settings,,外观设置页可展开/紧凑模式底部留白计算
-settings,settings/policy/ReleaseChannelDisclaimer.kt,3113,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/policy/ReleaseChannelDisclaimer.kt,3113,ported_verified,Features/Settings/ReleaseChannelDisclaimer.swift,Features/Settings,,官方 GitHub/Telegram 频道与交流群 URL 常量
 settings,settings/policy/SettingsTabletLayoutPolicy.kt,1537,ported_verified,Features/Settings/SettingsTabletLayoutPolicy.swift,Features/Settings,,设置页分栏阈值 840/折叠铰链 600、单栏内容条件与三档分栏比例/内边距/最大宽度
 settings,settings/policy/VisualEffectTogglePolicy.kt,1955,ported_verified,Features/Settings/VisualEffectTogglePolicy.swift,Features/Settings,,顶栏模糊/渐进模糊与底栏模糊/液态玻璃开启时互斥、关闭保留对方状态
 settings,settings/screen/AnimationSettingsScreen.kt,91507,name_match_candidate,Features/Settings/AnimationSettingsPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1330,7 +1330,7 @@ video,video/danmaku/DanmakuSettingsPolicy.kt,905,ported_verified,Features/Player
 video,video/danmaku/DanmakuTapAnchor.kt,2216,ported_verified,Features/Detail/DanmakuTapAnchor.swift,Features/Detail + Features/Player + Features/Video,,弹幕局部命中边界换算为窗口坐标并裁剪到可见视口
 video,video/danmaku/DanmakuTypeFilterPolicy.kt,1805,ported_verified,Features/Detail/DanmakuTypeFilterPolicy.swift,Features/Detail + Features/Player + Features/Video,,普通/高级/合并弹幕类型与彩色/特殊开关过滤、白色 RGB 判定
 video,video/danmaku/DanmakuViewportPolicy.kt,3103,ported_verified,Features/Detail/DanmakuViewportPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕视口有效性校验与竖屏上方留白带计算
-video,video/danmaku/HotDanmakuPolicy.kt,3468,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/danmaku/HotDanmakuPolicy.kt,3468,ported_verified,Features/Detail/HotDanmakuPolicy.swift,Features/Detail + Features/Player + Features/Video,,高赞弹幕索引（15s 窗口、点赞>=10）、排序去重与最多 3 条宽度适配
 video,video/danmaku/Probe.kt,10839,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/danmaku/WebMaskParser.kt,13369,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/danmaku/WebMaskSvgGeometry.kt,9373,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1374,7 +1374,7 @@ video,video/playback/policy/VideoAbLoopPolicy.kt,8280,open,,Features/Detail + Fe
 video,video/playback/policy/VideoHdrPresentationPolicy.kt,3370,ported_verified,Features/Player/VideoHdrPresentationPolicy.swift,Features/Detail + Features/Player + Features/Video,,HDR 传输函数识别与高光裕度/弹幕亮度系数状态
 video,video/playback/policy/VideoUiWorkPolicy.kt,1987,ported_verified,Features/Detail/VideoUiWorkPolicy.swift,Features/Detail + Features/Player + Features/Video,,按媒体/令牌/分P/后台/消费者类型判定视频 UI 工作许可（可见/隐藏/过期）
 video,video/playback/resolver/NextPlaybackResolver.kt,4005,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/playback/session/PlaybackFirstFrameTracker.kt,2765,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/session/PlaybackFirstFrameTracker.kt,2765,ported_verified,Features/Player/PlaybackFirstFrameListener.swift,Features/Detail + Features/Player + Features/Video,,首帧渲染/已播放状态、启动 seek 重置与换集/空闲状态清理
 video,video/playback/session/PlaybackHistorySession.kt,1621,ported_verified,Features/Player/PlaybackHistorySession.swift,Features/Detail + Features/Player + Features/Video,,绑定媒体真正播放后才允许写历史、进度捕获与结束位置
 video,video/playback/session/PlaybackLifecycleCoordinator.kt,6709,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/session/PlaybackReleaseScheduler.kt,4208,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1830,7 +1830,7 @@ video,video/viewmodel/CommentSearchLoader.kt,3826,open,,Features/Detail + Featur
 video,video/viewmodel/CommentSearchWorkGate.kt,1004,ported_verified,Features/Detail/CommentSearchWorkGate.swift,Features/Detail + Features/Player + Features/Video,,评论搜索消费者许可集合与隐藏时跳过补拉请求
 video,video/viewmodel/FavoriteSaveUiPolicy.kt,906,ported_verified,Features/Player/FavoriteSaveUiPolicy.swift,Features/Detail + Features/Player + Features/Video,,收藏夹选择变化后的收藏状态、计数增减与成员变更
 video,video/viewmodel/PlaybackCompletionPolicy.kt,2661,ported_verified,Features/Player/PlaybackCompletionPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放完成行为到结束动作映射、自动续播优先级、重复模式与评论交互抑制
-video,video/viewmodel/PlaybackResumeNoticePolicy.kt,2816,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/PlaybackResumeNoticePolicy.kt,2816,ported_verified,Features/Detail/PlaybackResumeNoticePolicy.swift,Features/Detail + Features/Player + Features/Video,,续播位置提示条件/到达判定、分P续播提示模型与解析
 video,video/viewmodel/PlayerToastPolicy.kt,755,ported_verified,Features/Player/PlayerToastPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器提示/清晰度居中高亮提示模型
 video,video/viewmodel/RelatedVideoFilter.kt,2329,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/RelatedVideoPublicationGate.kt,753,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

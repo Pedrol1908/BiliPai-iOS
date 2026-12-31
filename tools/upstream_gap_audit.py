@@ -621,6 +621,13 @@ VERIFIED_PORTS = {
     "video/ui/gesture/TwoFingerSpeedGesturePolicy.kt": ("Features/Detail/TwoFingerSpeedGesturePolicy.swift", "双指速度手势开关互斥、轴向锁定与按拖距计算倍速档位"),
     "home/HomeFeedMergePolicy.kt": ("Features/Home/HomeFeedMergePolicy.swift", "多源推荐流轮询交错合并、按 bvid/aid/owner 等身份去重与头像补全"),
     "list/HistoryFilterTabChromePolicy.kt": ("Features/Profile/HistoryFilterTabChromePolicy.swift", "历史筛选液态 Dock/原生 chip 规格与 5/4 项宽度档位"),
+    "settings/ThemePreferencePolicy.kt": ("Features/Settings/ThemePreferencePolicy.swift", "主题模式/AMOLED 旧值兼容、MD3 取色来源与自定义十六进制色值归一化/校验"),
+    "settings/policy/ReleaseChannelDisclaimer.kt": ("Features/Settings/ReleaseChannelDisclaimer.swift", "官方 GitHub/Telegram 频道与交流群 URL 常量"),
+    "plugin/TodayWatchTasteInsightPolicy.kt": ("Features/Home/TodayWatchTasteInsightPolicy.swift", "今日推荐口味洞察：偏好 UP Top5、负反馈关键词/UP 与最近不感兴趣视频"),
+    "video/viewmodel/PlaybackResumeNoticePolicy.kt": ("Features/Detail/PlaybackResumeNoticePolicy.swift", "续播位置提示条件/到达判定、分P续播提示模型与解析"),
+    "video/playback/session/PlaybackFirstFrameTracker.kt": ("Features/Player/PlaybackFirstFrameListener.swift", "首帧渲染/已播放状态、启动 seek 重置与换集/空闲状态清理"),
+    "video/danmaku/HotDanmakuPolicy.kt": ("Features/Detail/HotDanmakuPolicy.swift", "高赞弹幕索引（15s 窗口、点赞>=10）、排序去重与最多 3 条宽度适配"),
+    "home/HomeCoverRequestPolicy.kt": ("Features/Home/HomeCoverRequestPolicy.swift", "4:3 官方封面优先、32px 桶宽请求规格/缓存键与图片 URL 规格"),
 }
 
 FEATURE_AREA = {
