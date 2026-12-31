@@ -396,6 +396,11 @@ struct AppearanceSettingsSheet: View {
                         Label("消息通知", systemImage: "bell.badge")
                     }
                     NavigationLink {
+                        FilterHistoryView()
+                    } label: {
+                        Label("过滤记录", systemImage: "line.3.horizontal.decrease.circle")
+                    }
+                    NavigationLink {
                         DiagnosticsView()
                     } label: {
                         Label("诊断信息", systemImage: "stethoscope")

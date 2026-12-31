@@ -36,6 +36,13 @@ final class CommentModel: ObservableObject {
             let payload = try await api.comments(aid: aid, sort: sort, type: type)
             var list = payload.topReplies ?? []
             list.append(contentsOf: payload.replies ?? [])
+            for comment in list {
+                let blocked = CommentBlockStore.shared.blocks(comment)
+                let jsBlocked = JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
+                if blocked || jsBlocked {
+                    FilterHistoryStore.shared.record(kind: "评论", reason: blocked ? "评论屏蔽规则" : "JS 过滤器", text: comment.content?.message ?? "", author: comment.member?.uname ?? "")
+                }
+            }
             comments = list.filter { comment in
                 !CommentBlockStore.shared.blocks(comment)
                     && !JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
@@ -108,7 +115,15 @@ final class CommentModel: ObservableObject {
         let nextPage = replyPages[root] ?? 1
         do {
             let payload = try await api.subComments(aid: aid, root: root, page: nextPage, type: type)
-            let incoming = (payload.replies ?? []).filter { sub in
+            let rawReplies = payload.replies ?? []
+            for sub in rawReplies {
+                let blocked = CommentBlockStore.shared.blocks(sub)
+                let jsBlocked = JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
+                if blocked || jsBlocked {
+                    FilterHistoryStore.shared.record(kind: "评论", reason: blocked ? "评论屏蔽规则" : "JS 过滤器", text: sub.content?.message ?? "", author: sub.member?.uname ?? "")
+                }
+            }
+            let incoming = rawReplies.filter { sub in
                 !CommentBlockStore.shared.blocks(sub)
                     && !JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
             }

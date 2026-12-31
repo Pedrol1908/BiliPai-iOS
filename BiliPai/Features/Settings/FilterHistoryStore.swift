@@ -1,0 +1,116 @@
+import SwiftUI
+
+struct FilterHistoryRecord: Codable, Identifiable {
+    let id: UUID
+    let kind: String
+    let reason: String
+    let text: String
+    let author: String
+    let date: Date
+}
+
+/// 内容过滤历史记录（适配上游 ContentFilterHistory，本地保留最近 200 条）
+@MainActor
+final class FilterHistoryStore: ObservableObject {
+    static let shared = FilterHistoryStore()
+    @Published private(set) var records: [FilterHistoryRecord] = []
+    private let key = "bilipai.filter.history.v1"
+    private let limit = 200
+
+    private init() {
+        load()
+        _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.load() }
+        }
+    }
+
+    func record(kind: String, reason: String, text: String, author: String = "") {
+        let trimmedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedText.isEmpty || !author.isEmpty else { return }
+        if records.prefix(30).contains(where: { $0.kind == kind && $0.text == trimmedText && $0.reason == reason && $0.author == author }) { return }
+        records.insert(FilterHistoryRecord(id: UUID(), kind: kind, reason: reason, text: trimmedText, author: author, date: Date()), at: 0)
+        if records.count > limit { records.removeLast(records.count - limit) }
+        save()
+    }
+
+    func clear(kind: String? = nil) {
+        if let kind { records.removeAll { $0.kind == kind } } else { records.removeAll() }
+        save()
+    }
+
+    private func load() {
+        if let data = UserDefaults.standard.data(forKey: key),
+           let saved = try? JSONDecoder().decode([FilterHistoryRecord].self, from: data) {
+            records = saved
+        }
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(records) {
+            UserDefaults.standard.set(data, forKey: key)
+        }
+    }
+}
+
+struct FilterHistoryView: View {
+    @ObservedObject private var store = FilterHistoryStore.shared
+    @State private var kind = "全部"
+    private let kinds = ["全部", "视频", "评论"]
+
+    private var filtered: [FilterHistoryRecord] {
+        kind == "全部" ? store.records : store.records.filter { $0.kind == kind }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Picker("类型", selection: $kind) {
+                ForEach(kinds, id: \.self) { Text($0).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal).padding(.vertical, 8)
+            if filtered.isEmpty {
+                FeedStateView(message: "暂无过滤记录", retry: nil)
+            } else {
+                List(filtered) { record in
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 6) {
+                            Text(record.kind)
+                                .font(.caption2.weight(.bold))
+                                .padding(.horizontal, 6).padding(.vertical, 2)
+                                .background(BiliPalette.rose.opacity(0.15), in: Capsule())
+                                .foregroundStyle(BiliPalette.rose)
+                            Text(record.reason).font(.caption).foregroundStyle(.secondary)
+                            Spacer()
+                            Text(Self.dateText(record.date)).font(.caption2).foregroundStyle(.secondary)
+                        }
+                        if !record.text.isEmpty { Text(record.text).font(.subheadline).lineLimit(3) }
+                        if !record.author.isEmpty { Text("作者：\(record.author)").font(.caption).foregroundStyle(.secondary) }
+                    }
+                    .padding(.vertical, 2)
+                }
+                .listStyle(.plain)
+            }
+        }
+        .navigationTitle("过滤记录")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button(role: .destructive) {
+                        store.clear(kind: kind == "全部" ? nil : kind)
+                    } label: {
+                        Label(kind == "全部" ? "清空全部记录" : "清空\(kind)记录", systemImage: "trash")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+            }
+        }
+    }
+
+    static func dateText(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MM-dd HH:mm"
+        return formatter.string(from: date)
+    }
+}

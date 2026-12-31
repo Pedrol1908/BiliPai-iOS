@@ -79,9 +79,22 @@ final class HomeFeedModel: ObservableObject {
         }
     }
 
-    /// 应用信息流过滤规则与本地「不感兴趣」隐藏
+    /// 应用信息流过滤规则与本地「不感兴趣」隐藏，并记录被过滤内容
     private func applyFilters(_ items: [FeedItem]) -> [FeedItem] {
-        AppearanceSettings.shared.filterStore.apply(to: items).filter { !FeedDismissStore.shared.isHidden($0.bvid) }
+        let kept = AppearanceSettings.shared.filterStore.apply(to: items).filter { !FeedDismissStore.shared.isHidden($0.bvid) }
+        let keptIDs = Set(kept.map { $0.id })
+        for item in items where !keptIDs.contains(item.id) {
+            let reason: String
+            if FeedDismissStore.shared.isHidden(item.bvid) {
+                reason = "不感兴趣"
+            } else if let rule = AppearanceSettings.shared.filterStore.rules.first(where: { $0.enabled && $0.matches(item) }) {
+                reason = "规则：\(rule.name)"
+            } else {
+                reason = "JS 过滤器"
+            }
+            FilterHistoryStore.shared.record(kind: "视频", reason: reason, text: item.title ?? "", author: item.owner?.name ?? "")
+        }
+        return kept
     }
 
     /// 首页卡片「不感兴趣」：本地隐藏并持久化
