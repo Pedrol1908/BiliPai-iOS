@@ -7,6 +7,7 @@ final class VideoDetailModel: ObservableObject {
     @Published private(set) var folders: [FavoriteFolder] = []
     @Published private(set) var bgmList: [BgmInfo] = []
     @Published private(set) var tags: [VideoTag] = []
+    @Published var inWatchLater = false
     @Published private(set) var selectedCID: Int = 0
     @Published private(set) var loading = true
     @Published private(set) var errorMessage: String?
@@ -29,6 +30,12 @@ final class VideoDetailModel: ObservableObject {
             tags = (try? await api.videoTags(bvid: bvid, cid: info.cid?.value ?? 0)) ?? []
             if vault.isLoggedIn, let mid = vault.profile?.mid {
                 folders = (try? await api.favorites(uid: mid)) ?? []
+            }
+            if vault.isLoggedIn {
+                let list = (try? await api.watchLaterList()) ?? []
+                inWatchLater = list.contains { $0.bvid == bvid }
+            } else {
+                inWatchLater = false
             }
         } catch {
             errorMessage = error.localizedDescription

@@ -271,12 +271,19 @@ struct VideoDetailView: View {
             Button {
                 Task {
                     do {
-                        _ = try await api.watchLaterAdd(bvid: bvid)
-                        actionHint = "已加入稍后再看"
+                        if model.inWatchLater {
+                            _ = try await api.watchLaterRemove(bvid: bvid)
+                            model.inWatchLater = false
+                            actionHint = "已从稍后再看移除"
+                        } else {
+                            _ = try await api.watchLaterAdd(bvid: bvid)
+                            model.inWatchLater = true
+                            actionHint = "已加入稍后再看"
+                        }
                     } catch { actionHint = error.localizedDescription }
                 }
             } label: {
-                Label("稍后再看", systemImage: "clock.arrow.circlepath").font(.caption.weight(.semibold))
+                Label(model.inWatchLater ? "已在稍后再看" : "稍后再看", systemImage: model.inWatchLater ? "clock.arrow.circlepath.circle.fill" : "clock.arrow.circlepath").font(.caption.weight(.semibold))
             }
             .buttonStyle(.bordered)
             .tint(BiliPalette.rose)
