@@ -80,7 +80,7 @@ enum SettingsBackupManager {
         "bilipai.accent.rose", "bilipai.glass", "bilipai.eye", "bilipai.eye.warmth",
         "bilipai.theme.mode", "bilipai.theme.schedule.enabled", "bilipai.theme.schedule.start", "bilipai.theme.schedule.end", "bilipai.font.preset",
         "bilipai.filter.rules.v1", "bilipai.jsplugins.v1", "bilipai.search.history",
-        "bilipai.progress.v1", "bilipai.lastPlayback.v1", "bilipai.listen.history.v1", "bilipai.dismissed.videos", "bilipai.speed.options", "bilipai.tabbar.hidden"
+        "bilipai.progress.v1", "bilipai.lastPlayback.v1", "bilipai.listen.history.v1", "bilipai.dismissed.videos", "bilipai.speed.options", "bilipai.tabbar.hidden", "bilipai.update.autoCheck", "bilipai.player.fillMode"
     ]
 
     static func isBackupKey(_ key: String) -> Bool {

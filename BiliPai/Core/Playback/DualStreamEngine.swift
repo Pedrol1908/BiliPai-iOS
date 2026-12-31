@@ -10,6 +10,9 @@ final class DualStreamEngine: ObservableObject {
     @Published private(set) var duration: TimeInterval = 0
     @Published private(set) var isLoading = true
     @Published var volume: Float = 1.0 { didSet { audioPlayer?.volume = volume } }
+    var videoGravity: AVLayerVideoGravity = .resizeAspect {
+        didSet { playerLayer.videoGravity = videoGravity }
+    }
 
     let playerLayer = AVPlayerLayer()
     private var videoPlayer: AVPlayer?
@@ -134,6 +137,7 @@ struct VideoLayerView: UIViewRepresentable {
     func updateUIView(_ uiView: UIView, context: Context) {
         MainActor.assumeIsolated {
             engine.playerLayer.frame = uiView.bounds
+            engine.playerLayer.videoGravity = engine.videoGravity
         }
     }
 }

@@ -80,6 +80,7 @@ struct PlayerContent: View {
     @StateObject private var engine = DualStreamEngine()
     @StateObject private var model: PlayerModel
     @ObservedObject private var speedOptions = SpeedOptionsStore.shared
+    @AppStorage("bilipai.player.fillMode") private var videoFillMode = false
     @StateObject private var pip = PiPHolder()
     @State private var controlsVisible = true
     @State private var showingQuality = false
@@ -148,6 +149,7 @@ struct PlayerContent: View {
                 .onAppear {
                     model.setCanvasSize(geo.size)
                     playerSize = geo.size
+                    engine.videoGravity = videoFillMode ? .resizeAspectFill : .resizeAspect
                 }
                 .onChange(of: geo.size) { _, newSize in
                     model.setCanvasSize(newSize)
@@ -493,6 +495,12 @@ struct PlayerContent: View {
                         }
                     } label: {
                         Text("倍速").font(.caption.weight(.semibold)).foregroundStyle(.white)
+                    }
+                    Button {
+                        videoFillMode.toggle()
+                        engine.videoGravity = videoFillMode ? .resizeAspectFill : .resizeAspect
+                    } label: {
+                        Text(videoFillMode ? "填充" : "适应").font(.caption.weight(.semibold)).foregroundStyle(.white)
                     }
                     Menu {
                         Button("设置 A 点") { model.setLoopPointA() }
