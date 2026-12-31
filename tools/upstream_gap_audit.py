@@ -670,6 +670,22 @@ VERIFIED_PORTS = {
     "video/note/VideoNoteEmotionPolicy.kt": ("Features/Video/VideoNoteEmotionPolicy.swift", "视频笔记空态/保存反馈/冲突提示文案"),
     "message/feed/SystemNoticeContentPolicy.kt": ("Features/Message/SystemNoticeContentPolicy.swift", "系统通知内容 `#{label}{link}` 标记与纯文本链接分段解析"),
     "live/LiveDanmakuFilterPolicy.kt": ("Features/Live/LiveDanmakuFilterPolicy.swift", "直播弹幕屏蔽规则匹配、纯表情弹幕判定与命中原因"),
+    "audio/player/SleepTimerFadePolicy.kt": ("Features/Audio/SleepTimerFadePolicy.swift", "睡眠定时渐弱窗口/音量曲线、深夜时段与结束文案"),
+    "bangumi/policy/BangumiResumePolicy.kt": ("Features/Bangumi/BangumiResumePolicy.swift", "番剧集选择、续播位置与心跳上报条件"),
+    "home/HomeDockBackdropReusePolicy.kt": ("Features/Home/HomeDockBackdropReusePolicy.swift", "首页背景/导航 Dock 复用 Haze 的纯布尔协调规则"),
+    "home/HomeFeedGridPolicy.kt": ("Features/Home/HomeFeedGridPolicy.swift", "首页网格列数/宽屏分档/固定列记忆与卡片比例"),
+    "home/components/MineSideDrawerVisualPolicy.kt": ("Features/Home/MineSideDrawerVisualPolicy.swift", "侧边抽屉玻璃调色板与遮罩透明度"),
+    "home/components/cards/HomeCardTintTimingPolicy.kt": ("Features/Home/HomeCardTintTimingPolicy.swift", "首页卡片跟随取色的渐入时长决策"),
+    "home/policy/HomeBottomBarScrollPolicy.kt": ("Features/Home/HomeBottomBarScrollPolicy.swift", "首页底栏滚动显隐意图、采样门槛与 chrome 偏移"),
+    "list/FavoriteFolderCoverPrefetchPolicy.kt": ("Features/Profile/FavoriteFolderCoverPrefetchPolicy.swift", "收藏夹补封面目标筛选与预取前缀终点"),
+    "list/FavoritePlaybackPolicy.kt": ("Features/Profile/FavoritePlaybackPolicy.swift", "收藏夹外部播放列表构建与翻页/使用条件"),
+    "video/ui/overlay/MiniPlayerOverlayShellPolicy.kt": ("Features/Player/MiniPlayerOverlayShellPolicy.swift", "悬浮迷你播放器外壳圆角/阴影/主题色适配"),
+    "dynamic/components/UltraHdrPreviewPolicy.kt": ("Features/Dynamic/UltraHdrPreviewPolicy.swift", "Ultra HDR 预览弹窗颜色模式与 Gainmap 门槛"),
+    "home/components/TopTabMaterialIconPolicy.kt": ("Features/Home/TopTabMaterialIconPolicy.swift", "顶部栏目 key/中文标签到 SF Symbol 的固定映射"),
+    "dynamic/DynamicAuthorSearchPolicy.kt": ("Features/Dynamic/DynamicAuthorSearchPolicy.swift", "动态关注 UP 搜索预填、拼音匹配、排序与联想模型"),
+    "plugin/js/ExternalMediaDanmaku.kt": ("Features/Plugin/ExternalMediaDanmaku.swift", "JS 插件弹幕条目映射与颜色解析"),
+    "onboarding/FirstLaunchSetupStore.kt": ("Features/Onboarding/FirstLaunchSetupStore.swift", "首次启动主题/材质设置流程持久化"),
+    "following/FollowingUserPresentationPolicy.kt": ("Features/Following/FollowingUserPresentationPolicy.swift", "关注时间标签与认证徽章展示"),
 }
 
 FEATURE_AREA = {

@@ -27,6 +27,7 @@ struct FavoriteFolderInfo: Equatable {
     var title: String = ""
     var attr: Int = 0
     var media_count: Int = 0
+    var cover: String = ""
     var source: FavFolderSource = .other
 }
 
