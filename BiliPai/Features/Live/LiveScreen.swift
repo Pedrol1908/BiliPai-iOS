@@ -278,6 +278,7 @@ struct LiveRoomScreen: View {
     @State private var danmakuText = ""
     @State private var sendingDanmaku = false
     @State private var followingAnchor = false
+    @State private var showLiveShare = false
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -413,6 +414,17 @@ struct LiveRoomScreen: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { Button("关闭") { dismiss() } }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showLiveShare = true } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+            }
+        }
+        .sheet(isPresented: $showLiveShare) {
+            let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
+            let title = detail?.room_info?.title ?? room.title ?? "B站直播间"
+            let url = URL(string: "https://live.bilibili.com/\(roomID)") ?? URL(string: "https://live.bilibili.com")!
+            ShareSheet(items: [title, url])
         }
         .sheet(isPresented: $showRank) {
             LiveContributionRankSheet(

@@ -30,8 +30,27 @@ final class MessageModel: ObservableObject {
     func open(_ session: IMSession) async {
         activeSession = session
         guard let talker = session.talkerId?.value else { return }
-        do { messages = try await api.imMessages(talkerID: talker) }
-        catch { errorMessage = error.localizedDescription }
+        do {
+            messages = try await api.imMessages(talkerID: talker)
+            if let lastSeq = messages.compactMap({ $0.msgSeqno?.value }).max(), lastSeq > 0 {
+                _ = try? await api.imMarkRead(talkerID: talker, ackSeqno: lastSeq)
+            }
+        } catch { errorMessage = error.localizedDescription }
+    }
+
+    /// 撤回自己的消息（上游 withdrawMessage）
+    func withdraw(_ msg: IMMessage) async {
+        guard let talker = activeSession?.talkerId?.value, let key = msg.msgKey?.value, key > 0 else {
+            errorMessage = "该消息暂不支持撤回"
+            return
+        }
+        errorMessage = nil
+        do {
+            _ = try await api.imWithdrawMessage(talkerID: talker, msgKey: key)
+            messages = try await api.imMessages(talkerID: talker)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 
     func send() async {
@@ -162,6 +181,18 @@ struct MessageScreen: View {
                                     .background(mine ? BiliPalette.rose.opacity(0.18) : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12))
                             }
                             if !mine { Spacer() }
+                        }
+                        .contextMenu {
+                            if let text = msg.content, !text.isEmpty, Self.imageURL(from: msg) == nil {
+                                Button {
+                                    UIPasteboard.general.string = text
+                                } label: { Label("复制消息", systemImage: "doc.on.doc") }
+                            }
+                            if mine, msg.msgKey != nil {
+                                Button(role: .destructive) {
+                                    Task { await model.withdraw(msg) }
+                                } label: { Label("撤回消息", systemImage: "arrow.uturn.backward") }
+                            }
                         }
                     }
                 }

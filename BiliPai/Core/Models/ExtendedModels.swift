@@ -176,6 +176,7 @@ struct IMMessage: Codable, Identifiable {
     let timestamp: FlexibleInt?
     let content: String?
     let msgType: FlexibleInt?
+    let msgKey: FlexibleInt?
 }
 
 struct IMMessagePayload: Codable {

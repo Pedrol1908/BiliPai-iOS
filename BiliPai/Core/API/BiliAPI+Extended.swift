@@ -196,6 +196,33 @@ extension BiliAPI {
         return uploaded
     }
 
+    /// 撤回私信消息（上游 withdrawMessage：send_msg msg_type=5，content 为 msg_key 字符串）
+    @discardableResult
+    func imWithdrawMessage(talkerID: Int, msgKey: Int) async throws -> EmptyPayload {
+        let sender = vault.profile?.mid ?? 0
+        let now = Int(Date().timeIntervalSince1970)
+        return try await transport.postForm("https://api.vc.bilibili.com/web_im/v1/web_im/send_msg", params: [
+            ("msg[sender_uid]", "\(sender)"),
+            ("msg[receiver_id]", "\(talkerID)"),
+            ("msg[receiver_type]", "1"),
+            ("msg[msg_type]", "5"),
+            ("msg[content]", "\(msgKey)"),
+            ("msg[dev_id]", UUID().uuidString),
+            ("msg[timestamp]", "\(now)"),
+            ("csrf", vault.cookies["bili_jct"] ?? ""),
+        ])
+    }
+
+    /// 标记私信会话已读（上游 updateAck / session_svr/v1/session_svr/update_ack）
+    @discardableResult
+    func imMarkRead(talkerID: Int, ackSeqno: Int) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm("https://api.vc.bilibili.com/session_svr/v1/session_svr/update_ack", params: [
+            ("talker_id", "\(talkerID)"), ("session_type", "1"), ("ack_seqno", "\(ackSeqno)"),
+            ("csrf", csrf), ("csrf_token", csrf)
+        ])
+    }
+
     /// 发送私信图片消息（上游 sendImageMessage：msg_type=2，content={url,height,width,imageType,original,size}）
     func imSendImage(talkerID: Int, image: DynamicUploadImageData, imageType: String = "jpeg") async throws -> EmptyPayload {
         let payload: [String: Any] = [
