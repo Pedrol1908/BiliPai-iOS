@@ -5,6 +5,7 @@ final class VideoActionsModel: ObservableObject {
     @Published private(set) var liked = false
     @Published private(set) var coined = false
     @Published private(set) var favorited = false
+    @Published private(set) var tripleBusy = false
     @Published var feedback: String?
     private let api: BiliAPI
     private let vault: CredentialVault
@@ -49,6 +50,31 @@ final class VideoActionsModel: ObservableObject {
             feedback = "已加入收藏夹"
         } catch { feedback = error.localizedDescription }
     }
+
+    /// 一键三连：依次点赞、投币（2 枚）并收藏到指定收藏夹，已完成的步骤自动跳过
+    func tripleAction(folderID: Int, folderTitle: String) async {
+        guard canInteract else { feedback = "请先登录"; return }
+        guard !tripleBusy else { return }
+        tripleBusy = true
+        defer { tripleBusy = false }
+        do {
+            if !liked {
+                _ = try await api.likeVideo(bvid: bvid, liked: true)
+                liked = true
+            }
+            if !coined {
+                _ = try await api.coinVideo(bvid: bvid, multiply: 2)
+                coined = true
+            }
+            if !favorited {
+                _ = try await api.favoriteVideo(bvid: bvid, aid: aid, folderID: folderID)
+                favorited = true
+            }
+            feedback = "一键三连成功：已点赞、投币并收藏到「\(folderTitle)」"
+        } catch {
+            feedback = "一键三连部分完成：\(error.localizedDescription)"
+        }
+    }
 }
 
 struct VideoActionsBar: View {
@@ -66,6 +92,7 @@ struct VideoActionsBar: View {
     @State private var showShare = false
     @State private var showShareOptions = false
     @State private var showFolders = false
+    @State private var showTripleFolders = false
     @State private var showNewFolder = false
 
     init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, title: String, folders: [FavoriteFolder], coverURL: String? = nil, authorName: String? = nil, authorID: Int? = nil, onFoldersChanged: (() -> Void)? = nil) {
@@ -99,6 +126,14 @@ struct VideoActionsBar: View {
                     else { showFolders = true }
                 }
                 actionButton("square.and.arrow.up", "分享", active: false) { showShareOptions = true }
+                actionButton(model.liked && model.coined && model.favorited ? "heart.circle.fill" : "heart.circle", "三连", active: model.liked && model.coined && model.favorited) {
+                    HapticSettings.shared.likeFeedback()
+                    if folders.isEmpty {
+                        Task { await model.tripleAction(folderID: 0, folderTitle: "默认收藏夹") }
+                    } else {
+                        showTripleFolders = true
+                    }
+                }
                 Spacer()
             }
             if let feedback = model.feedback {
@@ -112,6 +147,23 @@ struct VideoActionsBar: View {
         }
         .sheet(isPresented: $showShare) {
             ShareSheet(items: [title, VideoShare.url(bvid: bvid)])
+        }
+        .sheet(isPresented: $showTripleFolders) {
+            NavigationStack {
+                List {
+                    Section("选择三连收藏夹") {
+                        ForEach(folders) { folder in
+                            Button(folder.title ?? "收藏夹") {
+                                showTripleFolders = false
+                                Task { await model.tripleAction(folderID: folder.id, folderTitle: folder.title ?? "收藏夹") }
+                            }
+                        }
+                    }
+                }
+                .navigationTitle("一键三连")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("取消") { showTripleFolders = false } } }
+            }
         }
         .sheet(isPresented: $showFolders) {
             NavigationStack {
@@ -149,7 +201,7 @@ struct VideoActionsBar: View {
                 Text(label).font(.caption2)
             }
             .foregroundStyle(active ? BiliPalette.rose : .primary)
-            .frame(minWidth: 56)
+            .frame(minWidth: 48)
             .padding(.vertical, 8)
             .glassSurface(radius: 12)
         }
