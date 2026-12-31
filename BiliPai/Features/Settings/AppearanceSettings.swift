@@ -35,6 +35,7 @@ final class AppearanceSettings: ObservableObject {
     @Published var darkScheduleEnabled: Bool { didSet { UserDefaults.standard.set(darkScheduleEnabled, forKey: "bilipai.theme.schedule.enabled") } }
     @Published var darkScheduleStartMinute: Int { didSet { UserDefaults.standard.set(darkScheduleStartMinute, forKey: "bilipai.theme.schedule.start") } }
     @Published var darkScheduleEndMinute: Int { didSet { UserDefaults.standard.set(darkScheduleEndMinute, forKey: "bilipai.theme.schedule.end") } }
+    @Published var fontSizePreset: String { didSet { UserDefaults.standard.set(fontSizePreset, forKey: "bilipai.font.preset") } }
     @Published var filterStore = FeedFilterStore()
 
     init() {
@@ -47,6 +48,7 @@ final class AppearanceSettings: ObservableObject {
         darkScheduleEnabled = u.object(forKey: "bilipai.theme.schedule.enabled") as? Bool ?? false
         darkScheduleStartMinute = u.object(forKey: "bilipai.theme.schedule.start") as? Int ?? 22 * 60
         darkScheduleEndMinute = u.object(forKey: "bilipai.theme.schedule.end") as? Int ?? 7 * 60
+        fontSizePreset = u.string(forKey: "bilipai.font.preset") ?? "standard"
         _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
             self?.reloadFromDefaults()
         }
@@ -63,6 +65,17 @@ final class AppearanceSettings: ObservableObject {
         darkScheduleEnabled = u.object(forKey: "bilipai.theme.schedule.enabled") as? Bool ?? false
         darkScheduleStartMinute = u.object(forKey: "bilipai.theme.schedule.start") as? Int ?? 22 * 60
         darkScheduleEndMinute = u.object(forKey: "bilipai.theme.schedule.end") as? Int ?? 7 * 60
+        fontSizePreset = u.string(forKey: "bilipai.font.preset") ?? "standard"
+    }
+
+    /// 应用字体大小（对齐上游 appFontSizePreset 的 iOS Dynamic Type 等效实现）
+    var dynamicTypeSize: DynamicTypeSize {
+        switch fontSizePreset {
+        case "small": return .small
+        case "large": return .xLarge
+        case "xlarge": return .xxLarge
+        default: return .large
+        }
     }
 
     /// 定时深色主题判定（对齐上游 DarkThemeSchedule.isScheduledDarkTheme：支持跨午夜区间）
@@ -144,6 +157,7 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var displayPrefs = ContentDisplayPreferences.shared
     @ObservedObject var dismissStore = FeedDismissStore.shared
     @ObservedObject var haptics = HapticSettings.shared
+    @ObservedObject var tabBar = TabBarSettings.shared
     @State private var ruleText = ""
     @State private var status = ""
     @State private var jsName = ""
@@ -231,6 +245,12 @@ struct AppearanceSettingsSheet: View {
                         DatePicker("开始时间", selection: themeTimeBinding(\.darkScheduleStartMinute), displayedComponents: .hourAndMinute)
                         DatePicker("结束时间", selection: themeTimeBinding(\.darkScheduleEndMinute), displayedComponents: .hourAndMinute)
                     }
+                    Picker("字体大小", selection: $settings.fontSizePreset) {
+                        Text("小").tag("small")
+                        Text("标准").tag("standard")
+                        Text("大").tag("large")
+                        Text("超大").tag("xlarge")
+                    }
                     Toggle("主色使用 B 站粉", isOn: $settings.useRoseAccent)
                     Toggle("液态玻璃 / 毛玻璃", isOn: $settings.glassEnabled)
                     Toggle("夜间护眼滤镜", isOn: $settings.eyeProtection)
@@ -290,6 +310,16 @@ struct AppearanceSettingsSheet: View {
                     }
                     Text("可用钩子：shouldHide(item) 过滤首页/搜索/分区/关注流；filterDanmaku(text) 屏蔽视频弹幕；filterLiveDanmaku(text) 屏蔽直播弹幕；filterComment(text) 屏蔽评论（返回 true 即屏蔽）。\n示例：function shouldHide(item) { return item.title.indexOf('广告') >= 0 }").font(.caption2).foregroundStyle(.secondary)
                     if !jsStatus.isEmpty { Text(jsStatus).font(.caption).foregroundStyle(.secondary) }
+                }
+                Section("底部导航栏") {
+                    ForEach(TabBarSettings.allTabs) { tab in
+                        Toggle(isOn: Binding(
+                            get: { tabBar.isVisible(tab.id) },
+                            set: { tabBar.setVisible(tab.id, visible: $0) }
+                        )) {
+                            Label(tab.title, systemImage: tab.icon)
+                        }
+                    }
                 }
                 Section("触感反馈") {
                     Toggle("启用触感反馈", isOn: $haptics.enabled)
