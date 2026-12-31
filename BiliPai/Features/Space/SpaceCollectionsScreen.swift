@@ -34,6 +34,21 @@ struct SpaceCollectionsView: View {
     let api: BiliAPI
     let vault: CredentialVault
     @StateObject private var model: SpaceCollectionsModel
+    @State private var query = ""
+
+    private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private var filteredSeasons: [SeasonItem] {
+        let q = trimmedQuery
+        guard !q.isEmpty else { return model.seasons }
+        return model.seasons.filter { ($0.meta?.name ?? "").localizedCaseInsensitiveContains(q) || ($0.meta?.description ?? "").localizedCaseInsensitiveContains(q) }
+    }
+
+    private var filteredSeries: [SeriesItem] {
+        let q = trimmedQuery
+        guard !q.isEmpty else { return model.series }
+        return model.series.filter { ($0.meta?.name ?? "").localizedCaseInsensitiveContains(q) || ($0.meta?.description ?? "").localizedCaseInsensitiveContains(q) }
+    }
 
     init(mid: Int, api: BiliAPI, vault: CredentialVault) {
         self.mid = mid
@@ -51,9 +66,21 @@ struct SpaceCollectionsView: View {
             } else if model.seasons.isEmpty && model.series.isEmpty {
                 Text("暂无合集或系列").font(.footnote).foregroundStyle(.secondary).padding(.top, 20).frame(maxWidth: .infinity)
             } else {
-                if !model.seasons.isEmpty {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(.secondary)
+                    TextField("搜索合集或系列", text: $query).font(.caption)
+                    if !query.isEmpty {
+                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(.secondary) }.buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 10).padding(.vertical, 6)
+                .background(.ultraThinMaterial, in: Capsule())
+                if filteredSeasons.isEmpty && filteredSeries.isEmpty && !trimmedQuery.isEmpty {
+                    Text("没有匹配的合集或系列").font(.footnote).foregroundStyle(.secondary).padding(.top, 20).frame(maxWidth: .infinity)
+                }
+                if !filteredSeasons.isEmpty {
                     Text("合集").font(.subheadline.weight(.bold))
-                    ForEach(model.seasons) { season in
+                    ForEach(filteredSeasons) { season in
                         NavigationLink {
                             SpaceArchivesScreen(mid: mid, collectionID: season.meta?.seasonId?.value ?? 0, title: season.meta?.name ?? "合集", isSeries: false, api: api, vault: vault)
                         } label: {
@@ -62,9 +89,9 @@ struct SpaceCollectionsView: View {
                         .buttonStyle(.plain)
                     }
                 }
-                if !model.series.isEmpty {
+                if !filteredSeries.isEmpty {
                     Text("系列").font(.subheadline.weight(.bold))
-                    ForEach(model.series) { item in
+                    ForEach(filteredSeries) { item in
                         NavigationLink {
                             SpaceArchivesScreen(mid: mid, collectionID: item.meta?.seriesId?.value ?? 0, title: item.meta?.name ?? "系列", isSeries: true, api: api, vault: vault)
                         } label: {
