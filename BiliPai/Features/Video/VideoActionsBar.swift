@@ -60,12 +60,13 @@ struct VideoActionsBar: View {
     let folders: [FavoriteFolder]
     let coverURL: String?
     let authorName: String?
+    let authorID: Int?
     @StateObject private var model: VideoActionsModel
     @State private var showShare = false
     @State private var showShareOptions = false
     @State private var showFolders = false
 
-    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, title: String, folders: [FavoriteFolder], coverURL: String? = nil, authorName: String? = nil) {
+    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, title: String, folders: [FavoriteFolder], coverURL: String? = nil, authorName: String? = nil, authorID: Int? = nil) {
         self.api = api
         self.vault = vault
         self.bvid = bvid
@@ -74,6 +75,7 @@ struct VideoActionsBar: View {
         self.folders = folders
         self.coverURL = coverURL
         self.authorName = authorName
+        self.authorID = authorID
         _model = StateObject(wrappedValue: VideoActionsModel(api: api, vault: vault, bvid: bvid, aid: aid, folders: folders))
     }
 
@@ -101,7 +103,7 @@ struct VideoActionsBar: View {
             }
         }
         .sheet(isPresented: $showShareOptions) {
-            VideoShareOptionsSheet(api: api, vault: vault, bvid: bvid, title: title, coverURL: coverURL, author: authorName) {
+            VideoShareOptionsSheet(api: api, vault: vault, bvid: bvid, aid: aid, title: title, coverURL: coverURL, author: authorName, authorID: authorID) {
                 showShare = true
             }
         }

@@ -35,7 +35,7 @@ struct VideoDetailView: View {
                     header(detail)
                     actionBar(detail)
                     if let aid = detail.aid?.value {
-                        VideoActionsBar(api: api, vault: vault, bvid: bvid, aid: aid, title: detail.title ?? "", folders: model.folders, coverURL: detail.pic, authorName: detail.owner?.name)
+                        VideoActionsBar(api: api, vault: vault, bvid: bvid, aid: aid, title: detail.title ?? "", folders: model.folders, coverURL: detail.pic, authorName: detail.owner?.name, authorID: detail.owner?.mid?.value)
                     }
                     if let hint = actionHint { Text(hint).font(.caption).foregroundStyle(BiliPalette.sky) }
                     if let pages = detail.pages, pages.count > 1 { partSelector(pages) }

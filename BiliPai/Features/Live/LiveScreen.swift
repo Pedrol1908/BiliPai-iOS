@@ -452,6 +452,18 @@ struct LiveRoomScreen: View {
                     Button { showLiveMessageShare = true } label: {
                         Label("分享到私信", systemImage: "paperplane")
                     }
+                    Button {
+                        let cover = detail?.room_info?.cover ?? room.userCover ?? room.cover ?? ""
+                        guard !cover.isEmpty else { likeMessage = "暂无直播封面"; return }
+                        Task {
+                            do {
+                                try await ImageSaveHelper.saveRemoteImage(cover)
+                                likeMessage = "封面已保存到相册"
+                            } catch { likeMessage = error.localizedDescription }
+                        }
+                    } label: {
+                        Label("保存封面到相册", systemImage: "square.and.arrow.down")
+                    }
                 } label: {
                     Image(systemName: "square.and.arrow.up")
                 }

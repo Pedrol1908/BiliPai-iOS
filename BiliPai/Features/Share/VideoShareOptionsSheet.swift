@@ -6,9 +6,11 @@ struct VideoShareOptionsSheet: View {
     let api: BiliAPI
     let vault: CredentialVault
     let bvid: String
+    let aid: Int?
     let title: String
     let coverURL: String?
     let author: String?
+    let authorID: Int?
     let onSystemShare: () -> Void
     @State private var hint: String?
     @State private var showMessageShare = false
@@ -39,6 +41,19 @@ struct VideoShareOptionsSheet: View {
                             UIPasteboard.general.string = "\(title)\n\(urlString)"
                             hint = "标题和链接已复制"
                         }
+                        if let coverURL, !coverURL.isEmpty {
+                            shareAction("保存封面到相册", icon: "square.and.arrow.down") {
+                                hint = "正在保存封面…"
+                                Task {
+                                    do {
+                                        try await ImageSaveHelper.saveRemoteImage(coverURL)
+                                        hint = "封面已保存到相册"
+                                    } catch {
+                                        hint = error.localizedDescription
+                                    }
+                                }
+                            }
+                        }
                         shareAction("分享到私信", icon: "paperplane") {
                             showMessageShare = true
                         }
@@ -59,7 +74,7 @@ struct VideoShareOptionsSheet: View {
         }
         .presentationDetents([.medium, .large])
         .sheet(isPresented: $showMessageShare) {
-            VideoShareToMessageSheet(api: api, vault: vault, bvid: bvid, title: title, coverURL: coverURL, author: author)
+            VideoShareToMessageSheet(api: api, vault: vault, bvid: bvid, aid: aid, title: title, coverURL: coverURL, author: author, authorID: authorID)
         }
     }
 

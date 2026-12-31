@@ -71,14 +71,17 @@ extension BiliAPI {
         return text
     }
 
-    /// 视频分享卡片内容（source=2 视频，含 bvid/标题/封面/UP主）
-    static func videoShareCardContent(bvid: String, title: String, coverURL: String?, author: String?) -> String {
+    /// 视频分享卡片内容（对齐上游 ContentSharePayload：source=5，id=aid/bvid，headline=title，含 url/thumb/author/author_id）
+    static func videoShareCardContent(bvid: String, title: String, coverURL: String?, author: String?, aid: Int? = nil, authorID: Int? = nil) -> String {
+        let cleanTitle = title.isEmpty ? "B站视频" : title
         var card: [String: Any] = [
-            "id": bvid,
-            "title": title.isEmpty ? "B站视频" : title,
-            "headline": "",
-            "source": 2,
-            "author": author ?? ""
+            "id": (aid ?? 0) > 0 ? "\(aid ?? 0)" : bvid,
+            "title": cleanTitle,
+            "headline": cleanTitle,
+            "source": 5,
+            "url": "https://www.bilibili.com/video/\(bvid)",
+            "author": author ?? "",
+            "author_id": "\(authorID ?? 0)"
         ]
         if let coverURL, !coverURL.isEmpty { card["thumb"] = coverURL }
         guard let data = try? JSONSerialization.data(withJSONObject: card, options: []),

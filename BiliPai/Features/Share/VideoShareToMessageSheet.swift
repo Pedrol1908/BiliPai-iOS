@@ -11,17 +11,21 @@ final class VideoShareToMessageModel: ObservableObject {
     private let api: BiliAPI
     private let vault: CredentialVault
     private let bvid: String
+    private let aid: Int?
     private let title: String
     private let coverURL: String?
     private let author: String?
+    private let authorID: Int?
 
-    init(api: BiliAPI, vault: CredentialVault, bvid: String, title: String, coverURL: String?, author: String?) {
+    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int?, title: String, coverURL: String?, author: String?, authorID: Int?) {
         self.api = api
         self.vault = vault
         self.bvid = bvid
+        self.aid = aid
         self.title = title
         self.coverURL = coverURL
         self.author = author
+        self.authorID = authorID
     }
 
     var isLoggedIn: Bool { vault.isLoggedIn }
@@ -46,7 +50,7 @@ final class VideoShareToMessageModel: ObservableObject {
         sending = true
         errorMessage = nil
         status = nil
-        let content = BiliAPI.videoShareCardContent(bvid: bvid, title: title, coverURL: coverURL, author: author)
+        let content = BiliAPI.videoShareCardContent(bvid: bvid, title: title, coverURL: coverURL, author: author, aid: aid, authorID: authorID)
         let pending = selected
         var success = 0
         var failed = 0
@@ -71,20 +75,24 @@ struct VideoShareToMessageSheet: View {
     let api: BiliAPI
     let vault: CredentialVault
     let bvid: String
+    let aid: Int?
     let title: String
     let coverURL: String?
     let author: String?
+    let authorID: Int?
     @StateObject private var model: VideoShareToMessageModel
     @Environment(\.dismiss) private var dismiss
 
-    init(api: BiliAPI, vault: CredentialVault, bvid: String, title: String, coverURL: String?, author: String?) {
+    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int?, title: String, coverURL: String?, author: String?, authorID: Int?) {
         self.api = api
         self.vault = vault
         self.bvid = bvid
+        self.aid = aid
         self.title = title
         self.coverURL = coverURL
         self.author = author
-        _model = StateObject(wrappedValue: VideoShareToMessageModel(api: api, vault: vault, bvid: bvid, title: title, coverURL: coverURL, author: author))
+        self.authorID = authorID
+        _model = StateObject(wrappedValue: VideoShareToMessageModel(api: api, vault: vault, bvid: bvid, aid: aid, title: title, coverURL: coverURL, author: author, authorID: authorID))
     }
 
     var body: some View {
