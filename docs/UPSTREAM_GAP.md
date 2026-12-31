@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**24**
-- 同名/词干候选（name_match_candidate）：**84**
-- 未核销缺口（open + name_match_candidate）：**1864**
+- 已核销（ported_verified）：**33**
+- 同名/词干候选（name_match_candidate）：**87**
+- 未核销缺口（open + name_match_candidate）：**1855**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -15,18 +15,18 @@
 | feature | 上游文件 | 已核销 | 同名候选 | 未核销 | 平台提示文件 | iOS 对应区域 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | `agreement` | 4 | 4 | 0 | 0 | 0 | Features/Agreement |
-| `aicu` | 4 | 0 | 0 | 4 | 1 | Features/Aicu |
+| `aicu` | 4 | 1 | 0 | 3 | 1 | Features/Aicu |
 | `anime4k` | 16 | 0 | 0 | 16 | 16 | 无（GPU 着色器，需 Metal/AVFoundation 评估） |
 | `appfunctions` | 2 | 1 | 1 | 1 | 1 | Features/Intents |
 | `article` | 25 | 0 | 0 | 25 | 7 | Features/Article + Core/API/BiliAPI+Article |
 | `audio` | 79 | 0 | 9 | 79 | 14 | Features/Audio |
-| `bangumi` | 48 | 2 | 5 | 46 | 15 | Features/Bangumi |
+| `bangumi` | 48 | 3 | 5 | 45 | 15 | Features/Bangumi |
 | `cast` | 9 | 0 | 0 | 9 | 9 | 系统 AirPlay/ShareSheet（无独立投屏实现） |
 | `category` | 1 | 0 | 1 | 1 | 1 | Features/Category |
 | `comment` | 11 | 1 | 0 | 10 | 3 | Features/Comment + BiliAPI+CommentTranslate |
 | `common` | 2 | 2 | 0 | 0 | 0 | Core/Models + Core/Transport（分散） |
-| `download` | 46 | 7 | 1 | 39 | 9 | Features/Download |
-| `dynamic` | 100 | 1 | 7 | 99 | 28 | Features/Dynamic |
+| `download` | 46 | 11 | 2 | 35 | 9 | Features/Download |
+| `dynamic` | 100 | 2 | 7 | 98 | 28 | Features/Dynamic |
 | `following` | 11 | 0 | 0 | 11 | 4 | Features/Following + Features/Space/FollowListView |
 | `home` | 226 | 0 | 2 | 226 | 47 | Features/Home |
 | `list` | 48 | 0 | 3 | 48 | 13 | Features/Space/FavFolderScreen + Features/Profile |
@@ -52,7 +52,7 @@
 | `video` | 580 | 0 | 13 | 580 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
-| `web` | 20 | 3 | 2 | 17 | 4 | Features/Web + Features/Plugin |
+| `web` | 20 | 5 | 4 | 15 | 4 | Features/Web + Features/Plugin |
 | `widget` | 5 | 0 | 0 | 5 | 5 | BiliPaiWidget（WidgetKit） |
 
 ## 本轮已核销（agreement）
@@ -63,34 +63,42 @@
 | `agreement/UserAgreementStore.kt` | `Features/Agreement/UserAgreementStore.swift` | acceptedVersion 持久化、requiresAgreement、isNewSince、accept/revokeForTesting 对照实现 |
 | `agreement/UserAgreementTelemetryPolicy.kt` | `Features/Agreement/UserAgreementTelemetryPolicy.swift` | 偏好读取/持久化与 shouldEnableStartupTelemetry 对照实现；iOS 当前不自动上传 |
 | `agreement/UserAgreementText.kt` | `Features/Agreement/UserAgreementText.swift` | 逐节转写 6 节协议文案，按 iOS 本地存储与无第三方遥测 SDK 的实际情况改写隐私说明；版本 2 |
+| `aicu/AicuConsentPolicy.kt` | `Features/Aicu/AicuConsentPolicy.swift` | Aicu 免责声明文案/版本、前台可见计时器与 Liquid Tabs 启用条件 |
 | `appfunctions/BiliPaiAppFunctionPolicy.kt` | `Features/Intents/BiliPaiAppFunctionPolicy.swift` | 功能 ID/参数解析与 100 字截断、隐私交付门控、单次回调分发器、稍后再看/听视频结果模型；已接入 SearchBiliPaiIntent 查询参数校验 |
 | `bangumi/MyFollowStats.kt` | `Features/Bangumi/MyFollowStats.swift` | 追番/追剧总数模型与类型总数查询；已在 BangumiModel.loadFollowed 中按当前类型更新 |
+| `bangumi/policy/CourseNavigationPolicy.kt` | `Features/Bangumi/CourseNavigationPolicy.swift` | 从课程链接解析 seasonId/epId（ss/season/season_id 与 ep/ep_id） |
 | `bangumi/policy/MyFollowStatsDetailPolicy.kt` | `Features/Bangumi/MyFollowStatsDetailPolicy.swift` | 当前类型总数、已加载数量/进度与追番/追剧占比计算；已接入我的追番页加载进度显示 |
 | `comment/CommentLikeFeedback.kt` | `Features/Comment/CommentLikeFeedbackPolicy.swift` | 失败始终提示、成功按提示条开关显示；已接入 CommentModel.toggleLike、评论页提示与评论屏蔽设置开关 |
 | `common/ListLoadError.kt` | `Design/Palette.swift` | iOS 等效为 FeedStateView（错误消息 + 重试按钮），已在首页/搜索/下载等列表复用 |
 | `common/VideoLazyKeyPolicy.kt` | `Features/Common/VideoLazyKeyPolicy.swift` | 按 bvid/id/aid/cid 身份 + 位置索引生成唯一懒加载 key；已接入 HomeFeedView 推荐视频网格 |
+| `download/BatchDownloadDialogLayoutPolicy.kt` | `Features/Download/BatchDownloadDialogLayoutPolicy.swift` | 批量下载弹窗最大高度与候选列表高度区间计算 |
+| `download/BatchDownloadQueuePolicy.kt` | `Features/Download/BatchDownloadQueuePolicy.swift` | 批量入队结果模型与已加入/已存在/失败汇总文案 |
+| `download/BatchDownloadSelectionPolicy.kt` | `Features/Download/BatchDownloadSelectionPolicy.swift` | 批量下载候选全选、反选、仅未下载选择与确认可用判断 |
 | `download/DownloadCleanupPolicy.kt` | `Features/Download/DownloadCleanupPolicy.swift` | 生成视频/音频/封面/续传 data/part/source 清理目标；已接入 DownloadManager.delete |
 | `download/DownloadPersistencePolicy.kt` | `Features/Download/DownloadPersistencePolicy.swift` | 恢复任务状态归一化（活跃状态回 queued、完成态修正、进度清洗）与关键字段变更判定；已接入 DownloadManager 初始化恢复 |
+| `download/DownloadPreferencePolicy.kt` | `Features/Download/DownloadPreferencePolicy.swift` | 纯音频 quality=0 选项追加与按偏好画质解析 |
 | `download/DownloadProgressUpdateGate.kt` | `Features/Download/DownloadProgressUpdateGate.swift` | 进度单调递增、相同值去重、200ms 最小更新间隔（完成/总量变化除外）；已接入 ResumableFileDownloader 进度回调 |
 | `download/DownloadQueuePolicy.kt` | `Features/Download/DownloadQueuePolicy.swift` | 活动任务判定、排队任务选择、30 分钟过期地址刷新阈值与限速时间片计算；已接入暂停判定、队列调度与过期播放地址刷新 |
 | `download/DownloadRequestHeaders.kt` | `Features/Download/DownloadRequestHeaders.swift` | 按 SESSDATA/bili_jct/buvid3 组装 Cookie 与 UA/Referer 下载请求头；已接入 DownloadManager.run |
 | `download/DownloadRetryPolicy.kt` | `Features/Download/DownloadRetryPolicy.swift` | 30s/60s 两级自动重试退避、可重试网络错误与 408/429/5xx 判定；已接入 DownloadManager 队列等待与失败重试 |
 | `download/DownloadTaskProgressPolicy.kt` | `Features/Download/DownloadProgressPolicy.swift` | 进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新 |
+| `dynamic/DynamicAccountCachePolicy.kt` | `Features/Dynamic/DynamicAccountCachePolicy.swift` | 按账号 mid 隔离动态缓存存储名（无账号时 guest） |
 | `dynamic/components/DynamicTimePolicy.kt` | `Features/Dynamic/DynamicTimePolicy.swift` | 优先使用发布秒级时间戳格式化为刚刚/分钟/小时/天前，缺失时回退原始文本；已接入 DynamicScreen 作者时间显示 |
 | `story/StoryFeedPolicy.kt` | `Features/Story/StoryFeedPolicy.swift` | 故事流 aid/bvid/id 身份去重、合并与续页 aid 推导；已通过 storyFeedItems 接入 StoryModel 加载与去重 |
 | `watchlater/WatchLaterLayoutPolicy.kt` | `Features/WatchLater/WatchLaterLayoutPolicy.swift` | 列表最大宽度 480 与自适应列数计算；已接入 WatchLaterScreen 最大宽度约束 |
 | `watchlater/WatchLaterPlaybackPolicy.kt` | `Features/WatchLater/WatchLaterPlaybackPolicy.swift` | 筛选（全部/未看完）、6 种排序、已看完判定、播放目标解析与管理操作文案；已接入 WatchLaterScreen 筛选/排序/清理已看完 |
 | `web/AnnualReportPolicy.kt` | `Features/Web/AnnualReportPolicy.swift` | 年度报告活动期判断、URL 白名单、会话匹配与内嵌文档；已在活动期于 ProfileScreen 展示入口并打开官方页面 |
+| `web/InstantArticlePolicy.kt` | `Features/Web/InstantArticlePolicy.swift` | 外链资源扩展/交互路径过滤与极简阅读视频站、问卷站排除判断 |
 | `web/LinkOpenGate.kt` | `Features/Web/LinkOpenGate.swift` | 800ms 点击窗口 + pending 互斥的外链打开闸门；已接入 WebScreen 外链打开回调，打开完成后释放 |
+| `web/WebCookiePolicy.kt` | `Features/Web/WebCookiePolicy.swift` | B 站网页 Cookie 目标域名校验、Cookie/过期 Cookie 构造、登录 Cookie 列表与第三方 Cookie 开关判断 |
 | `web/WebViewNavigationPolicy.kt` | `Features/Web/WebViewNavigationPolicy.swift` | 外链打开、站内放行、创作者周报/音乐详情/空间子页白名单、bilibili 深链转网页 URL；已接入 WebScreen WKWebView 导航决策 |
 
 ## 各 feature 待转写缺口（按文件字节数取前 8 个未核销文件）
 
-### `aicu`（未核销 4 / 共 4）
+### `aicu`（未核销 3 / 共 4）
 
 - `aicu/AicuScreen.kt`（29223 B） [platform_hint: android_compose_ui]
 - `aicu/AicuViewModel.kt`（12281 B）
-- `aicu/AicuConsentPolicy.kt`（1777 B）
 - `aicu/AicuNavigationPolicy.kt`（1538 B）
 
 ### `anime4k`（未核销 16 / 共 16）
@@ -133,7 +141,7 @@
 - `audio/screen/Music3DCoverFlow.kt`（43800 B）
 - …其余 71 个见 CSV
 
-### `bangumi`（未核销 46 / 共 48）
+### `bangumi`（未核销 45 / 共 48）
 
 - `bangumi/BangumiPlayerScreen.kt`（124704 B） [platform_hint: android_compose_ui]
 - `bangumi/ui/player/BangumiPlayerComponents.kt`（120073 B） [platform_hint: android_compose_ui]
@@ -143,7 +151,7 @@
 - `bangumi/BangumiHubContent.kt`（76657 B）
 - `bangumi/BangumiHubViewModel.kt`（42119 B）
 - `bangumi/BangumiViewModel.kt`（32670 B）
-- …其余 38 个见 CSV
+- …其余 37 个见 CSV
 
 ### `cast`（未核销 9 / 共 9）
 
@@ -173,7 +181,7 @@
 - `comment/CommentPagingSession.kt`（3207 B）
 - …其余 2 个见 CSV
 
-### `download`（未核销 39 / 共 46）
+### `download`（未核销 35 / 共 46）
 
 - `download/OfflineVideoPlayerScreen.kt`（169305 B） [platform_hint: android_compose_ui]
 - `download/DownloadListScreen.kt`（124053 B） [platform_hint: android_compose_ui]
@@ -183,9 +191,9 @@
 - `download/BatchDownloadDialog.kt`（24296 B） [platform_hint: android_compose_ui]
 - `download/ResumableAssetDownloader.kt`（17357 B）
 - `download/DownloadWorker.kt`（13145 B）
-- …其余 31 个见 CSV
+- …其余 27 个见 CSV
 
-### `dynamic`（未核销 99 / 共 100）
+### `dynamic`（未核销 98 / 共 100）
 
 - `dynamic/DynamicViewModel.kt`（195287 B）
 - `dynamic/components/ImagePreviewDialog.kt`（185959 B） [platform_hint: android_compose_ui]
@@ -195,7 +203,7 @@
 - `dynamic/components/DynamicPublishComposer.kt`（53134 B）
 - `dynamic/components/DynamicCommentSheet.kt`（50845 B） [platform_hint: android_compose_ui]
 - `dynamic/components/DynamicRichTextPolicy.kt`（49401 B）
-- …其余 91 个见 CSV
+- …其余 90 个见 CSV
 
 ### `following`（未核销 11 / 共 11）
 
@@ -442,7 +450,7 @@
 - `wear/BiliPaiWearableListenerService.kt`（7606 B） [platform_hint: android_service]
 - `wear/WearRemoteProtocol.kt`（2897 B） [platform_hint: android_service]
 
-### `web`（未核销 17 / 共 20）
+### `web`（未核销 15 / 共 20）
 
 - `web/PublicWebLinkPreviews.kt`（39491 B）
 - `web/IsolatedWebBrowserActivity.kt`（36070 B）
@@ -452,7 +460,7 @@
 - `web/AnnualReportWindow.kt`（13929 B） [platform_hint: android_compat]
 - `web/ExternalWebFallback.kt`（11070 B）
 - `web/BrowserWebView.kt`（8252 B）
-- …其余 9 个见 CSV
+- …其余 7 个见 CSV
 
 ### `widget`（未核销 5 / 共 5）
 

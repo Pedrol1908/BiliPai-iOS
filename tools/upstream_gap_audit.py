@@ -115,6 +115,42 @@ VERIFIED_PORTS = {
         "Features/Bangumi/MyFollowStatsDetailPolicy.swift",
         "当前类型总数、已加载数量/进度与追番/追剧占比计算；已接入我的追番页加载进度显示",
     ),
+    "web/WebCookiePolicy.kt": (
+        "Features/Web/WebCookiePolicy.swift",
+        "B 站网页 Cookie 目标域名校验、Cookie/过期 Cookie 构造、登录 Cookie 列表与第三方 Cookie 开关判断",
+    ),
+    "web/InstantArticlePolicy.kt": (
+        "Features/Web/InstantArticlePolicy.swift",
+        "外链资源扩展/交互路径过滤与极简阅读视频站、问卷站排除判断",
+    ),
+    "bangumi/policy/CourseNavigationPolicy.kt": (
+        "Features/Bangumi/CourseNavigationPolicy.swift",
+        "从课程链接解析 seasonId/epId（ss/season/season_id 与 ep/ep_id）",
+    ),
+    "download/BatchDownloadDialogLayoutPolicy.kt": (
+        "Features/Download/BatchDownloadDialogLayoutPolicy.swift",
+        "批量下载弹窗最大高度与候选列表高度区间计算",
+    ),
+    "download/BatchDownloadSelectionPolicy.kt": (
+        "Features/Download/BatchDownloadSelectionPolicy.swift",
+        "批量下载候选全选、反选、仅未下载选择与确认可用判断",
+    ),
+    "download/BatchDownloadQueuePolicy.kt": (
+        "Features/Download/BatchDownloadQueuePolicy.swift",
+        "批量入队结果模型与已加入/已存在/失败汇总文案",
+    ),
+    "download/DownloadPreferencePolicy.kt": (
+        "Features/Download/DownloadPreferencePolicy.swift",
+        "纯音频 quality=0 选项追加与按偏好画质解析",
+    ),
+    "dynamic/DynamicAccountCachePolicy.kt": (
+        "Features/Dynamic/DynamicAccountCachePolicy.swift",
+        "按账号 mid 隔离动态缓存存储名（无账号时 guest）",
+    ),
+    "aicu/AicuConsentPolicy.kt": (
+        "Features/Aicu/AicuConsentPolicy.swift",
+        "Aicu 免责声明文案/版本、前台可见计时器与 Liquid Tabs 启用条件",
+    ),
 }
 
 FEATURE_AREA = {
