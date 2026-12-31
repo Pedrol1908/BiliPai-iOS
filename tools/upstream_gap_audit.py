@@ -776,6 +776,13 @@ VERIFIED_PORTS = {
     "video/screen/LargeScreenVideoReturnPolicy.kt": ("Features/Detail/LargeScreenVideoReturnPolicy.swift", "大屏侧栏揭示宽度、返回媒体进度与返回后隐藏条件"),
     "video/ui/section/VideoDanmakuRenderWorkState.kt": ("Features/Detail/VideoDanmakuRenderWorkState.swift", "弹幕画面工作是否继续（分屏/PiP 可见继续，进后台停止）"),
     "dynamic/DynamicUserRequestPolicy.kt": ("Features/Dynamic/DynamicUserRequestPolicy.swift", "按 UP 过滤动态/结果归属/可见项合并与自动加载判定"),
+    "home/TodayWatchHistorySource.kt": ("Features/Home/TodayWatchHistorySource.swift", "单账号历史采样缓存（10 分钟 TTL、最多 3 页/20-120 条）"),
+    "home/components/BottomBarTypographySpec.kt": ("Features/Home/BottomBarTypographySpec.swift", "Dock 标签字号/行高按 fontScale 封顶（1.15x 反比抵消）"),
+    "home/HomeFourByThreeCoverLookup.kt": ("Features/Home/HomeFourByThreeCoverLookup.swift", "4:3 档按需取官方 cover43 的状态/占位/预取与个人卡封面"),
+    "audio/player/MusicPlaybackContract.kt": ("Features/Audio/MusicPlaybackContract.swift", "音乐播放来源/归属、队列控制状态与播放器 UI 状态模型"),
+    "download/DownloadTrackIntegrity.kt": ("Features/Download/DownloadTrackIntegrity.swift", "下载轨道大小/SHA-256 校验（媒体轨可读性由 AVFoundation 侧校验）"),
+    "message/InboxUserInfoResolver.kt": ("Features/Message/InboxUserInfoResolver.swift", "私信会话用户信息展示/拉取判定/缺失 mid 选择与合并"),
+    "plugin/QuickContentFilterPolicy.kt": ("Features/Plugin/QuickContentFilterPolicy.swift", "快捷内容过滤目标/动态类型快捷项与候选关键词提取"),
 }
 
 FEATURE_AREA = {

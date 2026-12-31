@@ -96,7 +96,7 @@ audio,audio/player/AudioNowPlayingSession.kt,1126,ported_verified,Features/Audio
 audio,audio/player/BackgroundAudioConnection.kt,5899,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/BackgroundAudioProtocol.kt,6353,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/BackgroundAudioService.kt,84073,open,,Features/Audio,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/player/MusicPlaybackContract.kt,3611,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/player/MusicPlaybackContract.kt,3611,ported_verified,Features/Audio/MusicPlaybackContract.swift,Features/Audio,,音乐播放来源/归属、队列控制状态与播放器 UI 状态模型
 audio,audio/player/PlayerVolumeFadeController.kt,5023,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/SleepTimerFadePolicy.kt,4090,ported_verified,Features/Audio/SleepTimerFadePolicy.swift,Features/Audio,,睡眠定时渐弱窗口/音量曲线、深夜时段与结束文案
 audio,audio/player/SystemMediaPreferences.kt,10498,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -234,7 +234,7 @@ download,download/DownloadTask.kt,4899,open,,Features/Download,,无直接同名 
 download,download/DownloadTaskPresentationPolicy.kt,366,ported_verified,Features/Download/DownloadTaskPresentationPolicy.swift,Features/Download,,剧集标签为空或与标题重复时返回 nil 的次级文案解析
 download,download/DownloadTaskProgressPolicy.kt,1172,ported_verified,Features/Download/DownloadProgressPolicy.swift,Features/Download,,进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新
 download,download/DownloadTelemetry.kt,2971,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadTrackIntegrity.kt,3430,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadTrackIntegrity.kt,3430,ported_verified,Features/Download/DownloadTrackIntegrity.swift,Features/Download,,下载轨道大小/SHA-256 校验（媒体轨可读性由 AVFoundation 侧校验）
 download,download/DownloadTrackMuxer.kt,10529,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadWorker.kt,13145,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/FeedBatchDownload.kt,45320,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -397,7 +397,7 @@ home,home/HomeFeedVideoSource.kt,4358,open,,Features/Home,,无直接同名 Swift
 home,home/HomeFollowFeedMappingPolicy.kt,345,ported_verified,Features/Home/HomeFollowFeedMappingPolicy.swift,Features/Home,,关注流动态转视频 aid 回退与 bvid 非空纳入条件
 home,home/HomeFollowFeedProcessor.kt,5425,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFollowFeedSource.kt,2925,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeFourByThreeCoverLookup.kt,3708,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeFourByThreeCoverLookup.kt,3708,ported_verified,Features/Home/HomeFourByThreeCoverLookup.swift,Features/Home,,4:3 档按需取官方 cover43 的状态/占位/预取与个人卡封面
 home,home/HomeGlassVisualPolicy.kt,28104,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeHeaderReturn.kt,1581,ported_verified,Features/Home/HomeHeaderReturn.swift,Features/Home,,首页顶部控件返回落位阶段更新（取消不回退为已返回）与单次消费
 home,home/HomeHeaderScrollConnection.kt,11311,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -453,7 +453,7 @@ home,home/HomeWaterfallMotionSpec.kt,844,ported_verified,Features/Home/HomeWater
 home,home/PopularFeedPolicy.kt,304,ported_verified,Features/Home/PopularFeedPolicy.swift,Features/Home,,热门综合分区支持加载更多与每周必看取最大期数
 home,home/RecommendationBlockEditor.kt,23172,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchCandidatePoolPolicy.kt,1330,ported_verified,Features/Home/TodayWatchCandidatePoolPolicy.swift,Features/Home,,候选池签名、本地+扩展候选合并去重与 10 分钟缓存复用/代次校验
-home,home/TodayWatchHistorySource.kt,3263,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/TodayWatchHistorySource.kt,3263,ported_verified,Features/Home/TodayWatchHistorySource.swift,Features/Home,,单账号历史采样缓存（10 分钟 TTL、最多 3 页/20-120 条）
 home,home/TodayWatchMotionPolicy.kt,533,ported_verified,Features/Home/TodayWatchMotionPolicy.swift,Features/Home,,今日必看瀑布流非线性延迟（基准/指数/上限钳制）
 home,home/TodayWatchPolicy.kt,28879,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchQueuePolicy.kt,1528,ported_verified,Features/Home/TodayWatchQueuePolicy.swift,Features/Home,,从今日推荐单消费视频、清理解释/评分/置信度并在低于预览上限时补货
@@ -473,7 +473,7 @@ home,home/components/BottomBarMatchedLiquidChrome.kt,29306,open,,Features/Home,a
 home,home/components/BottomBarSearchContentLayout.kt,1091,ported_verified,Features/Home/BottomBarSearchContentLayout.swift,Features/Home,android_compose_ui,底栏搜索图标到输入框前缘随进度连续插值的内边距计算
 home,home/components/BottomBarSearchLayoutState.kt,8829,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarSuggestionPolicy.kt,3649,ported_verified,Features/Home/BottomBarSuggestionPolicy.swift,Features/Home,,底栏联想数据源决策与配置模型
-home,home/components/BottomBarTypographySpec.kt,3965,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/BottomBarTypographySpec.kt,3965,ported_verified,Features/Home/BottomBarTypographySpec.swift,Features/Home,,Dock 标签字号/行高按 fontScale 封顶（1.15x 反比抵消）
 home,home/components/BottomBarUiSkin.kt,25346,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/DrawerMotionBudgetPolicy.kt,659,ported_verified,Features/Home/DrawerMotionBudgetPolicy.swift,Features/Home,,抽屉过渡中降级运动预算、模糊开关与低预算强制关闭
 home,home/components/FeedRefreshDivider.kt,3342,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -765,7 +765,7 @@ message,message/ForegroundMessageRefreshRequests.kt,1210,ported_verified,Feature
 message,message/ForegroundMessageSync.kt,8850,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/InboxScreen.kt,43747,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/InboxSessionPaginationPolicy.kt,4382,ported_verified,Features/Message/InboxSessionPaginationPolicy.swift,Features/Message + Features/Share,,私信会话 key/排序去重/已读回执/游标推进与分页合并
-message,message/InboxUserInfoResolver.kt,4444,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/InboxUserInfoResolver.kt,4444,ported_verified,Features/Message/InboxUserInfoResolver.swift,Features/Message + Features/Share,,私信会话用户信息展示/拉取判定/缺失 mid 选择与合并
 message,message/InboxViewModel.kt,13961,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/MessageActionDialog.kt,3959,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/MessageAppScaffold.kt,886,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -871,8 +871,8 @@ plugin,plugin/LocalSponsorDetector.kt,43536,open,,Features/Plugin,,无直接同�
 plugin,plugin/LocalSponsorStore.kt,26604,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/PluginEffectHintHost.kt,5676,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/PluginEntryIcons.kt,2210,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/QuickContentFilterOverlay.kt,22439,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/QuickContentFilterPolicy.kt,5923,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/QuickContentFilterOverlay.kt,22439,name_match_candidate,Features/Plugin/QuickContentFilterPolicy.swift,Features/Plugin,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+plugin,plugin/QuickContentFilterPolicy.kt,5923,ported_verified,Features/Plugin/QuickContentFilterPolicy.swift,Features/Plugin,,快捷内容过滤目标/动态类型快捷项与候选关键词提取
 plugin,plugin/SponsorBlockCidReplacement.kt,7789,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockCommunityPolicy.kt,9521,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockCommunityUserDialog.kt,15036,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
