@@ -874,7 +874,7 @@ plugin,plugin/PluginEntryIcons.kt,2210,open,,Features/Plugin,,无直接同名 Sw
 plugin,plugin/QuickContentFilterOverlay.kt,22439,name_match_candidate,Features/Plugin/QuickContentFilterPolicy.swift,Features/Plugin,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 plugin,plugin/QuickContentFilterPolicy.kt,5923,ported_verified,Features/Plugin/QuickContentFilterPolicy.swift,Features/Plugin,,快捷内容过滤目标/动态类型快捷项与候选关键词提取
 plugin,plugin/SponsorBlockCidReplacement.kt,7789,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/SponsorBlockCommunityPolicy.kt,9521,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/SponsorBlockCommunityPolicy.kt,9521,ported_verified,Features/Plugin/SponsorBlockCommunityPolicy.swift,Features/Plugin,,分类行为/说明/颜色/允许动作、服务器 URL 规范化、用户 ID 校验与数据源模式（配合 SponsorBlockModels.swift）
 plugin,plugin/SponsorBlockCommunityUserDialog.kt,15036,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockConfigStore.kt,3236,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockDailySummaryWorker.kt,5127,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
