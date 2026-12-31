@@ -14,6 +14,7 @@ final class LocalAudioPlayerModel: ObservableObject {
     @Published var shuffle = false
     @Published var repeatMode: LocalRepeatMode = .all
     @Published var sleepMinutes = 0
+    @Published var rate: Float = 1.0 { didSet { if isPlaying { player?.rate = rate } } }
     private var sleepDeadline: Date?
     private var player: AVPlayer?
     private var ticker: Timer?
@@ -46,6 +47,7 @@ final class LocalAudioPlayerModel: ObservableObject {
         duration = track.duration > 0 ? track.duration : (p.currentItem?.duration.seconds ?? 0)
         lyrics = LyricsParser.parse(track.lyrics ?? "")
         p.play()
+        p.rate = rate
         isPlaying = true
         NowPlayingController.shared.update(title: track.displayTitle, artist: track.displayArtist, duration: duration)
         ticker?.invalidate()
@@ -70,7 +72,8 @@ final class LocalAudioPlayerModel: ObservableObject {
 
     func toggle() {
         guard let player else { return }
-        if isPlaying { player.pause() } else { player.play() }
+        if isPlaying { player.pause() }
+        else { player.play(); player.rate = rate }
         isPlaying.toggle()
     }
 
@@ -84,6 +87,7 @@ final class LocalAudioPlayerModel: ObservableObject {
         if repeatMode == .one {
             seek(0)
             player?.play()
+            player?.rate = rate
             isPlaying = true
             return
         }
@@ -331,6 +335,7 @@ struct LocalAudioLibrarySheet: View {
 
 struct LocalAudioPlayerSheet: View {
     @StateObject private var model: LocalAudioPlayerModel
+    @ObservedObject private var speedStore = SpeedOptionsStore.shared
     @Environment(\.dismiss) private var dismiss
 
     init(tracks: [LocalAudioTrack], initialIndex: Int) {
@@ -392,6 +397,22 @@ struct LocalAudioPlayerSheet: View {
                             .foregroundStyle(model.repeatMode == .off ? .secondary : BiliPalette.rose)
                     }
                 }
+                Menu("倍速：\(String(format: "%.2gx", model.rate))") {
+                    ForEach(speedStore.options, id: \.self) { option in
+                        Button {
+                            model.rate = Float(option)
+                        } label: {
+                            if abs(Double(model.rate) - option) < 0.001 {
+                                Label(String(format: "%.2gx", option), systemImage: "checkmark")
+                            } else {
+                                Text(String(format: "%.2gx", option))
+                            }
+                        }
+                    }
+                }
+                .font(.caption.weight(.semibold))
+                .buttonStyle(.bordered)
+                .tint(BiliPalette.rose)
                 Menu("定时关闭：\(model.sleepMinutes == 0 ? "关" : "\(model.sleepMinutes) 分钟")") {
                     ForEach([0, 15, 30, 60], id: \.self) { minutes in
                         Button(minutes == 0 ? "关闭定时" : "\(minutes) 分钟") {
