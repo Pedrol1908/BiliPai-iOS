@@ -1311,7 +1311,7 @@ video,video/controller/QualityManager.kt,9717,open,,Features/Detail + Features/P
 video,video/danmaku/BasDanmakuFilterPolicy.kt,2677,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/danmaku/CommandDanmakuPolicy.kt,18954,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/danmaku/CommunityDanmakuPackPolicy.kt,13733,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/danmaku/DanmakuAdaptiveContrastPolicy.kt,7266,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/danmaku/DanmakuAdaptiveContrastPolicy.kt,7266,ported_verified,Features/Detail/DanmakuAdaptiveContrastPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕自动对比度调色板、像素亮度采样与亮/暗背景迟滞判定
 video,video/danmaku/DanmakuClickPolicy.kt,536,ported_verified,Features/Player/DanmakuClickPolicy.swift,Features/Detail + Features/Player + Features/Video,,同步弹幕点击命中测试数量上限 8000
 video,video/danmaku/DanmakuCloudRuleSyncPolicy.kt,4992,ported_verified,Features/Detail/DanmakuCloudRuleSyncPolicy.swift,Features/Detail + Features/Player + Features/Video,,云端弹幕屏蔽规则类型/CRC32/本地规则互转与新增/删除计算
 video,video/danmaku/DanmakuConfig.kt,12552,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1370,7 +1370,7 @@ video,video/playback/policy/PlaybackPostLoadPlan.kt,2539,ported_verified,Feature
 video,video/playback/policy/PlaybackPowerPolicy.kt,730,ported_verified,Features/Player/PlaybackPowerPolicy.swift,Features/Detail + Features/Player + Features/Video,,按退出停止/后台音频/迷你播放器模式选择唤醒模式
 video,video/playback/policy/PlaybackTransitionPolicy.kt,1473,ported_verified,Features/Player/PlaybackTransitionPolicy.swift,Features/Detail + Features/Player + Features/Video,,切画质过渡位置容差 500ms 保持/释放与显示画质选择
 video,video/playback/policy/PluginPollingPolicy.kt,1463,ported_verified,Features/Player/PluginPollingPolicy.swift,Features/Detail + Features/Player + Features/Video,,插件 750ms/采样 5s 轮询间隔、位置更新 400ms 节流与任务循环
-video,video/playback/policy/VideoAbLoopPolicy.kt,8280,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/policy/VideoAbLoopPolicy.kt,8280,ported_verified,Features/Player/VideoAbLoopPolicy.swift,Features/Detail + Features/Player + Features/Video,,A-B 循环点位/最小跨度判定、回跳条件、摘要与进度比例
 video,video/playback/policy/VideoHdrPresentationPolicy.kt,3370,ported_verified,Features/Player/VideoHdrPresentationPolicy.swift,Features/Detail + Features/Player + Features/Video,,HDR 传输函数识别与高光裕度/弹幕亮度系数状态
 video,video/playback/policy/VideoUiWorkPolicy.kt,1987,ported_verified,Features/Detail/VideoUiWorkPolicy.swift,Features/Detail + Features/Player + Features/Video,,按媒体/令牌/分P/后台/消费者类型判定视频 UI 工作许可（可见/隐藏/过期）
 video,video/playback/resolver/NextPlaybackResolver.kt,4005,ported_verified,Features/Player/NextPlaybackResolver.swift,Features/Detail + Features/Player + Features/Video,,外部队列屏蔽合集、顺序播放下一/上一来源、音频策略与导航目标
@@ -1384,7 +1384,7 @@ video,video/playback/session/PlaybackUserActionTracker.kt,4485,open,,Features/De
 video,video/playback/session/PlayerHistorySessions.kt,728,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/AudioBarReturnPolicy.kt,572,ported_verified,Features/Player/AudioBarReturnPolicy.swift,Features/Detail + Features/Player + Features/Video,,退出视频时音频条激活条件
 video,video/player/AudioModePlaybackDiagnostics.kt,3291,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/player/MiniPlayerManager.kt,229973,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/player/MiniPlayerManager.kt,229973,name_match_candidate,Features/Detail/MiniPlayerOverlayLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/player/PiliVideoContentActions.kt,24283,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackMediaNotificationProvider.kt,3548,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackNotificationColorPolicy.kt,7939,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1429,8 +1429,8 @@ video,video/screen/TabletDanmakuChromeState.kt,2423,open,,Features/Detail + Feat
 video,video/screen/TabletOwnerUploadsPane.kt,5912,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/TabletOwnerUploadsViewModel.kt,3729,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/TabletVideoInfoEntrancePolicy.kt,1219,ported_verified,Features/Detail/TabletVideoInfoEntrancePolicy.swift,Features/Detail + Features/Player + Features/Video,,平板视频信息入场动效按 MotionTier/系统减少动态效果选择规格
-video,video/screen/TabletVideoLayout.kt,149922,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/TabletVideoLayoutPolicy.kt,7780,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/TabletVideoLayout.kt,149922,name_match_candidate,Features/Detail/TabletVideoLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/screen/TabletVideoLayoutPolicy.kt,7780,ported_verified,Features/Detail/TabletVideoLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,平板/折叠屏播放器布局比例、影院模式、次级面板模式与标签测量
 video,video/screen/VideoCommentHeaderScroll.kt,3482,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoCommentPerformancePolicy.kt,792,ported_verified,Features/Detail/VideoCommentPerformancePolicy.swift,Features/Detail + Features/Player + Features/Video,,评论预加载阈值与播放/滚动时轻量渲染
 video,video/screen/VideoCommentRefreshContainer.kt,6505,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1695,9 +1695,9 @@ video,video/ui/overlay/LandscapeEndDrawerLayoutPolicy.kt,3692,ported_verified,Fe
 video,video/ui/overlay/LandscapeUpInfo.kt,3627,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/LiveDanmakuOverlay.kt,28639,name_match_candidate,Core/Models/LiveDanmakuModels.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/overlay/LiveDanmakuRenderPolicy.kt,4190,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/MiniPlayerOverlay.kt,75151,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/MiniPlayerOverlay.kt,75151,name_match_candidate,Features/Detail/MiniPlayerOverlayLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/overlay/MiniPlayerOverlayChromePolicy.kt,1712,ported_verified,Features/Player/MiniPlayerOverlayChromePolicy.swift,Features/Detail + Features/Player + Features/Video,,迷你播放器控制层显示/进度条透明度与按宽高布局按钮
-video,video/ui/overlay/MiniPlayerOverlayLayoutPolicy.kt,8958,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/MiniPlayerOverlayLayoutPolicy.kt,8958,ported_verified,Features/Detail/MiniPlayerOverlayLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,迷你播放器按窗口宽度尺寸规格与自适应宽高比尺寸
 video,video/ui/overlay/MiniPlayerOverlayPollingPolicy.kt,530,ported_verified,Features/Player/MiniPlayerOverlayPollingPolicy.swift,Features/Detail + Features/Player + Features/Video,,迷你播放器进度轮询条件与播放/暂停间隔
 video,video/ui/overlay/MiniPlayerOverlayPositionPolicy.kt,12396,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/MiniPlayerOverlayShellPolicy.kt,1853,ported_verified,Features/Player/MiniPlayerOverlayShellPolicy.swift,Features/Detail + Features/Player + Features/Video,,悬浮迷你播放器外壳圆角/阴影/主题色适配
@@ -1742,7 +1742,7 @@ video,video/ui/overlay/VideoOverlayChromeMotion.kt,939,ported_verified,Features/
 video,video/ui/overlay/VideoPlayerOverlay.kt,253331,name_match_candidate,Features/Player/VideoPlayerScreen.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/overlay/VideoPlayerOverlayContracts.kt,27687,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/VideoPlayerOverlayProgressState.kt,4971,ported_verified,Features/Player/VideoPlayerOverlayProgressState.swift,Features/Detail + Features/Player + Features/Video,,播放器进度快照解析（结束态补齐时长）
-video,video/ui/overlay/VideoPlayerOverlayVisualPolicy.kt,7084,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/VideoPlayerOverlayVisualPolicy.kt,7084,ported_verified,Features/Detail/VideoPlayerOverlayVisualPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器覆盖层按窗口宽度尺寸规格、竖屏精简/全屏模式与底部全屏按钮判定
 video,video/ui/overlay/VideoPlayerProgressContent.kt,11687,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/VideoProgressBar.kt,50594,name_match_candidate,Features/Detail/VideoProgressBarLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/overlay/VideoProgressBarLayoutPolicy.kt,3898,ported_verified,Features/Detail/VideoProgressBarLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,进度条按窗口宽度分段尺寸与预览区高度

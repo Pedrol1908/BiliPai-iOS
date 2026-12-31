@@ -816,6 +816,11 @@ VERIFIED_PORTS = {
     "video/postcard/VideoPostcardModels.kt": ("Features/Video/VideoPostcardModels.swift", "台词明信片模板/草稿/渲染配置、文案清洗、邻近弹幕选择与笔记区块"),
     "video/viewmodel/AiSummaryUiPolicy.kt": ("Features/Detail/AiSummaryUiPolicy.swift", "AI 总结加载中/排队/登录/无语音/失败等提示状态与文案"),
     "video/ui/overlay/VideoPlayerOverlayProgressState.kt": ("Features/Player/VideoPlayerOverlayProgressState.swift", "播放器进度快照解析（结束态补齐时长）"),
+    "video/ui/overlay/VideoPlayerOverlayVisualPolicy.kt": ("Features/Detail/VideoPlayerOverlayVisualPolicy.swift", "播放器覆盖层按窗口宽度尺寸规格、竖屏精简/全屏模式与底部全屏按钮判定"),
+    "video/ui/overlay/MiniPlayerOverlayLayoutPolicy.kt": ("Features/Detail/MiniPlayerOverlayLayoutPolicy.swift", "迷你播放器按窗口宽度尺寸规格与自适应宽高比尺寸"),
+    "video/playback/policy/VideoAbLoopPolicy.kt": ("Features/Player/VideoAbLoopPolicy.swift", "A-B 循环点位/最小跨度判定、回跳条件、摘要与进度比例"),
+    "video/danmaku/DanmakuAdaptiveContrastPolicy.kt": ("Features/Detail/DanmakuAdaptiveContrastPolicy.swift", "弹幕自动对比度调色板、像素亮度采样与亮/暗背景迟滞判定"),
+    "video/screen/TabletVideoLayoutPolicy.kt": ("Features/Detail/TabletVideoLayoutPolicy.swift", "平板/折叠屏播放器布局比例、影院模式、次级面板模式与标签测量"),
 }
 
 FEATURE_AREA = {
