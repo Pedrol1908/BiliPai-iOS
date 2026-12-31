@@ -404,7 +404,7 @@ home,home/HomeHeaderScrollConnection.kt,11311,open,,Features/Home,,无直接同�
 home,home/HomeHeaderScrollState.kt,5912,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeHeroCarouselDrawerGesture.kt,3610,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeHeroCarouselPolicy.kt,7944,ported_verified,Features/Home/HomeHeroCarouselPolicy.swift,Features/Home,,首页 Hero 轮播数量/宽高比例/布局/卡片变换与预览透明度
-home,home/HomeImageWorkBudget.kt,3127,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeImageWorkBudget.kt,3127,ported_verified,Features/Home/HomeImageWorkBudget.swift,Features/Home,,首页卡片辅助工作静默窗口（180ms）与辅助工作允许判定
 home,home/HomeLiveTabRoutingPolicy.kt,2138,ported_verified,Features/Home/HomeLiveTabRoutingPolicy.swift,Features/Home,,首页顶栏直播/追番嵌入页、返回目标页与滚动目标解析
 home,home/HomeMemoryRecovery.kt,6210,ported_verified,Features/Home/HomeMemoryRecovery.swift,Features/Home,,首页内存恢复快照模型、支持分类、锚点索引与版式变化后的偏移恢复
 home,home/HomeNativePagerDrawerGesture.kt,6111,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -480,7 +480,7 @@ home,home/components/FeedRefreshDivider.kt,3342,open,,Features/Home,,无直接�
 home,home/components/FloatingBottomBar.kt,130780,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/FloatingBottomBarGeometry.kt,26909,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/FloatingDockChrome.kt,31135,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/GlassDockMotion.kt,2925,open,,Features/Home,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/GlassDockMotion.kt,2925,ported_verified,Features/Home/GlassDockMotion.swift,Features/Home,gl_renderer,玻璃底栏形变弹簧（标准/弹性）与联动底栏展开方向判定
 home,home/components/GlassGravitySensor.kt,5429,open,,Features/Home,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/HomeHeader.kt,173761,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/HomeHeroCarousel.kt,31649,name_match_candidate,Features/Home/HomeHeroCarouselPolicy.swift,Features/Home,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1286,7 +1286,7 @@ video,video/VideoActivityLauncher.kt,10144,open,,Features/Detail + Features/Play
 video,video/VideoDetailOpeningSeed.kt,6296,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/VideoOpenRequest.kt,4762,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/VivoVideoCardTransition.kt,10911,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ambient/AmbientEnvironment.kt,2842,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ambient/AmbientEnvironment.kt,2842,ported_verified,Features/Player/AmbientEnvironment.swift,Features/Detail + Features/Player + Features/Video,,环境光节能/严重状态判定（省电/低电量/热状态阈值）
 video,video/ambient/AmbientFrameController.kt,18791,name_match_candidate,Features/Player/AmbientFramePolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ambient/AmbientFramePolicy.kt,7757,ported_verified,Features/Player/AmbientFramePolicy.swift,Features/Detail + Features/Player + Features/Video,,环境光设置/采样尺寸与间隔、像素黑边分析、模糊核与静态帧判定
 video,video/ambient/AmbientGpuBlurPolicy.kt,8824,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1721,9 +1721,9 @@ video,video/ui/overlay/PlayerActionCountBadge.kt,4610,open,,Features/Detail + Fe
 video,video/ui/overlay/PlayerChromeLayout.kt,485,ported_verified,Features/Player/PlayerChromeLayout.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,全屏播放器边缘/圆形按钮/进度行/按钮间距等尺寸常量
 video,video/ui/overlay/PlayerControlGlass.kt,11341,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PlayerControlRows.kt,15230,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/PlayerControlSafeArea.kt,2841,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/PlayerControlSafeArea.kt,2841,ported_verified,Features/Detail/PlayerControlSafeArea.swift,Features/Detail + Features/Player + Features/Video,,全屏竖屏隐藏状态栏时是否仍为刘海/开孔预留顶部安全区
 video,video/ui/overlay/PlayerControlSizing.kt,1206,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/PlayerControlsAutoHide.kt,3482,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/PlayerControlsAutoHide.kt,3482,ported_verified,Features/Detail/PlayerControlsAutoHide.swift,Features/Detail + Features/Player + Features/Video,,播放器控件自动隐藏超时选择（-1 永不、8/15/30 秒、其余默认）
 video,video/ui/overlay/PlayerOverlayModels.kt,25608,name_match_candidate,Features/Player/PlayerModel.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/overlay/PlayerProgressGlassHighlight.kt,3010,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PlayerSponsorSegmentsPanel.kt,16527,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

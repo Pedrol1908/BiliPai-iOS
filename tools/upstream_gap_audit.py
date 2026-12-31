@@ -895,6 +895,11 @@ VERIFIED_PORTS = {
     "video/playback/session/PlayerHistorySessions.kt": ("Features/Player/PlayerHistorySessions.swift", "跟随播放器对象共享同一 PlaybackHistorySession"),
     "video/playback/session/PlaybackReleaseScheduler.kt": ("Features/Player/PlaybackReleaseScheduler.swift", "播放器释放前静默窗口/交互忙碌上限与下次检查延迟计算"),
     "video/playback/session/PlaybackUserActionTracker.kt": ("Features/Player/PlaybackUserActionTracker.swift", "播放/暂停用户动作是否已生效与是否收到响应判定"),
+    "home/components/GlassDockMotion.kt": ("Features/Home/GlassDockMotion.swift", "玻璃底栏形变弹簧（标准/弹性）与联动底栏展开方向判定"),
+    "video/ui/overlay/PlayerControlSafeArea.kt": ("Features/Detail/PlayerControlSafeArea.swift", "全屏竖屏隐藏状态栏时是否仍为刘海/开孔预留顶部安全区"),
+    "video/ui/overlay/PlayerControlsAutoHide.kt": ("Features/Detail/PlayerControlsAutoHide.swift", "播放器控件自动隐藏超时选择（-1 永不、8/15/30 秒、其余默认）"),
+    "video/ambient/AmbientEnvironment.kt": ("Features/Player/AmbientEnvironment.swift", "环境光节能/严重状态判定（省电/低电量/热状态阈值）"),
+    "home/HomeImageWorkBudget.kt": ("Features/Home/HomeImageWorkBudget.swift", "首页卡片辅助工作静默窗口（180ms）与辅助工作允许判定"),
 }
 
 FEATURE_AREA = {
