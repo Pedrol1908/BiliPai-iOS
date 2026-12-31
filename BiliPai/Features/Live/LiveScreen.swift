@@ -279,6 +279,7 @@ struct LiveRoomScreen: View {
     @State private var sendingDanmaku = false
     @State private var followingAnchor = false
     @State private var showLiveShare = false
+    @State private var superChats: [LiveSuperChatMessage] = []
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -305,6 +306,18 @@ struct LiveRoomScreen: View {
                     }
                     .padding(12)
                     .allowsHitTesting(false)
+                    if let sc = superChats.last {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("醒目留言 ¥\(sc.price) · \(sc.uname)")
+                                .font(.caption2.weight(.bold)).foregroundStyle(.yellow)
+                            Text(sc.message).font(.caption).foregroundStyle(.white).lineLimit(2)
+                        }
+                        .padding(8)
+                        .background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 10))
+                        .padding(10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .allowsHitTesting(false)
+                    }
                 }
                 if let detail = detail?.room_info {
                     VStack(alignment: .leading, spacing: 6) {
@@ -544,6 +557,12 @@ struct LiveRoomScreen: View {
             let p = AVPlayer(url: url)
             p.play()
             player = p
+            socket.onSuperChat = { (sc: LiveSuperChatMessage) in
+                Task { @MainActor in
+                    self.superChats.append(sc)
+                    if self.superChats.count > 10 { self.superChats.removeFirst(self.superChats.count - 10) }
+                }
+            }
             socket.onMessage = { (text: String) in
                 guard !DanmakuFilterStore.shared.blocks(text),
                       !JSPluginRuntime.shared.shouldHideLiveDanmaku(text) else { return }

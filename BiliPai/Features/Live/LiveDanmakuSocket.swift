@@ -7,6 +7,7 @@ final class LiveDanmakuSocket: NSObject, ObservableObject, URLSessionWebSocketDe
     private var task: URLSessionWebSocketTask?
     private var heartbeat: Timer?
     var onMessage: ((String) -> Void)?
+    var onSuperChat: ((LiveSuperChatMessage) -> Void)?
 
     func connect(roomID: Int) {
         disconnect()
@@ -71,6 +72,19 @@ final class LiveDanmakuSocket: NSObject, ObservableObject, URLSessionWebSocketDe
             if cmd == "DANMU_MSG", let info = obj["info"] as? [Any], info.count > 1,
                let detail = info[1] as? [Any], detail.count > 1, let text = detail[1] as? String {
                 onMessage?(text)
+            } else if cmd == "SUPER_CHAT_MESSAGE", let data = obj["data"] as? [String: Any] {
+                let id = (data["id"] as? String) ?? String(describing: data["id"] ?? Int(Date().timeIntervalSince1970))
+                let user = data["user_info"] as? [String: Any]
+                let uname = (user?["uname"] as? String) ?? "用户"
+                let message = (data["message"] as? String) ?? ""
+                let price = (data["price"] as? NSNumber)?.intValue ?? (data["price"] as? Int) ?? 0
+                let duration = (data["time"] as? NSNumber)?.intValue ?? (data["time"] as? Int) ?? 60
+                let face = user?["face"] as? String
+                onSuperChat?(LiveSuperChatMessage(id: id, uname: uname, message: message, price: price, duration: duration, face: face))
+            } else if cmd == "SEND_GIFT", let data = obj["data"] as? [String: Any],
+                      let uname = data["uname"] as? String, let giftName = data["giftName"] as? String {
+                let num = (data["num"] as? NSNumber)?.intValue ?? (data["num"] as? Int) ?? 1
+                onMessage?("🎁 \(uname) 投喂 \(giftName) ×\(num)")
             }
         }
     }
