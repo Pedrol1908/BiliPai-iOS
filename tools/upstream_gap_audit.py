@@ -836,6 +836,8 @@ VERIFIED_PORTS = {
     "video/ui/pager/PortraitMainPlayerSyncPolicy.kt": ("Features/Detail/PortraitMainPlayerSyncPolicy.swift", "竖屏/主播放器同步、退出恢复目标、进度提交节流与外部导航延迟恢复判定"),
     "video/playback/session/PlaybackLifecycleCoordinator.kt": ("Features/Player/PlaybackLifecycleCoordinator.swift", "多窗口生命周期事件转发、暂停/恢复决策与页面级返回播放状态"),
     "dynamic/components/DynamicTranslationPolicy.kt": ("Features/Dynamic/DynamicTranslationPolicy.swift", "动态正文翻译入口判定与系统翻译链接打开"),
+    "web/LinkPreviewPresentationPolicy.kt": ("Features/Web/LinkPreviewPresentationPolicy.swift", "链接预览范围/自动加载模式、纯文本 URL 提取、可见数量与紧凑布局判定"),
+    "video/viewmodel/SponsorContributionEditorState.kt": ("Features/Detail/SponsorContributionEditorState.swift", "赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化"),
 }
 
 FEATURE_AREA = {

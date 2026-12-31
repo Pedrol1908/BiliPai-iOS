@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**538**
+- 已核销（ported_verified）：**540**
 - 同名/词干候选（name_match_candidate）：**145**
-- 未核销缺口（open + name_match_candidate）：**1350**
+- 未核销缺口（open + name_match_candidate）：**1348**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -49,10 +49,10 @@
 | `space` | 36 | 6 | 5 | 30 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 156 | 29 | 424 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 157 | 29 | 423 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
-| `web` | 20 | 7 | 4 | 13 | 4 | Features/Web + Features/Plugin |
+| `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
 | `widget` | 5 | 1 | 1 | 4 | 5 | BiliPaiWidget（WidgetKit） |
 
 ## 本轮已核销（agreement）
@@ -579,6 +579,7 @@
 | `video/viewmodel/PlaybackCompletionPolicy.kt` | `Features/Player/PlaybackCompletionPolicy.swift` | 播放完成行为到结束动作映射、自动续播优先级、重复模式与评论交互抑制 |
 | `video/viewmodel/PlaybackResumeNoticePolicy.kt` | `Features/Detail/PlaybackResumeNoticePolicy.swift` | 续播位置提示条件/到达判定、分P续播提示模型与解析 |
 | `video/viewmodel/PlayerToastPolicy.kt` | `Features/Player/PlayerToastPolicy.swift` | 播放器提示/清晰度居中高亮提示模型 |
+| `video/viewmodel/SponsorContributionEditorState.kt` | `Features/Detail/SponsorContributionEditorState.swift` | 赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化 |
 | `video/viewmodel/SubReplyPageRequest.kt` | `Features/Detail/SubReplyPageRequest.swift` | 楼中楼分页下一页请求与失败重试请求保留 |
 | `video/viewmodel/VideoCommentCountPolicy.kt` | `Features/Detail/VideoCommentCountPolicy.swift` | 评论计数优先服务器权威值，详情种子回退与负值归零 |
 | `video/viewmodel/VideoComposerDraftState.kt` | `Features/Detail/VideoComposerDraftState.swift` | 弹幕/评论草稿模型、会话草稿表更新/完成与按视频切换重置 |
@@ -593,6 +594,7 @@
 | `web/BilibiliToyWebPolicy.kt` | `Features/Web/BilibiliToyWebPolicy.swift` | Toy 页面 URL 识别、UA 标记拼接与 toy.navigate/window.open 桥接 shim |
 | `web/InstantArticlePolicy.kt` | `Features/Web/InstantArticlePolicy.swift` | 外链资源扩展/交互路径过滤与极简阅读视频站、问卷站排除判断 |
 | `web/LinkOpenGate.kt` | `Features/Web/LinkOpenGate.swift` | 800ms 点击窗口 + pending 互斥的外链打开闸门；已接入 WebScreen 外链打开回调，打开完成后释放 |
+| `web/LinkPreviewPresentationPolicy.kt` | `Features/Web/LinkPreviewPresentationPolicy.swift` | 链接预览范围/自动加载模式、纯文本 URL 提取、可见数量与紧凑布局判定 |
 | `web/WebCookiePolicy.kt` | `Features/Web/WebCookiePolicy.swift` | B 站网页 Cookie 目标域名校验、Cookie/过期 Cookie 构造、登录 Cookie 列表与第三方 Cookie 开关判断 |
 | `web/WebViewNavigationPolicy.kt` | `Features/Web/WebViewNavigationPolicy.swift` | 外链打开、站内放行、创作者周报/音乐详情/空间子页白名单、bilibili 深链转网页 URL；已接入 WebScreen WKWebView 导航决策 |
 | `web/WebViewProcessTimerBudget.kt` | `Features/Web/WebViewProcessTimerBudget.swift` | 按活跃持有者集合管理 Web 计时器预算暂停状态 |
@@ -914,7 +916,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 424 / 共 580）
+### `video`（未核销 423 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -924,7 +926,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 416 个见 CSV
+- …其余 415 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 
@@ -935,7 +937,7 @@
 - `wear/BiliPaiWearableListenerService.kt`（7606 B） [platform_hint: android_service]
 - `wear/WearRemoteProtocol.kt`（2897 B） [platform_hint: android_service]
 
-### `web`（未核销 13 / 共 20）
+### `web`（未核销 12 / 共 20）
 
 - `web/PublicWebLinkPreviews.kt`（39491 B）
 - `web/IsolatedWebBrowserActivity.kt`（36070 B）
@@ -945,7 +947,7 @@
 - `web/AnnualReportWindow.kt`（13929 B） [platform_hint: android_compat]
 - `web/ExternalWebFallback.kt`（11070 B）
 - `web/BrowserWebView.kt`（8252 B）
-- …其余 5 个见 CSV
+- …其余 4 个见 CSV
 
 ### `widget`（未核销 4 / 共 5）
 
