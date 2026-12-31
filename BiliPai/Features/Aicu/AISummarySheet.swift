@@ -30,10 +30,18 @@ final class AISummaryModel: ObservableObject {
 struct AISummarySheet: View {
     @StateObject private var model: AISummaryModel
     let title: String
+    private let api: BiliAPI
+    private let aid: Int
+    private let cid: Int
+    @State private var showNoteEditor = false
+    @State private var savedNoteHint: String?
     @Environment(\.dismiss) private var dismiss
 
-    init(api: BiliAPI, bvid: String, cid: Int, upMid: Int, title: String) {
+    init(api: BiliAPI, bvid: String, cid: Int, upMid: Int, aid: Int, title: String) {
         self.title = title
+        self.api = api
+        self.aid = aid
+        self.cid = cid
         _model = StateObject(wrappedValue: AISummaryModel(api: api, bvid: bvid, cid: cid, upMid: upMid))
     }
 
@@ -80,6 +88,16 @@ struct AISummarySheet: View {
                                 .glassSurface(radius: 14)
                             }
                         }
+                        Button { showNoteEditor = true } label: {
+                            Label("保存为私有笔记", systemImage: "note.text.badge.plus")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(BiliPalette.rose)
+                        if let savedNoteHint {
+                            Text(savedNoteHint).font(.caption).foregroundStyle(BiliPalette.rose)
+                        }
                         Text("AI 总结由 B 站服务端生成，仅供参考").font(.caption2).foregroundStyle(.secondary)
                     }
                     .padding(16)
@@ -89,7 +107,45 @@ struct AISummarySheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } } }
             .task { await model.load() }
+            .sheet(isPresented: $showNoteEditor) { noteEditorSheet }
         }
+    }
+
+    @ViewBuilder
+    private var noteEditorSheet: some View {
+        if let result = model.result {
+            let draft = Self.makeNoteDraft(result: result, cid: cid, videoTitle: title)
+            VideoNoteEditorSheet(
+                api: api, aid: aid, noteId: nil,
+                initialTitle: draft.title, initialBlocks: draft.blocks,
+                cid: cid, pageIndex: 0, cidCount: 1
+            ) { _ in
+                savedNoteHint = "已保存到视频笔记（我的笔记）"
+            }
+        }
+    }
+
+    /// 对齐上游 AiSummaryNoteDraftPolicy：AI 标题 + 总结正文 + 大纲/子节点时间戳与正文
+    private static func makeNoteDraft(result: AISummaryModelResult, cid: Int, videoTitle: String) -> (title: String, blocks: [VideoNoteBlock]) {
+        var blocks: [VideoNoteBlock] = []
+        let bold = VideoNoteTextStyle(bold: true)
+        blocks.append(.text("AI 总结\n", bold))
+        if let summary = result.summary?.trimmingCharacters(in: .whitespacesAndNewlines), !summary.isEmpty {
+            blocks.append(.text(summary + "\n\n", VideoNoteTextStyle()))
+        }
+        for outline in result.outline ?? [] {
+            let seconds = outline.timestamp?.value ?? 0
+            blocks.append(.timestamp(seconds: seconds, cid: cid, index: 0, cidCount: 1, label: VideoNoteContentCodec.formatTimestamp(seconds)))
+            blocks.append(.text(" \(outline.title ?? "")\n", bold))
+            for part in outline.part_outline ?? [] {
+                let t = part.timestamp?.value ?? 0
+                blocks.append(.timestamp(seconds: t, cid: cid, index: 0, cidCount: 1, label: VideoNoteContentCodec.formatTimestamp(t)))
+                blocks.append(.text(" \(part.content ?? "")\n", VideoNoteTextStyle()))
+            }
+        }
+        let base = videoTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        let noteTitle = base.isEmpty ? "视频笔记 · AI 总结" : "\(base) · AI 总结"
+        return (noteTitle, blocks)
     }
 
     private static func timeText(_ seconds: Int) -> String {

@@ -74,6 +74,7 @@ struct VideoDetailView: View {
         .sheet(isPresented: $showSummary) {
             AISummarySheet(api: api, bvid: bvid, cid: model.selectedCID,
                            upMid: model.detail?.owner?.mid?.value ?? 0,
+                           aid: model.detail?.aid?.value ?? 0,
                            title: model.detail?.title ?? "")
         }
         .sheet(item: $selectedBgm) { bgm in

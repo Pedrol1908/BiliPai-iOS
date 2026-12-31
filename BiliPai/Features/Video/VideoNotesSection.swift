@@ -30,6 +30,7 @@ struct VideoNotesSection: View {
     let aid: Int
     @StateObject private var model: VideoNotesModel
     @State private var webNote: VideoNote?
+    @State private var showPrivateNotes = false
 
     init(api: BiliAPI, aid: Int) {
         self.api = api
@@ -44,6 +45,12 @@ struct VideoNotesSection: View {
                 Text("视频笔记").font(.headline)
                 if model.loading { ProgressView().scaleEffect(0.7) }
                 Spacer()
+                Button { showPrivateNotes = true } label: {
+                    Label("我的笔记", systemImage: "note.text")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BiliPalette.rose)
+                }
+                .buttonStyle(.plain)
             }
             if model.notes.isEmpty {
                 if let hint = model.hint, !hint.isEmpty {
@@ -82,6 +89,9 @@ struct VideoNotesSection: View {
                     WebScreen(url: url, title: note.title ?? "笔记")
                 }
             }
+        }
+        .sheet(isPresented: $showPrivateNotes) {
+            PrivateVideoNotesSheet(api: api, aid: aid)
         }
     }
 }

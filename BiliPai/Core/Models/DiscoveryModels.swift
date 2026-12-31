@@ -33,6 +33,7 @@ struct FollowFeedPayload: Codable {
 struct AISummaryOutline: Codable, Identifiable {
     var id: String { title ?? UUID().uuidString }
     let title: String?
+    let timestamp: FlexibleInt?
     let part_outline: [AISummaryPart]?
 }
 
