@@ -215,6 +215,42 @@ VERIFIED_PORTS = {
         "Features/Dynamic/DynamicBackToTopPolicy.swift",
         "动态页回到顶部/刷新动作计划与回到顶部按钮显示阈值",
     ),
+    "home/TodayWatchMotionPolicy.kt": (
+        "Features/Home/TodayWatchMotionPolicy.swift",
+        "今日必看瀑布流非线性延迟（基准/指数/上限钳制）",
+    ),
+    "home/policy/HomeBottomBarModePolicy.kt": (
+        "Features/Home/HomeBottomBarModePolicy.swift",
+        "侧边导航/滚动隐藏/常显/常隐的底栏基础可见性",
+    ),
+    "home/components/DrawerMotionBudgetPolicy.kt": (
+        "Features/Home/DrawerMotionBudgetPolicy.swift",
+        "抽屉过渡中降级运动预算、模糊开关与低预算强制关闭",
+    ),
+    "home/components/cards/VideoCardDurationBadgeVisualPolicy.kt": (
+        "Features/Home/VideoCardDurationBadgeVisualPolicy.swift",
+        "时长角标背景透明度/紧凑与加宽最小宽度按文本长度选择",
+    ),
+    "home/HomeVisibleItemKeyCache.kt": (
+        "Features/Home/HomeVisibleItemKeyCache.swift",
+        "可见项 key 集合未变化时复用旧集合",
+    ),
+    "settings/DarkThemeSchedule.kt": (
+        "Features/Settings/DarkThemeSchedule.swift",
+        "深色主题定时区间判断、时间格式化与区间归一化",
+    ),
+    "settings/AppLanguage.kt": (
+        "Features/Settings/AppLanguage.swift",
+        "应用语言枚举、locale 标签、重启提示与启动应用条件",
+    ),
+    "live/LiveSuperChatMenuPausePolicy.kt": (
+        "Features/Live/LiveSuperChatMenuPausePolicy.swift",
+        "SuperChat 多菜单引用计数暂停与关闭后恢复秒数计算",
+    ),
+    "live/LiveBrowseRequestPolicy.kt": (
+        "Features/Live/LiveBrowseRequestPolicy.swift",
+        "直播列表刷新/加载更多请求所有权、成功失败与失效处理",
+    ),
 }
 
 FEATURE_AREA = {

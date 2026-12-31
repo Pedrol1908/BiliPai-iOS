@@ -445,7 +445,7 @@ home,home/HomeVideoClickRequest.kt,1107,open,,Features/Home,,无直接同名 Swi
 home,home/HomeVideoPreviewHost.kt,9404,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeVideoReturnEffects.kt,5288,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeViewModel.kt,140197,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeVisibleItemKeyCache.kt,918,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeVisibleItemKeyCache.kt,918,ported_verified,Features/Home/HomeVisibleItemKeyCache.swift,Features/Home,,可见项 key 集合未变化时复用旧集合
 home,home/HomeVisualPalette.kt,668,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeWallpaperBackdrop.kt,12925,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeWatchLaterPolicy.kt,224,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -454,7 +454,7 @@ home,home/PopularFeedPolicy.kt,304,open,,Features/Home,,无直接同名 Swift �
 home,home/RecommendationBlockEditor.kt,23172,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchCandidatePoolPolicy.kt,1330,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchHistorySource.kt,3263,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/TodayWatchMotionPolicy.kt,533,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/TodayWatchMotionPolicy.kt,533,ported_verified,Features/Home/TodayWatchMotionPolicy.swift,Features/Home,,今日必看瀑布流非线性延迟（基准/指数/上限钳制）
 home,home/TodayWatchPolicy.kt,28879,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchQueuePolicy.kt,1528,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchRecommendationBuilder.kt,2442,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -475,7 +475,7 @@ home,home/components/BottomBarSearchLayoutState.kt,8829,open,,Features/Home,,无
 home,home/components/BottomBarSuggestionPolicy.kt,3649,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarTypographySpec.kt,3965,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarUiSkin.kt,25346,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/DrawerMotionBudgetPolicy.kt,659,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/DrawerMotionBudgetPolicy.kt,659,ported_verified,Features/Home/DrawerMotionBudgetPolicy.swift,Features/Home,,抽屉过渡中降级运动预算、模糊开关与低预算强制关闭
 home,home/components/FeedRefreshDivider.kt,3342,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/FloatingBottomBar.kt,130780,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/FloatingBottomBarGeometry.kt,26909,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -548,7 +548,7 @@ home,home/components/cards/VideoCardCoverDurationText.kt,1083,open,,Features/Hom
 home,home/components/cards/VideoCardCoverMetadataLayout.kt,6126,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardCoverOverlayTextPolicy.kt,516,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardCoverStatsLayoutPolicy.kt,4506,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/cards/VideoCardDurationBadgeVisualPolicy.kt,779,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/cards/VideoCardDurationBadgeVisualPolicy.kt,779,ported_verified,Features/Home/VideoCardDurationBadgeVisualPolicy.swift,Features/Home,,时长角标背景透明度/紧凑与加宽最小宽度按文本长度选择
 home,home/components/cards/VideoCardHistoryProgressPolicy.kt,1372,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardMenuState.kt,854,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardOnlineCountStore.kt,9348,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -572,7 +572,7 @@ home,home/components/miuix/DragGestureInspector.kt,3409,open,,Features/Home,andr
 home,home/components/miuix/InteractiveHighlight.kt,5324,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/miuix/InteractiveHighlightMotionSpec.kt,515,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/miuix/InteractiveHighlightPalette.kt,185,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/policy/HomeBottomBarModePolicy.kt,542,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/policy/HomeBottomBarModePolicy.kt,542,ported_verified,Features/Home/HomeBottomBarModePolicy.swift,Features/Home,,侧边导航/滚动隐藏/常显/常隐的底栏基础可见性
 home,home/policy/HomeBottomBarScrollPolicy.kt,2782,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/policy/HomeFeedScrollRestorePolicy.kt,6878,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/policy/HomePagerSyncPolicy.kt,6530,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -637,7 +637,7 @@ live,live/LiveAreaScreenPolicy.kt,2231,name_match_candidate,Core/Models/LiveArea
 live,live/LiveAudioOnlyPlaybackPolicy.kt,1352,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveBiliPaiVisualPolicy.kt,8885,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveBlockEditor.kt,7280,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveBrowseRequestPolicy.kt,1178,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveBrowseRequestPolicy.kt,1178,ported_verified,Features/Live/LiveBrowseRequestPolicy.swift,Features/Live,,直播列表刷新/加载更多请求所有权、成功失败与失效处理
 live,live/LiveCardContainerTransition.kt,6055,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveCdnHealthStore.kt,17539,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveChromePalette.kt,4920,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -695,7 +695,7 @@ live,live/LiveSearchResults.kt,3152,open,,Features/Live,,无直接同名 Swift �
 live,live/LiveSearchScreen.kt,19761,name_match_candidate,Core/Models/LiveSearchModels.swift,Features/Live,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 live,live/LiveShieldRules.kt,2004,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveSuperChatExpiryPolicy.kt,2847,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveSuperChatMenuPausePolicy.kt,1141,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveSuperChatMenuPausePolicy.kt,1141,ported_verified,Features/Live/LiveSuperChatMenuPausePolicy.swift,Features/Live,,SuperChat 多菜单引用计数暂停与关闭后恢复秒数计算
 live,live/components/DanmakuEmoticonMapper.kt,2817,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveChatAutoFollow.kt,4750,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveChatSection.kt,40430,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1002,7 +1002,7 @@ settings,settings/AiProviderLogoBadge.kt,3484,open,,Features/Settings,android_se
 settings,settings/AiProviderSwitchboardComponents.kt,25391,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AiSkillSettingsComponents.kt,15196,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AnimationSettingsPolicy.kt,1901,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/AppLanguage.kt,1380,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/AppLanguage.kt,1380,ported_verified,Features/Settings/AppLanguage.swift,Features/Settings,,应用语言枚举、locale 标签、重启提示与启动应用条件
 settings,settings/AppLanguageLocalePolicy.kt,805,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppSegmentedControl.kt,4845,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppThemeMode.kt,610,ported_verified,Features/Settings/AppThemeMode.swift,Features/Settings,,跟随系统/浅色/深色枚举、存储值互转与 fromValue
@@ -1030,7 +1030,7 @@ settings,settings/CardTransitionMotionDialog.kt,79059,open,,Features/Settings,an
 settings,settings/CommentBlockPreference.kt,11265,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ContentDisplayPreferences.kt,25421,name_match_candidate,Features/Settings/ContentDisplayPreferences.swift,Features/Settings,,exact 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/ContentDisplayPreferencesUi.kt,19077,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/DarkThemeSchedule.kt,1132,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/DarkThemeSchedule.kt,1132,ported_verified,Features/Settings/DarkThemeSchedule.swift,Features/Settings,,深色主题定时区间判断、时间格式化与区间归一化
 settings,settings/DarkThemeStyle.kt,563,ported_verified,Features/Settings/DarkThemeStyle.swift,Features/Settings,,深色主题样式普通黑/AMOLED 纯黑枚举与 fromValue
 settings,settings/DonateDialog.kt,29803,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/DonationDialogContainer.kt,11044,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
