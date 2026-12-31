@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**567**
+- 已核销（ported_verified）：**569**
 - 同名/词干候选（name_match_candidate）：**150**
-- 未核销缺口（open + name_match_candidate）：**1321**
+- 未核销缺口（open + name_match_candidate）：**1319**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -46,10 +46,10 @@
 | `search` | 32 | 10 | 4 | 22 | 6 | Features/Discover |
 | `settings` | 232 | 42 | 25 | 190 | 63 | Features/Settings |
 | `share` | 10 | 2 | 0 | 8 | 4 | Features/Share |
-| `space` | 36 | 6 | 5 | 30 | 7 | Features/Space |
+| `space` | 36 | 7 | 5 | 29 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 167 | 32 | 413 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 168 | 32 | 412 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -444,6 +444,7 @@
 | `space/FavoriteResourceOrderPolicy.kt` | `Features/Space/FavoriteResourceOrderPolicy.swift` | 收藏内容排序移动与批量排序 payload 生成 |
 | `space/SpaceArticlePresentationPolicy.kt` | `Features/Space/SpaceArticlePresentationPolicy.swift` | 空间专栏统计文本、Opus 封面框/封面选择/标题行数、文集计数与卡片角标统计 |
 | `space/SpaceChargeBadgePolicy.kt` | `Features/Space/SpaceChargeBadgePolicy.swift` | 空间视频充电专属角标判定 |
+| `space/SpaceHeaderPresentationPolicy.kt` | `Features/Space/SpaceHeaderPresentationPolicy.swift` | 空间头部关注按钮文案、置顶栏渐隐、Banner 缩放/模糊与触感档位 |
 | `space/SpaceScrollPolicy.kt` | `Features/Space/SpaceScrollPolicy.swift` | 空间顶部吸顶条件、头部收尾进度与分页头部对齐 |
 | `space/SpaceSupporterPolicy.kt` | `Features/Space/SpaceSupporterPolicy.swift` | 空间头部充电/大航海支持者分组与前 3 头像展示数据 |
 | `story/StoryFeedPolicy.kt` | `Features/Story/StoryFeedPolicy.swift` | 故事流 aid/bvid/id 身份去重、合并与续页 aid 推导；已通过 storyFeedItems 接入 StoryModel 加载与去重 |
@@ -498,6 +499,7 @@
 | `video/player/AudioBarReturnPolicy.kt` | `Features/Player/AudioBarReturnPolicy.swift` | 退出视频时音频条激活条件 |
 | `video/player/PlaybackPageOwnership.kt` | `Features/Player/PlaybackPageOwnership.swift` | 播放器身份引用计数与页面回收判定 |
 | `video/player/PlaybackSuperIslandSharePolicy.kt` | `Features/Player/PlaybackSuperIslandSharePolicy.swift` | 小米 HyperOS 超级岛分享数据、设备判定与 miui.focus.param.media JSON |
+| `video/player/PlayerBackgroundPlaybackSession.kt` | `Features/Player/PlayerBackgroundPlaybackSession.swift` | 按播放器/内容隔离的后台播放选择会话与注册表 |
 | `video/player/PlaylistTransportPreferences.kt` | `Features/Player/PlaylistTransportPreferences.swift` | 队列播放模式保存值与运行值分离、请求版本与提交/恢复 |
 | `video/policy/FavoriteFolderIdPolicy.kt` | `Features/Profile/FavoriteFolderIdPolicy.swift` | 收藏夹 media_id 优先 id 再回退 fid |
 | `video/policy/ResumePlaybackPolicy.kt` | `Features/Player/ResumePlaybackPolicy.swift` | 分P/合集/季候选续播建议选择与提示去重键 |
@@ -920,7 +922,7 @@
 - `share/ShareImageDocument.kt`（6576 B）
 - `share/ShareImagePreviewContainer.kt`（5412 B）
 
-### `space`（未核销 30 / 共 36）
+### `space`（未核销 29 / 共 36）
 
 - `space/SpaceScreen.kt`（362016 B） [platform_hint: android_compose_ui]
 - `space/SpaceViewModel.kt`（145080 B）
@@ -930,7 +932,7 @@
 - `space/SpaceSupporterScreens.kt`（18738 B）
 - `space/SpaceProfileEnhancementPolicy.kt`（18701 B）
 - `space/SpaceProfileExtras.kt`（14268 B）
-- …其余 22 个见 CSV
+- …其余 21 个见 CSV
 
 ### `story`（未核销 3 / 共 4）
 
@@ -943,7 +945,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 413 / 共 580）
+### `video`（未核销 412 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -953,7 +955,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 405 个见 CSV
+- …其余 404 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

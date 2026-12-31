@@ -1248,7 +1248,7 @@ space,space/SpaceCollectionPreview.kt,2438,open,,Features/Space,,无直接同名
 space,space/SpaceContributionPagingSource.kt,1048,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceDynamicLoadPolicy.kt,19601,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceDynamicNavigationPolicy.kt,3516,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
-space,space/SpaceHeaderPresentationPolicy.kt,7657,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
+space,space/SpaceHeaderPresentationPolicy.kt,7657,ported_verified,Features/Space/SpaceHeaderPresentationPolicy.swift,Features/Space,,空间头部关注按钮文案、置顶栏渐隐、Banner 缩放/模糊与触感档位
 space,space/SpaceLoadPolicy.kt,36927,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceLoadingSkeleton.kt,8940,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceMainTabsHost.kt,2226,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1391,7 +1391,7 @@ video,video/player/PlaybackNotificationColorPolicy.kt,7939,open,,Features/Detail
 video,video/player/PlaybackPageOwnership.kt,1158,ported_verified,Features/Player/PlaybackPageOwnership.swift,Features/Detail + Features/Player + Features/Video,,播放器身份引用计数与页面回收判定
 video,video/player/PlaybackService.kt,16414,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackSuperIslandSharePolicy.kt,9713,ported_verified,Features/Player/PlaybackSuperIslandSharePolicy.swift,Features/Detail + Features/Player + Features/Video,,小米 HyperOS 超级岛分享数据、设备判定与 miui.focus.param.media JSON
-video,video/player/PlayerBackgroundPlaybackSession.kt,9088,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/player/PlayerBackgroundPlaybackSession.kt,9088,ported_verified,Features/Player/PlayerBackgroundPlaybackSession.swift,Features/Detail + Features/Player + Features/Video,,按播放器/内容隔离的后台播放选择会话与注册表
 video,video/player/PlayerKeyboardPolicy.kt,20919,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaylistManager.kt,41627,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaylistTransportPreferences.kt,996,ported_verified,Features/Player/PlaylistTransportPreferences.swift,Features/Detail + Features/Player + Features/Video,,队列播放模式保存值与运行值分离、请求版本与提交/恢复

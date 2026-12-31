@@ -865,6 +865,8 @@ VERIFIED_PORTS = {
     "audio/lyrics/halcyon/PlayerPalette.kt": ("Features/Audio/PlayerPalette.swift", "封面/歌词背景共享调色板、种子色生成深浅色方案与颜色明暗/饱和度调整"),
     "video/playback/session/PlaybackSeekController.kt": ("Features/Player/PlaybackSeekController.swift", "拖动中/待落位 seek 会话状态、进度锁定超时、过期交互取消与恢复尝试判定"),
     "video/share/VideoSharePolicy.kt": ("Features/Share/VideoSharePolicy.swift", "视频分享负载/文案/卡片文件名/元信息行/目标应用/Activity 候选评分与首选好友入口"),
+    "space/SpaceHeaderPresentationPolicy.kt": ("Features/Space/SpaceHeaderPresentationPolicy.swift", "空间头部关注按钮文案、置顶栏渐隐、Banner 缩放/模糊与触感档位"),
+    "video/player/PlayerBackgroundPlaybackSession.kt": ("Features/Player/PlayerBackgroundPlaybackSession.swift", "按播放器/内容隔离的后台播放选择会话与注册表"),
 }
 
 FEATURE_AREA = {
