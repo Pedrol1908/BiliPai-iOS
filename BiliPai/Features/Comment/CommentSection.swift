@@ -8,6 +8,15 @@ final class CommentModel: ObservableObject {
     @Published var sort = 2
     @Published var draft = "" { didSet { saveDraft() } }
     @Published var syncToDynamic = false
+    @Published var searchQuery = ""
+
+    var visibleComments: [CommentReply] {
+        let q = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return comments }
+        return comments.filter { comment in
+            (comment.content?.message ?? "").localizedCaseInsensitiveContains(q) || (comment.member?.uname ?? "").localizedCaseInsensitiveContains(q)
+        }
+    }
     @Published var replyTarget: CommentReply?
     @Published var replyRootID: Int?
     @Published private(set) var loading = false
@@ -250,6 +259,19 @@ struct CommentSection: View {
                     .buttonStyle(.plain)
                 }
             }
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(.secondary)
+                TextField("搜索评论内容或用户", text: $model.searchQuery)
+                    .font(.caption)
+                if !model.searchQuery.isEmpty {
+                    Button { model.searchQuery = "" } label: {
+                        Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 10).padding(.vertical, 6)
+            .background(.ultraThinMaterial, in: Capsule())
             if let error = model.errorMessage {
                 Text(error).font(.caption).foregroundStyle(.orange)
             }
@@ -339,8 +361,10 @@ struct CommentSection: View {
             }
             if model.loading && model.comments.isEmpty {
                 ProgressView().frame(maxWidth: .infinity)
+            } else if model.visibleComments.isEmpty && !model.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Text("没有匹配的评论").font(.footnote).foregroundStyle(.secondary)
             } else {
-                ForEach(model.comments) { comment in commentRow(comment) }
+                ForEach(model.visibleComments) { comment in commentRow(comment) }
             }
         }
         .task { await model.load() }
