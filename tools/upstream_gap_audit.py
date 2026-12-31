@@ -886,6 +886,9 @@ VERIFIED_PORTS = {
     "home/components/LiquidGlassReadabilitySampling.kt": ("Features/Home/LiquidGlassReadabilitySampling.swift", "按绘制通知合并采样液态玻璃可读性（350ms 初始/1500ms 最小间隔）"),
     "audio/screen/MusicMoreMenuEntry.kt": ("Features/Audio/MusicMoreMenuEntry.swift", "音乐播放器更多菜单分组/条目/界面风格支持判定与自定义排序分组"),
     "audio/lyrics/halcyon/PlayerLyricPerspective.kt": ("Features/Audio/PlayerLyricPerspective.swift", "歌词 3D 透视/弧形滚轮布局档位与逐行变换计算"),
+    "audio/lyrics/halcyon/HalcyonLyricModels.kt": ("Features/Audio/HalcyonLyricModels.swift", "Halcyon 歌词行/词模型、primaryEndMs、当前行索引、可见文本与装饰副歌词判定"),
+    "audio/lyrics/halcyon/AppleMusicInterludes.kt": ("Features/Audio/AppleMusicInterludes.swift", "Apple Music 间奏三点动画组状态/逐点淡出/时间线索引与间奏区间生成"),
+    "video/ui/pager/PortraitPrefetchWindowExecutor.kt": ("Features/Detail/PortraitPrefetchWindowExecutor.swift", "竖屏滑动预取窗口在途任务管理（离开窗口取消、已在途不重复启动）"),
 }
 
 FEATURE_AREA = {

@@ -78,11 +78,11 @@ audio,audio/lyrics/LyricsRepository.kt,11676,name_match_candidate,Features/Audio
 audio,audio/lyrics/LyricsTimelinePolicy.kt,2894,ported_verified,Features/Audio/LyricsTimelinePolicy.swift,Features/Audio,,歌词时间线归并、辅助歌词 650ms 对齐、当前行二分与聚焦滚动偏移
 audio,audio/lyrics/LyricsWordAlignmentPolicy.kt,8225,ported_verified,Features/Audio/LyricsWordAlignmentPolicy.swift,Features/Audio,,逐字歌词行配对、分段线性时间映射与字幕词时间按字符分配
 audio,audio/lyrics/halcyon/AppleCoverFlowBackground.kt,17226,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/lyrics/halcyon/AppleMusicInterludes.kt,8903,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/halcyon/AppleMusicInterludes.kt,8903,ported_verified,Features/Audio/AppleMusicInterludes.swift,Features/Audio,,Apple Music 间奏三点动画组状态/逐点淡出/时间线索引与间奏区间生成
 audio,audio/lyrics/halcyon/AppleMusicKaraokeText.kt,62203,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/AppleMusicLyricLine.kt,33408,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/AppleMusicLyricsView.kt,34441,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/lyrics/halcyon/HalcyonLyricModels.kt,11781,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/halcyon/HalcyonLyricModels.kt,11781,ported_verified,Features/Audio/HalcyonLyricModels.swift,Features/Audio,,Halcyon 歌词行/词模型、primaryEndMs、当前行索引、可见文本与装饰副歌词判定
 audio,audio/lyrics/halcyon/HalcyonLyricSettings.kt,2122,ported_verified,Features/Audio/HalcyonLyricSettings.swift,Features/Audio,,Halcyon 歌词延迟/流速度/模糊/字号/字重等默认值常量
 audio,audio/lyrics/halcyon/HalcyonLyricTextHelpers.kt,2518,ported_verified,Features/Audio/HalcyonLyricTextHelpers.swift,Features/Audio,,注音需求、RTL 方向与 CJK/假名/谚文字符判断
 audio,audio/lyrics/halcyon/PlayerBlurBackground.kt,22948,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1764,7 +1764,7 @@ video,video/ui/pager/PortraitPagerSwitchPolicy.kt,18073,open,,Features/Detail + 
 video,video/ui/pager/PortraitPagerZoomAndKeyPolicy.kt,17669,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitPlaybackAdvancePolicy.kt,769,ported_verified,Features/Player/PortraitPlaybackAdvancePolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏播放结束后按停止/重播/自动连播/循环选择下一页
 video,video/ui/pager/PortraitPlaybackHistory.kt,4247,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/pager/PortraitPrefetchWindowExecutor.kt,1252,open,,Features/Detail + Features/Player + Features/Video,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/pager/PortraitPrefetchWindowExecutor.kt,1252,ported_verified,Features/Detail/PortraitPrefetchWindowExecutor.swift,Features/Detail + Features/Player + Features/Video,android_compat,竖屏滑动预取窗口在途任务管理（离开窗口取消、已在途不重复启动）
 video,video/ui/pager/PortraitProgressSyncPolicy.kt,1954,ported_verified,Features/Detail/PortraitProgressSyncPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏进度同步主体匹配、待提交 seek 保持、提交位置钳制与显示进度
 video,video/ui/pager/PortraitRecommendationFeedLoader.kt,4769,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitSharePolicy.kt,314,ported_verified,Features/Player/PortraitSharePolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏分享文案标题+视频链接
