@@ -278,14 +278,20 @@ struct VideoDetailView: View {
             }
             .buttonStyle(.bordered)
             .tint(BiliPalette.rose)
-            Button {
-                Task {
-                    guard let manager = DownloadManager.shared, model.selectedCID > 0 else { return }
-                    if let id = await manager.enqueue(bvid: bvid, cid: model.selectedCID, aid: detail.aid?.value ?? 0,
-                                                      title: detail.title ?? "未命名视频", quality: vault.preferredQuality) {
-                        actionHint = "已加入离线缓存：\(id)"
-                    } else {
-                        actionHint = "离线下载失败，请检查登录态与网络"
+            Menu {
+                ForEach([(32, "480P"), (64, "720P"), (80, "1080P"), (112, "1080P+"), (116, "4K")], id: \.0) { item in
+                    Button {
+                        Task {
+                            guard let manager = DownloadManager.shared, model.selectedCID > 0 else { return }
+                            if let id = await manager.enqueue(bvid: bvid, cid: model.selectedCID, aid: detail.aid?.value ?? 0,
+                                                              title: detail.title ?? "未命名视频", quality: item.0) {
+                                actionHint = "已加入离线缓存（\(item.1)）：\(id)"
+                            } else {
+                                actionHint = "离线下载失败，请检查登录态与网络"
+                            }
+                        }
+                    } label: {
+                        Text("缓存 \(item.1)")
                     }
                 }
             } label: {
