@@ -185,6 +185,16 @@ struct SpaceScreen: View {
     @State private var showGuard = false
     @State private var followingSpace = false
     @State private var followLoadingSpace = false
+    @State private var dynamicQuery = ""
+
+    private var filteredDynamics: [DynamicEntry] {
+        let q = dynamicQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return model.dynamics }
+        return model.dynamics.filter { entry in
+            let parsed = DynamicModel.parseCard(entry.card)
+            return parsed.text.localizedCaseInsensitiveContains(q) || (entry.displayUser?.uname ?? "").localizedCaseInsensitiveContains(q)
+        }
+    }
 
     private var tabs: [SpaceTabItem] {
         [
@@ -584,7 +594,19 @@ struct SpaceScreen: View {
             if model.dynamics.isEmpty {
                 Text("暂无公开动态").font(.footnote).foregroundStyle(.secondary).padding(.top, 20)
             } else {
-                ForEach(model.dynamics) { entry in
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(.secondary)
+                    TextField("搜索空间动态", text: $dynamicQuery).font(.caption)
+                    if !dynamicQuery.isEmpty {
+                        Button { dynamicQuery = "" } label: { Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(.secondary) }.buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 10).padding(.vertical, 6)
+                .background(.ultraThinMaterial, in: Capsule())
+                if filteredDynamics.isEmpty {
+                    Text("没有匹配的动态").font(.footnote).foregroundStyle(.secondary).padding(.top, 20)
+                }
+                ForEach(filteredDynamics) { entry in
                     let parsed = DynamicModel.parseCard(entry.card)
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
