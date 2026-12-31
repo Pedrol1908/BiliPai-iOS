@@ -786,11 +786,11 @@ message,message/feed/SystemNoticeScreen.kt,18987,open,,Features/Message + Featur
 message,message/notification/MessageNotificationBootReceiver.kt,1537,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/notification/MessageNotificationChecker.kt,28486,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/notification/MessageNotificationNotifier.kt,9445,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-message,message/notification/MessageNotificationPolicy.kt,6936,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/notification/MessageNotificationPolicy.kt,6936,ported_verified,Features/Message/MessageNotificationPolicy.swift,Features/Message + Features/Share,android_service,通知轮询节奏、私信会话过滤、已见列表有界合并、动态 ID 比较与近期检查跳过
 message,message/notification/MessageNotificationProcess.kt,2010,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-message,message/notification/MessageNotificationService.kt,9459,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/notification/MessageNotificationService.kt,9459,name_match_candidate,Features/Message/MessageNotificationPolicy.swift;Features/Message/MessageNotificationStateStore.swift,Features/Message + Features/Share,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
 message,message/notification/MessageNotificationSettingsStore.kt,6147,name_match_candidate,Features/Settings/MessageNotificationSettings.swift,Features/Message + Features/Share,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
-message,message/notification/MessageNotificationStateStore.kt,4305,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/notification/MessageNotificationStateStore.kt,4305,ported_verified,Features/Message/MessageNotificationStateStore.swift,Features/Message + Features/Share,android_service,账号通知基线模型与 JSON 持久化（UserDefaults 版等效 DataStore）
 message,message/notification/MessageNotificationSync.kt,1536,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/notification/MessageNotificationTransaction.kt,1602,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/notification/MessageNotificationWorker.kt,2104,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1836,7 +1836,7 @@ video,video/viewmodel/RelatedVideoFilter.kt,2329,open,,Features/Detail + Feature
 video,video/viewmodel/RelatedVideoPublicationGate.kt,753,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/ReplyPreviewReactionViewModel.kt,3705,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/ReplyTranslationViewModel.kt,3383,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/SponsorContributionDraftMemory.kt,3476,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/SponsorContributionDraftMemory.kt,3476,ported_verified,Features/Detail/SponsorContributionDraftMemory.swift,Features/Detail + Features/Player + Features/Video,,显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆
 video,video/viewmodel/SponsorContributionEditorState.kt,3767,ported_verified,Features/Detail/SponsorContributionEditorState.swift,Features/Detail + Features/Player + Features/Video,,赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化
 video,video/viewmodel/SubReplyPageRequest.kt,641,ported_verified,Features/Detail/SubReplyPageRequest.swift,Features/Detail + Features/Player + Features/Video,,楼中楼分页下一页请求与失败重试请求保留
 video,video/viewmodel/SubReplySortPolicy.kt,4269,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

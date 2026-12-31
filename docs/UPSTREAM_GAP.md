@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**540**
-- 同名/词干候选（name_match_candidate）：**145**
-- 未核销缺口（open + name_match_candidate）：**1348**
+- 已核销（ported_verified）：**543**
+- 同名/词干候选（name_match_candidate）：**146**
+- 未核销缺口（open + name_match_candidate）：**1345**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -34,7 +34,7 @@
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
 | `login` | 27 | 12 | 0 | 15 | 5 | Features/Login + Features/Profile/QRLoginSheet |
 | `matchinfo` | 2 | 0 | 0 | 2 | 1 | Features/Esports/SeasonDetailSheet |
-| `message` | 40 | 9 | 4 | 31 | 23 | Features/Message + Features/Share |
+| `message` | 40 | 11 | 5 | 29 | 23 | Features/Message + Features/Share |
 | `nearby` | 20 | 0 | 0 | 20 | 3 | 无（近场互传未迁移） |
 | `onboarding` | 10 | 5 | 2 | 5 | 3 | Features/Onboarding + Features/Settings |
 | `partition` | 1 | 0 | 0 | 1 | 1 | Features/Category |
@@ -49,7 +49,7 @@
 | `space` | 36 | 6 | 5 | 30 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 157 | 29 | 423 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 158 | 29 | 422 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -343,6 +343,8 @@
 | `message/MessageGlassSurfacePolicy.kt` | `Features/Message/MessageGlassSurfacePolicy.swift` | 消息气泡/分享卡片最大宽度、玻璃 Y 比例与回退颜色 |
 | `message/MessagePreviewParser.kt` | `Features/Message/MessagePreviewParser.swift` | 私信会话预览/分享卡/视频卡/专栏卡 JSON 解析与 BV 规范化（配合 BiliIdUtils av2bv/bv2av） |
 | `message/feed/SystemNoticeContentPolicy.kt` | `Features/Message/SystemNoticeContentPolicy.swift` | 系统通知内容 `#{label}{link}` 标记与纯文本链接分段解析 |
+| `message/notification/MessageNotificationPolicy.kt` | `Features/Message/MessageNotificationPolicy.swift` | 通知轮询节奏、私信会话过滤、已见列表有界合并、动态 ID 比较与近期检查跳过 |
+| `message/notification/MessageNotificationStateStore.kt` | `Features/Message/MessageNotificationStateStore.swift` | 账号通知基线模型与 JSON 持久化（UserDefaults 版等效 DataStore） |
 | `onboarding/FirstLaunchSetupStore.kt` | `Features/Onboarding/FirstLaunchSetupStore.swift` | 首次启动主题/材质设置流程持久化 |
 | `onboarding/OnboardingHeroIconPolicy.kt` | `Features/Onboarding/OnboardingHeroIconPolicy.swift` | 引导页主图标 key 归一化、默认回退与缩放 |
 | `onboarding/OnboardingMotionPolicy.kt` | `Features/Onboarding/OnboardingMotionPolicy.swift` | 引导页分页/浮动/光晕/卡片动效规格与减少动态效果模式 |
@@ -579,6 +581,7 @@
 | `video/viewmodel/PlaybackCompletionPolicy.kt` | `Features/Player/PlaybackCompletionPolicy.swift` | 播放完成行为到结束动作映射、自动续播优先级、重复模式与评论交互抑制 |
 | `video/viewmodel/PlaybackResumeNoticePolicy.kt` | `Features/Detail/PlaybackResumeNoticePolicy.swift` | 续播位置提示条件/到达判定、分P续播提示模型与解析 |
 | `video/viewmodel/PlayerToastPolicy.kt` | `Features/Player/PlayerToastPolicy.swift` | 播放器提示/清晰度居中高亮提示模型 |
+| `video/viewmodel/SponsorContributionDraftMemory.kt` | `Features/Detail/SponsorContributionDraftMemory.swift` | 显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆 |
 | `video/viewmodel/SponsorContributionEditorState.kt` | `Features/Detail/SponsorContributionEditorState.swift` | 赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化 |
 | `video/viewmodel/SubReplyPageRequest.kt` | `Features/Detail/SubReplyPageRequest.swift` | 楼中楼分页下一页请求与失败重试请求保留 |
 | `video/viewmodel/VideoCommentCountPolicy.kt` | `Features/Detail/VideoCommentCountPolicy.swift` | 评论计数优先服务器权威值，详情种子回退与负值归零 |
@@ -777,7 +780,7 @@
 - `matchinfo/MatchInfoScreen.kt`（13658 B） [platform_hint: android_compose_ui]
 - `matchinfo/MatchInfoViewModel.kt`（2822 B）
 
-### `message`（未核销 31 / 共 40）
+### `message`（未核销 29 / 共 40）
 
 - `message/ChatScreen.kt`（96790 B） [platform_hint: android_compose_ui]
 - `message/InboxScreen.kt`（43747 B） [platform_hint: android_compose_ui]
@@ -787,7 +790,7 @@
 - `message/feed/LikeMeScreen.kt`（26942 B） [platform_hint: android_compose_ui]
 - `message/feed/ReplyMeScreen.kt`（20162 B） [platform_hint: android_compose_ui]
 - `message/feed/SystemNoticeScreen.kt`（18987 B） [platform_hint: android_compose_ui]
-- …其余 23 个见 CSV
+- …其余 21 个见 CSV
 
 ### `nearby`（未核销 20 / 共 20）
 
@@ -916,7 +919,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 423 / 共 580）
+### `video`（未核销 422 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -926,7 +929,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 415 个见 CSV
+- …其余 414 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

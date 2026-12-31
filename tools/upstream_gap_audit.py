@@ -838,6 +838,9 @@ VERIFIED_PORTS = {
     "dynamic/components/DynamicTranslationPolicy.kt": ("Features/Dynamic/DynamicTranslationPolicy.swift", "动态正文翻译入口判定与系统翻译链接打开"),
     "web/LinkPreviewPresentationPolicy.kt": ("Features/Web/LinkPreviewPresentationPolicy.swift", "链接预览范围/自动加载模式、纯文本 URL 提取、可见数量与紧凑布局判定"),
     "video/viewmodel/SponsorContributionEditorState.kt": ("Features/Detail/SponsorContributionEditorState.swift", "赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化"),
+    "message/notification/MessageNotificationPolicy.kt": ("Features/Message/MessageNotificationPolicy.swift", "通知轮询节奏、私信会话过滤、已见列表有界合并、动态 ID 比较与近期检查跳过"),
+    "message/notification/MessageNotificationStateStore.kt": ("Features/Message/MessageNotificationStateStore.swift", "账号通知基线模型与 JSON 持久化（UserDefaults 版等效 DataStore）"),
+    "video/viewmodel/SponsorContributionDraftMemory.kt": ("Features/Detail/SponsorContributionDraftMemory.swift", "显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆"),
 }
 
 FEATURE_AREA = {
