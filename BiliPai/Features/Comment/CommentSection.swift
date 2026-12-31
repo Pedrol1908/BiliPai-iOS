@@ -6,7 +6,7 @@ import PhotosUI
 final class CommentModel: ObservableObject {
     @Published private(set) var comments: [CommentReply] = []
     @Published var sort = 2
-    @Published var draft = ""
+    @Published var draft = "" { didSet { saveDraft() } }
     @Published var replyTarget: CommentReply?
     @Published var replyRootID: Int?
     @Published private(set) var loading = false
@@ -27,6 +27,15 @@ final class CommentModel: ObservableObject {
         self.vault = vault
         self.aid = aid
         self.type = type
+        draft = UserDefaults.standard.string(forKey: draftKey) ?? ""
+    }
+
+    private var draftKey: String { "bilipai.comment.draft.\(type).\(aid)" }
+
+    private func saveDraft() {
+        let trimmed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty { UserDefaults.standard.removeObject(forKey: draftKey) }
+        else { UserDefaults.standard.set(draft, forKey: draftKey) }
     }
 
     func load() async {
@@ -303,6 +312,9 @@ struct CommentSection: View {
                     }
                 }
                 .disabled(sending || (model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && selectedImages.isEmpty))
+            }
+            if !model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Text("评论草稿已自动保存").font(.caption2).foregroundStyle(.secondary)
             }
             if model.loading && model.comments.isEmpty {
                 ProgressView().frame(maxWidth: .infinity)
