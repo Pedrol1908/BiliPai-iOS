@@ -36,9 +36,16 @@ struct CommentContentURL: Codable {
     let extra: [String: FlexibleScalar]?
 }
 
+struct CommentPicture: Codable {
+    let imgSrc: String?
+    let imgWidth: FlexibleInt?
+    let imgHeight: FlexibleInt?
+}
+
 struct CommentContent: Codable {
     let message: String?
     let urls: [String: CommentContentURL]?
+    var pictures: [CommentPicture]? = nil
 }
 
 struct CommentMember: Codable {

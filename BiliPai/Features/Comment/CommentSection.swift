@@ -221,6 +221,7 @@ struct CommentSection: View {
     @State private var shareComment: CommentReply?
     @State private var reportComment: CommentReply?
     @State private var shareToMessageComment: CommentReply?
+    @State private var previewCommentImage: DynamicImagePreviewItem?
 
     init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1, contextTitle: String = "") {
         self.api = api
@@ -348,6 +349,9 @@ struct CommentSection: View {
                 content: "\(comment.member?.uname ?? "用户")：\(comment.content?.message ?? "")\n\(contextTitle)"
             )
         }
+        .sheet(item: $previewCommentImage) { item in
+            DynamicImagePreviewSheet(url: item.url)
+        }
         .onChange(of: selectedItems) { _, items in
             guard !items.isEmpty else { return }
             Task { await loadSelectedImages(items) }
@@ -431,6 +435,22 @@ struct CommentSection: View {
                 .buttonStyle(.plain)
             }
             Text(comment.content?.message ?? "").font(.footnote)
+            if let pictures = comment.content?.pictures, !pictures.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(Array(pictures.prefix(4).enumerated()), id: \.offset) { _, picture in
+                            if let src = picture.imgSrc, !src.isEmpty, URL(string: src) != nil {
+                                Button {
+                                    previewCommentImage = DynamicImagePreviewItem(url: src)
+                                } label: {
+                                    PosterImage(url: src, ratio: 1, cornerRadius: 8).frame(width: 88, height: 88)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+            }
             if let translated = model.translations[rpid] {
                 Text(translated).font(.footnote).foregroundStyle(BiliPalette.sky)
             }
