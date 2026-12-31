@@ -1043,6 +1043,16 @@ VERIFIED_PORTS = {
     "video/danmaku/WebMaskParser.kt": ("Features/Detail/WebMaskParser.swift", "WebMask 二进制索引（MASK 头/16 字节条目）与 GZIP 分块帧流解析"),
     "space/SpacePlaybackPolicy.kt": ("Features/Discover/SpacePlaybackPolicy.swift", "空间收藏管理权限、合集是否还有更多、空间视频外部播放列表与观看定位"),
     "plugin/VideoTagFilter.kt": ("Features/Plugin/VideoTagFilterPolicy.swift", "视频标签关键词归一化/匹配、限流错误判定、缓存 TTL 与失败/限流退避冷却"),
+    "dynamic/components/DynamicCommentPreviewPolicy.kt": ("Features/Dynamic/DynamicCommentPreviewPolicy.swift", "动态评论摘要可见项、点击参数合并与评论定位目标解析"),
+    "dynamic/DynamicWallpaperPolicy.kt": ("Features/Dynamic/DynamicWallpaperPolicy.swift", "动态页/列表壁纸保护色（亮度带范围、侧栏/玻璃最小遮罩、页面底图透明度）"),
+    "home/components/cards/VideoCardCaptureState.kt": ("Features/Home/VideoCardCaptureStatePolicy.swift", "卡片与封面绘制完成记录、点击冻结所有权与进场后像素捕获门控"),
+    "home/HomeContentFilterProjection.kt": ("Features/Home/HomeContentFilterProjection.swift", "首页分类内容过滤、移除计数与指纹通知门控"),
+    "search/SearchContentFilterProjection.kt": ("Features/Discover/SearchContentFilterProjection.swift", "搜索分页过滤、可见/原始计数、标签补取与按 bvid 剔除"),
+    "settings/SettingsAppNavigationPolicy.kt": ("Features/Settings/SettingsAppNavigationPolicy.swift", "设置子树/搜索路由判定与平板双栏分类解析、详情面板显示门控"),
+    "home/components/miuix/InteractiveHighlightMotionSpec.kt": ("Features/Home/InteractiveHighlightMotionSpec.swift", "交互高亮按压/位置弹簧参数"),
+    "video/danmaku/WebMaskSvgGeometry.kt": ("Features/Detail/WebMaskSvgGeometry.swift", "SVG 矩阵变换、viewBox 适配、形状轮廓解析与几何装配"),
+    "video/ambient/AmbientGpuBlurPolicy.kt": ("Features/Detail/AmbientGpuBlurPolicy.swift", "氛围光晕 GPU 模糊 API 门控、裁剪钳制、全帧判定与边缘延伸参数"),
+    "list/FavoriteCollectionPolicy.kt": ("Features/Discover/FavoriteCollectionPolicy.swift", "收藏夹路由/媒体 ID/预览封面/标签、订阅夹合并去重、查询过滤与重试请求"),
 }
 
 FEATURE_AREA = {
