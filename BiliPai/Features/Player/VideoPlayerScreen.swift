@@ -23,16 +23,20 @@ struct VideoPlayerScreen: View {
     let api: BiliAPI
     let vault: CredentialVault
     let pages: [VideoPage]
+    let upName: String
+    let coverURL: String?
     private let initialCID: Int
     @State private var index: Int
     @State private var currentTitle: String
 
-    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, pages: [VideoPage] = []) {
+    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, pages: [VideoPage] = [], upName: String = "", coverURL: String? = nil) {
         self.bvid = bvid
         self.aid = aid
         self.api = api
         self.vault = vault
         self.pages = pages
+        self.upName = upName
+        self.coverURL = coverURL
         self.initialCID = cid
         let found = pages.firstIndex(where: { $0.cid?.value == cid }) ?? 0
         _index = State(initialValue: pages.isEmpty ? 0 : found)
@@ -46,7 +50,7 @@ struct VideoPlayerScreen: View {
 
     var body: some View {
         let hasNext = pages.indices.contains(index + 1)
-        PlayerContent(bvid: bvid, cid: activeCID, aid: aid, title: currentTitle, api: api, vault: vault, hasNext: hasNext) {
+        PlayerContent(bvid: bvid, cid: activeCID, aid: aid, title: currentTitle, api: api, vault: vault, hasNext: hasNext, upName: upName, coverURL: coverURL) {
             guard pages.indices.contains(index + 1) else { return }
             index += 1
             if let part = pages[index].part, !part.isEmpty {
@@ -67,6 +71,8 @@ struct PlayerContent: View {
     let api: BiliAPI
     let vault: CredentialVault
     let hasNext: Bool
+    let upName: String
+    let coverURL: String?
     let onNext: () -> Void
     @StateObject private var engine = DualStreamEngine()
     @StateObject private var model: PlayerModel
@@ -77,6 +83,7 @@ struct PlayerContent: View {
     @State private var importingSubtitle = false
     @State private var screenshotToast: String?
     @State private var showClipStudio = false
+    @State private var showPostcard = false
     @State private var longPressActive = false
     @State private var seekToast: String?
     @State private var gestureHUD: String?
@@ -86,7 +93,7 @@ struct PlayerContent: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
 
-    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, hasNext: Bool = false, onNext: @escaping () -> Void = {}) {
+    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, hasNext: Bool = false, upName: String = "", coverURL: String? = nil, onNext: @escaping () -> Void = {}) {
         self.bvid = bvid
         self.cid = cid
         self.aid = aid
@@ -94,6 +101,8 @@ struct PlayerContent: View {
         self.api = api
         self.vault = vault
         self.hasNext = hasNext
+        self.upName = upName
+        self.coverURL = coverURL
         self.onNext = onNext
         let eng = DualStreamEngine()
         _engine = StateObject(wrappedValue: eng)
@@ -230,6 +239,12 @@ struct PlayerContent: View {
                                 cookie: vault.cookieHeader)
             }
         }
+        .sheet(isPresented: $showPostcard) {
+            PostcardStudioSheet(
+                videoURL: model.videoSourceURL, coverURL: coverURL, title: title, upName: upName,
+                position: engine.currentTime, nearby: model.nearbyDanmaku(at: engine.currentTime), bvid: bvid
+            )
+        }
         .task { await model.load() }
         .onChange(of: engine.currentTime) { _, time in
             if let a = model.loopA, let b = model.loopB, b - a >= 0.5, time >= b {
@@ -339,6 +354,9 @@ struct PlayerContent: View {
                     }
                 } label: {
                     Image(systemName: "camera").foregroundStyle(.white)
+                }
+                Button { showPostcard = true } label: {
+                    Image(systemName: "photo.on.rectangle").foregroundStyle(.white)
                 }
                 Button { showingSubtitlePicker.toggle() } label: {
                     Image(systemName: "captions.bubble").foregroundStyle(model.selectedSubtitle != nil || !model.localCues.isEmpty ? BiliPalette.rose : .white)

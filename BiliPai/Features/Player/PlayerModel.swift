@@ -185,6 +185,30 @@ final class PlayerModel: ObservableObject {
         loopB = nil
     }
 
+    /// 当前播放时间附近 5 秒内的弹幕候选（去重、去除过短噪音，适配上游 selectNearbyPostcardDanmaku）
+    func nearbyDanmaku(at time: TimeInterval, window: TimeInterval = 5, limit: Int = 6) -> [String] {
+        let target = Int(time * 1000)
+        let windowMs = Int(window * 1000)
+        var candidates: [(Int, String)] = []
+        for item in rawDanmaku {
+            let distance = abs(item.progress - target)
+            guard distance <= windowMs else { continue }
+            let text = item.content.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespacesAndNewlines)
+            guard text.count >= 2 else { continue }
+            candidates.append((distance, String(text.prefix(48))))
+        }
+        candidates.sort { $0.0 < $1.0 }
+        var seen = Set<String>()
+        var result: [String] = []
+        for (_, text) in candidates {
+            if seen.insert(text).inserted {
+                result.append(text)
+                if result.count >= limit { break }
+            }
+        }
+        return result
+    }
+
     /// 当前播放时间所在章节/看点（适配上游 ViewPointSegmentBar / ChapterListPanel）
     func currentChapter(at time: TimeInterval) -> ViewPoint? {
         for chapter in chapters {
