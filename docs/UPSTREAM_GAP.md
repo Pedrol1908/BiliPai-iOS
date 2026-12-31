@@ -1,0 +1,452 @@
+# 上游 feature 文件级缺口清单
+
+> 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
+
+- 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
+- 已核销（ported_verified）：**4**
+- 同名/词干候选（name_match_candidate）：**85**
+- 未核销缺口（open + name_match_candidate）：**1884**
+- 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
+- 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
+- 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
+
+## 40 个 feature 汇总
+
+| feature | 上游文件 | 已核销 | 同名候选 | 未核销 | 平台提示文件 | iOS 对应区域 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `agreement` | 4 | 4 | 0 | 0 | 0 | Features/Agreement |
+| `aicu` | 4 | 0 | 0 | 4 | 1 | Features/Aicu |
+| `anime4k` | 16 | 0 | 0 | 16 | 16 | 无（GPU 着色器，需 Metal/AVFoundation 评估） |
+| `appfunctions` | 2 | 0 | 0 | 2 | 1 | Features/Intents |
+| `article` | 25 | 0 | 0 | 25 | 7 | Features/Article + Core/API/BiliAPI+Article |
+| `audio` | 79 | 0 | 9 | 79 | 14 | Features/Audio |
+| `bangumi` | 48 | 0 | 5 | 48 | 15 | Features/Bangumi |
+| `cast` | 9 | 0 | 0 | 9 | 9 | 系统 AirPlay/ShareSheet（无独立投屏实现） |
+| `category` | 1 | 0 | 1 | 1 | 1 | Features/Category |
+| `comment` | 11 | 0 | 0 | 11 | 3 | Features/Comment + BiliAPI+CommentTranslate |
+| `common` | 2 | 0 | 0 | 2 | 0 | Core/Models + Core/Transport（分散） |
+| `download` | 46 | 0 | 1 | 46 | 9 | Features/Download |
+| `dynamic` | 100 | 0 | 7 | 100 | 28 | Features/Dynamic |
+| `following` | 11 | 0 | 0 | 11 | 4 | Features/Following + Features/Space/FollowListView |
+| `home` | 226 | 0 | 2 | 226 | 47 | Features/Home |
+| `list` | 48 | 0 | 3 | 48 | 13 | Features/Space/FavFolderScreen + Features/Profile |
+| `live` | 90 | 0 | 7 | 90 | 29 | Features/Live |
+| `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
+| `login` | 27 | 0 | 0 | 27 | 5 | Features/Login + Features/Profile/QRLoginSheet |
+| `matchinfo` | 2 | 0 | 0 | 2 | 1 | Features/Esports/SeasonDetailSheet |
+| `message` | 40 | 0 | 3 | 40 | 23 | Features/Message + Features/Share |
+| `nearby` | 20 | 0 | 0 | 20 | 3 | 无（近场互传未迁移） |
+| `onboarding` | 10 | 0 | 1 | 10 | 3 | Features/Onboarding + Features/Settings |
+| `partition` | 1 | 0 | 0 | 1 | 1 | Features/Category |
+| `personal` | 10 | 0 | 0 | 10 | 5 | Features/Profile/PersonalRecapView |
+| `plugin` | 81 | 0 | 0 | 81 | 22 | Features/Plugin |
+| `privacy` | 2 | 0 | 0 | 2 | 0 | Features/Settings/PrivacyLockManager |
+| `profile` | 34 | 0 | 3 | 34 | 10 | Features/Profile |
+| `screenshot` | 8 | 0 | 0 | 8 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
+| `search` | 32 | 0 | 3 | 32 | 6 | Features/Discover |
+| `settings` | 232 | 0 | 17 | 232 | 63 | Features/Settings |
+| `share` | 10 | 0 | 0 | 10 | 4 | Features/Share |
+| `space` | 36 | 0 | 3 | 36 | 7 | Features/Space |
+| `story` | 4 | 0 | 3 | 4 | 1 | Features/Story |
+| `tile` | 3 | 0 | 0 | 3 | 3 | 无（Android Quick Settings，iOS 无对应） |
+| `video` | 580 | 0 | 13 | 580 | 112 | Features/Detail + Features/Player + Features/Video |
+| `watchlater` | 3 | 0 | 2 | 3 | 1 | Features/WatchLater |
+| `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
+| `web` | 20 | 0 | 2 | 20 | 4 | Features/Web + Features/Plugin |
+| `widget` | 5 | 0 | 0 | 5 | 5 | BiliPaiWidget（WidgetKit） |
+
+## 本轮已核销（agreement）
+
+| 上游文件 | Swift 对照 | 核销说明 |
+| --- | --- | --- |
+| `agreement/UserAgreementGate.kt` | `Features/Agreement/UserAgreementGate.swift` | 首次启动/版本升级门禁、滚动到末尾解锁同意、拒绝后阻断主界面、偏好开关 |
+| `agreement/UserAgreementStore.kt` | `Features/Agreement/UserAgreementStore.swift` | acceptedVersion 持久化、requiresAgreement、isNewSince、accept/revokeForTesting 对照实现 |
+| `agreement/UserAgreementTelemetryPolicy.kt` | `Features/Agreement/UserAgreementTelemetryPolicy.swift` | 偏好读取/持久化与 shouldEnableStartupTelemetry 对照实现；iOS 当前不自动上传 |
+| `agreement/UserAgreementText.kt` | `Features/Agreement/UserAgreementText.swift` | 逐节转写 6 节协议文案，按 iOS 本地存储与无第三方遥测 SDK 的实际情况改写隐私说明；版本 2 |
+
+## 各 feature 待转写缺口（按文件字节数取前 8 个未核销文件）
+
+### `aicu`（未核销 4 / 共 4）
+
+- `aicu/AicuScreen.kt`（29223 B） [platform_hint: android_compose_ui]
+- `aicu/AicuViewModel.kt`（12281 B）
+- `aicu/AicuConsentPolicy.kt`（1777 B）
+- `aicu/AicuNavigationPolicy.kt`（1538 B）
+
+### `anime4k`（未核销 16 / 共 16）
+
+- `anime4k/gl/Anime4KPipelineRenderer.kt`（40863 B） [platform_hint: gl_renderer]
+- `anime4k/gl/Fsr1Shaders.kt`（12308 B） [platform_hint: gl_renderer]
+- `anime4k/gl/MpvAnime4KShader.kt`（7570 B） [platform_hint: gl_renderer]
+- `anime4k/gl/GlProgramBinaryCache.kt`（7118 B） [platform_hint: gl_renderer]
+- `anime4k/Anime4KConfig.kt`（6647 B） [platform_hint: gl_renderer]
+- `anime4k/gl/FboManager.kt`（3489 B） [platform_hint: gl_renderer]
+- `anime4k/gl/Anime4KGLSurfaceView.kt`（2945 B） [platform_hint: gl_renderer]
+- `anime4k/gl/Anime4KDisplayPolicy.kt`（2138 B） [platform_hint: gl_renderer]
+- …其余 8 个见 CSV
+
+### `appfunctions`（未核销 2 / 共 2）
+
+- `appfunctions/BiliPaiAppFunctionService.kt`（15636 B） [platform_hint: android_service]
+- `appfunctions/BiliPaiAppFunctionPolicy.kt`（8070 B）
+
+### `article`（未核销 25 / 共 25）
+
+- `article/ArticleDetailScreen.kt`（57815 B） [platform_hint: android_compose_ui]
+- `article/ArticleContentBlockParser.kt`（31136 B）
+- `article/ArticleInteractionBar.kt`（20270 B） [platform_hint: android_compose_ui]
+- `article/ArticleCollectionEntry.kt`（14319 B）
+- `article/ArticleComments.kt`（7591 B）
+- `article/ArticleContentLoadPolicy.kt`（5916 B）
+- `article/ArticleCollectionNavigation.kt`（4639 B）
+- `article/ArticleMediaCardPolicy.kt`（4630 B）
+- …其余 17 个见 CSV
+
+### `audio`（未核销 79 / 共 79）
+
+- `audio/screen/MusicPlayerContent.kt`（348622 B）
+- `audio/screen/ListenVideoScreen.kt`（106780 B） [platform_hint: android_compose_ui]
+- `audio/player/BackgroundAudioService.kt`（84073 B） [platform_hint: android_service]
+- `audio/screen/PodcastListenPlayerPage.kt`（76232 B） [platform_hint: android_media]
+- `audio/lyrics/halcyon/AppleMusicKaraokeText.kt`（62203 B）
+- `audio/screen/AudioNowPlayingBar.kt`（53309 B） [platform_hint: android_compose_ui]
+- `audio/screen/ExternalPlaylistImportDialog.kt`（51475 B） [platform_hint: android_compose_ui]
+- `audio/screen/Music3DCoverFlow.kt`（43800 B）
+- …其余 71 个见 CSV
+
+### `bangumi`（未核销 48 / 共 48）
+
+- `bangumi/BangumiPlayerScreen.kt`（124704 B） [platform_hint: android_compose_ui]
+- `bangumi/ui/player/BangumiPlayerComponents.kt`（120073 B） [platform_hint: android_compose_ui]
+- `bangumi/BangumiPlayerViewModel.kt`（119915 B）
+- `bangumi/BangumiDetailScreen.kt`（85028 B） [platform_hint: android_compose_ui]
+- `bangumi/ui/player/BangumiPlayerContent.kt`（77328 B）
+- `bangumi/BangumiHubContent.kt`（76657 B）
+- `bangumi/BangumiHubViewModel.kt`（42119 B）
+- `bangumi/BangumiViewModel.kt`（32670 B）
+- …其余 40 个见 CSV
+
+### `cast`（未核销 9 / 共 9）
+
+- `cast/SsdpCastClient.kt`（27795 B） [platform_hint: android_media]
+- `cast/BiliPaiMediaRoute2ProviderService.kt`（15676 B） [platform_hint: android_service]
+- `cast/LocalProxyServer.kt`（15430 B） [platform_hint: android_media]
+- `cast/DeviceListDialog.kt`（13952 B） [platform_hint: android_compose_ui]
+- `cast/SsdpDiscovery.kt`（12897 B） [platform_hint: android_media]
+- `cast/SsdpLocalNetworkPolicy.kt`（3647 B） [platform_hint: android_media]
+- `cast/OutputSwitcherRoutePolicy.kt`（3200 B） [platform_hint: android_media]
+- `cast/SsdpDevicePresentationPolicy.kt`（2745 B） [platform_hint: android_media]
+- …其余 1 个见 CSV
+
+### `category`（未核销 1 / 共 1）
+
+- `category/CategoryScreen.kt`（23058 B） [platform_hint: android_compose_ui]
+
+### `comment`（未核销 11 / 共 11）
+
+- `comment/CommentDetailViewModel.kt`（41218 B）
+- `comment/dualengine/DualEngineModelStore.kt`（17929 B）
+- `comment/CommentDetailScreen.kt`（14654 B） [platform_hint: android_compose_ui]
+- `comment/dualengine/DualEngineLocalOnnx.kt`（11107 B） [platform_hint: android_runtime]
+- `comment/dualengine/DualEngineOrtLoader.kt`（7699 B） [platform_hint: android_runtime]
+- `comment/SentCommentReplyStore.kt`（6491 B）
+- `comment/visibility/PostedCommentVisibility.kt`（5080 B）
+- `comment/CommentPagingSession.kt`（3207 B）
+- …其余 3 个见 CSV
+
+### `common`（未核销 2 / 共 2）
+
+- `common/ListLoadError.kt`（1304 B）
+- `common/VideoLazyKeyPolicy.kt`（580 B）
+
+### `download`（未核销 46 / 共 46）
+
+- `download/OfflineVideoPlayerScreen.kt`（169305 B） [platform_hint: android_compose_ui]
+- `download/DownloadListScreen.kt`（124053 B） [platform_hint: android_compose_ui]
+- `download/DownloadManager.kt`（95615 B） [platform_hint: android_runtime]
+- `download/DownloadMultiPartGroupItem.kt`（46471 B）
+- `download/FeedBatchDownload.kt`（45320 B）
+- `download/BatchDownloadDialog.kt`（24296 B） [platform_hint: android_compose_ui]
+- `download/ResumableAssetDownloader.kt`（17357 B）
+- `download/DownloadWorker.kt`（13145 B）
+- …其余 38 个见 CSV
+
+### `dynamic`（未核销 100 / 共 100）
+
+- `dynamic/DynamicViewModel.kt`（195287 B）
+- `dynamic/components/ImagePreviewDialog.kt`（185959 B） [platform_hint: android_compose_ui]
+- `dynamic/components/DynamicCard.kt`（173148 B） [platform_hint: android_compose_ui]
+- `dynamic/DynamicScreen.kt`（137794 B） [platform_hint: android_compose_ui]
+- `dynamic/DynamicDetailScreen.kt`（55196 B） [platform_hint: android_compose_ui]
+- `dynamic/components/DynamicPublishComposer.kt`（53134 B）
+- `dynamic/components/DynamicCommentSheet.kt`（50845 B） [platform_hint: android_compose_ui]
+- `dynamic/components/DynamicRichTextPolicy.kt`（49401 B）
+- …其余 92 个见 CSV
+
+### `following`（未核销 11 / 共 11）
+
+- `following/FollowingListScreen.kt`（83425 B） [platform_hint: android_compose_ui]
+- `following/FollowGroupOrderDialog.kt`（13567 B） [platform_hint: android_compose_ui]
+- `following/FansListScreen.kt`（9134 B） [platform_hint: android_compose_ui]
+- `following/FansListViewModel.kt`（7716 B）
+- `following/FollowGroupOrderViewModel.kt`（3900 B）
+- `following/FanManagementViewModel.kt`（3201 B）
+- `following/FollowingGroupPolicy.kt`（1843 B）
+- `following/FollowGroupOrderPolicy.kt`（1576 B）
+- …其余 3 个见 CSV
+
+### `home`（未核销 226 / 共 226）
+
+- `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
+- `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
+- `home/components/HomeHeader.kt`（173761 B）
+- `home/components/TopBar.kt`（171840 B） [platform_hint: android_compose_ui]
+- `home/subscription/SubscriptionFeedPage.kt`（171412 B）
+- `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
+- `home/HomeViewModel.kt`（140197 B）
+- `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
+- …其余 218 个见 CSV
+
+### `list`（未核销 48 / 共 48）
+
+- `list/CommonListScreen.kt`（304373 B） [platform_hint: android_compose_ui]
+- `list/ListViewModel.kt`（87159 B）
+- `list/FavoriteCategoryScreen.kt`（49743 B） [platform_hint: android_compose_ui]
+- `list/PersonalRecapScreen.kt`（37276 B） [platform_hint: android_compose_ui]
+- `list/HistoryPersonalCard.kt`（23800 B） [platform_hint: android_compose_ui]
+- `list/FavoriteFolderEditorDialog.kt`（22564 B） [platform_hint: android_compose_ui]
+- `list/FavoriteFolderCardList.kt`（19790 B）
+- `list/HistoryRecapCard.kt`（18322 B） [platform_hint: android_compose_ui]
+- …其余 40 个见 CSV
+
+### `live`（未核销 90 / 共 90）
+
+- `live/LivePlayerScreen.kt`（175844 B） [platform_hint: android_compose_ui]
+- `live/LivePlayerViewModel.kt`（103426 B）
+- `live/LiveListScreen.kt`（79112 B） [platform_hint: android_compose_ui]
+- `live/components/LivePlayerControls.kt`（75259 B）
+- `live/components/LiveChatSection.kt`（40430 B）
+- `live/components/LiveInteractionSheets.kt`（27412 B）
+- `live/LiveAreaDetailScreen.kt`（23785 B） [platform_hint: android_compose_ui]
+- `live/LiveAreaScreen.kt`（22868 B） [platform_hint: android_compose_ui]
+- …其余 82 个见 CSV
+
+### `livesite`（未核销 4 / 共 4）
+
+- `livesite/huya/HuyaLiveSite.kt`（15090 B）
+- `livesite/huya/HuyaAnticode.kt`（3116 B）
+- `livesite/LiveSite.kt`（2055 B）
+- `livesite/LiveSiteRegistry.kt`（363 B）
+
+### `login`（未核销 27 / 共 27）
+
+- `login/LoginScreen.kt`（77182 B） [platform_hint: android_compose_ui]
+- `login/LoginViewModel.kt`（52574 B）
+- `login/LoginComponents.kt`（43337 B） [platform_hint: android_compose_ui]
+- `login/BiliPaiTransferScanner.kt`（22537 B）
+- `login/BiliPaiTransferContent.kt`（21175 B）
+- `login/CaptchaManager.kt`（18495 B）
+- `login/BiliPaiTransferSession.kt`（9317 B）
+- `login/OfficialQrAuthorizationService.kt`（9282 B） [platform_hint: android_service]
+- …其余 19 个见 CSV
+
+### `matchinfo`（未核销 2 / 共 2）
+
+- `matchinfo/MatchInfoScreen.kt`（13658 B） [platform_hint: android_compose_ui]
+- `matchinfo/MatchInfoViewModel.kt`（2822 B）
+
+### `message`（未核销 40 / 共 40）
+
+- `message/ChatScreen.kt`（96790 B） [platform_hint: android_compose_ui]
+- `message/InboxScreen.kt`（43747 B） [platform_hint: android_compose_ui]
+- `message/ChatViewModel.kt`（30876 B）
+- `message/notification/MessageNotificationChecker.kt`（28486 B） [platform_hint: android_service]
+- `message/MessageAuxiliaryPages.kt`（27174 B）
+- `message/feed/LikeMeScreen.kt`（26942 B） [platform_hint: android_compose_ui]
+- `message/feed/ReplyMeScreen.kt`（20162 B） [platform_hint: android_compose_ui]
+- `message/feed/SystemNoticeScreen.kt`（18987 B） [platform_hint: android_compose_ui]
+- …其余 32 个见 CSV
+
+### `nearby`（未核销 20 / 共 20）
+
+- `nearby/NearbyDevicesPanel.kt`（58005 B）
+- `nearby/NearbyHandoffHost.kt`（55252 B）
+- `nearby/NearbyReceiveStageOverlay.kt`（46500 B） [platform_hint: android_compose_ui]
+- `nearby/NearbySendStageOverlay.kt`（46327 B） [platform_hint: android_compose_ui]
+- `nearby/NearbyRemotePlaybackBanner.kt`（43341 B）
+- `nearby/NearbySession.kt`（41175 B）
+- `nearby/NearbyPlaybackBridge.kt`（28437 B）
+- `nearby/NearbyFlightMotion.kt`（16237 B） [platform_hint: android_compose_ui]
+- …其余 12 个见 CSV
+
+### `onboarding`（未核销 10 / 共 10）
+
+- `onboarding/FirstLaunchSetupStages.kt`（50928 B）
+- `onboarding/FirstLaunchSetupScreen.kt`（41066 B） [platform_hint: android_compose_ui]
+- `onboarding/OnboardingBottomSheet.kt`（35105 B） [platform_hint: android_compose_ui]
+- `onboarding/OnboardingScreen.kt`（11533 B） [platform_hint: android_compose_ui]
+- `onboarding/OnboardingSettingsGuidePolicy.kt`（7517 B）
+- `onboarding/FirstLaunchSetupPolicy.kt`（6301 B）
+- `onboarding/UserAgreementPolicy.kt`（2503 B）
+- `onboarding/OnboardingMotionPolicy.kt`（2057 B）
+- …其余 2 个见 CSV
+
+### `partition`（未核销 1 / 共 1）
+
+- `partition/PartitionScreen.kt`（109385 B） [platform_hint: android_compose_ui]
+
+### `personal`（未核销 10 / 共 10）
+
+- `personal/MealtimeGachaSheet.kt`（19794 B） [platform_hint: android_compose_ui]
+- `personal/CompletionKeepsakeCardRenderer.kt`（13217 B）
+- `personal/PersonalMediaCard.kt`（13020 B） [platform_hint: android_compose_ui]
+- `personal/CompletionKeepsakeShareSheet.kt`（9909 B） [platform_hint: android_compose_ui]
+- `personal/CompletionKeepsakeSheet.kt`（7373 B） [platform_hint: android_compose_ui]
+- `personal/PersonalCardVideoTransition.kt`（5980 B） [platform_hint: android_compose_ui]
+- `personal/CompletionKeepsakePolicy.kt`（5747 B）
+- `personal/MealtimeGachaPolicy.kt`（4970 B）
+- …其余 2 个见 CSV
+
+### `plugin`（未核销 81 / 共 81）
+
+- `plugin/SponsorBlockPlugin.kt`（91607 B）
+- `plugin/AdFilterPlugin.kt`（60646 B）
+- `plugin/CdnPlaybackDataSource.kt`（49745 B）
+- `plugin/CdnRegionPlugin.kt`（49257 B）
+- `plugin/BiliPaiFeedFilterPlugin.kt`（47197 B）
+- `plugin/bpx/BpxVideoDetailSlots.kt`（45505 B）
+- `plugin/js/BiliPaiJsPluginContentScreen.kt`（43656 B） [platform_hint: android_compose_ui]
+- `plugin/LocalSponsorDetector.kt`（43536 B）
+- …其余 73 个见 CSV
+
+### `privacy`（未核销 2 / 共 2）
+
+- `privacy/PrivacyAuthenticationPrompt.kt`（4722 B）
+- `privacy/PrivacyAuthenticationPolicy.kt`（2261 B）
+
+### `profile`（未核销 34 / 共 34）
+
+- `profile/ProfileScreen.kt`（342465 B） [platform_hint: android_compose_ui]
+- `profile/ProfileViewModel.kt`（69196 B）
+- `profile/SplashWallpaperPickerSheet.kt`（33245 B） [platform_hint: android_compose_ui]
+- `profile/WallpaperAdjustmentSheet.kt`（26341 B） [platform_hint: android_compose_ui]
+- `profile/ProfileSpacePolicy.kt`（24511 B）
+- `profile/OfficialWallpaperSheet.kt`（22106 B） [platform_hint: android_compose_ui]
+- `profile/ProfileAvatarExpansion.kt`（15820 B）
+- `profile/ProfileIdentityHeader.kt`（12917 B）
+- …其余 26 个见 CSV
+
+### `screenshot`（未核销 8 / 共 8）
+
+- `screenshot/AppScreenshotWatermark.kt`（17491 B）
+- `screenshot/GlobalScreenshotPromptOverlay.kt`（13584 B） [platform_hint: gl_renderer]
+- `screenshot/AppScreenshotRegionOverlay.kt`（10413 B） [platform_hint: android_compose_ui]
+- `screenshot/AppScreenshotCapture.kt`（8432 B）
+- `screenshot/AppScreenshotGestureDetector.kt`（7368 B）
+- `screenshot/AppScreenshotRegionPolicy.kt`（6897 B）
+- `screenshot/AppScreenshotPolicy.kt`（3870 B）
+- `screenshot/AppScreenshotGestureBlockState.kt`（281 B）
+
+### `search`（未核销 32 / 共 32）
+
+- `search/SearchScreen.kt`（204364 B） [platform_hint: android_compose_ui]
+- `search/SearchResultPageContent.kt`（79885 B）
+- `search/SearchLandingUi.kt`（61263 B）
+- `search/SearchViewModel.kt`（49837 B）
+- `search/TopicDetailScreen.kt`（29517 B） [platform_hint: android_compose_ui]
+- `search/SearchVideoFilterSheet.kt`（27201 B） [platform_hint: android_compose_ui]
+- `search/SearchSuggestPage.kt`（24384 B）
+- `search/SearchTopBar.kt`（24324 B） [platform_hint: android_compose_ui]
+- …其余 24 个见 CSV
+
+### `settings`（未核销 232 / 共 232）
+
+- `settings/screen/PlaybackSettingsScreen.kt`（300210 B） [platform_hint: android_compose_ui]
+- `settings/highlights/UpdateHighlightPolicy.kt`（220870 B）
+- `settings/screen/AppearanceSettingsScreen.kt`（213021 B） [platform_hint: android_compose_ui]
+- `settings/screen/PluginsScreen.kt`（160549 B） [platform_hint: android_compose_ui]
+- `settings/ui/SettingsSections.kt`（139946 B）
+- `settings/SettingsAssistantScreen.kt`（135569 B） [platform_hint: android_compose_ui]
+- `settings/SettingsAdditionalDirectory.kt`（125586 B）
+- `settings/SettingsAssistantViewModel.kt`（105763 B）
+- …其余 224 个见 CSV
+
+### `share`（未核销 10 / 共 10）
+
+- `share/ContentMessageShareSheet.kt`（18269 B） [platform_hint: android_compose_ui]
+- `share/ContentDynamicShareSheet.kt`（13108 B） [platform_hint: android_compose_ui]
+- `share/ShareImagePreviewSheet.kt`（12988 B） [platform_hint: android_compose_ui]
+- `share/ShareImageRenderer.kt`（11047 B）
+- `share/ShareRichTextTools.kt`（8274 B）
+- `share/ContentShareSheet.kt`（7231 B） [platform_hint: android_compose_ui]
+- `share/ShareImageDocument.kt`（6576 B）
+- `share/ShareImagePreviewContainer.kt`（5412 B）
+- …其余 2 个见 CSV
+
+### `space`（未核销 36 / 共 36）
+
+- `space/SpaceScreen.kt`（362016 B） [platform_hint: android_compose_ui]
+- `space/SpaceViewModel.kt`（145080 B）
+- `space/SpaceLoadPolicy.kt`（36927 B）
+- `space/SeasonSeriesDetailViewModel.kt`（30944 B）
+- `space/SpaceDynamicLoadPolicy.kt`（19601 B）
+- `space/SpaceSupporterScreens.kt`（18738 B）
+- `space/SpaceProfileEnhancementPolicy.kt`（18701 B）
+- `space/SpaceProfileExtras.kt`（14268 B）
+- …其余 28 个见 CSV
+
+### `story`（未核销 4 / 共 4）
+
+- `story/StoryScreen.kt`（13672 B） [platform_hint: android_compose_ui]
+- `story/StoryFeedSession.kt`（10642 B）
+- `story/StoryFeedPolicy.kt`（10164 B）
+- `story/StoryViewModel.kt`（2070 B）
+
+### `tile`（未核销 3 / 共 3）
+
+- `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
+- `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
+- `tile/QuickSettingsTilePolicy.kt`（2716 B） [platform_hint: android_service]
+
+### `video`（未核销 580 / 共 580）
+
+- `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
+- `video/ui/section/VideoPlayerSection.kt`（391531 B）
+- `video/screen/VideoDetailScreenStateHolder.kt`（319676 B）
+- `video/ui/pager/PortraitVideoPager.kt`（312932 B） [platform_hint: android_compose_ui]
+- `video/ui/overlay/VideoPlayerOverlay.kt`（253331 B） [platform_hint: android_compose_ui]
+- `video/player/MiniPlayerManager.kt`（229973 B）
+- `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
+- `video/danmaku/DanmakuManager.kt`（161343 B）
+- …其余 572 个见 CSV
+
+### `watchlater`（未核销 3 / 共 3）
+
+- `watchlater/WatchLaterScreen.kt`（121644 B） [platform_hint: android_compose_ui]
+- `watchlater/WatchLaterPlaybackPolicy.kt`（6099 B）
+- `watchlater/WatchLaterLayoutPolicy.kt`（390 B）
+
+### `wear`（未核销 2 / 共 2）
+
+- `wear/BiliPaiWearableListenerService.kt`（7606 B） [platform_hint: android_service]
+- `wear/WearRemoteProtocol.kt`（2897 B） [platform_hint: android_service]
+
+### `web`（未核销 20 / 共 20）
+
+- `web/PublicWebLinkPreviews.kt`（39491 B）
+- `web/IsolatedWebBrowserActivity.kt`（36070 B）
+- `web/InstantArticleScreen.kt`（18677 B） [platform_hint: android_compose_ui]
+- `web/PublicWebFallbackActivity.kt`（16873 B）
+- `web/WebViewScreen.kt`（14226 B） [platform_hint: android_compose_ui]
+- `web/AnnualReportWindow.kt`（13929 B） [platform_hint: android_compat]
+- `web/ExternalWebFallback.kt`（11070 B）
+- `web/BrowserWebView.kt`（8252 B）
+- …其余 12 个见 CSV
+
+### `widget`（未核销 5 / 共 5）
+
+- `widget/WatchLaterBangumiWidgetProvider.kt`（20079 B） [platform_hint: android_service]
+- `widget/PlaybackWidgetProvider.kt`（11869 B） [platform_hint: android_service]
+- `widget/KeepsakeMoodWidgetProvider.kt`（7066 B） [platform_hint: android_service]
+- `widget/WatchLaterBangumiWidgetPolicy.kt`（3707 B） [platform_hint: android_service]
+- `widget/KeepsakeMoodWidgetPolicy.kt`（3586 B） [platform_hint: android_service]

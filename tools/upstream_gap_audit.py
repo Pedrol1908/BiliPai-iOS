@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Generate a file-level upstream vs Swift gap audit.
+
+Usage:
+    python tools/upstream_gap_audit.py --tree ../_tmp/upstream_tree.json
+
+Input tree JSON is GitHub's /repos/jay3-yy/BiliPai/git/trees/main?recursive=1 payload.
+The output deliberately treats filename/stem matches as *candidates*, not verified ports.
+Only entries in VERIFIED_PORTS (with concrete Swift file + evidence) are closed.
+"""
+import argparse
+import collections
+import csv
+import json
+import os
+import re
+
+BASE = "app/src/main/java/com/android/purebilibili/feature/"
+
+VERIFIED_PORTS = {
+    "agreement/UserAgreementText.kt": (
+        "Features/Agreement/UserAgreementText.swift",
+        "逐节转写 6 节协议文案，按 iOS 本地存储与无第三方遥测 SDK 的实际情况改写隐私说明；版本 2",
+    ),
+    "agreement/UserAgreementStore.kt": (
+        "Features/Agreement/UserAgreementStore.swift",
+        "acceptedVersion 持久化、requiresAgreement、isNewSince、accept/revokeForTesting 对照实现",
+    ),
+    "agreement/UserAgreementTelemetryPolicy.kt": (
+        "Features/Agreement/UserAgreementTelemetryPolicy.swift",
+        "偏好读取/持久化与 shouldEnableStartupTelemetry 对照实现；iOS 当前不自动上传",
+    ),
+    "agreement/UserAgreementGate.kt": (
+        "Features/Agreement/UserAgreementGate.swift",
+        "首次启动/版本升级门禁、滚动到末尾解锁同意、拒绝后阻断主界面、偏好开关",
+    ),
+}
+
+FEATURE_AREA = {
+    "agreement": "Features/Agreement",
+    "aicu": "Features/Aicu",
+    "anime4k": "无（GPU 着色器，需 Metal/AVFoundation 评估）",
+    "appfunctions": "Features/Intents",
+    "article": "Features/Article + Core/API/BiliAPI+Article",
+    "audio": "Features/Audio",
+    "bangumi": "Features/Bangumi",
+    "cast": "系统 AirPlay/ShareSheet（无独立投屏实现）",
+    "category": "Features/Category",
+    "comment": "Features/Comment + BiliAPI+CommentTranslate",
+    "common": "Core/Models + Core/Transport（分散）",
+    "download": "Features/Download",
+    "dynamic": "Features/Dynamic",
+    "following": "Features/Following + Features/Space/FollowListView",
+    "home": "Features/Home",
+    "list": "Features/Space/FavFolderScreen + Features/Profile",
+    "live": "Features/Live",
+    "livesite": "无（仅 B 站直播；外部直播站未迁移）",
+    "login": "Features/Login + Features/Profile/QRLoginSheet",
+    "matchinfo": "Features/Esports/SeasonDetailSheet",
+    "message": "Features/Message + Features/Share",
+    "nearby": "无（近场互传未迁移）",
+    "onboarding": "Features/Onboarding + Features/Settings",
+    "partition": "Features/Category",
+    "personal": "Features/Profile/PersonalRecapView",
+    "plugin": "Features/Plugin",
+    "privacy": "Features/Settings/PrivacyLockManager",
+    "profile": "Features/Profile",
+    "screenshot": "Features/Screenshot + Features/Video/PostcardStudio",
+    "search": "Features/Discover",
+    "settings": "Features/Settings",
+    "share": "Features/Share",
+    "space": "Features/Space",
+    "story": "Features/Story",
+    "tile": "无（Android Quick Settings，iOS 无对应）",
+    "video": "Features/Detail + Features/Player + Features/Video",
+    "watchlater": "Features/WatchLater",
+    "wear": "无（Wear OS，iOS 无对应）",
+    "web": "Features/Web + Features/Plugin",
+    "widget": "BiliPaiWidget（WidgetKit）",
+}
+
+SUFFIXES = (
+    "policy", "screen", "store", "viewmodel", "models", "model", "repository",
+    "service", "dialog", "sheet", "overlay", "components", "component", "layout",
+    "renderer", "manager", "helper", "impl", "state", "data", "source", "bridge",
+    "controller", "host", "prompt", "view", "wrapper", "factory", "provider",
+    "parser", "codec", "decoder", "encoder", "scene", "effects", "effect",
+)
+
+PLATFORM_HINTS = [
+    ("gl_renderer", re.compile(r"(^|/)(gl|anime4k|fsr|shader|fbo|surface)", re.I)),
+    ("android_compose_ui", re.compile(r"(screen|dialog|sheet|overlay|components?|layout|card|row|palette|chrome|gesture|animation|transition|motion|hero|icon|backdrop|skeleton|pager|tab|bar)\.kt$", re.I)),
+    ("android_service", re.compile(r"(service|receiver|provider|broadcast|foreground|notification|widget|tile|wear|intent)", re.I)),
+    ("android_media", re.compile(r"(mediasession|mediaroute|ssdp|cast|exoplayer|media3|mpv|ffmpeg|pip|pictureinpicture)", re.I)),
+    ("android_runtime", re.compile(r"(onnx|ortloader|keystore|captchaweb|webactivity|biometric|vibrator|haptic|downloadmanager|workmanager)", re.I)),
+    ("android_compat", re.compile(r"(miuix|edge2edge|insets|decorview|window|drawable|bitmap|android)", re.I)),
+]
+
+
+def strip_suffixes(stem: str) -> str:
+    s = stem.lower()
+    changed = True
+    while changed:
+        changed = False
+        for suffix in SUFFIXES:
+            if s.endswith(suffix) and len(s) > len(suffix) + 2:
+                s = s[:-len(suffix)]
+                changed = True
+    return s
+
+
+def collect_swift(repo_root: str):
+    results = []
+    for sub in ("BiliPai", "BiliPaiWidget"):
+        root_dir = os.path.join(repo_root, sub)
+        if not os.path.isdir(root_dir):
+            continue
+        for root, _, files in os.walk(root_dir):
+            for name in files:
+                if not name.endswith(".swift"):
+                    continue
+                full = os.path.join(root, name)
+                rel = os.path.relpath(full, os.path.join(repo_root, "BiliPai")) if sub == "BiliPai" else "../BiliPaiWidget/" + os.path.basename(full)
+                results.append((rel.replace(os.sep, "/"), os.path.splitext(name)[0].lower()))
+    return results
+
+
+def platform_hint(rel_path: str) -> str:
+    for label, pattern in PLATFORM_HINTS:
+        if pattern.search(rel_path):
+            return label
+    return ""
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tree", required=True, help="GitHub recursive tree JSON")
+    parser.add_argument("--repo-root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    parser.add_argument("--out-dir", default=None)
+    args = parser.parse_args()
+    repo_root = os.path.abspath(args.repo_root)
+    out_dir = os.path.abspath(args.out_dir or os.path.join(repo_root, "docs"))
+    os.makedirs(out_dir, exist_ok=True)
+
+    tree = json.load(open(args.tree, encoding="utf-8"))
+    blobs = {x["path"]: int(x.get("size", 0)) for x in tree.get("tree", []) if x.get("type") == "blob"}
+    upstream = sorted(p for p in blobs if p.startswith(BASE) and p.endswith(".kt"))
+
+    swift_files = collect_swift(repo_root)
+    exact = {}
+    stems = collections.defaultdict(list)
+    for rel, base in swift_files:
+        exact.setdefault(base, []).append(rel)
+        stems[strip_suffixes(base)].append(rel)
+
+    rows = []
+    for full in upstream:
+        rel = full[len(BASE):]
+        feature = rel.split("/", 1)[0]
+        base = os.path.splitext(os.path.basename(rel))[0].lower()
+        note = ""
+        counterpart = ""
+        if rel in VERIFIED_PORTS:
+            status = "ported_verified"
+            counterpart, note = VERIFIED_PORTS[rel]
+        else:
+            matches = exact.get(base, [])
+            match_kind = "exact"
+            if not matches:
+                matches = stems.get(strip_suffixes(base), [])
+                match_kind = "stem"
+            if matches:
+                status = "name_match_candidate"
+                counterpart = ";".join(sorted(matches)[:3])
+                note = f"{match_kind} 文件名/词干匹配；仅作候选，未逐行核验"
+            else:
+                status = "open"
+                note = "无直接同名 Swift 文件，需按功能缺口逐项核销"
+        hint = platform_hint(rel)
+        rows.append({
+            "feature": feature,
+            "upstream_file": rel,
+            "upstream_bytes": blobs[full],
+            "status": status,
+            "swift_counterpart": counterpart,
+            "ios_feature_area": FEATURE_AREA.get(feature, ""),
+            "platform_hint": hint,
+            "note": note,
+        })
+
+    csv_path = os.path.join(out_dir, "upstream_file_gap.csv")
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+
+    by_feature = collections.defaultdict(list)
+    for row in rows:
+        by_feature[row["feature"]].append(row)
+
+    total = len(rows)
+    verified_total = sum(1 for r in rows if r["status"] == "ported_verified")
+    candidate_total = sum(1 for r in rows if r["status"] == "name_match_candidate")
+    open_total = total - verified_total
+
+    md = []
+    md.append("# 上游 feature 文件级缺口清单")
+    md.append("")
+    md.append("> 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。")
+    md.append("")
+    md.append(f"- 上游 feature 目录下 `src/main` Kotlin 文件总数：**{total}**")
+    md.append(f"- 已核销（ported_verified）：**{verified_total}**")
+    md.append(f"- 同名/词干候选（name_match_candidate）：**{candidate_total}**")
+    md.append(f"- 未核销缺口（open + name_match_candidate）：**{open_total}**")
+    md.append("- 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）")
+    md.append("- 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）")
+    md.append("- 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。")
+    md.append("")
+    md.append("## 40 个 feature 汇总")
+    md.append("")
+    md.append("| feature | 上游文件 | 已核销 | 同名候选 | 未核销 | 平台提示文件 | iOS 对应区域 |")
+    md.append("| --- | ---: | ---: | ---: | ---: | ---: | --- |")
+    for feature in sorted(by_feature):
+        items = by_feature[feature]
+        v = sum(1 for r in items if r["status"] == "ported_verified")
+        c = sum(1 for r in items if r["status"] == "name_match_candidate")
+        h = sum(1 for r in items if r["platform_hint"])
+        md.append(f"| `{feature}` | {len(items)} | {v} | {c} | {len(items)-v} | {h} | {FEATURE_AREA.get(feature, '')} |")
+    md.append("")
+    md.append("## 本轮已核销（agreement）")
+    md.append("")
+    md.append("| 上游文件 | Swift 对照 | 核销说明 |")
+    md.append("| --- | --- | --- |")
+    for rel, (swift, note) in sorted(VERIFIED_PORTS.items()):
+        md.append(f"| `{rel}` | `{swift}` | {note} |")
+    md.append("")
+    md.append("## 各 feature 待转写缺口（按文件字节数取前 8 个未核销文件）")
+    md.append("")
+    for feature in sorted(by_feature):
+        gaps = [r for r in by_feature[feature] if r["status"] != "ported_verified"]
+        if not gaps:
+            continue
+        gaps.sort(key=lambda r: (-r["upstream_bytes"], r["upstream_file"]))
+        md.append(f"### `{feature}`（未核销 {len(gaps)} / 共 {len(by_feature[feature])}）")
+        md.append("")
+        for r in gaps[:8]:
+            hint = f" [platform_hint: {r['platform_hint']}]" if r["platform_hint"] else ""
+            md.append(f"- `{r['upstream_file']}`（{r['upstream_bytes']} B）{hint}")
+        if len(gaps) > 8:
+            md.append(f"- …其余 {len(gaps)-8} 个见 CSV")
+        md.append("")
+
+    md_path = os.path.join(out_dir, "UPSTREAM_GAP.md")
+    with open(md_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(md))
+    print(f"wrote {csv_path}: {total} rows")
+    print(f"wrote {md_path}")
+    print(f"total={total} verified={verified_total} candidates={candidate_total} open_unverified={open_total}")
+
+
+if __name__ == "__main__":
+    main()

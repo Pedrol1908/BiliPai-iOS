@@ -15,9 +15,11 @@ struct BiliPaiApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootTabView(api: api, vault: vault)
-                .tint(BiliPalette.rose)
-                .task { await api.bootstrap() }
+            UserAgreementGate {
+                RootTabView(api: api, vault: vault)
+                    .tint(BiliPalette.rose)
+                    .task { await api.bootstrap() }
+            }
         }
     }
 }
