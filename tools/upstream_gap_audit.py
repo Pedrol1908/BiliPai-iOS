@@ -612,6 +612,15 @@ VERIFIED_PORTS = {
     "video/playback/policy/VideoHdrPresentationPolicy.kt": ("Features/Player/VideoHdrPresentationPolicy.swift", "HDR 传输函数识别与高光裕度/弹幕亮度系数状态"),
     "list/HistoryFilterPolicy.kt": ("Features/Profile/HistoryFilterPolicy.swift", "历史内容筛选、分页加载更多、静止页筛选回写与 Pager 同步判定"),
     "video/ui/overlay/PortraitProgressBarLayoutPolicy.kt": ("Features/Detail/PortraitProgressBarLayoutPolicy.swift", "竖屏进度条/气泡按 1600/840/600/默认 4 档宽度布局"),
+    "video/ui/feedback/VideoActionCountText.kt": ("Features/Detail/VideoActionCountText.swift", "本地显式点赞/投币/收藏请求计数与计数动画门控"),
+    "video/playback/next/NextWatchSuggestion.kt": ("Features/Player/NextWatchSuggestion.swift", "即将播完 5 秒窗口判定、剩余秒数向上取整与下一集快照模型"),
+    "video/ui/overlay/FullscreenKeyboardPolicy.kt": ("Features/Player/FullscreenKeyboardPolicy.swift", "全屏键盘按键到播放/快进快退/全屏/静音/弹幕/锁定动作映射"),
+    "video/danmaku/DanmakuViewportPolicy.kt": ("Features/Detail/DanmakuViewportPolicy.swift", "弹幕视口有效性校验与竖屏上方留白带计算"),
+    "video/OfficialVideoCardTransitionPolicy.kt": ("Features/Detail/OfficialVideoCardTransitionPolicy.swift", "官方共享元素 WINDOW/SCREEN 坐标解析、返回动画类型白名单与返回计划"),
+    "video/screen/VideoDetailEntryLoadPolicy.kt": ("Features/Detail/VideoDetailEntryLoadPolicy.swift", "详情入场过渡完成/播放就绪/超时 buffer 80ms 与播放器宿主挂载门控"),
+    "video/ui/gesture/TwoFingerSpeedGesturePolicy.kt": ("Features/Detail/TwoFingerSpeedGesturePolicy.swift", "双指速度手势开关互斥、轴向锁定与按拖距计算倍速档位"),
+    "home/HomeFeedMergePolicy.kt": ("Features/Home/HomeFeedMergePolicy.swift", "多源推荐流轮询交错合并、按 bvid/aid/owner 等身份去重与头像补全"),
+    "list/HistoryFilterTabChromePolicy.kt": ("Features/Profile/HistoryFilterTabChromePolicy.swift", "历史筛选液态 Dock/原生 chip 规格与 5/4 项宽度档位"),
 }
 
 FEATURE_AREA = {
