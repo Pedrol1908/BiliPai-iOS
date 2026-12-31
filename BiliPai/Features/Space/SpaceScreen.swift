@@ -86,6 +86,7 @@ struct SpaceScreen: View {
                     Text("投稿 \(model.videos.count)").tag(0)
                     Text("动态 \(model.dynamics.count)").tag(1)
                     Text("图文 \(model.opusItems.count)").tag(2)
+                    Text("合集").tag(3)
                 }
                 .pickerStyle(.segmented)
                 if let error = model.errorMessage, model.videos.isEmpty {
@@ -94,8 +95,10 @@ struct SpaceScreen: View {
                     videoGrid
                 } else if mode == 1 {
                     dynamicList
-                } else {
+                } else if mode == 2 {
                     opusSection
+                } else {
+                    SpaceCollectionsView(mid: mid, api: api, vault: vault)
                 }
             }
             .padding(14)

@@ -271,6 +271,7 @@ struct LiveRoomScreen: View {
     @State private var likeMessage: String?
     @State private var liked = false
     @State private var showRank = false
+    @State private var showVote = false
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -320,6 +321,14 @@ struct LiveRoomScreen: View {
                             }
                             .buttonStyle(.bordered)
                             .tint(BiliPalette.rose)
+                            Button {
+                                showVote = true
+                            } label: {
+                                Label("投票", systemImage: "chart.bar.xaxis")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(BiliPalette.rose)
                         }
                         if let likeMessage {
                             Text(likeMessage).font(.caption2).foregroundStyle(BiliPalette.rose)
@@ -340,6 +349,12 @@ struct LiveRoomScreen: View {
             LiveContributionRankSheet(
                 roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
                 ruid: detail?.room_info?.uid?.value ?? room.uid?.value ?? 0,
+                api: api
+            )
+        }
+        .sheet(isPresented: $showVote) {
+            LiveVoteSheet(
+                roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
                 api: api
             )
         }
