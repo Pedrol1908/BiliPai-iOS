@@ -884,6 +884,8 @@ VERIFIED_PORTS = {
     "profile/ProfileBackgroundMotion.kt": ("Features/Profile/ProfileBackgroundMotion.swift", "个人中心页头背景源高度/可见高度帧计算"),
     "list/CommonListAlignedRows.kt": ("Features/Discover/CommonListAlignedRows.swift", "合集资源独占整行、普通视频按列数分组的列表行布局"),
     "home/components/LiquidGlassReadabilitySampling.kt": ("Features/Home/LiquidGlassReadabilitySampling.swift", "按绘制通知合并采样液态玻璃可读性（350ms 初始/1500ms 最小间隔）"),
+    "audio/screen/MusicMoreMenuEntry.kt": ("Features/Audio/MusicMoreMenuEntry.swift", "音乐播放器更多菜单分组/条目/界面风格支持判定与自定义排序分组"),
+    "audio/lyrics/halcyon/PlayerLyricPerspective.kt": ("Features/Audio/PlayerLyricPerspective.swift", "歌词 3D 透视/弧形滚轮布局档位与逐行变换计算"),
 }
 
 FEATURE_AREA = {
