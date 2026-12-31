@@ -9,6 +9,7 @@ struct LiveDanmakuSettingsSheet: View {
         NavigationStack {
             Form {
                 Section("显示") {
+                    Toggle("显示直播弹幕", isOn: $settings.showDanmaku)
                     VStack(alignment: .leading, spacing: 4) {
                         Text("字号 \(Int(settings.fontScale * 100))%").font(.caption).foregroundStyle(.secondary)
                         Slider(value: $settings.fontScale, in: 0.8...1.6, step: 0.05)
@@ -21,6 +22,7 @@ struct LiveDanmakuSettingsSheet: View {
                 }
                 Section {
                     Button("恢复默认") {
+                        settings.showDanmaku = true
                         settings.fontScale = 1.0
                         settings.opacity = 0.85
                         settings.maxLines = 5

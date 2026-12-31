@@ -306,20 +306,22 @@ struct LiveRoomScreen: View {
                         Rectangle().fill(Color.black).aspectRatio(16 / 9, contentMode: .fit)
                         ProgressView().tint(.white)
                     }
-                    VStack {
-                        Spacer()
-                        ForEach(danmaku.suffix(danmakuDisplay.maxLines), id: \.self) { text in
-                            Text(text)
-                                .font(.system(size: 12 * danmakuDisplay.fontScale))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 8).padding(.vertical, 3)
-                                .background(.black.opacity(0.45), in: Capsule())
-                                .opacity(danmakuDisplay.opacity)
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                    if danmakuDisplay.showDanmaku {
+                        VStack {
+                            Spacer()
+                            ForEach(danmaku.suffix(danmakuDisplay.maxLines), id: \.self) { text in
+                                Text(text)
+                                    .font(.system(size: 12 * danmakuDisplay.fontScale))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 8).padding(.vertical, 3)
+                                    .background(.black.opacity(0.45), in: Capsule())
+                                    .opacity(danmakuDisplay.opacity)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
                         }
+                        .padding(12)
+                        .allowsHitTesting(false)
                     }
-                    .padding(12)
-                    .allowsHitTesting(false)
                     if let sc = superChats.last {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("醒目留言 ¥\(sc.price) · \(sc.uname)")
@@ -469,6 +471,12 @@ struct LiveRoomScreen: View {
                     }
                     Button { showDanmakuSettings = true } label: {
                         Label("弹幕显示设置", systemImage: "textformat.size")
+                    }
+                    Button {
+                        danmaku.removeAll()
+                        likeMessage = "已清空弹幕"
+                    } label: {
+                        Label("清空弹幕", systemImage: "trash")
                     }
                     Button {
                         let cover = detail?.roomInfo?.cover ?? room.userCover ?? room.cover ?? ""
