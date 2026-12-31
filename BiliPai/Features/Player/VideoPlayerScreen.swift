@@ -257,6 +257,8 @@ struct PlayerContent: View {
             }
         }
         .task { await model.load() }
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: engine.currentTime) { _, time in
             if let a = model.loopA, let b = model.loopB, b - a >= 0.5, time >= b {
                 engine.seek(to: a)

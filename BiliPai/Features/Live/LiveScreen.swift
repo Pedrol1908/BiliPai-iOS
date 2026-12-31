@@ -557,7 +557,9 @@ struct LiveRoomScreen: View {
             }
         }
         .task { await load() }
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
             socket.disconnect()
             player?.pause()
             player = nil
