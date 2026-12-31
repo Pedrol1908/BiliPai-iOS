@@ -22,15 +22,31 @@ struct BiliPaiApp: App {
     }
 }
 
+private enum AppRoute: Identifiable {
+    case search(String)
+    case video(String)
+    case watchLater
+
+    var id: String {
+        switch self {
+        case .search: return "search"
+        case .video(let bvid): return "video-\(bvid)"
+        case .watchLater: return "watchlater"
+        }
+    }
+}
+
 struct RootTabView: View {
     let api: BiliAPI
     let vault: CredentialVault
     @ObservedObject private var appearance = AppearanceSettings.shared
     @ObservedObject private var tabBar = TabBarSettings.shared
     @ObservedObject private var privacyLock = PrivacyLockManager.shared
+    @ObservedObject private var router = DeepLinkRouter.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var selection = 0
     @State private var themeClock = Date()
+    @State private var presentedRoute: AppRoute?
 
     var body: some View {
         TabView(selection: $selection) {
@@ -58,6 +74,44 @@ struct RootTabView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { privacyLock.lock() }
+        }
+        .onAppear { consumePendingRoutes() }
+        .onChange(of: router.selectedTab) { _, _ in consumePendingRoutes() }
+        .onChange(of: router.searchKeyword) { _, _ in consumePendingRoutes() }
+        .onChange(of: router.openBVID) { _, _ in consumePendingRoutes() }
+        .onChange(of: router.showWatchLater) { _, _ in consumePendingRoutes() }
+        .sheet(item: $presentedRoute) { route in
+            switch route {
+            case .search(let keyword):
+                SearchScreen(api: api, vault: vault, initialKeyword: keyword)
+            case .video(let bvid):
+                NavigationStack {
+                    VideoDetailView(bvid: bvid, api: api, vault: vault)
+                }
+            case .watchLater:
+                NavigationStack {
+                    WatchLaterScreen(api: api, vault: vault)
+                }
+            }
+        }
+    }
+
+    private func consumePendingRoutes() {
+        if let tab = router.selectedTab {
+            if TabBarSettings.allTabs.contains(where: { $0.id == tab }) { selection = tab }
+            router.selectedTab = nil
+        }
+        if let keyword = router.searchKeyword {
+            presentedRoute = .search(keyword)
+            router.searchKeyword = nil
+        }
+        if let bvid = router.openBVID, !bvid.isEmpty {
+            presentedRoute = .video(bvid)
+            router.openBVID = nil
+        }
+        if router.showWatchLater {
+            presentedRoute = .watchLater
+            router.showWatchLater = false
         }
     }
 

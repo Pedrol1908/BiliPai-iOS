@@ -7,6 +7,7 @@
 | 上游模块 | Swift 对应 | 状态 |
 | --- | --- | --- |
 | `network-core` | `Core/Transport`（BiliTransport / WBISigner / CredentialVault） | ✅ wbi / Cookie / buvid / GET / POST 表单 / 绝对地址请求 |
+| `appfunctions` | `Features/Intents/BiliPaiIntents.swift` + `DeepLinkRouter.swift` | ✅ **App Intents 快捷指令：打开 BiliPai、打开稍后再看、按 BV 号打开视频、按关键词搜索；`DeepLinkRouter` 将意图路由到 `RootTabView` 切换 Tab 或弹出搜索/视频详情/稍后再看页面，支持 Siri 短语与快捷指令 App** |
 | `core-data` | `Core/Models/*`、`Core/API/*`（含 +Extended / +Social / +Bangumi / +Article / +Discovery） | ✅ 首页/视频/评论/直播/私信/稍后再看/空间/字幕/搜索/下载/关注/AI总结/番剧/专栏；**统一修复模型 snake_case 字段/CodingKeys 为 camelCase 以匹配 `BiliTransport` 的 `.convertFromSnakeCase`（直播 roomInfo/anchorInfo/playurlInfo、AI 总结 modelResult/partOutline、字幕 subtitleUrl/lanDoc、番剧详情/时间表/点评、空间专栏/课堂/舰队/充电排行、视频笔记、搜索番剧、关注流、文章 pubTime 等）** |
 | `core-player` | `Core/Playback/DualStreamEngine` + `Features/Audio` + `Features/Download` | ✅ DASH 双流、离线播放、听视频、直播 HLS、字幕叠加 |
 | `danmaku-engine` | `Core/Danmaku` + `Features/Live/LiveDanmakuSocket` | ✅ 视频弹幕（protobuf/Canvas）+ 直播弹幕（WebSocket/zlib）+ 发送弹幕 + **弹幕字号缩放（70%–150%）与速度（0.5x–2.0x）设置** + **弹幕关键词本地屏蔽（`DanmakuFilterStore`：不区分大小写、持久化、视频弹幕与直播弹幕同时过滤，与 JS 插件过滤叠加）** + **弹幕类型屏蔽与重复合并（`DanmakuFilterPolicy` 对齐上游 DanmakuConfig：滚动/顶部/底部/彩色/特殊弹幕开关，重复弹幕窗口合并默认开启、窗口 5/10/15/30 秒、阈值 2）** + **弹幕布局参数（对齐上游 DanmakuConfig 默认值：显示区域比例默认 50%（12.5%–100%）、行高默认 1.2（1.0–1.8）、顶部/底部弹幕停留默认 4 秒（2–10 秒）；轨道数按画布真实高度×区域比例计算，Canvas 按行高绘制）** + **海量弹幕模式（轨道间距缩短至 1/1.35、固定弹幕轨道上限 6 条）与顶部/底部弹幕转滚动（staticDanmakuToScroll，按滚动弹幕入轨与绘制）** |
