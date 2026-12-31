@@ -35,6 +35,18 @@ VERIFIED_PORTS = {
         "Features/Agreement/UserAgreementGate.swift",
         "首次启动/版本升级门禁、滚动到末尾解锁同意、拒绝后阻断主界面、偏好开关",
     ),
+    "download/DownloadRetryPolicy.kt": (
+        "Features/Download/DownloadRetryPolicy.swift",
+        "30s/60s 两级自动重试退避、可重试网络错误与 408/429/5xx 判定；已接入 DownloadManager 队列等待与失败重试",
+    ),
+    "download/DownloadCleanupPolicy.kt": (
+        "Features/Download/DownloadCleanupPolicy.swift",
+        "生成视频/音频/封面/续传 data/part/source 清理目标；已接入 DownloadManager.delete",
+    ),
+    "download/DownloadTaskProgressPolicy.kt": (
+        "Features/Download/DownloadProgressPolicy.swift",
+        "进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新",
+    ),
 }
 
 FEATURE_AREA = {

@@ -319,4 +319,7 @@ struct DownloadRecord: Codable, Identifiable {
     var status: String? = nil
     var sourceVideoURL: String? = nil
     var sourceAudioURL: String? = nil
+    /// 自动重试次数与最早可重试时间（上游 DownloadRetryPolicy 对应字段）
+    var automaticRetries: Int? = nil
+    var retryNotBefore: Date? = nil
 }

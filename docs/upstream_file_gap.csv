@@ -209,7 +209,7 @@ download,download/BatchDownloadSelectionPolicy.kt,812,open,,Features/Download,,�
 download,download/DirectorySelectionDialog.kt,10360,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadAssetPolicy.kt,4686,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadCdnPolicy.kt,2870,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadCleanupPolicy.kt,1870,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadCleanupPolicy.kt,1870,ported_verified,Features/Download/DownloadCleanupPolicy.swift,Features/Download,,生成视频/音频/封面/续传 data/part/source 清理目标；已接入 DownloadManager.delete
 download,download/DownloadDanmakuAssetService.kt,6214,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadForegroundServicePolicy.kt,847,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadListNavigationPolicy.kt,1410,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -225,14 +225,14 @@ download,download/DownloadQualityDialog.kt,5357,open,,Features/Download,android_
 download,download/DownloadQueuePolicy.kt,3345,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadRequestHeaders.kt,1116,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadResumePolicy.kt,1418,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadRetryPolicy.kt,1516,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadRetryPolicy.kt,1516,ported_verified,Features/Download/DownloadRetryPolicy.swift,Features/Download,,30s/60s 两级自动重试退避、可重试网络错误与 408/429/5xx 判定；已接入 DownloadManager 队列等待与失败重试
 download,download/DownloadSplitArchive.kt,972,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadSponsorSnapshot.kt,1718,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadStoragePolicy.kt,5633,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadSubtitleAssetService.kt,9916,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTask.kt,4899,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTaskPresentationPolicy.kt,366,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadTaskProgressPolicy.kt,1172,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadTaskProgressPolicy.kt,1172,ported_verified,Features/Download/DownloadProgressPolicy.swift,Features/Download,,进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新
 download,download/DownloadTelemetry.kt,2971,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTrackIntegrity.kt,3430,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTrackMuxer.kt,10529,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销

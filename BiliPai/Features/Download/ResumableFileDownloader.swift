@@ -57,7 +57,7 @@ final class ResumableFileDownloader: NSObject, URLSessionDownloadDelegate {
     // MARK: - URLSessionDownloadDelegate
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         guard totalBytesExpectedToWrite > 0 else { return }
-        let value = min(max(Double(totalBytesWritten) / Double(totalBytesExpectedToWrite), 0), 1)
+        let value = DownloadProgressPolicy.sanitize(Double(totalBytesWritten) / Double(totalBytesExpectedToWrite))
         DispatchQueue.main.async { [weak self] in self?.onProgress?(value) }
     }
 

@@ -136,6 +136,10 @@ final class DownloadManager: ObservableObject {
     func resume(_ record: DownloadRecord) {
         let s = status(of: record)
         guard s == .paused || s == .failed else { return }
+        if let idx = records.firstIndex(where: { $0.id == record.id }) {
+            records[idx].automaticRetries = nil
+            records[idx].retryNotBefore = nil
+        }
         updateStatus(id: record.id, to: .queued)
         startWorkerIfNeeded()
     }
@@ -159,6 +163,8 @@ final class DownloadManager: ObservableObject {
             let s = records[idx].status
             if s == DownloadStatus.paused.rawValue || s == DownloadStatus.failed.rawValue {
                 records[idx].status = DownloadStatus.queued.rawValue
+                records[idx].automaticRetries = nil
+                records[idx].retryNotBefore = nil
             }
         }
         save()
@@ -178,12 +184,10 @@ final class DownloadManager: ObservableObject {
             pauseRequested = false
             activeDownloader?.cancel()
         }
-        try? FileManager.default.removeItem(at: directory.appendingPathComponent(record.videoPath))
-        if let audio = record.audioPath {
-            try? FileManager.default.removeItem(at: directory.appendingPathComponent(audio))
+        let cleanup = DownloadCleanupPolicy.resolve(record: record, taskDirectoryPath: directory.path, resumeDirectoryPath: resumeDirectory.path)
+        for path in cleanup.filePaths {
+            try? FileManager.default.removeItem(atPath: path)
         }
-        try? FileManager.default.removeItem(at: resumeFileURL("\(record.id)-video"))
-        try? FileManager.default.removeItem(at: resumeFileURL("\(record.id)-audio"))
         records.removeAll { $0.id == record.id }
         save()
     }
@@ -199,8 +203,20 @@ final class DownloadManager: ObservableObject {
 
     private func processQueue() async {
         while true {
-            guard let next = records.first(where: { status(of: $0) == .queued }) else { break }
-            await run(next)
+            let now = Date()
+            if let next = records.first(where: { record in
+                status(of: record) == .queued && (record.retryNotBefore ?? .distantPast) <= now
+            }) {
+                await run(next)
+                continue
+            }
+            let pending = records.compactMap { record -> Date? in
+                guard status(of: record) == .queued, let readyAt = record.retryNotBefore, readyAt > now else { return nil }
+                return readyAt
+            }
+            guard let soonest = pending.min() else { break }
+            let waitSeconds = min(max(soonest.timeIntervalSinceNow, 0.5), 5.0)
+            try? await Task.sleep(nanoseconds: UInt64(waitSeconds * 1_000_000_000))
         }
         worker = nil
     }
@@ -267,7 +283,17 @@ final class DownloadManager: ObservableObject {
                 try? data.write(to: resumeFileURL("\(id)-\(currentTrack)"))
             }
             let wasPaused = pauseRequested
-            finishRecord(id: id, status: wasPaused ? .paused : .failed, progress: nil)
+            if !wasPaused,
+               let delay = DownloadRetryPolicy.automaticRetryDelay(attempt: record.automaticRetries ?? 0),
+               DownloadRetryPolicy.isRetryable(error),
+               let idx = records.firstIndex(where: { $0.id == id }) {
+                records[idx].automaticRetries = (record.automaticRetries ?? 0) + 1
+                records[idx].retryNotBefore = Date().addingTimeInterval(delay)
+                records[idx].status = DownloadStatus.queued.rawValue
+                save()
+            } else {
+                finishRecord(id: id, status: wasPaused ? .paused : .failed, progress: nil)
+            }
         }
         activeID = nil
         activeDownloader = nil
@@ -278,7 +304,7 @@ final class DownloadManager: ObservableObject {
 
     private func setProgress(id: String, value: Double) {
         guard let idx = records.firstIndex(where: { $0.id == id }), !records[idx].completed else { return }
-        let clamped = min(max(value, 0), 0.99)
+        let clamped = min(DownloadProgressPolicy.sanitize(value), 0.99)
         if abs(records[idx].progress - clamped) >= 0.01 {
             records[idx].progress = clamped
             // 进度刷新不频繁落盘，完成/暂停时统一保存
@@ -296,6 +322,10 @@ final class DownloadManager: ObservableObject {
         records[idx].status = status.rawValue
         if let progress { records[idx].progress = progress }
         records[idx].completed = status == .completed
+        if status == .completed {
+            records[idx].automaticRetries = nil
+            records[idx].retryNotBefore = nil
+        }
         save()
     }
 
