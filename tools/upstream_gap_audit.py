@@ -424,6 +424,20 @@ VERIFIED_PORTS = {
     "video/screen/AudioModeRenderPolicy.kt": ("Features/Player/AudioModeRenderPolicy.swift", "音频模式/画中画控制项显示策略"),
     "video/danmaku/DanmakuNativePrototypePolicy.kt": ("Features/Player/DanmakuNativePrototypePolicy.swift", "连续 3 次性能采样超阈值触发原生弹幕渲染实验"),
     "video/ui/components/QualitySelectionPolicy.kt": ("Features/Player/QualitySelectionPolicy.swift", "清晰度不可用原因（大会员/登录/不可切换）"),
+    "video/ui/overlay/PlayerChromeLayout.kt": ("Features/Player/PlayerChromeLayout.swift", "全屏播放器边缘/圆形按钮/进度行/按钮间距等尺寸常量"),
+    "video/ui/components/PlayerMenuValues.kt": ("Features/Player/PlayerMenuValues.swift", "播放器菜单开关文案与定时分钟/未设置格式化"),
+    "video/ui/components/PlayerSettingsMenuLayoutPolicy.kt": ("Features/Player/PlayerSettingsMenuLayoutPolicy.swift", "按横竖屏计算设置菜单最大宽高"),
+    "video/ui/components/RelatedVideoCardLayoutPolicy.kt": ("Features/Detail/RelatedVideoCardLayoutPolicy.swift", "相关视频卡片宽度阈值 320 决定横向/堆叠布局"),
+    "video/ui/feedback/VideoActionFeedbackMessagePolicy.kt": ("Features/Detail/VideoActionFeedbackMessagePolicy.swift", "三连全部成功/部分成功/失败文案"),
+    "audio/bgm/BgmDetailPolicy.kt": ("Features/Audio/BgmDetailPolicy.swift", "BGM 热度点过滤/去重/排序/截取、评论类型回退 47 与热度范围"),
+    "video/note/VideoNoteSharePolicy.kt": ("Features/Video/VideoNoteSharePolicy.swift", "原有分享文案实现补充 isDraft 草稿头，对齐上游标题/正文/来源视频/链接"),
+    "video/note/VideoNoteTagPolicy.kt": ("Features/Video/VideoNoteTagPolicy.swift", "时间戳块编码为含 cid/status/index/seconds/pos 的 JSON 数组"),
+    "video/ui/components/CoinTossMotion.kt": ("Features/Player/CoinTossMotion.swift", "投币 400ms 动画帧：角色/箱体/硬币位移、透明度与两枚投币闪电帧"),
+    "article/ArticleOutlinePolicy.kt": ("Features/Article/ArticleOutlinePolicy.swift", "专栏标题大纲构建、当前块定位与列表索引计算"),
+    "video/ui/components/VideoSettingsPanelActionPolicy.kt": ("Features/Player/VideoSettingsPanelActionPolicy.swift", "按宽度档位返回设置面板按钮高度/最小宽度/内边距/图标尺寸"),
+    "home/HomeFeedCardDensityPolicy.kt": ("Features/Home/HomeFeedCardDensityPolicy.swift", "首页卡片信息密度：官方样式或大屏多列时压缩元数据"),
+    "dynamic/components/DynamicArchiveBadgePolicy.kt": ("Features/Dynamic/DynamicArchiveBadgePolicy.swift", "动态视频角标：充电专属优先，过滤空与投稿视频"),
+    "video/player/PlaylistTransportPreferences.kt": ("Features/Player/PlaylistTransportPreferences.swift", "队列播放模式保存值与运行值分离、请求版本与提交/恢复"),
 }
 
 FEATURE_AREA = {
