@@ -187,6 +187,34 @@ VERIFIED_PORTS = {
         "Features/Common/CommonListBackToTopPolicy.swift",
         "通用列表回到顶部按钮显示阈值",
     ),
+    "settings/SettingsVisualSpec.kt": (
+        "Features/Settings/SettingsVisualSpec.swift",
+        "设置页视觉尺寸规范（水平边距/分组间距/圆角/图标气泡等）与滚动宿主枚举",
+    ),
+    "settings/policy/AppearanceSettingsLayoutPolicy.kt": (
+        "Features/Settings/AppearanceSettingsLayoutPolicy.swift",
+        "外观设置页可展开/紧凑模式底部留白计算",
+    ),
+    "live/LiveRoomGridCells.kt": (
+        "Features/Live/LiveRoomGridCells.swift",
+        "直播房间网格按可用宽度计算列数与列宽分配",
+    ),
+    "profile/SplashWallpaperPreviewPolicy.kt": (
+        "Features/Profile/SplashWallpaperPreviewPolicy.swift",
+        "开屏壁纸预览按设备/窗口匹配或默认平板 16:10、手机 9:18 比例",
+    ),
+    "list/CommonListHeaderLayoutPolicy.kt": (
+        "Features/Common/CommonListHeaderLayoutPolicy.swift",
+        "历史页/折叠顶栏/采样内容时列表滚动到顶栏下方",
+    ),
+    "dynamic/DynamicTimelineRequestPolicy.kt": (
+        "Features/Dynamic/DynamicTimelineRequestPolicy.swift",
+        "动态时间线请求类型与令牌匹配判定（单令牌与按类型令牌表）",
+    ),
+    "dynamic/DynamicBackToTopPolicy.kt": (
+        "Features/Dynamic/DynamicBackToTopPolicy.swift",
+        "动态页回到顶部/刷新动作计划与回到顶部按钮显示阈值",
+    ),
 }
 
 FEATURE_AREA = {
