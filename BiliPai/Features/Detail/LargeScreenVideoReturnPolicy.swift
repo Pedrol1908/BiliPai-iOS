@@ -2,7 +2,7 @@ import Foundation
 
 /// 上游 LargeScreenVideoReturnPolicy.kt 的 Swift 对照：大屏侧栏揭示宽度、返回媒体进度与返回后隐藏条件。
 enum VideoCardTransitionBackgroundPhase: Equatable {
-    case idle, opening, returning
+    case idle, opening, returning, held
 }
 
 enum VideoCardSourceLayout: Equatable {

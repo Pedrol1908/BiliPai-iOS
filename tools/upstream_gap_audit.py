@@ -1001,6 +1001,16 @@ VERIFIED_PORTS = {
     "video/ui/components/ReplyPreviewState.kt": ("Features/Detail/ReplyPreviewCache.swift", "楼中楼预览补拉缓存（账号/主体隔离、60 秒新鲜度、128 条上限）"),
     "plugin/SponsorBlockCidReplacement.kt": ("Features/Plugin/SponsorBlockCidReplacementPolicy.swift", "SponsorBlock CID 替换候选（单 P、时长匹配、非互动视频）与配置允许条件"),
     "nearby/NearbyPlaybackProgress.kt": ("Features/Live/NearbyPlaybackProgressPolicy.swift", "对端播放进度合理区间、按时间戳估算进度、时长格式与确定性主叫方向"),
+    "video/screen/VideoDetailParentUiSnapshot.kt": ("Features/Detail/VideoDetailParentUiSnapshotPolicy.swift", "推荐行锚点重排恢复、父页 UI 快照与嵌套返回导航释放门控"),
+    "video/usecase/VideoInteractionUseCase.kt": ("Features/Detail/VideoInteractionModels.swift", "互动状态模型、三连结果摘要与点赞/收藏/关注/稍后再看切换规则"),
+    "login/QrTransferModels.kt": ("Features/Login/BiliPaiTransferCodec.swift", "设备间传输请求/信封模型、载荷版本与二维码编解码校验（长度/前缀/过期/公钥指纹）"),
+    "video/viewmodel/VideoPlaybackUiState.kt": ("Features/Detail/VideoPlaybackUiStateModels.swift", "播放 UI 状态（加载/成功/错误）、相关推荐加载状态与 CDN 线路摘要"),
+    "video/ui/overlay/PiliPlayerSleepTimer.kt": ("Features/Detail/PiliPlayerSleepTimerPolicy.swift", "定时睡眠状态机、播完当前视频结束条件与自动换集/错误结束"),
+    "video/ui/components/VideoCommentAppearance.kt": ("Features/Detail/VideoCommentAppearancePolicy.swift", "评论区配色派生、文字角色字号解析与阅读倍率"),
+    "video/screen/IntroReadingPosition.kt": ("Features/Detail/IntroReadingPositionState.swift", "简介阅读位置记录、标题行内偏移换算与跨宿主恢复决策"),
+    "anime4k/Anime4KConfig.kt": ("Features/Player/Anime4KConfigPolicy.swift", "画质增强配置、FSR 锐化档位/目标尺寸、Anime4K 输入尺寸与散热降级"),
+    "share/ShareImageDocument.kt": ("Features/Share/ShareImageDocumentModels.swift", "评论/动态分享图片文档模型与块装配（作者/文本/图片/投票/卡片/转发防环）"),
+    "video/screen/VideoDetailWholeCardReturn.kt": ("Features/Detail/VideoDetailWholeCardReturnPolicy.swift", "整卡返回像素快照几何兼容判定与交接透明度"),
 }
 
 FEATURE_AREA = {

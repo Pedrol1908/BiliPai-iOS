@@ -7,7 +7,7 @@ aicu,aicu/AicuConsentPolicy.kt,1777,ported_verified,Features/Aicu/AicuConsentPol
 aicu,aicu/AicuNavigationPolicy.kt,1538,ported_verified,Features/Aicu/AicuNavigationPolicy.swift,Features/Aicu,,Aicu 直播弹幕/评论/视频/动态/专栏记录到原生导航目标映射
 aicu,aicu/AicuScreen.kt,29223,open,,Features/Aicu,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 aicu,aicu/AicuViewModel.kt,12281,open,,Features/Aicu,,无直接同名 Swift 文件，需按功能缺口逐项核销
-anime4k,anime4k/Anime4KConfig.kt,6647,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
+anime4k,anime4k/Anime4KConfig.kt,6647,ported_verified,Features/Player/Anime4KConfigPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,画质增强配置、FSR 锐化档位/目标尺寸、Anime4K 输入尺寸与散热降级
 anime4k,anime4k/Anime4KFirstFrameFallbackPolicy.kt,780,ported_verified,Features/Player/Anime4KFirstFrameFallbackPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,3 秒未显示首帧回退直出条件
 anime4k,anime4k/Anime4KOutputPolicy.kt,1905,ported_verified,Features/Player/Anime4KOutputPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,Anime4K 管线旁路原因、HDR/Dolby Vision 判定与 GLES3 版本检查
 anime4k,anime4k/VideoEnhancementConfigLoadGuard.kt,567,ported_verified,Features/Player/VideoEnhancementConfigLoadGuard.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,本地修改后拒绝旧配置覆盖
@@ -750,7 +750,7 @@ login,login/OfficialQrAuthorizationService.kt,9282,open,,Features/Login + Featur
 login,login/OfficialQrAuthorizationViewModel.kt,5283,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/PiliPlusLoginIdentityPolicy.kt,1914,ported_verified,Features/Settings/PiliPlusLoginIdentityPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,Android-HD 登录身份 buvid/deviceId 生成与随机串
 login,login/PiliPlusLoginIdentityStore.kt,1323,ported_verified,Features/Settings/PiliPlusLoginIdentityStore.swift,Features/Login + Features/Profile/QRLoginSheet,,buvid 本地持久化与 deviceId 进程级缓存
-login,login/QrTransferModels.kt,6450,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/QrTransferModels.kt,6450,ported_verified,Features/Login/BiliPaiTransferCodec.swift,Features/Login + Features/Profile/QRLoginSheet,,设备间传输请求/信封模型、载荷版本与二维码编解码校验（长度/前缀/过期/公钥指纹）
 login,login/TvQrConfirmationPolicy.kt,1377,ported_verified,Features/Login/TvQrConfirmationPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,校验 SESSDATA/CSRF 合法性并构造 TV 扫码确认 Cookie
 matchinfo,matchinfo/MatchInfoScreen.kt,13658,open,,Features/Esports/SeasonDetailSheet,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 matchinfo,matchinfo/MatchInfoViewModel.kt,2822,open,,Features/Esports/SeasonDetailSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1229,7 +1229,7 @@ share,share/ContentMessageShareSheet.kt,18269,open,,Features/Share,android_compo
 share,share/ContentSharePayload.kt,3937,ported_verified,Features/Share/ContentSharePayload.swift,Features/Share,,分享身份/展示数据冻结、位置 URL 拼接与直播间分享卡片
 share,share/ContentShareSheet.kt,7231,open,,Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 share,share/ReplyShareContext.kt,4542,ported_verified,Features/Share/ReplyShareContext.swift,Features/Share,,评论所在内容身份与各业务类型分享 URL 构建
-share,share/ShareImageDocument.kt,6576,open,,Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
+share,share/ShareImageDocument.kt,6576,ported_verified,Features/Share/ShareImageDocumentModels.swift,Features/Share,,评论/动态分享图片文档模型与块装配（作者/文本/图片/投票/卡片/转发防环）
 share,share/ShareImagePreviewContainer.kt,5412,open,,Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 share,share/ShareImagePreviewSheet.kt,12988,open,,Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 share,share/ShareImageRenderer.kt,11047,open,,Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1410,7 +1410,7 @@ video,video/screen/AudioModeSourcePolicy.kt,1850,ported_verified,Features/Detail
 video,video/screen/CollapsedPlayerControls.kt,3215,ported_verified,Features/Detail/CollapsedPlayerControlsPolicy.swift,Features/Detail + Features/Player + Features/Video,,折叠播放器动作判定（重播/暂停/继续/立即播放）与叠加层播放态
 video,video/screen/ContinuousPlayerTransitionPolicy.kt,5956,ported_verified,Features/Detail/ContinuousPlayerTransitionPolicy.swift,Features/Detail + Features/Player + Features/Video,,连续全屏过渡相位/方向请求状态机
 video,video/screen/DetailRelatedVisibility.kt,1373,ported_verified,Features/Detail/DetailRelatedVisibility.swift,Features/Detail + Features/Player + Features/Video,,详情相关推荐等待偏好/隐藏/可见状态解析
-video,video/screen/IntroReadingPosition.kt,7220,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/IntroReadingPosition.kt,7220,ported_verified,Features/Detail/IntroReadingPositionState.swift,Features/Detail + Features/Player + Features/Video,,简介阅读位置记录、标题行内偏移换算与跨宿主恢复决策
 video,video/screen/LargeScreenInWindowFullscreenMotion.kt,14047,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/LargeScreenVideoLayout.kt,53209,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/LargeScreenVideoLayoutPolicy.kt,16235,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1458,7 +1458,7 @@ video,video/screen/VideoDetailInlineCollapseState.kt,25636,open,,Features/Detail
 video,video/screen/VideoDetailInlineScrollRecovery.kt,1940,ported_verified,Features/Detail/VideoDetailInlineScrollRecovery.swift,Features/Detail + Features/Player + Features/Video,,全屏退出停止残留滚动与空闲半页错位修正
 video,video/screen/VideoDetailInputOverlayAdapter.kt,15453,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailOverlayHost.kt,51082,name_match_candidate,Features/Detail/VideoDetailModel.swift;Features/Detail/VideoDetailView.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
-video,video/screen/VideoDetailParentUiSnapshot.kt,7363,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailParentUiSnapshot.kt,7363,ported_verified,Features/Detail/VideoDetailParentUiSnapshotPolicy.swift,Features/Detail + Features/Player + Features/Video,,推荐行锚点重排恢复、父页 UI 快照与嵌套返回导航释放门控
 video,video/screen/VideoDetailPhoneContent.kt,47952,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailPhoneInlineLayout.kt,55032,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailPlatformEffectsHost.kt,12672,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1486,7 +1486,7 @@ video,video/screen/VideoDetailTopBarActionPolicy.kt,343,ported_verified,Features
 video,video/screen/VideoDetailTopOverscrollZoom.kt,9114,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailTransitionHost.kt,17644,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailTransitionPolicy.kt,34054,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/VideoDetailWholeCardReturn.kt,7258,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailWholeCardReturn.kt,7258,ported_verified,Features/Detail/VideoDetailWholeCardReturnPolicy.swift,Features/Detail + Features/Player + Features/Video,,整卡返回像素快照几何兼容判定与交接透明度
 video,video/screen/VideoFavoriteActionPolicy.kt,1414,ported_verified,Features/Detail/VideoFavoriteActionPolicy.swift,Features/Detail + Features/Player + Features/Video,,长按/听视频始终开收藏夹选择，其余按快捷收藏设置分流
 video,video/screen/VideoInitialPagePolicy.kt,399,ported_verified,Features/Detail/VideoInitialPagePolicy.swift,Features/Detail + Features/Player + Features/Video,,按请求 cid 查找初始分P索引
 video,video/screen/VideoInputDiagnostics.kt,4092,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1644,7 +1644,7 @@ video,video/ui/components/VideoActionSuccessHaptic.kt,691,open,,Features/Detail 
 video,video/ui/components/VideoAspectRatio.kt,29009,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/VideoAspectRatioPreferenceMapper.kt,1568,ported_verified,Features/Detail/VideoAspectRatioPreferenceMapper.swift,Features/Detail + Features/Player + Features/Video,,全屏宽高比偏好与播放器宽高比 9 种枚举互转
 video,video/ui/components/VideoCardSkeleton.kt,1241,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/VideoCommentAppearance.kt,6066,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/VideoCommentAppearance.kt,6066,ported_verified,Features/Detail/VideoCommentAppearancePolicy.swift,Features/Detail + Features/Player + Features/Video,,评论区配色派生、文字角色字号解析与阅读倍率
 video,video/ui/components/VideoCommentBackToTopPolicy.kt,335,ported_verified,Features/Comment/VideoCommentBackToTopPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频评论区回到顶部按钮阈值
 video,video/ui/components/VideoCommentFloatingHeader.kt,3309,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/VideoCommentLoadError.kt,1519,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1711,7 +1711,7 @@ video,video/ui/overlay/PiliHeaderTriplePressState.kt,6618,ported_verified,Featur
 video,video/ui/overlay/PiliPlaybackInformationDialog.kt,11292,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PiliPlayerMenuPolicy.kt,1506,ported_verified,Features/Player/PiliPlayerMenuPolicy.swift,Features/Detail + Features/Player + Features/Video,,编码族偏好选项、音量放大 1–3 归一化与毫贝转换、可编辑 URL 与播放身份匹配
 video,video/ui/overlay/PiliPlayerMenuSession.kt,25427,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/PiliPlayerSleepTimer.kt,7084,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/PiliPlayerSleepTimer.kt,7084,ported_verified,Features/Detail/PiliPlayerSleepTimerPolicy.swift,Features/Detail + Features/Player + Features/Video,,定时睡眠状态机、播完当前视频结束条件与自动换集/错误结束
 video,video/ui/overlay/PiliSponsorMenuSession.kt,9768,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PlaybackButtonComponents.kt,1202,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PlaybackOrderDisplayPolicy.kt,2425,ported_verified,Features/Player/PlaybackOrderDisplayPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放完成行为紧凑/完整标签
@@ -1816,7 +1816,7 @@ video,video/ui/section/VideoSupplementSection.kt,19530,open,,Features/Detail + F
 video,video/usecase/ConfirmedPlaybackData.kt,2850,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/usecase/SponsorBlockUseCase.kt,5188,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/usecase/VideoEngagementRelationship.kt,465,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/usecase/VideoInteractionUseCase.kt,7262,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/usecase/VideoInteractionUseCase.kt,7262,ported_verified,Features/Detail/VideoInteractionModels.swift,Features/Detail + Features/Player + Features/Video,,互动状态模型、三连结果摘要与点赞/收藏/关注/稍后再看切换规则
 video,video/usecase/VideoPlaybackUseCase.kt,61981,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/util/VideoScreenshotUtils.kt,11924,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/AiSummaryRetryPolicy.kt,1385,ported_verified,Features/Detail/AiSummaryRetryPolicy.swift,Features/Detail + Features/Player + Features/Video,,AI 总结重试延迟序列、后台至少 15s 与可重试失败上限 2 次
@@ -1853,7 +1853,7 @@ video,video/viewmodel/VideoEngagementViewModel.kt,52248,open,,Features/Detail + 
 video,video/viewmodel/VideoInteractionStatusRetry.kt,1193,ported_verified,Features/Detail/VideoInteractionStatusRetry.swift,Features/Detail + Features/Player + Features/Video,,互动状态查询重试 3 次、递增延迟与 8 秒超时
 video,video/viewmodel/VideoLoadTimeline.kt,1280,ported_verified,Features/Detail/VideoLoadTimeline.swift,Features/Detail + Features/Player + Features/Video,,视频加载 11 阶段时间线记录、首帧需先请求播放器准备与请求令牌校验
 video,video/viewmodel/VideoPlaybackPolicies.kt,47909,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/VideoPlaybackUiState.kt,6334,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/VideoPlaybackUiState.kt,6334,ported_verified,Features/Detail/VideoPlaybackUiStateModels.swift,Features/Detail + Features/Player + Features/Video,,播放 UI 状态（加载/成功/错误）、相关推荐加载状态与 CDN 线路摘要
 video,video/viewmodel/VideoPlaybackViewModel.kt,583839,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoSubjectSnapshot.kt,1093,ported_verified,Features/Detail/VideoSubjectSnapshot.swift,Features/Detail + Features/Player + Features/Video,,视频主体身份快照与代次推进判定
 video,video/viewmodel/VideoSupplementViewModel.kt,4640,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
