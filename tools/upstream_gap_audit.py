@@ -528,6 +528,15 @@ VERIFIED_PORTS = {
     "plugin/dlna/DlnaCastRoutePolicy.kt": ("Features/Plugin/DlnaCastRoutePolicy.swift", "DLNA SSDP 设备转路由、路由快照与 ssdp: 选择解析"),
     "cast/SsdpDevicePresentationPolicy.kt": ("Features/Plugin/SsdpDevicePresentationPolicy.swift", "SSDP 渲染器广告识别/偏好、设备去重与可见设备标题/副标题解析"),
     "list/PersonalRecapUpSortPolicy.kt": ("Features/Profile/PersonalRecapUpSortPolicy.swift", "年度回顾 UP 主按视频数/估算时长排序与占比"),
+    "search/SearchTabletLayoutPolicy.kt": ("Features/Discover/SearchTabletLayoutPolicy.swift", "搜索宽屏内容最大宽度、网格列/卡宽与分栏布局策略"),
+    "search/SearchResultNavigationPolicy.kt": ("Features/Discover/SearchResultNavigationPolicy.swift", "视频/直播/课程/网页/空间搜索目标解析与课程 URL 解析"),
+    "settings/update/AppUpdateDialogVisualPolicy.kt": ("Features/Settings/AppUpdateDialogVisualPolicy.swift", "深色主题高对比文本与更新弹窗滚动区最大高度"),
+    "message/ChatMessageMutationPolicy.kt": ("Features/Message/ChatMessageMutationPolicy.swift", "按 msg_key 本地标记私信撤回状态"),
+    "cast/LocalNetworkAccessPolicy.kt": ("Features/Plugin/LocalNetworkAccessPolicy.swift", "本地网络权限需求分档与授权检查"),
+    "home/HomeFeedSkeletonVisualSpec.kt": ("Features/Home/HomeFeedSkeletonVisualSpec.swift", "首页初始骨架在非热门/直播且无数据无错误时显示"),
+    "home/components/HomeTopTabMotionSpec.kt": ("Features/Home/HomeTopTabMotionSpec.swift", "首页顶部分类胶囊 260ms/原生 MD3 240ms 动效与玻璃弹簧参数"),
+    "list/CommonListSearchPolicy.kt": ("Features/Home/CommonListSearchPolicy.swift", "列表视频按标题/UP 主过滤与空结果继续加载条件"),
+    "home/HomeFeedNavigationCallbacks.kt": ("Features/Home/HomeFeedNavigationCallbacks.swift", "首页视频/UP 主/直播点击回调容器"),
 }
 
 FEATURE_AREA = {
