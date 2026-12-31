@@ -4,7 +4,7 @@ agreement,agreement/UserAgreementStore.kt,956,ported_verified,Features/Agreement
 agreement,agreement/UserAgreementTelemetryPolicy.kt,1694,ported_verified,Features/Agreement/UserAgreementTelemetryPolicy.swift,Features/Agreement,,偏好读取/持久化与 shouldEnableStartupTelemetry 对照实现；iOS 当前不自动上传
 agreement,agreement/UserAgreementText.kt,2735,ported_verified,Features/Agreement/UserAgreementText.swift,Features/Agreement,,逐节转写 6 节协议文案，按 iOS 本地存储与无第三方遥测 SDK 的实际情况改写隐私说明；版本 2
 aicu,aicu/AicuConsentPolicy.kt,1777,ported_verified,Features/Aicu/AicuConsentPolicy.swift,Features/Aicu,,Aicu 免责声明文案/版本、前台可见计时器与 Liquid Tabs 启用条件
-aicu,aicu/AicuNavigationPolicy.kt,1538,open,,Features/Aicu,,无直接同名 Swift 文件，需按功能缺口逐项核销
+aicu,aicu/AicuNavigationPolicy.kt,1538,ported_verified,Features/Aicu/AicuNavigationPolicy.swift,Features/Aicu,,Aicu 直播弹幕/评论/视频/动态/专栏记录到原生导航目标映射
 aicu,aicu/AicuScreen.kt,29223,open,,Features/Aicu,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 aicu,aicu/AicuViewModel.kt,12281,open,,Features/Aicu,,无直接同名 Swift 文件，需按功能缺口逐项核销
 anime4k,anime4k/Anime4KConfig.kt,6647,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -432,11 +432,11 @@ home,home/HomeSleepReminderOverlay.kt,27511,open,,Features/Home,android_compose_
 home,home/HomeSleepReminderPolicy.kt,2393,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeStartupFeedStore.kt,3413,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeStateProjection.kt,1287,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeSystemBarsPolicy.kt,1645,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeSystemBarsPolicy.kt,1645,ported_verified,Features/Home/HomeSystemBarsPolicy.swift,Features/Home,,首页顶层系统栏接管与状态栏深色图标（采样亮度/前景亮度/皮肤颜色模式/强制色调）判定
 home,home/HomeTodayWatchHost.kt,4498,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeTopCategoryPolicy.kt,8172,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeTopContentSpacingPolicy.kt,2099,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeTopTabGesturePolicy.kt,1662,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeTopTabGesturePolicy.kt,1662,ported_verified,Features/Home/HomeTopTabGesturePolicy.swift,Features/Home,,顶部标签拖拽折叠/展开阈值、自动折叠状态与折叠手柄高度
 home,home/HomeTopTabRevealPolicy.kt,1055,ported_verified,Features/Home/HomeTopTabRevealPolicy.swift,Features/Home,,首页隐藏顶部分类时有效高度与统一面板/非统一面板顶栏高度计算
 home,home/HomeUiState.kt,8892,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeUnreadBadgeUpdates.kt,1116,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1138,7 +1138,7 @@ settings,settings/highlights/UpdateHighlightPolicy.kt,220870,open,,Features/Sett
 settings,settings/highlights/UpdateHighlightsHost.kt,43137,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/policy/AppearanceSettingsLayoutPolicy.kt,589,ported_verified,Features/Settings/AppearanceSettingsLayoutPolicy.swift,Features/Settings,,外观设置页可展开/紧凑模式底部留白计算
 settings,settings/policy/ReleaseChannelDisclaimer.kt,3113,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/policy/SettingsTabletLayoutPolicy.kt,1537,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/policy/SettingsTabletLayoutPolicy.kt,1537,ported_verified,Features/Settings/SettingsTabletLayoutPolicy.swift,Features/Settings,,设置页分栏阈值 840/折叠铰链 600、单栏内容条件与三档分栏比例/内边距/最大宽度
 settings,settings/policy/VisualEffectTogglePolicy.kt,1955,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/AnimationSettingsScreen.kt,91507,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/AppearanceSettingsScreen.kt,213021,name_match_candidate,Features/Settings/AppearanceSettings.swift;Features/Settings/AppearanceSettingsLayoutPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1315,7 +1315,7 @@ video,video/danmaku/DanmakuAdaptiveContrastPolicy.kt,7266,open,,Features/Detail 
 video,video/danmaku/DanmakuClickPolicy.kt,536,ported_verified,Features/Player/DanmakuClickPolicy.swift,Features/Detail + Features/Player + Features/Video,,同步弹幕点击命中测试数量上限 8000
 video,video/danmaku/DanmakuCloudRuleSyncPolicy.kt,4992,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/danmaku/DanmakuConfig.kt,12552,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/danmaku/DanmakuContentSegments.kt,1666,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/danmaku/DanmakuContentSegments.kt,1666,ported_verified,Features/Detail/DanmakuContentSegments.swift,Features/Detail + Features/Player + Features/Video,,弹幕文本与内嵌/房间表情标记分段匹配
 video,video/danmaku/DanmakuExportCodec.kt,9789,name_match_candidate,Features/Player/DanmakuExportCodec.swift,Features/Detail + Features/Player + Features/Video,,exact 文件名/词干匹配；仅作候选，未逐行核验
 video,video/danmaku/DanmakuKeywordFilterPolicy.kt,20318,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/danmaku/DanmakuManager.kt,161343,name_match_candidate,Core/Danmaku/DanmakuLayout.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1405,8 +1405,8 @@ video,video/progress/PbpProgressPolicy.kt,3708,open,,Features/Detail + Features/
 video,video/screen/AudioModeCoverLayoutPolicy.kt,4294,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/AudioModeMusicPlayer.kt,55604,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/AudioModeRenderPolicy.kt,668,ported_verified,Features/Player/AudioModeRenderPolicy.swift,Features/Detail + Features/Player + Features/Video,,音频模式/画中画控制项显示策略
-video,video/screen/AudioModeScreen.kt,37248,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/AudioModeSourcePolicy.kt,1850,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/AudioModeScreen.kt,37248,name_match_candidate,Features/Detail/AudioModeSourcePolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/screen/AudioModeSourcePolicy.kt,1850,ported_verified,Features/Detail/AudioModeSourcePolicy.swift,Features/Detail + Features/Player + Features/Video,,听视频入口首屏 bvid/cid 匹配、Loading 后放行与在途切歌时跳过入口加载
 video,video/screen/CollapsedPlayerControls.kt,3215,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/ContinuousPlayerTransitionPolicy.kt,5956,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/DetailRelatedVisibility.kt,1373,ported_verified,Features/Detail/DetailRelatedVisibility.swift,Features/Detail + Features/Player + Features/Video,,详情相关推荐等待偏好/隐藏/可见状态解析
@@ -1682,7 +1682,7 @@ video,video/ui/overlay/CenterPlaybackControl.kt,5847,open,,Features/Detail + Fea
 video,video/ui/overlay/CommandDanmakuOverlay.kt,48442,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/CommandDanmakuOverlayState.kt,3267,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/FineScrubbingGuide.kt,2365,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/FullscreenDoubleTapPolicy.kt,1733,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/FullscreenDoubleTapPolicy.kt,1733,ported_verified,Features/Detail/FullscreenDoubleTapPolicy.swift,Features/Detail + Features/Player + Features/Video,,全屏双击左右快退/快进/暂停动作与递增代次秒数提示事件
 video,video/ui/overlay/FullscreenKeyboardPolicy.kt,3551,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/FullscreenPlayerOverlay.kt,111528,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/FullscreenPlayerOverlayPollingPolicy.kt,309,ported_verified,Features/Player/FullscreenPlayerOverlayPollingPolicy.swift,Features/Detail + Features/Player + Features/Video,,全屏控制栏自动隐藏条件
@@ -1732,7 +1732,7 @@ video,video/ui/overlay/PortraitProgressBar.kt,21363,open,,Features/Detail + Feat
 video,video/ui/overlay/PortraitProgressBarLayoutPolicy.kt,3372,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PortraitSubtitleOverlay.kt,19204,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/SoftwareDecodeOverloadBanner.kt,13212,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/SpecialDanmakuThermalPolicy.kt,1676,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/SpecialDanmakuThermalPolicy.kt,1676,ported_verified,Features/Detail/SpecialDanmakuThermalPolicy.swift,Features/Detail + Features/Player + Features/Video,,按热控等级与活跃弹幕数量选择 0/60Hz/30Hz 最小帧间隔
 video,video/ui/overlay/SubtitleControlModel.kt,1014,ported_verified,Features/Detail/SubtitleControlModel.swift,Features/Detail + Features/Player + Features/Video,,字幕控制 UI 状态与回调模型
 video,video/ui/overlay/TabletopDetailControls.kt,4074,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/TopControlBar.kt,59415,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销

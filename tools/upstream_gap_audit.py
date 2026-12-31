@@ -543,6 +543,14 @@ VERIFIED_PORTS = {
     "profile/AccountLedgerPolicy.kt": ("Features/Profile/AccountLedgerPolicy.swift", "硬币/经验明细类型标题与增减量 Decimal 格式化"),
     "web/WebViewProcessTimerBudget.kt": ("Features/Web/WebViewProcessTimerBudget.swift", "按活跃持有者集合管理 Web 计时器预算暂停状态"),
     "video/viewmodel/CommentSearchWorkGate.kt": ("Features/Detail/CommentSearchWorkGate.swift", "评论搜索消费者许可集合与隐藏时跳过补拉请求"),
+    "settings/policy/SettingsTabletLayoutPolicy.kt": ("Features/Settings/SettingsTabletLayoutPolicy.swift", "设置页分栏阈值 840/折叠铰链 600、单栏内容条件与三档分栏比例/内边距/最大宽度"),
+    "aicu/AicuNavigationPolicy.kt": ("Features/Aicu/AicuNavigationPolicy.swift", "Aicu 直播弹幕/评论/视频/动态/专栏记录到原生导航目标映射"),
+    "home/HomeSystemBarsPolicy.kt": ("Features/Home/HomeSystemBarsPolicy.swift", "首页顶层系统栏接管与状态栏深色图标（采样亮度/前景亮度/皮肤颜色模式/强制色调）判定"),
+    "home/HomeTopTabGesturePolicy.kt": ("Features/Home/HomeTopTabGesturePolicy.swift", "顶部标签拖拽折叠/展开阈值、自动折叠状态与折叠手柄高度"),
+    "video/danmaku/DanmakuContentSegments.kt": ("Features/Detail/DanmakuContentSegments.swift", "弹幕文本与内嵌/房间表情标记分段匹配"),
+    "video/ui/overlay/SpecialDanmakuThermalPolicy.kt": ("Features/Detail/SpecialDanmakuThermalPolicy.swift", "按热控等级与活跃弹幕数量选择 0/60Hz/30Hz 最小帧间隔"),
+    "video/ui/overlay/FullscreenDoubleTapPolicy.kt": ("Features/Detail/FullscreenDoubleTapPolicy.swift", "全屏双击左右快退/快进/暂停动作与递增代次秒数提示事件"),
+    "video/screen/AudioModeSourcePolicy.kt": ("Features/Detail/AudioModeSourcePolicy.swift", "听视频入口首屏 bvid/cid 匹配、Loading 后放行与在途切歌时跳过入口加载"),
 }
 
 FEATURE_AREA = {
