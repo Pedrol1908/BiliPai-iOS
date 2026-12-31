@@ -36,6 +36,11 @@ struct FavMediaPayload: Codable {
     let has_more: FlexibleInt?
 }
 
+struct FavFolderListPayload: Codable {
+    let count: FlexibleInt?
+    let list: [FavoriteFolder]?
+}
+
 extension BiliAPI {
     func favoriteMedias(folderID: Int, page: Int = 1) async throws -> (items: [FeedItem], hasMore: Bool) {
         let payload: FavMediaPayload = try await transport.request("/x/v3/fav/resource/list", params: [
@@ -77,6 +82,30 @@ extension BiliAPI {
         try await transport.postForm("/x/v3/fav/resource/batch-del", params: [
             ("media_id", "\(folderID)"), ("resources", "\(aid):2"),
             ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 收藏的收藏夹列表（上游 getCollectedFavFolders / x/v3/fav/folder/collected/list）
+    func collectedFavoriteFolders(uid: Int, page: Int = 1) async throws -> [FavoriteFolder] {
+        let payload: FavFolderListPayload = try await transport.request("/x/v3/fav/folder/collected/list", params: [
+            ("up_mid", "\(uid)"), ("pn", "\(page)"), ("ps", "20"), ("platform", "web")
+        ])
+        return payload.list ?? []
+    }
+
+    /// 收藏/订阅他人收藏夹（上游 favoriteFolder / x/v3/fav/folder/fav）
+    @discardableResult
+    func favoriteFolder(mediaID: Int) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/folder/fav", params: [
+            ("media_id", "\(mediaID)"), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 取消收藏/订阅收藏夹（上游 unfavoriteFolder / x/v3/fav/folder/unfav）
+    @discardableResult
+    func unfavoriteFolder(mediaID: Int) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/folder/unfav", params: [
+            ("media_id", "\(mediaID)"), ("csrf", vault.cookies["bili_jct"] ?? "")
         ])
     }
 

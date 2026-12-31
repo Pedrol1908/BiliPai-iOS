@@ -4,6 +4,7 @@ import SwiftUI
 final class ProfileModel: ObservableObject {
     @Published private(set) var history: [HistoryEntry] = []
     @Published private(set) var folders: [FavoriteFolder] = []
+    @Published private(set) var collectedFolders: [FavoriteFolder] = []
     @Published var historyKeyword = ""
     @Published private(set) var searchingHistory = false
     @Published private(set) var loading = false
@@ -20,6 +21,7 @@ final class ProfileModel: ObservableObject {
         history = (try? await api.history()) ?? []
         if let mid = vault.profile?.mid {
             folders = (try? await api.favorites(uid: mid)) ?? []
+            collectedFolders = (try? await api.collectedFavoriteFolders(uid: mid)) ?? []
         }
         loading = false
     }
@@ -31,6 +33,18 @@ final class ProfileModel: ObservableObject {
         do {
             _ = try await api.deleteFavoriteFolders(mediaIDs: [fid])
             folders.removeAll { $0.id == folder.id }
+        } catch {
+            folderError = error.localizedDescription
+        }
+    }
+
+    /// 取消收藏他人收藏夹（上游 unfavoriteFolder）
+    func unfavoriteFolder(_ folder: FavoriteFolder) async {
+        guard let fid = folder.fid?.value else { return }
+        folderError = nil
+        do {
+            _ = try await api.unfavoriteFolder(mediaID: fid)
+            collectedFolders.removeAll { $0.id == folder.id }
         } catch {
             folderError = error.localizedDescription
         }

@@ -34,7 +34,7 @@ final class HomeFeedModel: ObservableObject {
         errorMessage = nil
         loading = true
         do {
-            items = AppearanceSettings.shared.filterStore.apply(to: try await fetch(page: 1))
+            items = applyFilters(try await fetch(page: 1))
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -49,7 +49,7 @@ final class HomeFeedModel: ObservableObject {
         exhausted = false
         errorMessage = nil
         do {
-            items = AppearanceSettings.shared.filterStore.apply(to: try await fetch(page: 1))
+            items = applyFilters(try await fetch(page: 1))
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -62,7 +62,7 @@ final class HomeFeedModel: ObservableObject {
         page += 1
         freshIndex += 1
         do {
-            let more = AppearanceSettings.shared.filterStore.apply(to: try await fetch(page: page))
+            let more = applyFilters(try await fetch(page: page))
             if more.isEmpty { exhausted = true }
             else { appendUnique(more) }
         } catch {
@@ -77,6 +77,17 @@ final class HomeFeedModel: ObservableObject {
         case .popular: return try await api.popular(page: page)
         case .ranking: return page == 1 ? (try await api.ranking()) : []
         }
+    }
+
+    /// 应用信息流过滤规则与本地「不感兴趣」隐藏
+    private func applyFilters(_ items: [FeedItem]) -> [FeedItem] {
+        AppearanceSettings.shared.filterStore.apply(to: items).filter { !FeedDismissStore.shared.isHidden($0.bvid) }
+    }
+
+    /// 首页卡片「不感兴趣」：本地隐藏并持久化
+    func dismiss(_ item: FeedItem) {
+        if let bvid = item.bvid { FeedDismissStore.shared.hide(bvid) }
+        items.removeAll { $0.id == item.id }
     }
 
     private func appendUnique(_ newItems: [FeedItem]) {

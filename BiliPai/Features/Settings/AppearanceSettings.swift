@@ -142,6 +142,7 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var settings = AppearanceSettings.shared
     @ObservedObject var filterStore = AppearanceSettings.shared.filterStore
     @ObservedObject var displayPrefs = ContentDisplayPreferences.shared
+    @ObservedObject var dismissStore = FeedDismissStore.shared
     @State private var ruleText = ""
     @State private var status = ""
     @State private var jsName = ""
@@ -211,6 +212,12 @@ struct AppearanceSettingsSheet: View {
                     Toggle("显示 AI 视频总结入口", isOn: $displayPrefs.showAiSummary)
                     Toggle("显示视频笔记区", isOn: $displayPrefs.showVideoNotes)
                     Toggle("显示评论区", isOn: $displayPrefs.showComments)
+                    if !dismissStore.hiddenBVids.isEmpty {
+                        Button("恢复已隐藏的首页视频（\(dismissStore.hiddenBVids.count)）") {
+                            dismissStore.clear()
+                            status = "已恢复已隐藏的首页视频"
+                        }
+                    }
                 }
                 Section("外观") {
                     Picker("主题模式", selection: $settings.themeMode) {

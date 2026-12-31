@@ -230,6 +230,41 @@ struct ProfileScreen: View {
                 .padding(12)
                 .glassSurface(radius: 12)
             }
+            if !model.collectedFolders.isEmpty {
+                Text("收藏的收藏夹").font(.subheadline.weight(.semibold)).padding(.top, 6)
+                ForEach(model.collectedFolders) { folder in
+                    HStack(spacing: 6) {
+                        NavigationLink {
+                            FavFolderScreen(folder: folder, api: api, vault: vault)
+                        } label: {
+                            HStack {
+                                Image(systemName: "star.square.fill").foregroundStyle(BiliPalette.sky)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(folder.title ?? "").font(.subheadline)
+                                    if let intro = folder.intro, !intro.isEmpty {
+                                        Text(intro).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                    }
+                                }
+                                Spacer()
+                                Text("\(folder.mediaCount?.value ?? 0)").font(.caption).foregroundStyle(.secondary)
+                                Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        Menu {
+                            Button(role: .destructive) {
+                                Task { await model.unfavoriteFolder(folder) }
+                            } label: { Label("取消收藏", systemImage: "star.slash") }
+                        } label: {
+                            Image(systemName: "ellipsis").font(.caption).foregroundStyle(.secondary)
+                                .frame(width: 28, height: 28)
+                        }
+                    }
+                    .padding(12)
+                    .glassSurface(radius: 12)
+                }
+            }
         }
     }
 

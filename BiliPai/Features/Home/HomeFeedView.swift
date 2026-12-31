@@ -186,6 +186,13 @@ struct HomeFeedView: View {
                     VideoCard(item: item)
                 }
                 .buttonStyle(.plain)
+                .contextMenu {
+                    Button(role: .destructive) {
+                        withAnimation { model.dismiss(item) }
+                    } label: {
+                        Label("不感兴趣", systemImage: "hand.thumbsdown")
+                    }
+                }
                 .task {
                     if item == model.items.last { await model.loadMore() }
                 }
