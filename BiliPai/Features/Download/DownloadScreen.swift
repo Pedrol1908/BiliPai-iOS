@@ -8,6 +8,13 @@ struct DownloadScreen: View {
     @State private var selecting = false
     @State private var selectedIDs: Set<String> = []
     @State private var showBatchDeleteConfirm = false
+    @State private var query = ""
+
+    private var filteredRecords: [DownloadRecord] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return manager.records }
+        return manager.records.filter { $0.title.localizedCaseInsensitiveContains(q) }
+    }
 
     var body: some View {
         ScrollView {
@@ -16,12 +23,17 @@ struct DownloadScreen: View {
                     FeedStateView(message: "暂无离线缓存，可在视频详情页或收藏夹批量缓存", retry: nil)
                 } else {
                     summaryBar
-                    ForEach(manager.records) { record in recordRow(record) }
+                    if filteredRecords.isEmpty {
+                        Text("没有匹配的离线缓存").font(.footnote).foregroundStyle(.secondary).padding(.top, 20)
+                    } else {
+                        ForEach(filteredRecords) { record in recordRow(record) }
+                    }
                 }
             }
             .padding(14)
         }
         .navigationTitle("离线缓存")
+        .searchable(text: $query, prompt: "搜索离线缓存")
         .toolbar {
             if selecting {
                 ToolbarItem(placement: .topBarLeading) {
@@ -76,7 +88,7 @@ struct DownloadScreen: View {
             if selecting && !manager.records.isEmpty {
                 HStack(spacing: 12) {
                     Text("已选 \(selectedIDs.count)").font(.caption.weight(.semibold))
-                    Button("全选") { selectedIDs = Set(manager.records.map { $0.id }) }
+                    Button("全选") { selectedIDs = Set(filteredRecords.map { $0.id }) }
                     Button("删除选中") { if !selectedIDs.isEmpty { showBatchDeleteConfirm = true } }
                         .disabled(selectedIDs.isEmpty)
                 }
