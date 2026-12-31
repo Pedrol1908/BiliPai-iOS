@@ -889,6 +889,10 @@ VERIFIED_PORTS = {
     "audio/lyrics/halcyon/HalcyonLyricModels.kt": ("Features/Audio/HalcyonLyricModels.swift", "Halcyon 歌词行/词模型、primaryEndMs、当前行索引、可见文本与装饰副歌词判定"),
     "audio/lyrics/halcyon/AppleMusicInterludes.kt": ("Features/Audio/AppleMusicInterludes.swift", "Apple Music 间奏三点动画组状态/逐点淡出/时间线索引与间奏区间生成"),
     "video/ui/pager/PortraitPrefetchWindowExecutor.kt": ("Features/Detail/PortraitPrefetchWindowExecutor.swift", "竖屏滑动预取窗口在途任务管理（离开窗口取消、已在途不重复启动）"),
+    "nearby/NearbySocketLifecycle.kt": ("Features/Live/NearbySocketLifecycle.swift", "阻塞式 TLS 读写不响应协程取消时同步关闭套接字解除阻塞"),
+    "video/ui/overlay/FineScrubbingGuide.kt": ("Features/Detail/FineScrubbingGuide.swift", "精细拖动首次引导进程内只展示一次（不持久化用户偏好）"),
+    "video/subtitle/SubtitlePositionTimeline.kt": ("Features/Detail/SubtitlePositionTimeline.swift", "字幕正偏移延后显示与句尾空窗保留位置时间线"),
+    "video/playback/session/PlayerHistorySessions.kt": ("Features/Player/PlayerHistorySessions.swift", "跟随播放器对象共享同一 PlaybackHistorySession"),
 }
 
 FEATURE_AREA = {

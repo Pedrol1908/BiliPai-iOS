@@ -812,7 +812,7 @@ nearby,nearby/NearbyReceiveStageOverlay.kt,46500,open,,无（近场互传未迁�
 nearby,nearby/NearbyRemotePlaybackBanner.kt,43341,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 nearby,nearby/NearbySendStageOverlay.kt,46327,open,,无（近场互传未迁移）,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 nearby,nearby/NearbySession.kt,41175,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
-nearby,nearby/NearbySocketLifecycle.kt,783,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
+nearby,nearby/NearbySocketLifecycle.kt,783,ported_verified,Features/Live/NearbySocketLifecycle.swift,无（近场互传未迁移）,,阻塞式 TLS 读写不响应协程取消时同步关闭套接字解除阻塞
 nearby,nearby/NearbyTlsKeyManager.kt,2145,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 onboarding,onboarding/FirstLaunchSetupPolicy.kt,6301,name_match_candidate,Features/Onboarding/FirstLaunchSetupStore.swift,Features/Onboarding + Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
 onboarding,onboarding/FirstLaunchSetupScreen.kt,41066,name_match_candidate,Features/Onboarding/FirstLaunchSetupStore.swift,Features/Onboarding + Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1381,7 +1381,7 @@ video,video/playback/session/PlaybackReleaseScheduler.kt,4208,open,,Features/Det
 video,video/playback/session/PlaybackSeekController.kt,11181,ported_verified,Features/Player/PlaybackSeekController.swift,Features/Detail + Features/Player + Features/Video,,拖动中/待落位 seek 会话状态、进度锁定超时、过期交互取消与恢复尝试判定
 video,video/playback/session/PlaybackSessionStore.kt,4137,ported_verified,Features/Player/PlaybackSessionStore.swift,Features/Detail + Features/Player + Features/Video,,播放会话当前媒体/请求令牌/屏蔽编码/续播建议/完成动作状态存储
 video,video/playback/session/PlaybackUserActionTracker.kt,4485,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/playback/session/PlayerHistorySessions.kt,728,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/session/PlayerHistorySessions.kt,728,ported_verified,Features/Player/PlayerHistorySessions.swift,Features/Detail + Features/Player + Features/Video,,跟随播放器对象共享同一 PlaybackHistorySession
 video,video/player/AudioBarReturnPolicy.kt,572,ported_verified,Features/Player/AudioBarReturnPolicy.swift,Features/Detail + Features/Player + Features/Video,,退出视频时音频条激活条件
 video,video/player/AudioModePlaybackDiagnostics.kt,3291,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/MiniPlayerManager.kt,229973,name_match_candidate,Features/Detail/MiniPlayerOverlayLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1515,7 +1515,7 @@ video,video/subtitle/PiliSubtitleTools.kt,35162,open,,Features/Detail + Features
 video,video/subtitle/SubtitleDocumentCodec.kt,4937,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/subtitle/SubtitleFeaturePolicy.kt,182,ported_verified,Features/Subtitle/SubtitleFeaturePolicy.swift,Features/Detail + Features/Player + Features/Video,,字幕功能开关
 video,video/subtitle/SubtitleFontFile.kt,2665,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/subtitle/SubtitlePositionTimeline.kt,627,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/subtitle/SubtitlePositionTimeline.kt,627,ported_verified,Features/Detail/SubtitlePositionTimeline.swift,Features/Detail + Features/Player + Features/Video,,字幕正偏移延后显示与句尾空窗保留位置时间线
 video,video/subtitle/SubtitleToolsStore.kt,3497,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/VideoDetailShapes.kt,2011,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/VideoFollowVisualPolicy.kt,1528,ported_verified,Features/Detail/VideoFollowVisualPolicy.swift,Features/Detail + Features/Player + Features/Video,,关注/未关注与深浅色主题下按钮/文字/角标色调
@@ -1681,7 +1681,7 @@ video,video/ui/overlay/BottomRightControlsLayoutPolicy.kt,1526,ported_verified,F
 video,video/ui/overlay/CenterPlaybackControl.kt,5847,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/CommandDanmakuOverlay.kt,48442,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/CommandDanmakuOverlayState.kt,3267,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/FineScrubbingGuide.kt,2365,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/FineScrubbingGuide.kt,2365,ported_verified,Features/Detail/FineScrubbingGuide.swift,Features/Detail + Features/Player + Features/Video,,精细拖动首次引导进程内只展示一次（不持久化用户偏好）
 video,video/ui/overlay/FullscreenDoubleTapPolicy.kt,1733,ported_verified,Features/Detail/FullscreenDoubleTapPolicy.swift,Features/Detail + Features/Player + Features/Video,,全屏双击左右快退/快进/暂停动作与递增代次秒数提示事件
 video,video/ui/overlay/FullscreenKeyboardPolicy.kt,3551,ported_verified,Features/Player/FullscreenKeyboardPolicy.swift,Features/Detail + Features/Player + Features/Video,,全屏键盘按键到播放/快进快退/全屏/静音/弹幕/锁定动作映射
 video,video/ui/overlay/FullscreenPlayerOverlay.kt,111528,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
