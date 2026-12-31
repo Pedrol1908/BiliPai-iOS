@@ -282,6 +282,8 @@ struct LiveRoomScreen: View {
     @State private var showLiveMessageShare = false
     @State private var superChats: [LiveSuperChatMessage] = []
     @State private var liveQuality = 80
+    @State private var showDanmakuSettings = false
+    @ObservedObject private var danmakuDisplay = LiveDanmakuDisplaySettings.shared
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -299,10 +301,13 @@ struct LiveRoomScreen: View {
                     }
                     VStack {
                         Spacer()
-                        ForEach(danmaku.suffix(5), id: \.self) { text in
-                            Text(text).font(.caption).foregroundStyle(.white)
+                        ForEach(danmaku.suffix(danmakuDisplay.maxLines), id: \.self) { text in
+                            Text(text)
+                                .font(.system(size: 12 * danmakuDisplay.fontScale))
+                                .foregroundStyle(.white)
                                 .padding(.horizontal, 8).padding(.vertical, 3)
                                 .background(.black.opacity(0.45), in: Capsule())
+                                .opacity(danmakuDisplay.opacity)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
@@ -452,6 +457,9 @@ struct LiveRoomScreen: View {
                     Button { showLiveMessageShare = true } label: {
                         Label("分享到私信", systemImage: "paperplane")
                     }
+                    Button { showDanmakuSettings = true } label: {
+                        Label("弹幕显示设置", systemImage: "textformat.size")
+                    }
                     Button {
                         let cover = detail?.room_info?.cover ?? room.userCover ?? room.cover ?? ""
                         guard !cover.isEmpty else { likeMessage = "暂无直播封面"; return }
@@ -468,6 +476,9 @@ struct LiveRoomScreen: View {
                     Image(systemName: "square.and.arrow.up")
                 }
             }
+        }
+        .sheet(isPresented: $showDanmakuSettings) {
+            LiveDanmakuSettingsSheet()
         }
         .sheet(isPresented: $showLiveMessageShare) {
             let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0

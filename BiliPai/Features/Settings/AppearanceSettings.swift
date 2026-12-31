@@ -184,6 +184,7 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var haptics = HapticSettings.shared
     @ObservedObject var tabBar = TabBarSettings.shared
     @ObservedObject var webdavStore = WebDavBackupStore.shared
+    @ObservedObject var subtitleDisplay = SubtitleDisplaySettings.shared
     @State private var ruleText = ""
     @State private var status = ""
     @State private var jsName = ""
@@ -258,6 +259,16 @@ struct AppearanceSettingsSheet: View {
                             dismissStore.clear()
                             status = "已恢复已隐藏的首页视频"
                         }
+                    }
+                }
+                Section("字幕样式") {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("字幕字号 \(Int(subtitleDisplay.fontScale * 100))%").font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $subtitleDisplay.fontScale, in: 0.8...1.6, step: 0.05)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("字幕背景不透明度 \(Int(subtitleDisplay.backgroundOpacity * 100))%").font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $subtitleDisplay.backgroundOpacity, in: 0.2...0.9, step: 0.05)
                     }
                 }
                 Section("外观") {

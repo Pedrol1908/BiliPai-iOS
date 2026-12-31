@@ -80,6 +80,7 @@ struct PlayerContent: View {
     @StateObject private var engine = DualStreamEngine()
     @StateObject private var model: PlayerModel
     @ObservedObject private var speedOptions = SpeedOptionsStore.shared
+    @ObservedObject private var subtitleDisplay = SubtitleDisplaySettings.shared
     @AppStorage("bilipai.player.fillMode") private var videoFillMode = false
     @StateObject private var pip = PiPHolder()
     @State private var controlsVisible = true
@@ -138,10 +139,10 @@ struct PlayerContent: View {
                     }
                     if let cue = model.currentSubtitleText(at: engine.currentTime) {
                         Text(cue)
-                            .font(.subheadline.weight(.medium))
+                            .font(.system(size: 15 * subtitleDisplay.fontScale, weight: .medium))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(.black.opacity(0.62), in: RoundedRectangle(cornerRadius: 8))
+                            .background(.black.opacity(subtitleDisplay.backgroundOpacity), in: RoundedRectangle(cornerRadius: 8))
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.bottom, 92)
                             .allowsHitTesting(false)
