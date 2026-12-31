@@ -11,6 +11,9 @@ struct ProfileScreen: View {
     @State private var showAbout = false
     @State private var editingFolder: FavoriteFolder?
     @State private var showFolderEditor = false
+    @State private var selectingHistory = false
+    @State private var selectedHistoryIDs: Set<String> = []
+    @State private var showBatchHistoryConfirm = false
     @ObservedObject private var speedOptions = SpeedOptionsStore.shared
     @ObservedObject private var cdnPref = CdnPreferenceStore.shared
 
@@ -55,6 +58,16 @@ struct ProfileScreen: View {
             }
             .navigationDestination(for: String.self) { bvid in
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
+            }
+            .alert("删除选中的 \(selectedHistoryIDs.count) 条历史？", isPresented: $showBatchHistoryConfirm) {
+                Button("删除", role: .destructive) {
+                    let targets = model.history.filter { selectedHistoryIDs.contains($0.id) }
+                    Task {
+                        _ = await model.removeManyHistory(targets)
+                        selectedHistoryIDs.removeAll()
+                    }
+                }
+                Button("取消", role: .cancel) {}
             }
         }
     }
@@ -142,6 +155,11 @@ struct ProfileScreen: View {
                 Text("观看历史").font(.headline)
                 Spacer()
                 if !model.history.isEmpty {
+                    Button(selectingHistory ? "完成" : "多选") {
+                        selectingHistory.toggle()
+                        selectedHistoryIDs.removeAll()
+                    }
+                    .font(.caption).foregroundStyle(.secondary)
                     Button("清空") { Task { await model.clearHistory() } }
                         .font(.caption).foregroundStyle(.secondary)
                 }
@@ -157,13 +175,26 @@ struct ProfileScreen: View {
                 }
                 if model.searchingHistory { ProgressView().scaleEffect(0.7) }
             }
+            if selectingHistory && !model.history.isEmpty {
+                HStack(spacing: 12) {
+                    Text("已选 \(selectedHistoryIDs.count)").font(.caption.weight(.semibold))
+                    Button("全选") { selectedHistoryIDs = Set(model.history.map { $0.id }) }
+                    Button("删除选中") { if !selectedHistoryIDs.isEmpty { showBatchHistoryConfirm = true } }
+                        .disabled(selectedHistoryIDs.isEmpty)
+                }
+                .font(.caption)
+            }
             if model.history.isEmpty {
                 Text("暂无历史记录").font(.footnote).foregroundStyle(.secondary)
             } else {
                 ForEach(model.history) { entry in
-                    HStack(spacing: 8) {
-                        NavigationLink(value: entry.displayBvid ?? "") {
-                            HStack(spacing: 10) {
+                    if selectingHistory {
+                        Button {
+                            if selectedHistoryIDs.contains(entry.id) { selectedHistoryIDs.remove(entry.id) } else { selectedHistoryIDs.insert(entry.id) }
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: selectedHistoryIDs.contains(entry.id) ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(selectedHistoryIDs.contains(entry.id) ? BiliPalette.rose : .secondary)
                                 PosterImage(url: entry.displayPic, ratio: 16 / 9, cornerRadius: 8).frame(width: 96)
                                 VStack(alignment: .leading, spacing: 5) {
                                     Text(entry.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
@@ -173,12 +204,26 @@ struct ProfileScreen: View {
                             }
                         }
                         .buttonStyle(.plain)
-                        Button {
-                            Task { await model.removeHistory(entry) }
-                        } label: {
-                            Image(systemName: "trash").font(.caption).foregroundStyle(.secondary)
+                    } else {
+                        HStack(spacing: 8) {
+                            NavigationLink(value: entry.displayBvid ?? "") {
+                                HStack(spacing: 10) {
+                                    PosterImage(url: entry.displayPic, ratio: 16 / 9, cornerRadius: 8).frame(width: 96)
+                                    VStack(alignment: .leading, spacing: 5) {
+                                        Text(entry.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
+                                        Text(entry.displayAuthor ?? "UP主").font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            Button {
+                                Task { await model.removeHistory(entry) }
+                            } label: {
+                                Image(systemName: "trash").font(.caption).foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }

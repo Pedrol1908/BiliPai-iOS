@@ -58,6 +58,20 @@ final class ProfileModel: ObservableObject {
         } catch { }
     }
 
+    /// 批量删除观看历史，返回成功移除数量
+    func removeManyHistory(_ targets: [HistoryEntry]) async -> Int {
+        var removed = Set<String>()
+        for entry in targets {
+            guard let kid = entry.historyKid else { continue }
+            do {
+                _ = try await api.deleteHistory(kid: kid)
+                removed.insert(entry.id)
+            } catch { }
+        }
+        if !removed.isEmpty { history.removeAll { removed.contains($0.id) } }
+        return removed.count
+    }
+
     func clearHistory() async {
         do {
             _ = try await api.clearHistory()
