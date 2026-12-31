@@ -77,8 +77,12 @@ struct WatchLaterScreen: View {
     @State private var selecting = false
     @State private var selectedIDs: Set<String> = []
     @State private var showBatchRemoveConfirm = false
+    @State private var filter: WatchLaterFilter = .all
+    @State private var sortOrder: WatchLaterSortOrder = .forward
+    @State private var showClearViewedConfirm = false
 
     private var selectedItems: [FeedItem] { filteredItems.filter { selectedIDs.contains($0.id) } }
+    private var viewedItems: [FeedItem] { model.items.filter { WatchLaterPlaybackPolicy.isViewed($0) } }
 
     private func toggleSelection(_ item: FeedItem) {
         if selectedIDs.contains(item.id) { selectedIDs.remove(item.id) } else { selectedIDs.insert(item.id) }
@@ -86,11 +90,17 @@ struct WatchLaterScreen: View {
 
     private var filteredItems: [FeedItem] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty else { return model.items }
-        return model.items.filter { item in
-            (item.title ?? "").localizedCaseInsensitiveContains(q)
-                || (item.owner?.name ?? "").localizedCaseInsensitiveContains(q)
+        let searched: [FeedItem]
+        if q.isEmpty {
+            searched = model.items
+        } else {
+            searched = model.items.filter { item in
+                (item.title ?? "").localizedCaseInsensitiveContains(q)
+                    || (item.owner?.name ?? "").localizedCaseInsensitiveContains(q)
+            }
         }
+        let filtered = WatchLaterPlaybackPolicy.filterItems(searched, filter: filter)
+        return WatchLaterPlaybackPolicy.applyDisplaySort(filtered, order: sortOrder)
     }
 
     init(api: BiliAPI, vault: CredentialVault) {
@@ -107,12 +117,40 @@ struct WatchLaterScreen: View {
                 } else if let error = model.errorMessage, model.items.isEmpty {
                     FeedStateView(message: error) { Task { await model.load() } }
                 } else {
-                    ForEach(filteredItems) { item in
-                        if selecting {
-                            Button { toggleSelection(item) } label: { itemRow(item) }
-                                .buttonStyle(.plain)
-                        } else {
-                            itemRow(item)
+                    HStack(spacing: 8) {
+                        Picker("筛选", selection: $filter) {
+                            ForEach(WatchLaterFilter.allCases) { option in
+                                Text(option.label).tag(option)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        Menu {
+                            ForEach(WatchLaterSortOrder.allCases) { order in
+                                Button {
+                                    sortOrder = order
+                                } label: {
+                                    if order == sortOrder {
+                                        Label(order.label, systemImage: "checkmark")
+                                    } else {
+                                        Text(order.label)
+                                    }
+                                }
+                            }
+                        } label: {
+                            Label(sortOrder.label, systemImage: "arrow.up.arrow.down")
+                                .font(.caption.weight(.semibold))
+                        }
+                    }
+                    if filteredItems.isEmpty && (!query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || filter != .all) {
+                        Text("没有匹配的视频").font(.footnote).foregroundStyle(.secondary).padding(.top, 20)
+                    } else {
+                        ForEach(filteredItems) { item in
+                            if selecting {
+                                Button { toggleSelection(item) } label: { itemRow(item) }
+                                    .buttonStyle(.plain)
+                            } else {
+                                itemRow(item)
+                            }
                         }
                     }
                 }
@@ -148,6 +186,12 @@ struct WatchLaterScreen: View {
                         Label("批量缓存", systemImage: "arrow.down.to.line")
                     }
                     .disabled(model.items.isEmpty)
+                    Button {
+                        showClearViewedConfirm = true
+                    } label: {
+                        Label("清理已看完", systemImage: "checkmark.circle")
+                    }
+                    .disabled(viewedItems.isEmpty)
                     Button(role: .destructive) { showClearConfirm = true } label: {
                         Label("清空稍后再看", systemImage: "trash")
                     }
@@ -166,6 +210,15 @@ struct WatchLaterScreen: View {
                 }
             }
             Button("取消", role: .cancel) {}
+        }
+        .alert("清理已看完视频？", isPresented: $showClearViewedConfirm) {
+            Button("清理", role: .destructive) {
+                let targets = viewedItems
+                Task { _ = await model.removeMany(targets) }
+            }
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text(WatchLaterPlaybackPolicy.managementConfirmText(action: .clearViewed, affectedCount: viewedItems.count))
         }
         .alert("清空稍后再看？", isPresented: $showClearConfirm) {
             Button("清空", role: .destructive) { Task { await model.clearAll() } }

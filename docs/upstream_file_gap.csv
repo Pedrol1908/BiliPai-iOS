@@ -1858,7 +1858,7 @@ video,video/viewmodel/VideoPlaybackViewModel.kt,583839,open,,Features/Detail + F
 video,video/viewmodel/VideoSubjectSnapshot.kt,1093,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoSupplementViewModel.kt,4640,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 watchlater,watchlater/WatchLaterLayoutPolicy.kt,390,name_match_candidate,Features/WatchLater/WatchLaterScreen.swift,Features/WatchLater,,stem 文件名/词干匹配；仅作候选，未逐行核验
-watchlater,watchlater/WatchLaterPlaybackPolicy.kt,6099,open,,Features/WatchLater,,无直接同名 Swift 文件，需按功能缺口逐项核销
+watchlater,watchlater/WatchLaterPlaybackPolicy.kt,6099,ported_verified,Features/WatchLater/WatchLaterPlaybackPolicy.swift,Features/WatchLater,,筛选（全部/未看完）、6 种排序、已看完判定、播放目标解析与管理操作文案；已接入 WatchLaterScreen 筛选/排序/清理已看完
 watchlater,watchlater/WatchLaterScreen.kt,121644,name_match_candidate,Features/WatchLater/WatchLaterScreen.swift,Features/WatchLater,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 wear,wear/BiliPaiWearableListenerService.kt,7606,open,,无（Wear OS，iOS 无对应）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 wear,wear/WearRemoteProtocol.kt,2897,open,,无（Wear OS，iOS 无对应）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销

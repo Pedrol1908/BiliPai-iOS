@@ -63,6 +63,10 @@ VERIFIED_PORTS = {
         "Design/Palette.swift",
         "iOS 等效为 FeedStateView（错误消息 + 重试按钮），已在首页/搜索/下载等列表复用",
     ),
+    "watchlater/WatchLaterPlaybackPolicy.kt": (
+        "Features/WatchLater/WatchLaterPlaybackPolicy.swift",
+        "筛选（全部/未看完）、6 种排序、已看完判定、播放目标解析与管理操作文案；已接入 WatchLaterScreen 筛选/排序/清理已看完",
+    ),
 }
 
 FEATURE_AREA = {

@@ -43,6 +43,8 @@ struct FeedItem: Codable, Identifiable, Equatable {
     let desc: String?
     let duration: FlexibleInt?
     let pubdate: FlexibleInt?
+    /// 观看进度（秒），稍后再看用于判断已看完/未看完；旧数据缺失时为 nil
+    let progress: FlexibleInt? = nil
     let owner: Owner?
     let stat: VideoStat?
 }
