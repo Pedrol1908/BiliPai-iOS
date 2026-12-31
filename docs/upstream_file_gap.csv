@@ -130,7 +130,7 @@ audio,audio/viewmodel/ListenVideoCollectionViewModel.kt,5113,open,,Features/Audi
 audio,audio/viewmodel/ListenVideoViewModel.kt,25183,name_match_candidate,Features/Audio/ListenVideoLayoutPolicy.swift;Features/Audio/ListenVideoModel.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/viewmodel/MusicViewModel.kt,17339,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiCardTransition.kt,1982,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/BangumiCurrentPlaybackTracker.kt,852,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/BangumiCurrentPlaybackTracker.kt,852,ported_verified,Features/Bangumi/BangumiCurrentPlaybackTracker.swift,Features/Bangumi,,详情与播放器共享当前番剧/剧集身份
 bangumi,bangumi/BangumiDashManifestPolicy.kt,1774,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiDetailHeroBackdrop.kt,3416,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiDetailScreen.kt,85028,name_match_candidate,Features/Bangumi/BangumiDetailScreen.swift,Features/Bangumi,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
@@ -150,7 +150,7 @@ bangumi,bangumi/BangumiTimelineScreen.kt,15596,open,,Features/Bangumi,android_co
 bangumi,bangumi/BangumiViewModel.kt,32670,name_match_candidate,Core/Models/BangumiModels.swift;Features/Bangumi/BangumiScreen.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/HomeBangumiTabPage.kt,10925,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/MyFollowStats.kt,550,ported_verified,Features/Bangumi/MyFollowStats.swift,Features/Bangumi,,追番/追剧总数模型与类型总数查询；已在 BangumiModel.loadFollowed 中按当前类型更新
-bangumi,bangumi/policy/BangumiEpisodeSkipPolicy.kt,1972,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/policy/BangumiEpisodeSkipPolicy.kt,1972,ported_verified,Features/Bangumi/BangumiEpisodeSkipPolicy.swift,Features/Bangumi,,片头/片尾跳过区间解析与已跳过标记动作判定
 bangumi,bangumi/policy/BangumiFollowStatusPolicy.kt,7637,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/BangumiHubPolicy.kt,11975,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/BangumiPlaybackUrlPolicy.kt,309,ported_verified,Features/Bangumi/BangumiPlaybackUrlPolicy.swift,Features/Bangumi,,收集番剧 Durl 可播放 URL（主 URL 或首个非空备用 URL）
@@ -841,7 +841,7 @@ plugin,plugin/Anime4KPlugin.kt,12251,open,,Features/Plugin,gl_renderer,无直接
 plugin,plugin/BiliPaiFeedFilterPlugin.kt,47197,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/CdnAutoConcurrencyController.kt,9870,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/CdnDashSegmentPrefetcher.kt,4420,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/CdnFallbackRace.kt,1095,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/CdnFallbackRace.kt,1095,ported_verified,Features/Plugin/CdnFallbackRace.swift,Features/Plugin,,并发校验候选 CDN，首个通过者胜出并取消其余/超时
 plugin,plugin/CdnHeadProbePolicy.kt,583,ported_verified,Features/Plugin/CdnHeadProbePolicy.swift,Features/Plugin,,CDN 首包探测超时与剩余预算
 plugin,plugin/CdnHostSpeedMemory.kt,11641,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/CdnMirrorPoolPolicy.kt,20273,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -953,11 +953,11 @@ profile,profile/SplashWallpaperRandomPoolPolicy.kt,1313,ported_verified,Features
 profile,profile/WallpaperAdjustmentSheet.kt,26341,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/WallpaperImageImport.kt,5842,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 screenshot,screenshot/AppScreenshotCapture.kt,8432,open,,Features/Screenshot + Features/Video/PostcardStudio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-screenshot,screenshot/AppScreenshotGestureBlockState.kt,281,open,,Features/Screenshot + Features/Video/PostcardStudio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+screenshot,screenshot/AppScreenshotGestureBlockState.kt,281,ported_verified,Features/Screenshot/AppScreenshotGestureBlockState.swift,Features/Screenshot + Features/Video/PostcardStudio,,全屏播放器锁定状态阻止截图手势
 screenshot,screenshot/AppScreenshotGestureDetector.kt,7368,open,,Features/Screenshot + Features/Video/PostcardStudio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-screenshot,screenshot/AppScreenshotPolicy.kt,3870,open,,Features/Screenshot + Features/Video/PostcardStudio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-screenshot,screenshot/AppScreenshotRegionOverlay.kt,10413,open,,Features/Screenshot + Features/Video/PostcardStudio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-screenshot,screenshot/AppScreenshotRegionPolicy.kt,6897,open,,Features/Screenshot + Features/Video/PostcardStudio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+screenshot,screenshot/AppScreenshotPolicy.kt,3870,ported_verified,Features/Screenshot/AppScreenshotPolicy.swift,Features/Screenshot + Features/Video/PostcardStudio,,应用内截图手势模式、右上角双指长按/三指下滑判定与时间文件名
+screenshot,screenshot/AppScreenshotRegionOverlay.kt,10413,name_match_candidate,Features/Screenshot/AppScreenshotRegionPolicy.swift,Features/Screenshot + Features/Video/PostcardStudio,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+screenshot,screenshot/AppScreenshotRegionPolicy.kt,6897,ported_verified,Features/Screenshot/AppScreenshotRegionPolicy.swift,Features/Screenshot + Features/Video/PostcardStudio,,截图选区归一化、最小尺寸、位图裁剪映射与拖拽手柄调整
 screenshot,screenshot/AppScreenshotWatermark.kt,17491,open,,Features/Screenshot + Features/Video/PostcardStudio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 screenshot,screenshot/GlobalScreenshotPromptOverlay.kt,13584,open,,Features/Screenshot + Features/Video/PostcardStudio,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/BottomBarSearchPanel.kt,11210,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1388,7 +1388,7 @@ video,video/player/MiniPlayerManager.kt,229973,open,,Features/Detail + Features/
 video,video/player/PiliVideoContentActions.kt,24283,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackMediaNotificationProvider.kt,3548,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackNotificationColorPolicy.kt,7939,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/player/PlaybackPageOwnership.kt,1158,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/player/PlaybackPageOwnership.kt,1158,ported_verified,Features/Player/PlaybackPageOwnership.swift,Features/Detail + Features/Player + Features/Video,,播放器身份引用计数与页面回收判定
 video,video/player/PlaybackService.kt,16414,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackSuperIslandSharePolicy.kt,9713,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlayerBackgroundPlaybackSession.kt,9088,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1715,8 +1715,8 @@ video,video/ui/overlay/PiliPlayerSleepTimer.kt,7084,open,,Features/Detail + Feat
 video,video/ui/overlay/PiliSponsorMenuSession.kt,9768,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PlaybackButtonComponents.kt,1202,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PlaybackOrderDisplayPolicy.kt,2425,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/PlaybackOrderSelectionSheet.kt,2039,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/PlaybackOrderSelectionSheetPolicy.kt,509,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/PlaybackOrderSelectionSheet.kt,2039,name_match_candidate,Features/Player/PlaybackOrderSelectionSheetPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/ui/overlay/PlaybackOrderSelectionSheetPolicy.kt,509,ported_verified,Features/Player/PlaybackOrderSelectionSheetPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放完成行为选项顺序
 video,video/ui/overlay/PlayerActionCountBadge.kt,4610,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PlayerChromeLayout.kt,485,ported_verified,Features/Player/PlayerChromeLayout.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,全屏播放器边缘/圆形按钮/进度行/按钮间距等尺寸常量
 video,video/ui/overlay/PlayerControlGlass.kt,11341,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1838,7 +1838,7 @@ video,video/viewmodel/ReplyPreviewReactionViewModel.kt,3705,open,,Features/Detai
 video,video/viewmodel/ReplyTranslationViewModel.kt,3383,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/SponsorContributionDraftMemory.kt,3476,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/SponsorContributionEditorState.kt,3767,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/SubReplyPageRequest.kt,641,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/SubReplyPageRequest.kt,641,ported_verified,Features/Detail/SubReplyPageRequest.swift,Features/Detail + Features/Player + Features/Video,,楼中楼分页下一页请求与失败重试请求保留
 video,video/viewmodel/SubReplySortPolicy.kt,4269,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoCodecSessionPolicy.kt,3799,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoCommentCountPolicy.kt,566,ported_verified,Features/Detail/VideoCommentCountPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论计数优先服务器权威值，详情种子回退与负值归零

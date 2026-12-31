@@ -453,6 +453,15 @@ VERIFIED_PORTS = {
     "article/ArticleInteractionPolicy.kt": ("Features/Article/ArticleInteractionPolicy.swift", "专栏互动计数格式化与详情种子字段合并"),
     "home/HomeReturnAnimationPolicy.kt": ("Features/Home/HomeReturnAnimationPolicy.swift", "返回动画抑制时长：转场时长+buffer+平板额外 buffer 或 220/240ms"),
     "home/components/cards/VideoPremiumBadgePolicy.kt": ("Features/Home/VideoPremiumBadgePolicy.swift", "视频充电专属/付费角标判定"),
+    "screenshot/AppScreenshotPolicy.kt": ("Features/Screenshot/AppScreenshotPolicy.swift", "应用内截图手势模式、右上角双指长按/三指下滑判定与时间文件名"),
+    "screenshot/AppScreenshotRegionPolicy.kt": ("Features/Screenshot/AppScreenshotRegionPolicy.swift", "截图选区归一化、最小尺寸、位图裁剪映射与拖拽手柄调整"),
+    "screenshot/AppScreenshotGestureBlockState.kt": ("Features/Screenshot/AppScreenshotGestureBlockState.swift", "全屏播放器锁定状态阻止截图手势"),
+    "bangumi/BangumiCurrentPlaybackTracker.kt": ("Features/Bangumi/BangumiCurrentPlaybackTracker.swift", "详情与播放器共享当前番剧/剧集身份"),
+    "bangumi/policy/BangumiEpisodeSkipPolicy.kt": ("Features/Bangumi/BangumiEpisodeSkipPolicy.swift", "片头/片尾跳过区间解析与已跳过标记动作判定"),
+    "video/player/PlaybackPageOwnership.kt": ("Features/Player/PlaybackPageOwnership.swift", "播放器身份引用计数与页面回收判定"),
+    "plugin/CdnFallbackRace.kt": ("Features/Plugin/CdnFallbackRace.swift", "并发校验候选 CDN，首个通过者胜出并取消其余/超时"),
+    "video/ui/overlay/PlaybackOrderSelectionSheetPolicy.kt": ("Features/Player/PlaybackOrderSelectionSheetPolicy.swift", "播放完成行为选项顺序"),
+    "video/viewmodel/SubReplyPageRequest.kt": ("Features/Detail/SubReplyPageRequest.swift", "楼中楼分页下一页请求与失败重试请求保留"),
 }
 
 FEATURE_AREA = {
