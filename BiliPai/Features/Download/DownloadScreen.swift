@@ -178,6 +178,8 @@ struct OfflinePlayerSheet: View {
     let audioURL: URL?
     let title: String
     @StateObject private var engine = DualStreamEngine()
+    @ObservedObject private var speedStore = SpeedOptionsStore.shared
+    @State private var rate: Double = 1.0
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -193,7 +195,27 @@ struct OfflinePlayerSheet: View {
             }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        ForEach(speedStore.options, id: \.self) { option in
+                            Button {
+                                rate = option
+                                engine.setRate(Float(option))
+                            } label: {
+                                if abs(rate - option) < 0.001 {
+                                    Label(String(format: "%.2gx", option), systemImage: "checkmark")
+                                } else {
+                                    Text(String(format: "%.2gx", option))
+                                }
+                            }
+                        }
+                    } label: {
+                        Text(String(format: "%.2gx", rate)).font(.caption.weight(.bold))
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } }
+            }
             .safeAreaInset(edge: .bottom) {
                 if videoURL != nil {
                     HStack(spacing: 20) {
@@ -211,6 +233,7 @@ struct OfflinePlayerSheet: View {
                 guard let videoURL else { return }
                 try? await engine.load(videoURL: videoURL.absoluteString, audioURL: audioURL?.absoluteString, mixWithOthers: false)
                 engine.play()
+                engine.setRate(Float(rate))
             }
             .onDisappear { engine.pause() }
         }
