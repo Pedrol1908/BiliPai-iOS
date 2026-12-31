@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**485**
-- 同名/词干候选（name_match_candidate）：**129**
-- 未核销缺口（open + name_match_candidate）：**1403**
+- 已核销（ported_verified）：**490**
+- 同名/词干候选（name_match_candidate）：**132**
+- 未核销缺口（open + name_match_candidate）：**1398**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -19,7 +19,7 @@
 | `anime4k` | 16 | 5 | 0 | 11 | 16 | 无（GPU 着色器，需 Metal/AVFoundation 评估） |
 | `appfunctions` | 2 | 1 | 1 | 1 | 1 | Features/Intents |
 | `article` | 25 | 9 | 5 | 16 | 7 | Features/Article + Core/API/BiliAPI+Article |
-| `audio` | 79 | 23 | 12 | 56 | 14 | Features/Audio |
+| `audio` | 79 | 24 | 12 | 55 | 14 | Features/Audio |
 | `bangumi` | 48 | 13 | 5 | 35 | 15 | Features/Bangumi |
 | `cast` | 9 | 4 | 0 | 5 | 9 | 系统 AirPlay/ShareSheet（无独立投屏实现） |
 | `category` | 1 | 0 | 1 | 1 | 1 | Features/Category |
@@ -28,7 +28,7 @@
 | `download` | 46 | 24 | 2 | 22 | 9 | Features/Download |
 | `dynamic` | 100 | 25 | 9 | 75 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 83 | 10 | 143 | 47 | Features/Home |
+| `home` | 226 | 84 | 10 | 142 | 47 | Features/Home |
 | `list` | 48 | 22 | 4 | 26 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 23 | 7 | 67 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
@@ -44,8 +44,8 @@
 | `profile` | 34 | 6 | 5 | 28 | 10 | Features/Profile |
 | `screenshot` | 8 | 3 | 1 | 5 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
 | `search` | 32 | 9 | 3 | 23 | 6 | Features/Discover |
-| `settings` | 232 | 38 | 18 | 194 | 63 | Features/Settings |
-| `share` | 10 | 0 | 0 | 10 | 4 | Features/Share |
+| `settings` | 232 | 39 | 21 | 193 | 63 | Features/Settings |
+| `share` | 10 | 2 | 0 | 8 | 4 | Features/Share |
 | `space` | 36 | 5 | 5 | 31 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 0 | 0 | 3 | 3 | 无（Android Quick Settings，iOS 无对应） |
@@ -92,6 +92,7 @@
 | `audio/player/AudioLibraryPolicy.kt` | `Features/Audio/AudioLibraryPolicy.swift` | 音频库 mediaId 定位、请求索引回退与快照选择 |
 | `audio/player/AudioNowPlayingSession.kt` | `Features/Audio/AudioNowPlayingSession.swift` | 听歌会话活跃/音频模式返回/悬浮条可见/沉浸封面主色状态发布 |
 | `audio/player/MusicPlaybackContract.kt` | `Features/Audio/MusicPlaybackContract.swift` | 音乐播放来源/归属、队列控制状态与播放器 UI 状态模型 |
+| `audio/player/PlayerVolumeFadeController.kt` | `Features/Audio/PlayerVolumeFadeController.swift` | 定时关闭渐弱淡出与静音淡入（始终恢复/落到目标音量） |
 | `audio/player/SleepTimerFadePolicy.kt` | `Features/Audio/SleepTimerFadePolicy.swift` | 睡眠定时渐弱窗口/音量曲线、深夜时段与结束文案 |
 | `audio/screen/AudioNowPlayingBarMotionPolicy.kt` | `Features/Audio/AudioNowPlayingBarMotionPolicy.swift` | 听视频 NowPlaying 条封面尺寸/高度/透明度进度与行布局像素计算 |
 | `audio/screen/AudioNowPlayingBarPresenceMotionPolicy.kt` | `Features/Audio/AudioNowPlayingBarPresenceMotionPolicy.swift` | presence 出入场时长、减少动态时长、透明度窗口与几何因子 |
@@ -190,6 +191,7 @@
 | `home/HomeFeedMergePolicy.kt` | `Features/Home/HomeFeedMergePolicy.swift` | 多源推荐流轮询交错合并、按 bvid/aid/owner 等身份去重与头像补全 |
 | `home/HomeFeedNavigationCallbacks.kt` | `Features/Home/HomeFeedNavigationCallbacks.swift` | 首页视频/UP 主/直播点击回调容器 |
 | `home/HomeFeedSkeletonVisualSpec.kt` | `Features/Home/HomeFeedSkeletonVisualSpec.swift` | 首页初始骨架在非热门/直播且无数据无错误时显示 |
+| `home/HomeFeedVideoSource.kt` | `Features/Home/HomeFeedVideoSource.swift` | 推荐刷新索引、首页分类信息流类型、flush 场景与分页大小 |
 | `home/HomeFollowFeedMappingPolicy.kt` | `Features/Home/HomeFollowFeedMappingPolicy.swift` | 关注流动态转视频 aid 回退与 bvid 非空纳入条件 |
 | `home/HomeFourByThreeCoverLookup.kt` | `Features/Home/HomeFourByThreeCoverLookup.swift` | 4:3 档按需取官方 cover43 的状态/占位/预取与个人卡封面 |
 | `home/HomeHeaderReturn.kt` | `Features/Home/HomeHeaderReturn.swift` | 首页顶部控件返回落位阶段更新（取消不回退为已返回）与单次消费 |
@@ -377,6 +379,7 @@
 | `settings/SettingsLegacyCurrentValuePolicy.kt` | `Features/Settings/SettingsLegacyCurrentValuePolicy.swift` | 历史设置搜索条目当前值推导 |
 | `settings/SettingsNavDestination.kt` | `Features/Settings/SettingsNavDestination.swift` | 设置导航首页/搜索/分类目的地与标题解析 |
 | `settings/SettingsRootCategoryCopy.kt` | `Features/Settings/SettingsRootCategoryCopy.swift` | 设置根分类枚举及标题/副标题文案 |
+| `settings/SettingsScreenPolicy.kt` | `Features/Settings/SettingsScreenPolicy.swift` | 设置页底栏滚动显隐、返回目标优先级与底栏预留高度 |
 | `settings/SettingsVisualSpec.kt` | `Features/Settings/SettingsVisualSpec.swift` | 设置页视觉尺寸规范（水平边距/分组间距/圆角/图标气泡等）与滚动宿主枚举 |
 | `settings/SpacePrivacyPolicy.kt` | `Features/Settings/SpacePrivacyPolicy.swift` | 空间隐私分组/选项字段与反转语义、仅提交实际修改的已知开关 |
 | `settings/SplashRandomPoolPreviewPolicy.kt` | `Features/Settings/SplashRandomPoolPreviewPolicy.swift` | 开屏随机池预览去重/截取前 3 个 |
@@ -397,6 +400,8 @@
 | `settings/update/AppUpdateReleaseNotesPolicy.kt` | `Features/Settings/AppUpdateReleaseNotesPolicy.swift` | 更新说明空占位与标题/分割线/无序/有序列表/段落块解析 |
 | `settings/update/AppUpdateUiPolicy.kt` | `Features/Settings/AppUpdateUiPolicy.swift` | 更新弹窗模式、自动检查副标题与入口自动检查条件 |
 | `settings/webdav/WebDavBackupAutoSchedulePolicy.kt` | `Features/Settings/WebDavBackupAutoSchedulePolicy.swift` | WebDAV 自动备份 24h 间隔/2h 弹性与配置完整性判断 |
+| `share/ContentSharePayload.kt` | `Features/Share/ContentSharePayload.swift` | 分享身份/展示数据冻结、位置 URL 拼接与直播间分享卡片 |
+| `share/ReplyShareContext.kt` | `Features/Share/ReplyShareContext.swift` | 评论所在内容身份与各业务类型分享 URL 构建 |
 | `space/FavoriteDetailPolicy.kt` | `Features/Space/FavoriteDetailPolicy.swift` | 收藏夹详情排序枚举与最后服务器页数 |
 | `space/FavoriteResourceOrderPolicy.kt` | `Features/Space/FavoriteResourceOrderPolicy.swift` | 收藏内容排序移动与批量排序 payload 生成 |
 | `space/SpaceChargeBadgePolicy.kt` | `Features/Space/SpaceChargeBadgePolicy.swift` | 空间视频充电专属角标判定 |
@@ -580,7 +585,7 @@
 - `article/ArticleCollectionScreen.kt`（4397 B） [platform_hint: android_compose_ui]
 - …其余 8 个见 CSV
 
-### `audio`（未核销 56 / 共 79）
+### `audio`（未核销 55 / 共 79）
 
 - `audio/screen/MusicPlayerContent.kt`（348622 B）
 - `audio/screen/ListenVideoScreen.kt`（106780 B） [platform_hint: android_compose_ui]
@@ -590,7 +595,7 @@
 - `audio/screen/AudioNowPlayingBar.kt`（53309 B） [platform_hint: android_compose_ui]
 - `audio/screen/ExternalPlaylistImportDialog.kt`（51475 B） [platform_hint: android_compose_ui]
 - `audio/screen/Music3DCoverFlow.kt`（43800 B）
-- …其余 48 个见 CSV
+- …其余 47 个见 CSV
 
 ### `bangumi`（未核销 35 / 共 48）
 
@@ -662,7 +667,7 @@
 - `following/FanManagementViewModel.kt`（3201 B）
 - `following/RemoveFanConfirmDialog.kt`（1140 B） [platform_hint: android_compose_ui]
 
-### `home`（未核销 143 / 共 226）
+### `home`（未核销 142 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -672,7 +677,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 135 个见 CSV
+- …其余 134 个见 CSV
 
 ### `list`（未核销 26 / 共 48）
 
@@ -815,7 +820,7 @@
 - `search/SearchTopBar.kt`（24324 B） [platform_hint: android_compose_ui]
 - …其余 15 个见 CSV
 
-### `settings`（未核销 194 / 共 232）
+### `settings`（未核销 193 / 共 232）
 
 - `settings/screen/PlaybackSettingsScreen.kt`（300210 B） [platform_hint: android_compose_ui]
 - `settings/highlights/UpdateHighlightPolicy.kt`（220870 B）
@@ -825,9 +830,9 @@
 - `settings/SettingsAssistantScreen.kt`（135569 B） [platform_hint: android_compose_ui]
 - `settings/SettingsAdditionalDirectory.kt`（125586 B）
 - `settings/SettingsAssistantViewModel.kt`（105763 B）
-- …其余 186 个见 CSV
+- …其余 185 个见 CSV
 
-### `share`（未核销 10 / 共 10）
+### `share`（未核销 8 / 共 10）
 
 - `share/ContentMessageShareSheet.kt`（18269 B） [platform_hint: android_compose_ui]
 - `share/ContentDynamicShareSheet.kt`（13108 B） [platform_hint: android_compose_ui]
@@ -837,7 +842,6 @@
 - `share/ContentShareSheet.kt`（7231 B） [platform_hint: android_compose_ui]
 - `share/ShareImageDocument.kt`（6576 B）
 - `share/ShareImagePreviewContainer.kt`（5412 B）
-- …其余 2 个见 CSV
 
 ### `space`（未核销 31 / 共 36）
 

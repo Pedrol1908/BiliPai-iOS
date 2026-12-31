@@ -97,7 +97,7 @@ audio,audio/player/BackgroundAudioConnection.kt,5899,open,,Features/Audio,,无�
 audio,audio/player/BackgroundAudioProtocol.kt,6353,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/BackgroundAudioService.kt,84073,open,,Features/Audio,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/MusicPlaybackContract.kt,3611,ported_verified,Features/Audio/MusicPlaybackContract.swift,Features/Audio,,音乐播放来源/归属、队列控制状态与播放器 UI 状态模型
-audio,audio/player/PlayerVolumeFadeController.kt,5023,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/player/PlayerVolumeFadeController.kt,5023,ported_verified,Features/Audio/PlayerVolumeFadeController.swift,Features/Audio,,定时关闭渐弱淡出与静音淡入（始终恢复/落到目标音量）
 audio,audio/player/SleepTimerFadePolicy.kt,4090,ported_verified,Features/Audio/SleepTimerFadePolicy.swift,Features/Audio,,睡眠定时渐弱窗口/音量曲线、深夜时段与结束文案
 audio,audio/player/SystemMediaPreferences.kt,10498,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/AudioNowPlayingBar.kt,53309,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -393,7 +393,7 @@ home,home/HomeFeedReturnEffects.kt,5530,open,,Features/Home,,无直接同名 Swi
 home,home/HomeFeedSkeletonCard.kt,18700,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFeedSkeletonVisualSpec.kt,929,ported_verified,Features/Home/HomeFeedSkeletonVisualSpec.swift,Features/Home,,首页初始骨架在非热门/直播且无数据无错误时显示
 home,home/HomeFeedStateCollection.kt,1794,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeFeedVideoSource.kt,4358,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeFeedVideoSource.kt,4358,ported_verified,Features/Home/HomeFeedVideoSource.swift,Features/Home,,推荐刷新索引、首页分类信息流类型、flush 场景与分页大小
 home,home/HomeFollowFeedMappingPolicy.kt,345,ported_verified,Features/Home/HomeFollowFeedMappingPolicy.swift,Features/Home,,关注流动态转视频 aid 回退与 bvid 非空纳入条件
 home,home/HomeFollowFeedProcessor.kt,5425,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFollowFeedSource.kt,2925,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1096,7 +1096,7 @@ settings,settings/SettingsOptionPreviewThumb.kt,18959,open,,Features/Settings,,�
 settings,settings/SettingsRootCategoryCopy.kt,2185,ported_verified,Features/Settings/SettingsRootCategoryCopy.swift,Features/Settings,,设置根分类枚举及标题/副标题文案
 settings,settings/SettingsRootCategoryPolicy.kt,10970,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsSceneRecipesSection.kt,28870,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/SettingsScreenPolicy.kt,5088,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsScreenPolicy.kt,5088,ported_verified,Features/Settings/SettingsScreenPolicy.swift,Features/Settings,,设置页底栏滚动显隐、返回目标优先级与底栏预留高度
 settings,settings/SettingsSearchFocusPolicy.kt,16554,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsSearchLocalization.kt,6952,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsSearchNavigationPolicy.kt,4046,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1107,7 +1107,7 @@ settings,settings/SettingsSemanticIconPolicy.kt,39361,open,,Features/Settings,,�
 settings,settings/SettingsSharedContainerSource.kt,18161,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsSiblingIconPalettePolicy.kt,1912,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsTextCopyPreference.kt,1477,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/SettingsViewModel.kt,66526,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsViewModel.kt,66526,name_match_candidate,Features/Settings/SettingsScreenPolicy.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/SettingsVisualSpec.kt,621,ported_verified,Features/Settings/SettingsVisualSpec.swift,Features/Settings,,设置页视觉尺寸规范（水平边距/分组间距/圆角/图标气泡等）与滚动宿主枚举
 settings,settings/SkinDetailPreviewOverlay.kt,55805,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SpacePrivacyPolicy.kt,3600,ported_verified,Features/Settings/SpacePrivacyPolicy.swift,Features/Settings,,空间隐私分组/选项字段与反转语义、仅提交实际修改的已知开关
@@ -1170,7 +1170,7 @@ settings,settings/screen/PluginsScreen.kt,160549,open,,Features/Settings,android
 settings,settings/screen/SettingsCategoryBreadcrumb.kt,1090,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/SettingsCategoryScreen.kt,2903,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/SettingsNavigationIconPreviewPolicy.kt,9547,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/screen/SettingsScreen.kt,69317,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/screen/SettingsScreen.kt,69317,name_match_candidate,Features/Settings/SettingsScreenPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/screen/SettingsSearchHistorySection.kt,5384,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/SettingsSearchScreen.kt,14086,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/SettingsSearchUi.kt,19731,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1194,7 +1194,7 @@ settings,settings/ui/CacheClearAnimation.kt,46305,open,,Features/Settings,androi
 settings,settings/ui/CacheClearDonut.kt,33615,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ui/MaterialAboutContent.kt,6487,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ui/MiuixAboutContent.kt,24766,open,,Features/Settings,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/ui/SettingsComponents.kt,1796,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/ui/SettingsComponents.kt,1796,name_match_candidate,Features/Settings/SettingsScreenPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/ui/SettingsGlassChoicePopup.kt,1238,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ui/SettingsOpaqueSurfaceHost.kt,1612,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ui/SettingsPageScaffold.kt,27448,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1226,9 +1226,9 @@ settings,settings/webdav/WebDavBackupStore.kt,2914,name_match_candidate,Features
 settings,settings/webdav/WebDavBackupViewModel.kt,17414,name_match_candidate,Features/Settings/WebDavBackupView.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
 share,share/ContentDynamicShareSheet.kt,13108,open,,Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 share,share/ContentMessageShareSheet.kt,18269,open,,Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-share,share/ContentSharePayload.kt,3937,open,,Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
+share,share/ContentSharePayload.kt,3937,ported_verified,Features/Share/ContentSharePayload.swift,Features/Share,,分享身份/展示数据冻结、位置 URL 拼接与直播间分享卡片
 share,share/ContentShareSheet.kt,7231,open,,Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-share,share/ReplyShareContext.kt,4542,open,,Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
+share,share/ReplyShareContext.kt,4542,ported_verified,Features/Share/ReplyShareContext.swift,Features/Share,,评论所在内容身份与各业务类型分享 URL 构建
 share,share/ShareImageDocument.kt,6576,open,,Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 share,share/ShareImagePreviewContainer.kt,5412,open,,Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 share,share/ShareImagePreviewSheet.kt,12988,open,,Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销

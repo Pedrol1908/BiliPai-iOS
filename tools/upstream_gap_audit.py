@@ -783,6 +783,11 @@ VERIFIED_PORTS = {
     "download/DownloadTrackIntegrity.kt": ("Features/Download/DownloadTrackIntegrity.swift", "下载轨道大小/SHA-256 校验（媒体轨可读性由 AVFoundation 侧校验）"),
     "message/InboxUserInfoResolver.kt": ("Features/Message/InboxUserInfoResolver.swift", "私信会话用户信息展示/拉取判定/缺失 mid 选择与合并"),
     "plugin/QuickContentFilterPolicy.kt": ("Features/Plugin/QuickContentFilterPolicy.swift", "快捷内容过滤目标/动态类型快捷项与候选关键词提取"),
+    "share/ReplyShareContext.kt": ("Features/Share/ReplyShareContext.swift", "评论所在内容身份与各业务类型分享 URL 构建"),
+    "share/ContentSharePayload.kt": ("Features/Share/ContentSharePayload.swift", "分享身份/展示数据冻结、位置 URL 拼接与直播间分享卡片"),
+    "settings/SettingsScreenPolicy.kt": ("Features/Settings/SettingsScreenPolicy.swift", "设置页底栏滚动显隐、返回目标优先级与底栏预留高度"),
+    "home/HomeFeedVideoSource.kt": ("Features/Home/HomeFeedVideoSource.swift", "推荐刷新索引、首页分类信息流类型、flush 场景与分页大小"),
+    "audio/player/PlayerVolumeFadeController.kt": ("Features/Audio/PlayerVolumeFadeController.swift", "定时关闭渐弱淡出与静音淡入（始终恢复/落到目标音量）"),
 }
 
 FEATURE_AREA = {
