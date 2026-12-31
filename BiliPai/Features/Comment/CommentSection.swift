@@ -171,6 +171,7 @@ struct CommentSection: View {
     @State private var sending = false
     @State private var shareComment: CommentReply?
     @State private var reportComment: CommentReply?
+    @State private var shareToMessageComment: CommentReply?
 
     init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1, contextTitle: String = "") {
         self.api = api
@@ -278,6 +279,12 @@ struct CommentSection: View {
         }
         .sheet(item: $reportComment) { comment in
             CommentReportSheet(comment: comment, aid: aid, type: type, api: api)
+        }
+        .sheet(item: $shareToMessageComment) { comment in
+            TextShareToMessageSheet(
+                api: api, vault: api.vault, title: "分享评论",
+                content: "\(comment.member?.uname ?? "用户")：\(comment.content?.message ?? "")\n\(contextTitle)"
+            )
         }
         .onChange(of: selectedItems) { _, items in
             guard !items.isEmpty else { return }
@@ -406,7 +413,12 @@ struct CommentSection: View {
             Button {
                 shareComment = comment
             } label: {
-                Label("生成分享图片", systemImage: "photo") 
+                Label("生成分享图片", systemImage: "photo")
+            }
+            Button {
+                shareToMessageComment = comment
+            } label: {
+                Label("分享到私信", systemImage: "paperplane")
             }
             Button(role: .destructive) {
                 reportComment = comment
