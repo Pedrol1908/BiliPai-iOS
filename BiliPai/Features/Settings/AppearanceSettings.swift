@@ -441,6 +441,11 @@ struct AppearanceSettingsSheet: View {
                 }
                 Section("播放与网络") {
                     NavigationLink {
+                        PlaybackSettingsView(vault: vault)
+                    } label: {
+                        Label("播放设置", systemImage: "play.circle")
+                    }
+                    NavigationLink {
                         PlaybackNetworkSettingsView()
                     } label: {
                         Label("弱网与缓冲", systemImage: "wifi.exclamationmark")
