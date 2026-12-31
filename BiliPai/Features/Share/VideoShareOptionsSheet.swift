@@ -14,6 +14,7 @@ struct VideoShareOptionsSheet: View {
     let onSystemShare: () -> Void
     @State private var hint: String?
     @State private var showMessageShare = false
+    @State private var showDynamicComposer = false
     @Environment(\.dismiss) private var dismiss
 
     private var urlString: String { VideoShare.url(bvid: bvid).absoluteString }
@@ -57,6 +58,9 @@ struct VideoShareOptionsSheet: View {
                         shareAction("分享到私信", icon: "paperplane") {
                             showMessageShare = true
                         }
+                        shareAction("分享到动态", icon: "square.and.pencil") {
+                            showDynamicComposer = true
+                        }
                         shareAction("系统分享", icon: "square.and.arrow.up") {
                             dismiss()
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { onSystemShare() }
@@ -75,6 +79,9 @@ struct VideoShareOptionsSheet: View {
         .presentationDetents([.medium, .large])
         .sheet(isPresented: $showMessageShare) {
             VideoShareToMessageSheet(api: api, vault: vault, bvid: bvid, aid: aid, title: title, coverURL: coverURL, author: author, authorID: authorID)
+        }
+        .sheet(isPresented: $showDynamicComposer) {
+            DynamicComposerSheet(api: api, vault: vault, initialText: "\(title)\n\(urlString)") { hint = "已发布动态" }
         }
     }
 
