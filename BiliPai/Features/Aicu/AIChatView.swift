@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import UIKit
 
 struct AIChatMessage: Identifiable, Equatable, Codable {
     let id: UUID
@@ -169,6 +170,13 @@ struct AIChatView: View {
                 .padding(10)
                 .background(msg.role == "user" ? BiliPalette.rose.opacity(0.18) : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12))
                 .textSelection(.enabled)
+                .contextMenu {
+                    Button {
+                        UIPasteboard.general.string = msg.content
+                    } label: {
+                        Label("复制内容", systemImage: "doc.on.doc")
+                    }
+                }
             if msg.role != "user" { Spacer(minLength: 40) }
         }
     }

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @MainActor
 final class AISummaryModel: ObservableObject {
@@ -35,6 +36,7 @@ struct AISummarySheet: View {
     private let cid: Int
     @State private var showNoteEditor = false
     @State private var savedNoteHint: String?
+    @State private var copiedHint: String?
     @Environment(\.dismiss) private var dismiss
 
     init(api: BiliAPI, bvid: String, cid: Int, upMid: Int, aid: Int, title: String) {
@@ -98,6 +100,16 @@ struct AISummarySheet: View {
                         if let savedNoteHint {
                             Text(savedNoteHint).font(.caption).foregroundStyle(BiliPalette.rose)
                         }
+                        Button {
+                            UIPasteboard.general.string = Self.summaryText(result: result, title: title)
+                            copiedHint = "已复制 AI 总结"
+                        } label: {
+                            Label("复制总结内容", systemImage: "doc.on.doc").font(.footnote.weight(.semibold)).frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered).tint(BiliPalette.sky)
+                        if let copiedHint {
+                            Text(copiedHint).font(.caption).foregroundStyle(BiliPalette.sky)
+                        }
                         Text("AI 总结由 B 站服务端生成，仅供参考").font(.caption2).foregroundStyle(.secondary)
                     }
                     .padding(16)
@@ -146,6 +158,20 @@ struct AISummarySheet: View {
         let base = videoTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let noteTitle = base.isEmpty ? "视频笔记 · AI 总结" : "\(base) · AI 总结"
         return (noteTitle, blocks)
+    }
+
+    private static func summaryText(result: AISummaryModelResult, title: String) -> String {
+        var lines = ["《\(title)》 AI 视频总结"]
+        if let summary = result.summary?.trimmingCharacters(in: .whitespacesAndNewlines), !summary.isEmpty {
+            lines.append(summary)
+        }
+        for section in result.outline ?? [] {
+            lines.append("\n【\(section.title ?? "段落")】")
+            for part in section.partOutline ?? [] {
+                lines.append("\(timeText(part.timestamp?.value ?? 0)) \(part.content ?? "")")
+            }
+        }
+        return lines.joined(separator: "\n")
     }
 
     private static func timeText(_ seconds: Int) -> String {
