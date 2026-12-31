@@ -10,6 +10,9 @@ final class SpaceModel: ObservableObject {
     @Published private(set) var opusLoading = false
     @Published private(set) var opusError: String?
     @Published private(set) var opusFilter = "all"
+    @Published private(set) var audios: [SpaceAudioItem] = []
+    @Published private(set) var audioLoading = false
+    @Published private(set) var audioError: String?
     private var opusNext = ""
     private var opusHasMore = true
     @Published private(set) var loading = false
@@ -61,6 +64,19 @@ final class SpaceModel: ObservableObject {
         opusHasMore = true
         await loadOpus(reset: true)
     }
+
+    /// UP主音频列表（上游 getSpaceAudioList）
+    func loadAudio() async {
+        guard !audioLoading else { return }
+        audioLoading = true
+        audioError = nil
+        do {
+            audios = try await api.spaceAudioList(uid: mid)
+        } catch {
+            audioError = error.localizedDescription
+        }
+        audioLoading = false
+    }
 }
 
 struct SpaceScreen: View {
@@ -87,6 +103,7 @@ struct SpaceScreen: View {
                     Text("动态 \(model.dynamics.count)").tag(1)
                     Text("图文 \(model.opusItems.count)").tag(2)
                     Text("合集").tag(3)
+                    Text("音频 \(model.audios.count)").tag(4)
                 }
                 .pickerStyle(.segmented)
                 if let error = model.errorMessage, model.videos.isEmpty {
@@ -97,8 +114,10 @@ struct SpaceScreen: View {
                     dynamicList
                 } else if mode == 2 {
                     opusSection
-                } else {
+                } else if mode == 3 {
                     SpaceCollectionsView(mid: mid, api: api, vault: vault)
+                } else {
+                    audioList
                 }
             }
             .padding(14)
@@ -111,10 +130,65 @@ struct SpaceScreen: View {
             if mode == 2 && model.opusItems.isEmpty && !model.opusLoading {
                 await model.loadOpus(reset: true)
             }
+            if mode == 4 && model.audios.isEmpty && !model.audioLoading {
+                await model.loadAudio()
+            }
         }
         .navigationDestination(for: String.self) { bvid in
             VideoDetailView(bvid: bvid, api: api, vault: vault)
         }
+    }
+
+    @ViewBuilder
+    private var audioList: some View {
+        if model.audioLoading && model.audios.isEmpty {
+            ProgressView().tint(BiliPalette.rose).padding(.top, 40).frame(maxWidth: .infinity)
+        } else if let error = model.audioError, model.audios.isEmpty {
+            FeedStateView(message: error) { Task { await model.loadAudio() } }
+        } else if model.audios.isEmpty {
+            Text("暂无音频投稿").font(.footnote).foregroundStyle(.secondary).padding(.top, 20).frame(maxWidth: .infinity)
+        } else {
+            VStack(spacing: 10) {
+                ForEach(model.audios) { item in
+                    audioRow(item)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func audioRow(_ item: SpaceAudioItem) -> some View {
+        if let bvid = item.bvid, !bvid.isEmpty {
+            NavigationLink(value: bvid) { audioCard(item) }.buttonStyle(.plain)
+        } else {
+            audioCard(item)
+        }
+    }
+
+    private func audioCard(_ item: SpaceAudioItem) -> some View {
+        HStack(spacing: 10) {
+            PosterImage(url: item.cover, ratio: 1, cornerRadius: 10).frame(width: 56, height: 56)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.title ?? "音频").font(.subheadline.weight(.semibold)).lineLimit(2)
+                Text(item.author ?? item.uname ?? "UP主").font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                HStack(spacing: 8) {
+                    MetricText(symbol: "play", value: compactCount(item.displayPlayCount))
+                    if let d = item.duration?.value {
+                        Text(Self.durationText(d)).font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(radius: 14)
+    }
+
+    private static func durationText(_ seconds: Int) -> String {
+        let total = max(0, seconds)
+        if total >= 3600 { return String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60) }
+        return String(format: "%d:%02d", total / 60, total % 60)
     }
 
     private var profileCard: some View {

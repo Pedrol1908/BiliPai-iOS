@@ -20,6 +20,8 @@ final class PlayerModel: ObservableObject {
     @Published private(set) var videoSourceURL: String?
     @Published private(set) var audioSourceURL: String?
     @Published private(set) var currentRate: Double
+    @Published private(set) var loopA: TimeInterval?
+    @Published private(set) var loopB: TimeInterval?
 
     private let api: BiliAPI
     private let engine: DualStreamEngine
@@ -155,6 +157,32 @@ final class PlayerModel: ObservableObject {
         guard let saved = savedRateBeforeLongPress else { return }
         savedRateBeforeLongPress = nil
         engine.setRate(saved)
+    }
+
+    /// AB 循环（适配上游 VideoAbLoopPolicy：A/B 点间隔至少 0.5 秒）
+    var isAbLoopActive: Bool {
+        guard let a = loopA, let b = loopB else { return false }
+        return b - a >= 0.5
+    }
+
+    func setLoopPointA() {
+        let t = engine.currentTime
+        loopA = t
+        if let b = loopB, b - t < 0.5 { loopB = nil }
+    }
+
+    func setLoopPointB() {
+        let t = engine.currentTime
+        guard let a = loopA, t - a >= 0.5 else {
+            danmakuToast = "请先设置 A 点，且 B 点需晚于 A 点至少 0.5 秒"
+            return
+        }
+        loopB = t
+    }
+
+    func clearAbLoop() {
+        loopA = nil
+        loopB = nil
     }
 
     /// 当前播放时间所在章节/看点（适配上游 ViewPointSegmentBar / ChapterListPanel）

@@ -231,9 +231,21 @@ struct PlayerContent: View {
             }
         }
         .task { await model.load() }
+        .onChange(of: engine.currentTime) { _, time in
+            if let a = model.loopA, let b = model.loopB, b - a >= 0.5, time >= b {
+                engine.seek(to: a)
+            }
+        }
         .onChange(of: engine.isPlaying) { _, playing in
-            if !playing, engine.duration > 0, engine.currentTime >= engine.duration - 1.0, vault.autoPlayNext, hasNext {
-                onNext()
+            if !playing, engine.duration > 0, engine.currentTime >= engine.duration - 1.0 {
+                if model.isAbLoopActive, let a = model.loopA {
+                    engine.seek(to: a)
+                    engine.play()
+                    return
+                }
+                if vault.autoPlayNext, hasNext {
+                    onNext()
+                }
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -249,6 +261,12 @@ struct PlayerContent: View {
             }
             engine.unload()
         }
+    }
+
+    private var abLoopLabel: String {
+        if model.isAbLoopActive { return "AB 循环中" }
+        if model.loopA != nil { return "AB A✓" }
+        return "AB"
     }
 
     /// 视频区域上下拖动调节亮度/音量（左半区亮度、右半区音量；适配上游播放器垂直滑动手势）
@@ -452,6 +470,15 @@ struct PlayerContent: View {
                         }
                     } label: {
                         Text("倍速").font(.caption.weight(.semibold)).foregroundStyle(.white)
+                    }
+                    Menu {
+                        Button("设置 A 点") { model.setLoopPointA() }
+                        Button("设置 B 点") { model.setLoopPointB() }
+                        if model.loopA != nil || model.loopB != nil {
+                            Button("清除 AB 循环", role: .destructive) { model.clearAbLoop() }
+                        }
+                    } label: {
+                        Text(abLoopLabel).font(.caption.weight(.semibold)).foregroundStyle(model.isAbLoopActive ? BiliPalette.rose : .white)
                     }
                 }
                 HStack(spacing: 8) {
