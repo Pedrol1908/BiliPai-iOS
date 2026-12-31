@@ -45,6 +45,17 @@ struct FollowListView: View {
     let mid: Int
     let mode: Int
     @StateObject private var model: FollowListModel
+    @State private var query = ""
+
+    private var filteredUsers: [RelationUser] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return model.users }
+        return model.users.filter { user in
+            (user.uname ?? "").localizedCaseInsensitiveContains(q)
+                || (user.sign ?? "").localizedCaseInsensitiveContains(q)
+                || (user.official?.title ?? "").localizedCaseInsensitiveContains(q)
+        }
+    }
 
     init(api: BiliAPI, vault: CredentialVault, mid: Int, mode: Int) {
         self.api = api
@@ -59,8 +70,10 @@ struct FollowListView: View {
             if let error = model.errorMessage {
                 FeedStateView(message: error) { Task { await model.load() } }
                 .listRowSeparator(.hidden)
+            } else if filteredUsers.isEmpty && !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Text("没有匹配的用户").font(.footnote).foregroundStyle(.secondary).listRowSeparator(.hidden)
             } else {
-                ForEach(model.users) { user in
+                ForEach(filteredUsers) { user in
                     HStack(spacing: 10) {
                         AsyncImage(url: URL(string: user.face ?? "")) { phase in
                             if case .success(let img) = phase { img.resizable().scaledToFill() }
@@ -87,6 +100,7 @@ struct FollowListView: View {
             }
         }
         .listStyle(.plain)
+        .searchable(text: $query, prompt: "搜索用户")
         .navigationTitle(mode == 0 ? "关注" : "粉丝")
         .refreshable { await model.load() }
         .task { await model.load() }
