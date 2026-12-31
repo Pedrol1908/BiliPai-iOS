@@ -1001,7 +1001,7 @@ settings,settings/AiModelSettingsSubPages.kt,19926,open,,Features/Settings,,无�
 settings,settings/AiProviderLogoBadge.kt,3484,open,,Features/Settings,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AiProviderSwitchboardComponents.kt,25391,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AiSkillSettingsComponents.kt,15196,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/AnimationSettingsPolicy.kt,1901,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/AnimationSettingsPolicy.kt,1901,ported_verified,Features/Settings/AnimationSettingsPolicy.swift,Features/Settings,,液态玻璃通透/柔化/磨砂预览文案与百分比强度标签
 settings,settings/AppLanguage.kt,1380,ported_verified,Features/Settings/AppLanguage.swift,Features/Settings,,应用语言枚举、locale 标签、重启提示与启动应用条件
 settings,settings/AppLanguageLocalePolicy.kt,805,ported_verified,Features/Settings/AppLanguageLocalePolicy.swift,Features/Settings,,应用语言 locale 标签应用与启动时应用已存储语言
 settings,settings/AppSegmentedControl.kt,4845,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1093,7 +1093,7 @@ settings,settings/SettingsNavDestination.kt,784,open,,Features/Settings,,无直�
 settings,settings/SettingsNavHierarchyPolicy.kt,11929,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsNavigationContainerOrigin.kt,7181,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsOptionPreviewThumb.kt,18959,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/SettingsRootCategoryCopy.kt,2185,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsRootCategoryCopy.kt,2185,ported_verified,Features/Settings/SettingsRootCategoryCopy.swift,Features/Settings,,设置根分类枚举及标题/副标题文案
 settings,settings/SettingsRootCategoryPolicy.kt,10970,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsSceneRecipesSection.kt,28870,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsScreenPolicy.kt,5088,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1139,8 +1139,8 @@ settings,settings/highlights/UpdateHighlightsHost.kt,43137,open,,Features/Settin
 settings,settings/policy/AppearanceSettingsLayoutPolicy.kt,589,ported_verified,Features/Settings/AppearanceSettingsLayoutPolicy.swift,Features/Settings,,外观设置页可展开/紧凑模式底部留白计算
 settings,settings/policy/ReleaseChannelDisclaimer.kt,3113,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/policy/SettingsTabletLayoutPolicy.kt,1537,ported_verified,Features/Settings/SettingsTabletLayoutPolicy.swift,Features/Settings,,设置页分栏阈值 840/折叠铰链 600、单栏内容条件与三档分栏比例/内边距/最大宽度
-settings,settings/policy/VisualEffectTogglePolicy.kt,1955,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/screen/AnimationSettingsScreen.kt,91507,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/policy/VisualEffectTogglePolicy.kt,1955,ported_verified,Features/Settings/VisualEffectTogglePolicy.swift,Features/Settings,,顶栏模糊/渐进模糊与底栏模糊/液态玻璃开启时互斥、关闭保留对方状态
+settings,settings/screen/AnimationSettingsScreen.kt,91507,name_match_candidate,Features/Settings/AnimationSettingsPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/screen/AppearanceSettingsScreen.kt,213021,name_match_candidate,Features/Settings/AppearanceSettings.swift;Features/Settings/AppearanceSettingsLayoutPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/screen/BlockedListFileService.kt,1478,open,,Features/Settings,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/BlockedListScreen.kt,25952,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1213,7 +1213,7 @@ settings,settings/update/AppUpdateInstallPolicy.kt,468,open,,Features/Settings,,
 settings,settings/update/AppUpdateInstaller.kt,1859,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/AppUpdateMirrorPolicy.kt,1923,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/AppUpdateMirrorUi.kt,11359,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/update/AppUpdateReleaseNotesPolicy.kt,1941,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/update/AppUpdateReleaseNotesPolicy.kt,1941,ported_verified,Features/Settings/AppUpdateReleaseNotesPolicy.swift,Features/Settings,,更新说明空占位与标题/分割线/无序/有序列表/段落块解析
 settings,settings/update/AppUpdateUiPolicy.kt,1025,ported_verified,Features/Settings/AppUpdateUiPolicy.swift,Features/Settings,,更新弹窗模式、自动检查副标题与入口自动检查条件
 settings,settings/update/Material3AppUpdateDialog.kt,12577,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/MiuixAppUpdateDialog.kt,12861,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1765,7 +1765,7 @@ video,video/ui/pager/PortraitPagerZoomAndKeyPolicy.kt,17669,open,,Features/Detai
 video,video/ui/pager/PortraitPlaybackAdvancePolicy.kt,769,ported_verified,Features/Player/PortraitPlaybackAdvancePolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏播放结束后按停止/重播/自动连播/循环选择下一页
 video,video/ui/pager/PortraitPlaybackHistory.kt,4247,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitPrefetchWindowExecutor.kt,1252,open,,Features/Detail + Features/Player + Features/Video,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/pager/PortraitProgressSyncPolicy.kt,1954,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/pager/PortraitProgressSyncPolicy.kt,1954,ported_verified,Features/Detail/PortraitProgressSyncPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏进度同步主体匹配、待提交 seek 保持、提交位置钳制与显示进度
 video,video/ui/pager/PortraitRecommendationFeedLoader.kt,4769,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitSharePolicy.kt,314,ported_verified,Features/Player/PortraitSharePolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏分享文案标题+视频链接
 video,video/ui/pager/PortraitVideoCoverLayer.kt,7109,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

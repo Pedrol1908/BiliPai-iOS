@@ -568,6 +568,11 @@ VERIFIED_PORTS = {
     "home/HomeSleepReminderPolicy.kt": ("Features/Home/HomeSleepReminderPolicy.swift", "睡眠提醒窗口/夜次、剩余比例、预设时间与格式化"),
     "video/ui/components/CommentTranslationPolicy.kt": ("Features/Comment/CommentTranslationPolicy.swift", "评论翻译入口语言构成判定（去 URL/@/表情/回复前缀，统计中/拉丁/非拉丁字符）"),
     "home/HomeReturnState.kt": ("Features/Home/HomeReturnState.swift", "首页锚点冻结/消费、视频导航代次、可见性变化与返回保护窗"),
+    "settings/update/AppUpdateReleaseNotesPolicy.kt": ("Features/Settings/AppUpdateReleaseNotesPolicy.swift", "更新说明空占位与标题/分割线/无序/有序列表/段落块解析"),
+    "video/ui/pager/PortraitProgressSyncPolicy.kt": ("Features/Detail/PortraitProgressSyncPolicy.swift", "竖屏进度同步主体匹配、待提交 seek 保持、提交位置钳制与显示进度"),
+    "settings/policy/VisualEffectTogglePolicy.kt": ("Features/Settings/VisualEffectTogglePolicy.swift", "顶栏模糊/渐进模糊与底栏模糊/液态玻璃开启时互斥、关闭保留对方状态"),
+    "settings/AnimationSettingsPolicy.kt": ("Features/Settings/AnimationSettingsPolicy.swift", "液态玻璃通透/柔化/磨砂预览文案与百分比强度标签"),
+    "settings/SettingsRootCategoryCopy.kt": ("Features/Settings/SettingsRootCategoryCopy.swift", "设置根分类枚举及标题/副标题文案"),
 }
 
 FEATURE_AREA = {
