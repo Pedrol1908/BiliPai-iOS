@@ -17,7 +17,7 @@ enum UserAgreementTelemetryPolicy {
     static func resolveInitialChoice(storedCrashTracking: Bool?, storedAnalytics: Bool?, defaultCrashTracking: Bool? = nil, defaultAnalytics: Bool? = nil) -> UserAgreementTelemetryChoice {
         let crashDefault = defaultCrashTracking ?? Self.defaultCrashTracking
         let analyticsDefault = defaultAnalytics ?? Self.defaultAnalytics
-        UserAgreementTelemetryChoice(
+        return UserAgreementTelemetryChoice(
             crashTrackingEnabled: storedCrashTracking ?? crashDefault,
             analyticsEnabled: storedAnalytics ?? analyticsDefault
         )
