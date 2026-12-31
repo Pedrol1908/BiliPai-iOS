@@ -968,6 +968,17 @@ VERIFIED_PORTS = {
     "video/viewmodel/VideoCommentPagePreparation.kt": ("Features/Detail/VideoCommentPagePreparation.swift", "评论首页置顶/热门/普通合并去重、置顶集合与已加载反应集合解析"),
     "video/viewmodel/SubReplySortPolicy.kt": ("Features/Detail/SubReplySortPolicy.swift", "楼中楼排序重置、发送回复插入/合并、发送结果归属与回写状态"),
     "video/ui/overlay/LiveDanmakuRenderPolicy.kt": ("Features/Detail/LiveDanmakuRenderPolicy.swift", "直播弹幕多窗口/渲染工作门控与显示区域安全钳制"),
+    "list/HistoryPagingSource.kt": ("Features/Discover/HistoryPagingPolicy.swift", "历史分页游标（搜索页码 / 服务端 max+viewAt+business）与乐观删除编辑层"),
+    "search/SearchTrendingViewModel.kt": ("Features/Discover/SearchTrendingPolicy.swift", "热搜刷新状态（首屏 loading / 已有内容 refreshing、成功写入与失败文案）"),
+    "live/components/LivePlayerStatus.kt": ("Features/Live/LivePlayerStatusPolicy.swift", "全屏控制栏电量百分比换算与文案"),
+    "home/components/cards/HomeCardTintWarm.kt": ("Features/Home/HomeCardTintWarmPolicy.swift", "预取成功后取色预热 90ms 静默等待与空键/空 URL 门控"),
+    "login/BiliPaiQrDecoder.kt": ("Features/Login/BiliPaiQrDecoderPolicy.swift", "YUV 亮度帧旋转、相册 2 的幂采样与登录/接力二维码载荷校验"),
+    "video/ui/components/VideoScreenshotSharePrompt.kt": ("Features/Detail/VideoScreenshotSharePolicy.swift", "截图进行中/待分享门控与保存后的回调/分享弹窗路由"),
+    "video/screen/VideoDetailPlaybackErrorNotice.kt": ("Features/Detail/VideoDetailPlaybackErrorNoticePolicy.swift", "播放错误重试按钮可用性与文案选择"),
+    "video/viewmodel/VideoDetailUiState.kt": ("Features/Detail/VideoDetailUiStatePolicy.swift", "同一稿件/分 P 复用正文快照、新请求保留内容与分 P CID 选中判定"),
+    "download/BatchDownloadCandidateLoader.kt": ("Features/Download/BatchDownloadCandidateLoaderPolicy.swift", "仅补取缺少分 P 的稿件详情、最多 4 并发、失败集合与详情合并"),
+    "video/viewmodel/CommentSearchLoader.kt": ("Features/Detail/CommentSearchLoaderPolicy.swift", "评论搜索有界顺序加载的结果计数、请求上限与主/楼中楼游标校验"),
+    "video/ui/components/DanmakuReportForm.kt": ("Features/Detail/DanmakuReportPolicy.swift", "弹幕举报原因合法性、原因 11 必填说明与提交内容裁剪"),
 }
 
 FEATURE_AREA = {
