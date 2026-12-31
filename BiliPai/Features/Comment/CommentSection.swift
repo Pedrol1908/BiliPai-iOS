@@ -7,6 +7,8 @@ final class CommentModel: ObservableObject {
     @Published private(set) var comments: [CommentReply] = []
     @Published var sort = 2
     @Published var draft = ""
+    @Published var replyTarget: CommentReply?
+    @Published var replyRootID: Int?
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
     @Published private(set) var likedIDs: Set<Int> = []
@@ -49,6 +51,17 @@ final class CommentModel: ObservableObject {
         await load()
     }
 
+    /// 开始回复某条评论；rootID 为所属根评论 rpid（回复楼中楼时传入）
+    func beginReply(to comment: CommentReply, rootID: Int?) {
+        replyTarget = comment
+        replyRootID = rootID
+    }
+
+    func cancelReply() {
+        replyTarget = nil
+        replyRootID = nil
+    }
+
     /// 发表评论，支持附带最多 4 张图片（先调用 uploadDynamicImage 上传，再以 pictures JSON 字段提交）
     func send(images: [UIImage] = []) async {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -74,8 +87,13 @@ final class CommentModel: ObservableObject {
                     picturePayload = encoded
                 }
             }
-            _ = try await api.addComment(aid: aid, text: text.isEmpty ? " " : text, type: type, pictures: picturePayload)
+            let target = replyTarget
+            let root = replyRootID ?? target?.rpid?.value
+            let parent = target?.rpid?.value
+            _ = try await api.addComment(aid: aid, text: text.isEmpty ? " " : text, root: root, reply: parent, type: type, pictures: picturePayload)
             draft = ""
+            replyTarget = nil
+            replyRootID = nil
             await load()
         } catch {
             errorMessage = error.localizedDescription
@@ -179,6 +197,18 @@ struct CommentSection: View {
             if let error = model.errorMessage {
                 Text(error).font(.caption).foregroundStyle(.orange)
             }
+            if let target = model.replyTarget {
+                HStack(spacing: 6) {
+                    Image(systemName: "arrowshape.turn.up.left").font(.caption).foregroundStyle(BiliPalette.rose)
+                    Text("回复 @\(target.member?.uname ?? "用户")").font(.caption).foregroundStyle(BiliPalette.rose).lineLimit(1)
+                    Spacer()
+                    Button { model.cancelReply() } label: {
+                        Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.horizontal, 4)
+            }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(["😂", "👍", "❤️", "666", "233", "🎉", "支持", "好耶"], id: \.self) { emoji in
@@ -223,7 +253,7 @@ struct CommentSection: View {
                 }
             }
             HStack(spacing: 8) {
-                TextField("发一条友善的评论…", text: $model.draft)
+                TextField(model.replyTarget == nil ? "发一条友善的评论…" : "回复 @\(model.replyTarget?.member?.uname ?? "用户")…", text: $model.draft)
                     .textFieldStyle(.roundedBorder)
                 Button { Task { await sendComment() } } label: {
                     if sending { ProgressView().scaleEffect(0.7) } else {
@@ -314,6 +344,12 @@ struct CommentSection: View {
                         .foregroundStyle(model.likedIDs.contains(rpid) ? BiliPalette.rose : .secondary)
                 }
                 .buttonStyle(.plain)
+                Button {
+                    model.beginReply(to: comment, rootID: nil)
+                } label: {
+                    Text("回复").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
             }
             Text(comment.content?.message ?? "").font(.footnote)
             if let translated = model.translations[rpid] {
@@ -322,10 +358,17 @@ struct CommentSection: View {
             let replies = model.expandedReplies[rpid] ?? comment.replies ?? []
             if !replies.isEmpty {
                 ForEach(replies) { sub in
-                    VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .top, spacing: 6) {
                         Text((sub.member?.uname ?? "用户") + ": " + (sub.content?.message ?? ""))
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        Spacer(minLength: 0)
+                        Button {
+                            model.beginReply(to: sub, rootID: rpid)
+                        } label: {
+                            Text("回复").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
                     }
                     .padding(.leading, 12)
                 }

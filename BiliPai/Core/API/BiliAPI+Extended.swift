@@ -32,7 +32,7 @@ extension BiliAPI {
         let csrf = vault.cookies["bili_jct"] ?? ""
         var params = [("csrf", csrf), ("oid", "\(aid)"), ("type", "\(type)"), ("plat", "1"), ("message", text)]
         if let root { params.append(("root", "\(root)")) }
-        if let reply { params.append(("reply", "\(reply)")) }
+        if let reply { params.append(("parent", "\(reply)")) }
         if let pictures, !pictures.isEmpty { params.append(("pictures", pictures)) }
         if syncToDynamic { params.append(("sync_to_dynamic", "1")) }
         return try await transport.postForm("/x/v2/reply/add", params: params)

@@ -11,6 +11,7 @@ final class BangumiModel: ObservableObject {
     @Published private(set) var followLoading = false
     @Published private(set) var followError: String?
     @Published private(set) var followLoaded = false
+    @Published var followType = 1
     private var followPage = 1
     private var followHasMore = true
     private let api: BiliAPI
@@ -27,12 +28,12 @@ final class BangumiModel: ObservableObject {
             return
         }
         guard !followLoading else { return }
-        if reset { followPage = 1; followHasMore = true }
+        if reset { followPage = 1; followHasMore = true; followed = [] }
         else if !followHasMore { return }
         followLoading = true
         followError = nil
         do {
-            let data = try await api.myFollowBangumi(vmid: mid, type: 1, page: followPage, pageSize: 30)
+            let data = try await api.myFollowBangumi(vmid: mid, type: followType, page: followPage, pageSize: 30)
             let items = data.list ?? []
             if reset { followed = items } else {
                 let existing = Set(followed.map { $0.id })
@@ -141,6 +142,19 @@ struct BangumiScreen: View {
 
     @ViewBuilder
     private var followedContent: some View {
+        Picker("我的追番类型", selection: Binding(
+            get: { model.followType },
+            set: { newValue in
+                guard newValue != model.followType else { return }
+                model.followType = newValue
+                Task { await model.loadFollowed(reset: true) }
+            }
+        )) {
+            Text("追番").tag(1)
+            Text("追剧").tag(2)
+        }
+        .pickerStyle(.segmented)
+        .padding(.horizontal, 14)
         if !vault.isLoggedIn {
             FeedStateView(message: "登录后查看我的追番", retry: nil)
         } else if model.followLoading && model.followed.isEmpty {
@@ -148,7 +162,7 @@ struct BangumiScreen: View {
         } else if let error = model.followError, model.followed.isEmpty {
             FeedStateView(message: error) { Task { await model.loadFollowed(reset: true) } }
         } else if model.followed.isEmpty {
-            FeedStateView(message: "还没有追番，去新番索引看看吧", retry: nil)
+            FeedStateView(message: model.followType == 2 ? "还没有追剧，去新番索引看看吧" : "还没有追番，去新番索引看看吧", retry: nil)
         } else {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 20) {
                 ForEach(model.followed) { item in
