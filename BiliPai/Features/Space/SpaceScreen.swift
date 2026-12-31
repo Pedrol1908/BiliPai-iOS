@@ -13,6 +13,11 @@ final class SpaceModel: ObservableObject {
     @Published private(set) var audios: [SpaceAudioItem] = []
     @Published private(set) var audioLoading = false
     @Published private(set) var audioError: String?
+    @Published private(set) var articles: [SpaceArticleItem] = []
+    @Published private(set) var articleLoading = false
+    @Published private(set) var articleError: String?
+    private var articlePage = 1
+    private var articleHasMore = true
     private var opusNext = ""
     private var opusHasMore = true
     @Published private(set) var loading = false
@@ -77,6 +82,29 @@ final class SpaceModel: ObservableObject {
         }
         audioLoading = false
     }
+
+    /// UP主空间专栏列表（上游 getSpaceArticleList / x/space/wbi/article）
+    func loadArticles(reset: Bool = false) async {
+        guard !articleLoading else { return }
+        if reset { articlePage = 1; articleHasMore = true }
+        else if !articleHasMore { return }
+        articleLoading = true
+        articleError = nil
+        do {
+            let page = try await api.spaceArticles(mid: mid, page: articlePage)
+            if reset {
+                articles = page.items
+            } else {
+                let existing = Set(articles.map { $0.id })
+                articles.append(contentsOf: page.items.filter { !existing.contains($0.id) })
+            }
+            articleHasMore = page.hasMore && !page.items.isEmpty
+            articlePage += 1
+        } catch {
+            articleError = error.localizedDescription
+        }
+        articleLoading = false
+    }
 }
 
 struct SpaceScreen: View {
@@ -104,6 +132,7 @@ struct SpaceScreen: View {
                     Text("图文 \(model.opusItems.count)").tag(2)
                     Text("合集").tag(3)
                     Text("音频 \(model.audios.count)").tag(4)
+                    Text("专栏 \(model.articles.count)").tag(5)
                 }
                 .pickerStyle(.segmented)
                 if let error = model.errorMessage, model.videos.isEmpty {
@@ -116,8 +145,10 @@ struct SpaceScreen: View {
                     opusSection
                 } else if mode == 3 {
                     SpaceCollectionsView(mid: mid, api: api, vault: vault)
-                } else {
+                } else if mode == 4 {
                     audioList
+                } else {
+                    articleSection
                 }
             }
             .padding(14)
@@ -133,10 +164,77 @@ struct SpaceScreen: View {
             if mode == 4 && model.audios.isEmpty && !model.audioLoading {
                 await model.loadAudio()
             }
+            if mode == 5 && model.articles.isEmpty && !model.articleLoading {
+                await model.loadArticles(reset: true)
+            }
         }
         .navigationDestination(for: String.self) { bvid in
             VideoDetailView(bvid: bvid, api: api, vault: vault)
         }
+    }
+
+    @ViewBuilder
+    private var articleSection: some View {
+        if model.articleLoading && model.articles.isEmpty {
+            ProgressView().tint(BiliPalette.rose).padding(.top, 40).frame(maxWidth: .infinity)
+        } else if let error = model.articleError, model.articles.isEmpty {
+            FeedStateView(message: error) { Task { await model.loadArticles(reset: true) } }
+        } else if model.articles.isEmpty {
+            Text("暂无专栏文章").font(.footnote).foregroundStyle(.secondary).padding(.top, 20).frame(maxWidth: .infinity)
+        } else {
+            VStack(spacing: 10) {
+                ForEach(model.articles) { item in
+                    articleRow(item)
+                        .onAppear {
+                            if item.id == model.articles.last?.id {
+                                Task { await model.loadArticles() }
+                            }
+                        }
+                }
+                if model.articleLoading {
+                    ProgressView().tint(BiliPalette.rose).padding(.vertical, 8)
+                } else if let error = model.articleError {
+                    Text(error).font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func articleRow(_ item: SpaceArticleItem) -> some View {
+        if let url = URL(string: item.displayJumpUrl), !item.displayJumpUrl.isEmpty {
+            Link(destination: url) { articleCard(item) }.buttonStyle(.plain)
+        } else {
+            articleCard(item)
+        }
+    }
+
+    private func articleCard(_ item: SpaceArticleItem) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let cover = item.displayImageUrls.first, !cover.isEmpty {
+                PosterImage(url: cover, ratio: 16.0 / 9.0, cornerRadius: 12)
+                    .frame(maxWidth: .infinity)
+            }
+            Text(item.displayTitle).font(.subheadline.weight(.semibold)).lineLimit(2)
+            if !item.displaySummary.isEmpty {
+                Text(item.displaySummary).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+            }
+            HStack(spacing: 10) {
+                if let view = item.stats?.view?.value {
+                    MetricText(symbol: "eye", value: compactCount(view))
+                }
+                if let like = item.stats?.like?.value, like > 0 {
+                    MetricText(symbol: "hand.thumbsup", value: compactCount(like))
+                }
+                if let ts = item.publishTime?.value, ts > 0 {
+                    Text(Self.relativeTime(ts)).font(.caption2).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(radius: 14)
     }
 
     @ViewBuilder

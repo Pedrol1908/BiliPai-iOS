@@ -110,6 +110,7 @@ final class ListenModeModel: ObservableObject {
                 }
             }
             startTicker(title: item.title ?? "", artist: item.owner?.name ?? "")
+            ListenHistoryStore.shared.record(bvid: bvid, title: item.title ?? "", artist: item.owner?.name ?? "", cover: item.pic)
             // 在线歌词源：优先使用视频 CC 字幕轨（B 站音乐类视频的歌词通常以字幕形式提供）
             lyrics = []
             if let tracks = try? await api.subtitleTracks(bvid: bvid, cid: playCID),
@@ -124,6 +125,20 @@ final class ListenModeModel: ObservableObject {
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    /// 从播放历史重新播放（适配上游 PlayHistorySheet 点击历史项）
+    func playEntry(_ entry: ListenHistoryEntry) {
+        guard let bvid = entry.bvid, !bvid.isEmpty else { return }
+        let item = FeedItem(
+            bvid: bvid, aid: nil, cid: nil, title: entry.title, pic: entry.cover,
+            desc: nil, duration: nil, pubdate: nil,
+            owner: Owner(mid: nil, name: entry.artist, face: nil), stat: nil
+        )
+        saveCurrentProgress()
+        queue = [item]
+        index = 0
+        Task { await loadCurrent() }
     }
 
     /// 音乐区排行榜（rid=3）作为听视频队列
