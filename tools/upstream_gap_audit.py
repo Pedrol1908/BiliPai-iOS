@@ -705,6 +705,20 @@ VERIFIED_PORTS = {
     "settings/SpacePrivacyPolicy.kt": ("Features/Settings/SpacePrivacyPolicy.swift", "空间隐私分组/选项字段与反转语义、仅提交实际修改的已知开关"),
     "settings/TelemetryDisclosurePolicy.kt": ("Features/Settings/TelemetryDisclosurePolicy.swift", "遥测总开关/副标题与四段披露文案"),
     "home/components/BottomBarSuggestionPolicy.kt": ("Features/Home/BottomBarSuggestionPolicy.swift", "底栏联想数据源决策与配置模型"),
+    "video/policy/VideoDetailScrollCoordinator.kt": ("Features/Detail/VideoDetailScrollCoordinator.swift", "详情页上滑折叠/下滑展开、进度、松手吸附与点击/滚动门控"),
+    "login/PiliPlusLoginIdentityPolicy.kt": ("Features/Settings/PiliPlusLoginIdentityPolicy.swift", "Android-HD 登录身份 buvid/deviceId 生成与随机串"),
+    "login/PiliPlusLoginIdentityStore.kt": ("Features/Settings/PiliPlusLoginIdentityStore.swift", "buvid 本地持久化与 deviceId 进程级缓存"),
+    "personal/MealtimeGachaPolicy.kt": ("Features/Profile/MealtimeGachaPolicy.swift", "下饭随机推荐时长筛选、会话抽取与口味文案"),
+    "home/HomeFeedCardStylePolicy.kt": ("Features/Home/HomeFeedCardStylePolicy.swift", "首页卡片样式、封面比例、横排单列与布局参数"),
+    "home/subscription/ArticleNoteDraftPolicy.kt": ("Features/Article/ArticleNoteDraftPolicy.swift", "文章摘录/提取式摘要生成视频笔记文档"),
+    "video/note/AiSummaryNoteDraftPolicy.kt": ("Features/Video/AiSummaryNoteDraftPolicy.swift", "AI 总结大纲转笔记块、草稿横幅与追加到已有笔记"),
+    "list/HistoryPaginationPolicy.kt": ("Features/Profile/HistoryPaginationPolicy.swift", "历史分页按 render key 去重后追加"),
+    "article/ArticleMediaCardPolicy.kt": ("Features/Article/ArticleMediaCardPolicy.swift", "专栏正文 ops/HTML 媒体卡解析与链接/标题/预览归一化"),
+    "settings/update/AppUpdateMirrorPolicy.kt": ("Features/Settings/AppUpdateMirrorPolicy.swift", "更新镜像前缀归一化、资产 URL 镜像拼接与 SHA-256 校验"),
+    "space/SpaceScrollPolicy.kt": ("Features/Space/SpaceScrollPolicy.swift", "空间顶部吸顶条件、头部收尾进度与分页头部对齐"),
+    "cast/OutputSwitcherRoutePolicy.kt": ("Features/Settings/OutputSwitcherRoutePolicy.swift", "DLNA/近场路由 ID、设备类型、发现门控与失败原因"),
+    "home/HomeStartupFeedStore.kt": ("Features/Home/HomeStartupFeedStore.swift", "最近一次推荐首屏快照 JSON 持久化（12 卡/24 小时 TTL）"),
+    "download/DownloadCdnPolicy.kt": ("Features/Download/DownloadCdnPolicy.swift", "下载 CDN 候选/备份、纯音频批量音轨与切换 CDN 判定"),
 }
 
 FEATURE_AREA = {
