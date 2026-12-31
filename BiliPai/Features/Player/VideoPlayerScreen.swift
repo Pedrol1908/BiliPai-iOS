@@ -92,6 +92,7 @@ struct PlayerContent: View {
     @State private var showPostcard = false
     @State private var showOcr = false
     @State private var showDanmakuList = false
+    @State private var showDanmakuFilter = false
     @State private var longPressActive = false
     @State private var seekToast: String?
     @State private var gestureHUD: String?
@@ -256,6 +257,14 @@ struct PlayerContent: View {
                 engine.seek(to: time)
             }
         }
+        .sheet(isPresented: $showDanmakuFilter) {
+            NavigationStack {
+                DanmakuFilterSettingsView()
+                    .navigationTitle("弹幕关键词屏蔽")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { showDanmakuFilter = false } } }
+            }
+        }
         .task { await model.load() }
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
@@ -372,6 +381,7 @@ struct PlayerContent: View {
                     Button { showPostcard = true } label: { Label("台词明信片", systemImage: "photo.on.rectangle") }
                     Button { showOcr = true } label: { Label("识别画面文字", systemImage: "text.viewfinder") }
                     Button { showDanmakuList = true } label: { Label("弹幕列表", systemImage: "list.bullet") }
+                    Button { showDanmakuFilter = true } label: { Label("弹幕关键词屏蔽", systemImage: "text.badge.xmark") }
                 } label: {
                     Image(systemName: "photo.on.rectangle").foregroundStyle(.white)
                 }

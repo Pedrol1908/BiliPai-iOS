@@ -20,6 +20,13 @@ struct LiveDanmakuSettingsSheet: View {
                     }
                     Stepper("显示行数：\(settings.maxLines)", value: $settings.maxLines, in: 3...10)
                 }
+                Section("过滤") {
+                    NavigationLink {
+                        DanmakuFilterSettingsView()
+                    } label: {
+                        Label("弹幕关键词屏蔽", systemImage: "text.badge.xmark")
+                    }
+                }
                 Section {
                     Button("恢复默认") {
                         settings.showDanmaku = true
