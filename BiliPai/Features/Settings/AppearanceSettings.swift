@@ -380,6 +380,11 @@ struct AppearanceSettingsSheet: View {
                 }
                 Section("系统") {
                     NavigationLink {
+                        DiagnosticsView()
+                    } label: {
+                        Label("诊断信息", systemImage: "stethoscope")
+                    }
+                    NavigationLink {
                         PermissionSettingsView()
                     } label: {
                         Label("权限管理", systemImage: "lock.shield")
