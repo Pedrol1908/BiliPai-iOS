@@ -252,7 +252,7 @@ struct PlayerContent: View {
             VideoFrameOcrSheet(videoURL: model.videoSourceURL, coverURL: coverURL, position: engine.currentTime)
         }
         .sheet(isPresented: $showDanmakuList) {
-            DanmakuListSheet(items: model.danmakuList()) { time in
+            DanmakuListSheet(items: model.danmakuList(), cid: cid, title: title) { time in
                 engine.seek(to: time)
             }
         }
