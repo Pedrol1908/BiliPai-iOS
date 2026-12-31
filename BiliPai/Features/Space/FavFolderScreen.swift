@@ -6,6 +6,7 @@ final class FavFolderModel: ObservableObject {
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
     @Published private(set) var hasMore = true
+    @Published private(set) var order = "mtime"
     private let api: BiliAPI
     private let folderID: Int
     private var page = 1
@@ -18,7 +19,7 @@ final class FavFolderModel: ObservableObject {
         loading = true
         errorMessage = nil
         do {
-            let result = try await api.favoriteMedias(folderID: folderID, page: 1)
+            let result = try await api.favoriteMedias(folderID: folderID, page: 1, order: order)
             items = result.items
             hasMore = result.hasMore
         } catch { errorMessage = error.localizedDescription }
@@ -30,11 +31,18 @@ final class FavFolderModel: ObservableObject {
         loading = true
         page += 1
         do {
-            let result = try await api.favoriteMedias(folderID: folderID, page: page)
+            let result = try await api.favoriteMedias(folderID: folderID, page: page, order: order)
             items.append(contentsOf: result.items)
             hasMore = result.hasMore
         } catch { errorMessage = error.localizedDescription }
         loading = false
+    }
+
+    /// 切换收藏夹内容排序（最近收藏/最多播放/最近投稿）
+    func selectOrder(_ newOrder: String) async {
+        guard newOrder != order else { return }
+        order = newOrder
+        await reload()
     }
 
     /// 取消收藏单个视频（上游 batchDelFavResource）
@@ -110,6 +118,11 @@ struct FavFolderScreen: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
+                    Section("排序") {
+                        Button { Task { await model.selectOrder("mtime") } } label: { Label("最近收藏", systemImage: model.order == "mtime" ? "checkmark" : "clock") }
+                        Button { Task { await model.selectOrder("view") } } label: { Label("最多播放", systemImage: model.order == "view" ? "checkmark" : "play.circle") }
+                        Button { Task { await model.selectOrder("pubtime") } } label: { Label("最近投稿", systemImage: model.order == "pubtime" ? "checkmark" : "calendar") }
+                    }
                     Button {
                         Task {
                             await model.cleanInvalid()

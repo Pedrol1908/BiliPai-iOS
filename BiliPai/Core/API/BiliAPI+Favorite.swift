@@ -42,9 +42,9 @@ struct FavFolderListPayload: Codable {
 }
 
 extension BiliAPI {
-    func favoriteMedias(folderID: Int, page: Int = 1) async throws -> (items: [FeedItem], hasMore: Bool) {
+    func favoriteMedias(folderID: Int, page: Int = 1, order: String = "mtime") async throws -> (items: [FeedItem], hasMore: Bool) {
         let payload: FavMediaPayload = try await transport.request("/x/v3/fav/resource/list", params: [
-            ("media_id", "\(folderID)"), ("pn", "\(page)"), ("ps", "20"), ("platform", "web")
+            ("media_id", "\(folderID)"), ("pn", "\(page)"), ("ps", "20"), ("platform", "web"), ("order", order)
         ])
         return ((payload.medias ?? []).map { $0.toFeedItem() }, (payload.has_more?.value ?? 0) != 0)
     }

@@ -10,6 +10,7 @@ final class LocalAudioPlayerModel: ObservableObject {
     @Published private(set) var isPlaying = false
     @Published private(set) var currentTime: TimeInterval = 0
     @Published private(set) var duration: TimeInterval = 0
+    @Published private(set) var lyrics: [LyricLine] = []
     private var player: AVPlayer?
     private var ticker: Timer?
     private let tracks: [LocalAudioTrack]
@@ -20,6 +21,7 @@ final class LocalAudioPlayerModel: ObservableObject {
         self.tracks = tracks
         self.index = safeIndex
         self.track = tracks[safeIndex]
+        self.lyrics = LyricsParser.parse(tracks[safeIndex].lyrics ?? "")
     }
 
     func start() {
@@ -38,6 +40,7 @@ final class LocalAudioPlayerModel: ObservableObject {
         player = p
         currentTime = 0
         duration = track.duration > 0 ? track.duration : (p.currentItem?.duration.seconds ?? 0)
+        lyrics = LyricsParser.parse(track.lyrics ?? "")
         p.play()
         isPlaying = true
         NowPlayingController.shared.update(title: track.displayTitle, artist: track.displayArtist, duration: duration)
@@ -102,7 +105,18 @@ struct LocalAudioLibrarySheet: View {
     @State private var playTracks: [LocalAudioTrack] = []
     @State private var playIndex = 0
     @State private var showPlayer = false
+    @State private var query = ""
     @Environment(\.dismiss) private var dismiss
+
+    private var filteredTracks: [LocalAudioTrack] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return store.tracks }
+        return store.tracks.filter { track in
+            track.displayTitle.localizedCaseInsensitiveContains(q)
+                || track.displayArtist.localizedCaseInsensitiveContains(q)
+                || track.album.localizedCaseInsensitiveContains(q)
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -121,10 +135,10 @@ struct LocalAudioLibrarySheet: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     List {
-                        ForEach(Array(store.tracks.enumerated()), id: \.element.id) { idx, track in
+                        ForEach(Array(filteredTracks.enumerated()), id: \.element.id) { idx, track in
                             HStack(spacing: 8) {
                                 Button {
-                                    playTracks = store.tracks
+                                    playTracks = filteredTracks
                                     playIndex = idx
                                     showPlayer = true
                                 } label: {
@@ -152,6 +166,7 @@ struct LocalAudioLibrarySheet: View {
             }
             .navigationTitle("本地音乐")
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $query, prompt: "搜索本地音乐")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button("完成") { dismiss() } }
                 ToolbarItem(placement: .topBarTrailing) { Button { showImporter = true } label: { Image(systemName: "plus") } }
@@ -218,6 +233,12 @@ struct LocalAudioPlayerSheet: View {
                     if !model.track.album.isEmpty {
                         Text(model.track.album).font(.caption2).foregroundStyle(.secondary)
                     }
+                }
+                if !model.lyrics.isEmpty, let idx = LyricsParser.activeIndex(model.lyrics, at: model.currentTime), model.lyrics.indices.contains(idx) {
+                    Text(model.lyrics[idx].text)
+                        .font(.footnote).foregroundStyle(BiliPalette.rose)
+                        .lineLimit(2).multilineTextAlignment(.center)
+                        .frame(height: 40)
                 }
                 VStack(spacing: 4) {
                     Slider(value: Binding(get: { model.currentTime }, set: { model.seek($0) }), in: 0...max(1, model.duration))

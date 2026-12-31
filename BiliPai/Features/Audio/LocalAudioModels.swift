@@ -9,6 +9,7 @@ struct LocalAudioTrack: Identifiable, Equatable {
     let album: String
     let duration: TimeInterval
     let artworkData: Data?
+    let lyrics: String?
 
     var displayTitle: String { title.isEmpty ? fileName : title }
     var displayArtist: String { artist.isEmpty ? "未知艺术家" : artist }

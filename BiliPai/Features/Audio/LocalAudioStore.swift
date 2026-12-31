@@ -87,6 +87,8 @@ final class LocalAudioStore: ObservableObject {
             default: break
             }
         }
+        let lrcURL = url.deletingPathExtension().appendingPathExtension("lrc")
+        let lyrics = (try? String(contentsOf: lrcURL, encoding: .utf8)) ?? (try? String(contentsOf: lrcURL, encoding: .utf16))
         return LocalAudioTrack(
             id: url.path,
             url: url,
@@ -95,7 +97,8 @@ final class LocalAudioStore: ObservableObject {
             artist: artist.trimmingCharacters(in: .whitespacesAndNewlines),
             album: album.trimmingCharacters(in: .whitespacesAndNewlines),
             duration: duration.isFinite ? max(0, duration) : 0,
-            artworkData: artwork
+            artworkData: artwork,
+            lyrics: lyrics
         )
     }
 }
