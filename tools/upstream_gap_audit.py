@@ -870,6 +870,7 @@ VERIFIED_PORTS = {
     "plugin/SponsorBlockInsightPolicy.kt": ("Features/Plugin/SponsorBlockInsightPolicy.swift", "空降助手跳过记录/统计摘要/时段排行/分享文本/时间与节省时长格式化"),
     "video/ui/feedback/TriplePressHapticPolicy.kt": ("Features/Detail/TriplePressHapticPolicy.swift", "三连蓄力进度节点、单调触感节奏追踪、强度倍率与富触感回调分发"),
     "plugin/SponsorBlockCommunityPolicy.kt": ("Features/Plugin/SponsorBlockCommunityPolicy.swift", "分类行为/说明/颜色/允许动作、服务器 URL 规范化、用户 ID 校验与数据源模式（配合 SponsorBlockModels.swift）"),
+    "audio/lyrics/LyricsMatchingPolicy.kt": ("Features/Audio/LyricsMatchingPolicy.swift", "歌词候选标题/歌手/时长评分、版本一致性、自动采用门槛、排序与 LCS/二元组 Dice 相似度"),
 }
 
 FEATURE_AREA = {
