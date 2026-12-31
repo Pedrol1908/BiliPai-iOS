@@ -183,6 +183,8 @@ struct SpaceScreen: View {
     @State private var mode = 0
     @State private var showUpowerRank = false
     @State private var showGuard = false
+    @State private var followingSpace = false
+    @State private var followLoadingSpace = false
 
     private var tabs: [SpaceTabItem] {
         [
@@ -247,7 +249,12 @@ struct SpaceScreen: View {
         .navigationTitle("个人空间")
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await model.load() }
-        .task { await model.load() }
+        .task {
+            await model.load()
+            if mid != vault.profile?.mid, vault.isLoggedIn {
+                followingSpace = (try? await api.relationFollowing(mid: mid)) ?? false
+            }
+        }
         .task(id: mode) {
             if mode == 2 && model.opusItems.isEmpty && !model.opusLoading {
                 await model.loadOpus(reset: true)
@@ -464,6 +471,17 @@ struct SpaceScreen: View {
         }
     }
 
+    private func toggleSpaceFollow() async {
+        guard vault.isLoggedIn else { return }
+        guard !followLoadingSpace else { return }
+        followLoadingSpace = true
+        do {
+            _ = try await api.modifyRelation(fid: mid, follow: !followingSpace)
+            followingSpace.toggle()
+        } catch { }
+        followLoadingSpace = false
+    }
+
     private var followRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 12) {
@@ -481,6 +499,20 @@ struct SpaceScreen: View {
                         .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
                 }
                 .buttonStyle(.plain)
+                if mid != vault.profile?.mid {
+                    Button { Task { await toggleSpaceFollow() } } label: {
+                        Label(followingSpace ? "已关注" : "关注", systemImage: followingSpace ? "checkmark.circle.fill" : "person.badge.plus")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(followingSpace ? .primary : .white)
+                            .padding(.horizontal, 14).padding(.vertical, 8)
+                            .background {
+                                if followingSpace { Capsule().fill(.ultraThinMaterial) }
+                                else { Capsule().fill(BiliPalette.rose) }
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(followLoadingSpace)
+                }
                 Button { showUpowerRank = true } label: {
                     Text("充电排行").font(.caption.weight(.semibold))
                         .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
