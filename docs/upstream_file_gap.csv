@@ -149,7 +149,7 @@ bangumi,bangumi/BangumiScreen.kt,26250,name_match_candidate,Features/Bangumi/Ban
 bangumi,bangumi/BangumiTimelineScreen.kt,15596,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiViewModel.kt,32670,name_match_candidate,Core/Models/BangumiModels.swift;Features/Bangumi/BangumiScreen.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/HomeBangumiTabPage.kt,10925,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/MyFollowStats.kt,550,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/MyFollowStats.kt,550,ported_verified,Features/Bangumi/MyFollowStats.swift,Features/Bangumi,,追番/追剧总数模型与类型总数查询；已在 BangumiModel.loadFollowed 中按当前类型更新
 bangumi,bangumi/policy/BangumiEpisodeSkipPolicy.kt,1972,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/BangumiFollowStatusPolicy.kt,7637,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/BangumiHubPolicy.kt,11975,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -159,7 +159,7 @@ bangumi,bangumi/policy/BangumiSeasonActionPolicy.kt,3281,open,,Features/Bangumi,
 bangumi,bangumi/policy/BangumiUiPolicy.kt,6071,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/CourseNavigationPolicy.kt,816,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/MyFollowPolicy.kt,3322,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/policy/MyFollowStatsDetailPolicy.kt,1133,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/policy/MyFollowStatsDetailPolicy.kt,1133,ported_verified,Features/Bangumi/MyFollowStatsDetailPolicy.swift,Features/Bangumi,,当前类型总数、已加载数量/进度与追番/追剧占比计算；已接入我的追番页加载进度显示
 bangumi,bangumi/policy/MyFollowWatchInsightPolicy.kt,3594,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/ui/detail/BangumiDetailComponents.kt,17048,name_match_candidate,Features/Bangumi/BangumiDetailScreen.swift,Features/Bangumi,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/ui/detail/BangumiDetailEpisodePanels.kt,17836,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销

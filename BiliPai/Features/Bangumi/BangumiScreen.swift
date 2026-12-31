@@ -21,6 +21,8 @@ final class BangumiModel: ObservableObject {
     @Published private(set) var followError: String?
     @Published private(set) var followLoaded = false
     @Published var followType = 1
+    @Published private(set) var followStats = MyFollowStats()
+    var followStatsDetail: MyFollowStatsDetail { MyFollowStatsDetailPolicy.build(stats: followStats, currentType: followType, loadedCount: followed.count) }
     private var followPage = 1
     private var followHasMore = true
     private let api: BiliAPI
@@ -49,6 +51,7 @@ final class BangumiModel: ObservableObject {
                 followed.append(contentsOf: items.filter { !existing.contains($0.id) })
             }
             let total = data.total?.value ?? 0
+            followStats = followStats.updating(type: followType, total: total)
             let ps = data.ps?.value ?? 30
             followHasMore = items.isEmpty ? false : (total > 0 ? followPage * ps < total : items.count >= ps)
             if followHasMore { followPage += 1 }
@@ -315,6 +318,14 @@ struct BangumiScreen: View {
         }
         .pickerStyle(.segmented)
         .padding(.horizontal, 14)
+        if vault.isLoggedIn && model.followStatsDetail.currentTypeTotal > 0 {
+            let detail = model.followStatsDetail
+            Text("已加载 \(detail.loadedCount) / \(detail.currentTypeTotal)")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14)
+        }
         if !vault.isLoggedIn {
             FeedStateView(message: "登录后查看我的追番", retry: nil)
         } else if model.followLoading && model.followed.isEmpty {

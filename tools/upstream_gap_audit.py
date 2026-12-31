@@ -107,6 +107,14 @@ VERIFIED_PORTS = {
         "Features/Web/LinkOpenGate.swift",
         "800ms 点击窗口 + pending 互斥的外链打开闸门；已接入 WebScreen 外链打开回调，打开完成后释放",
     ),
+    "bangumi/MyFollowStats.kt": (
+        "Features/Bangumi/MyFollowStats.swift",
+        "追番/追剧总数模型与类型总数查询；已在 BangumiModel.loadFollowed 中按当前类型更新",
+    ),
+    "bangumi/policy/MyFollowStatsDetailPolicy.kt": (
+        "Features/Bangumi/MyFollowStatsDetailPolicy.swift",
+        "当前类型总数、已加载数量/进度与追番/追剧占比计算；已接入我的追番页加载进度显示",
+    ),
 }
 
 FEATURE_AREA = {
