@@ -9,6 +9,7 @@ struct ArticleScreen: View {
     @State private var favorited = false
     @State private var actionHint: String?
     @State private var showShare = false
+    @AppStorage("bilipai.article.fontScale") private var articleFontScale = 1.0
 
     var body: some View {
         ScrollView {
@@ -23,7 +24,7 @@ struct ArticleScreen: View {
                         collectionBar(collection: collection, articles: articles)
                     }
                     Text(HTMLText.plain(detail.content ?? detail.summary ?? ""))
-                        .font(.footnote)
+                        .font(.system(size: CGFloat(14 * articleFontScale)))
                         .foregroundStyle(.primary)
                         .lineSpacing(6)
                     Divider()
@@ -39,7 +40,22 @@ struct ArticleScreen: View {
         .navigationTitle("专栏")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Menu {
+                    ForEach([(0.9, "小"), (1.0, "标准"), (1.15, "大"), (1.3, "超大")], id: \.0) { item in
+                        Button {
+                            articleFontScale = item.0
+                        } label: {
+                            if abs(articleFontScale - item.0) < 0.01 {
+                                Label(item.1, systemImage: "checkmark")
+                            } else {
+                                Text(item.1)
+                            }
+                        }
+                    }
+                } label: {
+                    Image(systemName: "textformat.size")
+                }
                 Button { showShare = true } label: { Image(systemName: "square.and.arrow.up") }
             }
         }

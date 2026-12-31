@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 private enum DynamicSheet: Identifiable {
     case comment(DynamicEntry)
@@ -292,6 +293,14 @@ struct DynamicScreen: View {
         .padding(12)
         .glassSurface(radius: 16)
         .contextMenu {
+            if !parsed.text.isEmpty {
+                Button {
+                    UIPasteboard.general.string = parsed.text
+                    likeHint = "已复制动态内容"
+                } label: {
+                    Label("复制动态文字", systemImage: "doc.on.doc")
+                }
+            }
             Button {
                 shareImageEntry = entry
             } label: {
