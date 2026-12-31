@@ -49,6 +49,13 @@ final class DownloadManager: ObservableObject {
         return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 
+    /// 离线音频轨文件（DASH 下载的独立音频轨）
+    func localAudioURL(for record: DownloadRecord) -> URL? {
+        guard let audio = record.audioPath else { return nil }
+        let url = directory.appendingPathComponent(audio)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
     func status(of record: DownloadRecord) -> DownloadStatus {
         if record.completed { return .completed }
         return DownloadStatus(rawValue: record.status ?? "") ?? .queued

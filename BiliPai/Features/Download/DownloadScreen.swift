@@ -39,7 +39,7 @@ struct DownloadScreen: View {
             }
         }
         .sheet(item: $playingRecord) { record in
-            OfflinePlayerSheet(url: manager.localPlaybackURL(for: record), title: record.title)
+            OfflinePlayerSheet(videoURL: manager.localPlaybackURL(for: record), audioURL: manager.localAudioURL(for: record), title: record.title)
         }
     }
 
@@ -115,22 +115,45 @@ struct DownloadScreen: View {
 }
 
 struct OfflinePlayerSheet: View {
-    let url: URL?
+    let videoURL: URL?
+    let audioURL: URL?
     let title: String
+    @StateObject private var engine = DualStreamEngine()
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            Group {
-                if let url {
-                    VideoPlayer(player: AVPlayer(url: url))
-                } else {
+            ZStack {
+                Color.black.ignoresSafeArea()
+                if videoURL == nil {
                     FeedStateView(message: "离线文件不存在", retry: nil)
+                } else {
+                    VideoLayerView(engine: engine).ignoresSafeArea(edges: .bottom)
+                    if engine.isLoading { ProgressView().tint(.white) }
                 }
             }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } } }
+            .safeAreaInset(edge: .bottom) {
+                if videoURL != nil {
+                    HStack(spacing: 20) {
+                        Button { engine.seek(to: max(0, engine.currentTime - 10)) } label: { Image(systemName: "gobackward.10").font(.title2) }
+                        Button { engine.toggle() } label: { Image(systemName: engine.isPlaying ? "pause.circle.fill" : "play.circle.fill").font(.system(size: 44)) }
+                        Button { engine.seek(to: engine.currentTime + 10) } label: { Image(systemName: "goforward.10").font(.title2) }
+                    }
+                    .foregroundStyle(.white)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity)
+                    .background(.black.opacity(0.7))
+                }
+            }
+            .task {
+                guard let videoURL else { return }
+                try? await engine.load(videoURL: videoURL.absoluteString, audioURL: audioURL?.absoluteString, mixWithOthers: false)
+                engine.play()
+            }
+            .onDisappear { engine.pause() }
         }
     }
 }
