@@ -555,7 +555,7 @@ home,home/components/cards/VideoCardOnlineCountStore.kt,9348,ported_verified,Fea
 home,home/components/cards/VideoCardPublishTimeState.kt,3979,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardScrollLiteVisualPolicy.kt,15396,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardShellReturnChrome.kt,6741,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/cards/VideoCardSourceInteraction.kt,2639,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/cards/VideoCardSourceInteraction.kt,2639,ported_verified,Features/Home/VideoCardSourceInteraction.swift,Features/Home,,卡片按压/待处理点击的瞬时输入状态与点击时间戳
 home,home/components/cards/VideoCardVisibilityState.kt,1842,ported_verified,Features/Home/VideoCardVisibilityState.swift,Features/Home,,卡片窗口可见性与图片加载权限合并
 home,home/components/cards/VideoPremiumBadgePolicy.kt,1210,ported_verified,Features/Home/VideoPremiumBadgePolicy.swift,Features/Home,,视频充电专属/付费角标判定
 home,home/components/cards/VideoRecommendationBadge.kt,5525,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1479,7 +1479,7 @@ video,video/screen/VideoDetailScreen.kt,11772,name_match_candidate,Features/Deta
 video,video/screen/VideoDetailScreenContent.kt,1005,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailScreenStateHolder.kt,319676,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailSessionPolicy.kt,15884,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/VideoDetailSettledPlayerBounds.kt,2643,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailSettledPlayerBounds.kt,2643,ported_verified,Features/Detail/VideoDetailSettledPlayerBounds.swift,Features/Detail + Features/Player + Features/Video,,卡片过渡/连续形变期间冻结详情播放器边界判定
 video,video/screen/VideoDetailSkeletonHandoff.kt,2136,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailStateHolderSections.kt,33489,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailTopBarActionPolicy.kt,343,ported_verified,Features/Detail/VideoDetailTopBarActionPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情顶栏返回/主页动作选择
@@ -1573,7 +1573,7 @@ video,video/ui/components/EmotePanelSheet.kt,6910,open,,Features/Detail + Featur
 video,video/ui/components/EpisodeListNavigationActions.kt,4513,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/EpisodeSelectionSheet.kt,9238,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/EpisodeSheetLayoutPolicy.kt,1224,ported_verified,Features/Detail/EpisodeSheetLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,选集弹层按横竖屏 0.85/0.6 比例与 480/560 上限计算高度
-video,video/ui/components/EpisodeSortTransition.kt,3162,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/EpisodeSortTransition.kt,3162,ported_verified,Features/Detail/EpisodeSortTransition.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,分P/合集排序切换时的位移方向（倒序 -1，其余 1）
 video,video/ui/components/FavoriteFolderMenuSource.kt,2522,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/FavoriteFolderSheet.kt,12365,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/GlassComponents.kt,472,open,,Features/Detail + Features/Player + Features/Video,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销

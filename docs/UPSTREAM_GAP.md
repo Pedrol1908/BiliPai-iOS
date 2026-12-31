@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**602**
+- 已核销（ported_verified）：**605**
 - 同名/词干候选（name_match_candidate）：**150**
-- 未核销缺口（open + name_match_candidate）：**1286**
+- 未核销缺口（open + name_match_candidate）：**1283**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -28,7 +28,7 @@
 | `download` | 46 | 25 | 2 | 21 | 9 | Features/Download |
 | `dynamic` | 100 | 29 | 9 | 71 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 104 | 10 | 122 | 47 | Features/Home |
+| `home` | 226 | 105 | 10 | 121 | 47 | Features/Home |
 | `list` | 48 | 23 | 4 | 25 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 26 | 7 | 64 | 29 | Features/Live |
 | `livesite` | 4 | 2 | 0 | 2 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
@@ -49,7 +49,7 @@
 | `space` | 36 | 7 | 5 | 29 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 181 | 32 | 399 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 183 | 32 | 397 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -283,6 +283,7 @@
 | `home/components/cards/VideoCardHistoryProgressPolicy.kt` | `Features/Home/VideoCardHistoryProgressPolicy.swift` | 首页卡片历史进度状态/进度条显示与比例 |
 | `home/components/cards/VideoCardMenuState.kt` | `Features/Home/VideoCardMenuState.swift` | 卡片菜单与 AI 总结弹层状态 |
 | `home/components/cards/VideoCardOnlineCountStore.kt` | `Features/Home/VideoCardOnlineCountStore.swift` | 卡片在线人数缓存键/展示文本、60 秒 TTL、并发去重与容量清理 |
+| `home/components/cards/VideoCardSourceInteraction.kt` | `Features/Home/VideoCardSourceInteraction.swift` | 卡片按压/待处理点击的瞬时输入状态与点击时间戳 |
 | `home/components/cards/VideoCardVisibilityState.kt` | `Features/Home/VideoCardVisibilityState.swift` | 卡片窗口可见性与图片加载权限合并 |
 | `home/components/cards/VideoPremiumBadgePolicy.kt` | `Features/Home/VideoPremiumBadgePolicy.swift` | 视频充电专属/付费角标判定 |
 | `home/components/liquid/Vibrancy.kt` | `Features/Home/Vibrancy.swift` | 玻璃背景饱和度控制（钳制 0...2，亮度 0/对比度 1） |
@@ -545,6 +546,7 @@
 | `video/screen/VideoDetailCoverContentScale.kt` | `Features/Detail/VideoDetailCoverContentScale.swift` | 详情封面填充视口 ContentMode.fill |
 | `video/screen/VideoDetailEntryLoadPolicy.kt` | `Features/Detail/VideoDetailEntryLoadPolicy.swift` | 详情入场过渡完成/播放就绪/超时 buffer 80ms 与播放器宿主挂载门控 |
 | `video/screen/VideoDetailPresentationState.kt` | `Features/Detail/VideoDetailPresentationState.swift` | 详情页返回相位、内容初始页解析与视频/分P/页签/全屏/PiP/导航标志状态 |
+| `video/screen/VideoDetailSettledPlayerBounds.kt` | `Features/Detail/VideoDetailSettledPlayerBounds.swift` | 卡片过渡/连续形变期间冻结详情播放器边界判定 |
 | `video/screen/VideoDetailTopBarActionPolicy.kt` | `Features/Detail/VideoDetailTopBarActionPolicy.swift` | 详情顶栏返回/主页动作选择 |
 | `video/screen/VideoFavoriteActionPolicy.kt` | `Features/Detail/VideoFavoriteActionPolicy.swift` | 长按/听视频始终开收藏夹选择，其余按快捷收藏设置分流 |
 | `video/screen/VideoInitialPagePolicy.kt` | `Features/Detail/VideoInitialPagePolicy.swift` | 按请求 cid 查找初始分P索引 |
@@ -563,6 +565,7 @@
 | `video/ui/components/ControlCenterMotionSpec.kt` | `Features/Player/ControlCenterMotionSpec.swift` | 控制中心面板拖拽进度/关闭判定/释放速度钳制与液态玻璃弹簧规格 |
 | `video/ui/components/DanmakuComposerPolicy.kt` | `Features/Detail/DanmakuComposerPolicy.swift` | 弹幕发送颜色/选项/占位文案/输入栏与更多菜单展示判定 |
 | `video/ui/components/EpisodeSheetLayoutPolicy.kt` | `Features/Detail/EpisodeSheetLayoutPolicy.swift` | 选集弹层按横竖屏 0.85/0.6 比例与 480/560 上限计算高度 |
+| `video/ui/components/EpisodeSortTransition.kt` | `Features/Detail/EpisodeSortTransition.swift` | 分P/合集排序切换时的位移方向（倒序 -1，其余 1） |
 | `video/ui/components/InputOverlayLayoutPolicy.kt` | `Features/Detail/InputOverlayLayoutPolicy.swift` | 宽窗口底部输入弹层最大宽度 640dp |
 | `video/ui/components/NagramChatAvatarPlacement.kt` | `Features/Detail/NagramChatAvatarPlacement.swift` | 评论头像受视口底部/分组顶部/单元格底部约束的垂直定位 |
 | `video/ui/components/PlayerAspectRatioSession.kt` | `Features/Detail/PlayerAspectRatioSession.swift` | 按 owner/内容 key 复用临时宽高比会话，每 owner 最多 16 条 |
@@ -779,7 +782,7 @@
 - `following/FanManagementViewModel.kt`（3201 B）
 - `following/RemoveFanConfirmDialog.kt`（1140 B） [platform_hint: android_compose_ui]
 
-### `home`（未核销 122 / 共 226）
+### `home`（未核销 121 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -789,7 +792,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 114 个见 CSV
+- …其余 113 个见 CSV
 
 ### `list`（未核销 25 / 共 48）
 
@@ -976,7 +979,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 399 / 共 580）
+### `video`（未核销 397 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -986,7 +989,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 391 个见 CSV
+- …其余 389 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

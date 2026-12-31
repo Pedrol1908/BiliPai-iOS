@@ -900,6 +900,9 @@ VERIFIED_PORTS = {
     "video/ui/overlay/PlayerControlsAutoHide.kt": ("Features/Detail/PlayerControlsAutoHide.swift", "播放器控件自动隐藏超时选择（-1 永不、8/15/30 秒、其余默认）"),
     "video/ambient/AmbientEnvironment.kt": ("Features/Player/AmbientEnvironment.swift", "环境光节能/严重状态判定（省电/低电量/热状态阈值）"),
     "home/HomeImageWorkBudget.kt": ("Features/Home/HomeImageWorkBudget.swift", "首页卡片辅助工作静默窗口（180ms）与辅助工作允许判定"),
+    "video/ui/components/EpisodeSortTransition.kt": ("Features/Detail/EpisodeSortTransition.swift", "分P/合集排序切换时的位移方向（倒序 -1，其余 1）"),
+    "video/screen/VideoDetailSettledPlayerBounds.kt": ("Features/Detail/VideoDetailSettledPlayerBounds.swift", "卡片过渡/连续形变期间冻结详情播放器边界判定"),
+    "home/components/cards/VideoCardSourceInteraction.kt": ("Features/Home/VideoCardSourceInteraction.swift", "卡片按压/待处理点击的瞬时输入状态与点击时间戳"),
 }
 
 FEATURE_AREA = {
