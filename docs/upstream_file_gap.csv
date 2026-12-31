@@ -118,7 +118,7 @@ audio,audio/screen/MusicMoreMenuEntry.kt,7873,open,,Features/Audio,,无直接同
 audio,audio/screen/MusicPlayerChromePolicy.kt,1404,ported_verified,Features/Audio/MusicPlayerChromePolicy.swift,Features/Audio,,音乐播放器界面风格/封面样式/播放与切歌按钮尺寸
 audio,audio/screen/MusicPlayerContent.kt,348622,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/MusicPlayerIcons.kt,34278,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/screen/MusicPlayerLayoutPolicy.kt,10380,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/screen/MusicPlayerLayoutPolicy.kt,10380,ported_verified,Features/Audio/MusicPlayerLayoutPolicy.swift,Features/Audio,,音乐播放器页签/封面风格/布局选择/折叠屏分屏度量/上下陈列与封面尺寸
 audio,audio/screen/MusicPlayerVisualPolicy.kt,5511,ported_verified,Features/Audio/MusicPlayerVisualPolicy.swift,Features/Audio,,音乐播放器分页/播放模式图标/歌词聚焦/液态玻璃与封面流变换
 audio,audio/screen/MusicTurntableMotionPolicy.kt,1722,ported_verified,Features/Audio/MusicTurntableMotionPolicy.swift,Features/Audio,,唱针播放/静止角度、搓盘 dp→ms 换算 ±60s、2s 离散刻度与提示格式
 audio,audio/screen/MusicWavyProgressPolicy.kt,1476,ported_verified,Features/Audio/MusicWavyProgressPolicy.swift,Features/Audio,,音乐波浪进度条显示条件、常量与进度值/比例互转
@@ -1390,7 +1390,7 @@ video,video/player/PlaybackMediaNotificationProvider.kt,3548,open,,Features/Deta
 video,video/player/PlaybackNotificationColorPolicy.kt,7939,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackPageOwnership.kt,1158,ported_verified,Features/Player/PlaybackPageOwnership.swift,Features/Detail + Features/Player + Features/Video,,播放器身份引用计数与页面回收判定
 video,video/player/PlaybackService.kt,16414,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/player/PlaybackSuperIslandSharePolicy.kt,9713,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/player/PlaybackSuperIslandSharePolicy.kt,9713,ported_verified,Features/Player/PlaybackSuperIslandSharePolicy.swift,Features/Detail + Features/Player + Features/Video,,小米 HyperOS 超级岛分享数据、设备判定与 miui.focus.param.media JSON
 video,video/player/PlayerBackgroundPlaybackSession.kt,9088,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlayerKeyboardPolicy.kt,20919,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaylistManager.kt,41627,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1747,8 +1747,8 @@ video,video/ui/overlay/VideoPlayerProgressContent.kt,11687,open,,Features/Detail
 video,video/ui/overlay/VideoProgressBar.kt,50594,name_match_candidate,Features/Detail/VideoProgressBarLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/overlay/VideoProgressBarLayoutPolicy.kt,3898,ported_verified,Features/Detail/VideoProgressBarLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,进度条按窗口宽度分段尺寸与预览区高度
 video,video/ui/overlay/VideoProgressScrubbingPolicy.kt,25646,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/ViewPointSegmentBar.kt,9959,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/ViewPointSegmentBarPolicy.kt,9775,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/ViewPointSegmentBar.kt,9959,name_match_candidate,Features/Detail/ViewPointSegmentBarPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/ui/overlay/ViewPointSegmentBarPolicy.kt,9775,ported_verified,Features/Detail/ViewPointSegmentBarPolicy.swift,Features/Detail + Features/Player + Features/Video,,章节分段归一化/命中/填充比例、比例/滚动布局选择与常驻章节条显示判定
 video,video/ui/overlay/WeakNetworkPromptLearningPolicy.kt,9548,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/WeakNetworkQualityDegradeBanner.kt,32226,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitAudioPlaybackController.kt,3673,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1790,7 +1790,7 @@ video,video/ui/section/VideoDanmakuRenderSurface.kt,5475,open,,Features/Detail +
 video,video/ui/section/VideoDanmakuRenderWorkState.kt,956,ported_verified,Features/Detail/VideoDanmakuRenderWorkState.swift,Features/Detail + Features/Player + Features/Video,,弹幕画面工作是否继续（分屏/PiP 可见继续，进后台停止）
 video,video/ui/section/VideoDetailMotionBudgetPolicy.kt,552,ported_verified,Features/Detail/VideoDetailMotionBudgetPolicy.swift,Features/Detail + Features/Player + Features/Video,,切 Tab/滚动时降低详情动效预算
 video,video/ui/section/VideoDetailSecondaryButton.kt,1327,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/section/VideoInfoDisplayPolicy.kt,10575,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/section/VideoInfoDisplayPolicy.kt,10575,ported_verified,Features/Detail/VideoInfoDisplayPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频信息区入口显隐、紧凑布局、UP 统计文案、发布时间强调与荣誉徽标
 video,video/ui/section/VideoInfoSection.kt,92196,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/section/VideoNoteSection.kt,57766,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/section/VideoOutputRouter.kt,2873,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

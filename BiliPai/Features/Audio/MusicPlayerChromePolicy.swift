@@ -2,7 +2,7 @@ import Foundation
 
 /// 上游 MusicPlayerChromePolicy.kt 的 Swift 对照：音乐播放器界面风格与按钮尺寸。
 enum MusicUiStyle: Equatable { case material3, miuix }
-enum MusicCoverStyle: Equatable { case appleMusicCard }
+enum MusicCoverStyle: Equatable { case appleMusicCard, appleMusicSquare, turntable }
 struct MusicPlayerChromeSpec: Equatable {
     let uiStyle: MusicUiStyle
     let glassEnabled: Bool

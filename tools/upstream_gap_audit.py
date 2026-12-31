@@ -847,6 +847,10 @@ VERIFIED_PORTS = {
     "home/HomeVisualPalette.kt": ("Features/Home/HomeVisualPalette.swift", "首页玻璃光谱/竖屏强调色/深浅色底栏与搜索框配色"),
     "dynamic/DynamicStatusPalette.kt": ("Features/Dynamic/DynamicStatusPalette.swift", "动态点赞状态颜色（Miuix 主色/其余 tertiary）"),
     "home/components/cards/VideoCardOnlineCountStore.kt": ("Features/Home/VideoCardOnlineCountStore.swift", "卡片在线人数缓存键/展示文本、60 秒 TTL、并发去重与容量清理"),
+    "audio/screen/MusicPlayerLayoutPolicy.kt": ("Features/Audio/MusicPlayerLayoutPolicy.swift", "音乐播放器页签/封面风格/布局选择/折叠屏分屏度量/上下陈列与封面尺寸"),
+    "video/ui/overlay/ViewPointSegmentBarPolicy.kt": ("Features/Detail/ViewPointSegmentBarPolicy.swift", "章节分段归一化/命中/填充比例、比例/滚动布局选择与常驻章节条显示判定"),
+    "video/ui/section/VideoInfoDisplayPolicy.kt": ("Features/Detail/VideoInfoDisplayPolicy.swift", "视频信息区入口显隐、紧凑布局、UP 统计文案、发布时间强调与荣誉徽标"),
+    "video/player/PlaybackSuperIslandSharePolicy.kt": ("Features/Player/PlaybackSuperIslandSharePolicy.swift", "小米 HyperOS 超级岛分享数据、设备判定与 miui.focus.param.media JSON"),
 }
 
 FEATURE_AREA = {
