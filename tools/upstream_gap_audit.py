@@ -903,6 +903,7 @@ VERIFIED_PORTS = {
     "video/ui/components/EpisodeSortTransition.kt": ("Features/Detail/EpisodeSortTransition.swift", "分P/合集排序切换时的位移方向（倒序 -1，其余 1）"),
     "video/screen/VideoDetailSettledPlayerBounds.kt": ("Features/Detail/VideoDetailSettledPlayerBounds.swift", "卡片过渡/连续形变期间冻结详情播放器边界判定"),
     "home/components/cards/VideoCardSourceInteraction.kt": ("Features/Home/VideoCardSourceInteraction.swift", "卡片按压/待处理点击的瞬时输入状态与点击时间戳"),
+    "video/viewmodel/ReplyTranslationViewModel.kt": ("Features/Detail/ReplyTranslationViewModel.swift", "会话级评论翻译缓存（256 条 LRU、开关切显示、pending 去重与异步翻译结果写入）"),
 }
 
 FEATURE_AREA = {

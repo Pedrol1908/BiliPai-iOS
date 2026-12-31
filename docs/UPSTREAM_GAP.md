@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**605**
+- 已核销（ported_verified）：**606**
 - 同名/词干候选（name_match_candidate）：**150**
-- 未核销缺口（open + name_match_candidate）：**1283**
+- 未核销缺口（open + name_match_candidate）：**1282**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -49,7 +49,7 @@
 | `space` | 36 | 7 | 5 | 29 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 183 | 32 | 397 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 184 | 32 | 396 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -643,6 +643,7 @@
 | `video/viewmodel/PlaybackResumeNoticePolicy.kt` | `Features/Detail/PlaybackResumeNoticePolicy.swift` | 续播位置提示条件/到达判定、分P续播提示模型与解析 |
 | `video/viewmodel/PlayerToastPolicy.kt` | `Features/Player/PlayerToastPolicy.swift` | 播放器提示/清晰度居中高亮提示模型 |
 | `video/viewmodel/RelatedVideoPublicationGate.kt` | `Features/Player/RelatedVideoPublicationGate.swift` | 相关推荐等待主加载/发布许可并校验请求仍为当前代次 |
+| `video/viewmodel/ReplyTranslationViewModel.kt` | `Features/Detail/ReplyTranslationViewModel.swift` | 会话级评论翻译缓存（256 条 LRU、开关切显示、pending 去重与异步翻译结果写入） |
 | `video/viewmodel/SponsorContributionDraftMemory.kt` | `Features/Detail/SponsorContributionDraftMemory.swift` | 显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆 |
 | `video/viewmodel/SponsorContributionEditorState.kt` | `Features/Detail/SponsorContributionEditorState.swift` | 赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化 |
 | `video/viewmodel/SubReplyPageRequest.kt` | `Features/Detail/SubReplyPageRequest.swift` | 楼中楼分页下一页请求与失败重试请求保留 |
@@ -979,7 +980,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 397 / 共 580）
+### `video`（未核销 396 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -989,7 +990,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 389 个见 CSV
+- …其余 388 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

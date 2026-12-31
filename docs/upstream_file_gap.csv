@@ -1835,7 +1835,7 @@ video,video/viewmodel/PlayerToastPolicy.kt,755,ported_verified,Features/Player/P
 video,video/viewmodel/RelatedVideoFilter.kt,2329,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/RelatedVideoPublicationGate.kt,753,ported_verified,Features/Player/RelatedVideoPublicationGate.swift,Features/Detail + Features/Player + Features/Video,,相关推荐等待主加载/发布许可并校验请求仍为当前代次
 video,video/viewmodel/ReplyPreviewReactionViewModel.kt,3705,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/ReplyTranslationViewModel.kt,3383,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/ReplyTranslationViewModel.kt,3383,ported_verified,Features/Detail/ReplyTranslationViewModel.swift,Features/Detail + Features/Player + Features/Video,,会话级评论翻译缓存（256 条 LRU、开关切显示、pending 去重与异步翻译结果写入）
 video,video/viewmodel/SponsorContributionDraftMemory.kt,3476,ported_verified,Features/Detail/SponsorContributionDraftMemory.swift,Features/Detail + Features/Player + Features/Video,,显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆
 video,video/viewmodel/SponsorContributionEditorState.kt,3767,ported_verified,Features/Detail/SponsorContributionEditorState.swift,Features/Detail + Features/Player + Features/Video,,赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化
 video,video/viewmodel/SubReplyPageRequest.kt,641,ported_verified,Features/Detail/SubReplyPageRequest.swift,Features/Detail + Features/Player + Features/Video,,楼中楼分页下一页请求与失败重试请求保留
