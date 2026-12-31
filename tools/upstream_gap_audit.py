@@ -595,6 +595,14 @@ VERIFIED_PORTS = {
     "audio/screen/AudioNowPlayingVisibilityPolicy.kt": ("Features/Audio/AudioNowPlayingVisibilityPolicy.swift", "听视频播放器/底部栏冲突路由判定与悬浮条可见性条件"),
     "audio/lyrics/halcyon/HalcyonLyricSettings.kt": ("Features/Audio/HalcyonLyricSettings.swift", "Halcyon 歌词延迟/流速度/模糊/字号/字重等默认值常量"),
     "settings/SettingsNavDestination.kt": ("Features/Settings/SettingsNavDestination.swift", "设置导航首页/搜索/分类目的地与标题解析"),
+    "live/LiveHomeAreaSelectionPolicy.kt": ("Features/Live/LiveHomeAreaSelectionPolicy.swift", "直播首页推荐/关注/分区索引映射、分区条目回退与房间查询参数"),
+    "audio/lyrics/halcyon/HalcyonLyricTextHelpers.kt": ("Features/Audio/HalcyonLyricTextHelpers.swift", "注音需求、RTL 方向与 CJK/假名/谚文字符判断"),
+    "video/playback/policy/PlaybackAncillaryTaskPolicy.kt": ("Features/Player/PlaybackAncillaryTaskPolicy.swift", "在线人数刷新/播放心跳发送条件、会话起始时间与快照节流"),
+    "video/playback/policy/PlaybackPostLoadPlan.kt": ("Features/Player/PlaybackPostLoadPlan.swift", "播放加载后任务延迟计划（登录额外刷新互动/关注 MID，在线人数 1.5s）"),
+    "video/ui/gesture/GlassGestureLevelHapticPolicy.kt": ("Features/Detail/GlassGestureLevelHapticPolicy.swift", "液态玻璃手势 21 格/4 格大刻度触感、44/64ms 间隔与边界锁存"),
+    "video/viewmodel/PlaybackCompletionPolicy.kt": ("Features/Player/PlaybackCompletionPolicy.swift", "播放完成行为到结束动作映射、自动续播优先级、重复模式与评论交互抑制"),
+    "live/LiveHomeCategoryIndicatorPolicy.kt": ("Features/Live/LiveHomeCategoryIndicatorPolicy.swift", "直播分区选中索引、分段控件规格与跟随滚动目标"),
+    "live/LiveSuperChatExpiryPolicy.kt": ("Features/Live/LiveSuperChatExpiryPolicy.swift", "SuperChat 默认/短时限、结束时间、倒计时、去重与浮层显示"),
 }
 
 FEATURE_AREA = {

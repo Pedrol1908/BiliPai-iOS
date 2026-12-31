@@ -84,7 +84,7 @@ audio,audio/lyrics/halcyon/AppleMusicLyricLine.kt,33408,open,,Features/Audio,,�
 audio,audio/lyrics/halcyon/AppleMusicLyricsView.kt,34441,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/HalcyonLyricModels.kt,11781,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/HalcyonLyricSettings.kt,2122,ported_verified,Features/Audio/HalcyonLyricSettings.swift,Features/Audio,,Halcyon 歌词延迟/流速度/模糊/字号/字重等默认值常量
-audio,audio/lyrics/halcyon/HalcyonLyricTextHelpers.kt,2518,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/halcyon/HalcyonLyricTextHelpers.kt,2518,ported_verified,Features/Audio/HalcyonLyricTextHelpers.swift,Features/Audio,,注音需求、RTL 方向与 CJK/假名/谚文字符判断
 audio,audio/lyrics/halcyon/PlayerBlurBackground.kt,22948,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/PlayerFlowBackground.kt,3562,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/PlayerLyricPerspective.kt,11359,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -655,8 +655,8 @@ live,live/LiveFirstFrameIcon.kt,1235,open,,Features/Live,android_compose_ui,无�
 live,live/LiveFollowRowState.kt,1175,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveFollowingScreen.kt,13107,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveGridPagination.kt,1009,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveHomeAreaSelectionPolicy.kt,2516,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveHomeCategoryIndicatorPolicy.kt,2767,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveHomeAreaSelectionPolicy.kt,2516,ported_verified,Features/Live/LiveHomeAreaSelectionPolicy.swift,Features/Live,,直播首页推荐/关注/分区索引映射、分区条目回退与房间查询参数
+live,live/LiveHomeCategoryIndicatorPolicy.kt,2767,ported_verified,Features/Live/LiveHomeCategoryIndicatorPolicy.swift,Features/Live,,直播分区选中索引、分段控件规格与跟随滚动目标
 live,live/LiveHomeSelectableChip.kt,3015,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveHomeSkeleton.kt,4726,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveListScreen.kt,79112,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -694,7 +694,7 @@ live,live/LiveRoomUpdates.kt,1362,open,,Features/Live,,无直接同名 Swift 文
 live,live/LiveSearchResults.kt,3152,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveSearchScreen.kt,19761,name_match_candidate,Core/Models/LiveSearchModels.swift,Features/Live,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 live,live/LiveShieldRules.kt,2004,ported_verified,Features/Live/LiveShieldRules.swift,Features/Live,,直播屏蔽等级/排名/认证规则更新、失败收集、云端回读合并与保存流程
-live,live/LiveSuperChatExpiryPolicy.kt,2847,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveSuperChatExpiryPolicy.kt,2847,ported_verified,Features/Live/LiveSuperChatExpiryPolicy.swift,Features/Live,,SuperChat 默认/短时限、结束时间、倒计时、去重与浮层显示
 live,live/LiveSuperChatMenuPausePolicy.kt,1141,ported_verified,Features/Live/LiveSuperChatMenuPausePolicy.swift,Features/Live,,SuperChat 多菜单引用计数暂停与关闭后恢复秒数计算
 live,live/components/DanmakuEmoticonMapper.kt,2817,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveChatAutoFollow.kt,4750,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1365,8 +1365,8 @@ video,video/playback/policy/AdaptiveDashTrackPolicy.kt,5008,open,,Features/Detai
 video,video/playback/policy/EntryPlaybackHeadPrefetch.kt,4121,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/policy/NextContinuationPreheater.kt,8386,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/policy/OnlineCountPolling.kt,1978,ported_verified,Features/Player/OnlineCountPolling.swift,Features/Detail + Features/Player + Features/Video,,在线人数请求可见性过滤与 30 秒轮询
-video,video/playback/policy/PlaybackAncillaryTaskPolicy.kt,2531,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/playback/policy/PlaybackPostLoadPlan.kt,2539,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/policy/PlaybackAncillaryTaskPolicy.kt,2531,ported_verified,Features/Player/PlaybackAncillaryTaskPolicy.swift,Features/Detail + Features/Player + Features/Video,,在线人数刷新/播放心跳发送条件、会话起始时间与快照节流
+video,video/playback/policy/PlaybackPostLoadPlan.kt,2539,ported_verified,Features/Player/PlaybackPostLoadPlan.swift,Features/Detail + Features/Player + Features/Video,,播放加载后任务延迟计划（登录额外刷新互动/关注 MID，在线人数 1.5s）
 video,video/playback/policy/PlaybackPowerPolicy.kt,730,ported_verified,Features/Player/PlaybackPowerPolicy.swift,Features/Detail + Features/Player + Features/Video,,按退出停止/后台音频/迷你播放器模式选择唤醒模式
 video,video/playback/policy/PlaybackTransitionPolicy.kt,1473,ported_verified,Features/Player/PlaybackTransitionPolicy.swift,Features/Detail + Features/Player + Features/Video,,切画质过渡位置容差 500ms 保持/释放与显示画质选择
 video,video/playback/policy/PluginPollingPolicy.kt,1463,ported_verified,Features/Player/PluginPollingPolicy.swift,Features/Detail + Features/Player + Features/Video,,插件 750ms/采样 5s 轮询间隔、位置更新 400ms 节流与任务循环
@@ -1666,7 +1666,7 @@ video,video/ui/feedback/VideoActionFeedbackPolicy.kt,3013,open,,Features/Detail 
 video,video/ui/feedback/VideoTriplePressState.kt,4235,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/gesture/GestureLevelOverlay.kt,73927,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/gesture/GestureLevelOverlayPolicy.kt,9191,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/gesture/GlassGestureLevelHapticPolicy.kt,2592,open,,Features/Detail + Features/Player + Features/Video,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/gesture/GlassGestureLevelHapticPolicy.kt,2592,ported_verified,Features/Detail/GlassGestureLevelHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,gl_renderer,液态玻璃手势 21 格/4 格大刻度触感、44/64ms 间隔与边界锁存
 video,video/ui/gesture/Md3GestureLevelHapticPolicy.kt,2079,ported_verified,Features/Detail/Md3GestureLevelHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,android_runtime,手势百分比 5% 档位与 0/100 边界触感、70ms 冷却与边界锁存
 video,video/ui/gesture/PlayerGestureHandler.kt,22958,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/gesture/TwoFingerSpeedGesturePolicy.kt,3414,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1829,7 +1829,7 @@ video,video/viewmodel/CommentScrollMemory.kt,850,ported_verified,Features/Detail
 video,video/viewmodel/CommentSearchLoader.kt,3826,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/CommentSearchWorkGate.kt,1004,ported_verified,Features/Detail/CommentSearchWorkGate.swift,Features/Detail + Features/Player + Features/Video,,评论搜索消费者许可集合与隐藏时跳过补拉请求
 video,video/viewmodel/FavoriteSaveUiPolicy.kt,906,ported_verified,Features/Player/FavoriteSaveUiPolicy.swift,Features/Detail + Features/Player + Features/Video,,收藏夹选择变化后的收藏状态、计数增减与成员变更
-video,video/viewmodel/PlaybackCompletionPolicy.kt,2661,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/PlaybackCompletionPolicy.kt,2661,ported_verified,Features/Player/PlaybackCompletionPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放完成行为到结束动作映射、自动续播优先级、重复模式与评论交互抑制
 video,video/viewmodel/PlaybackResumeNoticePolicy.kt,2816,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/PlayerToastPolicy.kt,755,ported_verified,Features/Player/PlayerToastPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器提示/清晰度居中高亮提示模型
 video,video/viewmodel/RelatedVideoFilter.kt,2329,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
