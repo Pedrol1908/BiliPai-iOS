@@ -27,6 +27,17 @@ final class MessageModel: ObservableObject {
         loading = false
     }
 
+    /// 置顶/取消置顶会话（上游 setTop）
+    func toggleTop(_ session: IMSession) async {
+        guard let talker = session.talkerId?.value else { return }
+        let opType = (session.isTop?.value == 1) ? 1 : 0
+        errorMessage = nil
+        do {
+            _ = try await api.imSetTop(talkerID: talker, opType: opType)
+            await loadSessions()
+        } catch { errorMessage = error.localizedDescription }
+    }
+
     func open(_ session: IMSession) async {
         activeSession = session
         guard let talker = session.talkerId?.value else { return }
@@ -125,12 +136,22 @@ struct MessageScreen: View {
                                     Text(session.lastMsg?.content ?? "").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                                 }
                                 Spacer()
+                                if session.isTop?.value == 1 {
+                                    Image(systemName: "pin.fill").font(.caption2).foregroundStyle(BiliPalette.rose)
+                                }
                                 if let unread = session.unreadCount?.value, unread > 0 {
                                     PillTag(text: "\(unread)", tint: BiliPalette.rose)
                                 }
                             }
                         }
                         .buttonStyle(.plain)
+                        .contextMenu {
+                            Button {
+                                Task { await model.toggleTop(session) }
+                            } label: {
+                                Label(session.isTop?.value == 1 ? "取消置顶" : "置顶会话", systemImage: session.isTop?.value == 1 ? "pin.slash" : "pin")
+                            }
+                        }
                     }
                     .listStyle(.plain)
                 }

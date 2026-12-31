@@ -152,6 +152,7 @@ struct IMSession: Codable, Identifiable, Hashable {
     let accountInfo: IMAccount?
     let lastMsg: IMLastMsg?
     let unreadCount: FlexibleInt?
+    let isTop: FlexibleInt?
 }
 
 struct IMAccount: Codable, Hashable {

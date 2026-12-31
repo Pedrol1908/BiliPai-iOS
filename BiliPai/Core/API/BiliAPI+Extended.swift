@@ -196,6 +196,16 @@ extension BiliAPI {
         return uploaded
     }
 
+    /// 置顶/取消置顶私信会话（上游 setTop / session_svr/v1/session_svr/set_top，op_type 0=置顶 1=取消）
+    @discardableResult
+    func imSetTop(talkerID: Int, opType: Int) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm("https://api.vc.bilibili.com/session_svr/v1/session_svr/set_top", params: [
+            ("talker_id", "\(talkerID)"), ("session_type", "1"), ("op_type", "\(opType)"),
+            ("csrf", csrf), ("csrf_token", csrf)
+        ])
+    }
+
     /// 撤回私信消息（上游 withdrawMessage：send_msg msg_type=5，content 为 msg_key 字符串）
     @discardableResult
     func imWithdrawMessage(talkerID: Int, msgKey: Int) async throws -> EmptyPayload {

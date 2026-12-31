@@ -158,6 +158,7 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var dismissStore = FeedDismissStore.shared
     @ObservedObject var haptics = HapticSettings.shared
     @ObservedObject var tabBar = TabBarSettings.shared
+    @ObservedObject var webdavStore = WebDavBackupStore.shared
     @State private var ruleText = ""
     @State private var status = ""
     @State private var jsName = ""
@@ -342,6 +343,11 @@ struct AppearanceSettingsSheet: View {
                             backupFileURL = try SettingsBackupManager.exportFile()
                             showShareBackup = true
                             backupStatus = "备份文件已生成"
+                            if webdavStore.enabled && !webdavStore.baseUrl.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                let data = try SettingsBackupManager.exportData()
+                                let config = webdavStore.config
+                                Task { try? await WebDavBackupManager.upload(data: data, config: config) }
+                            }
                         } catch {
                             backupStatus = error.localizedDescription
                         }
@@ -352,6 +358,11 @@ struct AppearanceSettingsSheet: View {
                         showImportPicker = true
                     } label: {
                         Label("导入设置备份", systemImage: "square.and.arrow.down")
+                    }
+                    NavigationLink {
+                        WebDavBackupView()
+                    } label: {
+                        Label("WebDAV 备份", systemImage: "icloud")
                     }
                     if !backupStatus.isEmpty {
                         Text(backupStatus).font(.caption).foregroundStyle(.secondary)
