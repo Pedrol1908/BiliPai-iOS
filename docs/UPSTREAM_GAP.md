@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**493**
+- 已核销（ported_verified）：**496**
 - 同名/词干候选（name_match_candidate）：**136**
-- 未核销缺口（open + name_match_candidate）：**1395**
+- 未核销缺口（open + name_match_candidate）：**1392**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -19,7 +19,7 @@
 | `anime4k` | 16 | 5 | 0 | 11 | 16 | 无（GPU 着色器，需 Metal/AVFoundation 评估） |
 | `appfunctions` | 2 | 1 | 1 | 1 | 1 | Features/Intents |
 | `article` | 25 | 9 | 5 | 16 | 7 | Features/Article + Core/API/BiliAPI+Article |
-| `audio` | 79 | 24 | 12 | 55 | 14 | Features/Audio |
+| `audio` | 79 | 25 | 12 | 54 | 14 | Features/Audio |
 | `bangumi` | 48 | 13 | 5 | 35 | 15 | Features/Bangumi |
 | `cast` | 9 | 4 | 0 | 5 | 9 | 系统 AirPlay/ShareSheet（无独立投屏实现） |
 | `category` | 1 | 0 | 1 | 1 | 1 | Features/Category |
@@ -28,7 +28,7 @@
 | `download` | 46 | 24 | 2 | 22 | 9 | Features/Download |
 | `dynamic` | 100 | 25 | 9 | 75 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 85 | 10 | 141 | 47 | Features/Home |
+| `home` | 226 | 87 | 10 | 139 | 47 | Features/Home |
 | `list` | 48 | 22 | 4 | 26 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 23 | 7 | 67 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
@@ -91,6 +91,7 @@
 | `audio/lyrics/halcyon/HalcyonLyricTextHelpers.kt` | `Features/Audio/HalcyonLyricTextHelpers.swift` | 注音需求、RTL 方向与 CJK/假名/谚文字符判断 |
 | `audio/player/AudioLibraryPolicy.kt` | `Features/Audio/AudioLibraryPolicy.swift` | 音频库 mediaId 定位、请求索引回退与快照选择 |
 | `audio/player/AudioNowPlayingSession.kt` | `Features/Audio/AudioNowPlayingSession.swift` | 听歌会话活跃/音频模式返回/悬浮条可见/沉浸封面主色状态发布 |
+| `audio/player/BackgroundAudioProtocol.kt` | `Features/Audio/BackgroundAudioProtocol.swift` | 后台音频快照模型、持久化清理、可转移判定、分P展开与下一曲索引 |
 | `audio/player/MusicPlaybackContract.kt` | `Features/Audio/MusicPlaybackContract.swift` | 音乐播放来源/归属、队列控制状态与播放器 UI 状态模型 |
 | `audio/player/PlayerVolumeFadeController.kt` | `Features/Audio/PlayerVolumeFadeController.swift` | 定时关闭渐弱淡出与静音淡入（始终恢复/落到目标音量） |
 | `audio/player/SleepTimerFadePolicy.kt` | `Features/Audio/SleepTimerFadePolicy.swift` | 睡眠定时渐弱窗口/音量曲线、深夜时段与结束文案 |
@@ -193,10 +194,12 @@
 | `home/HomeFeedSkeletonVisualSpec.kt` | `Features/Home/HomeFeedSkeletonVisualSpec.swift` | 首页初始骨架在非热门/直播且无数据无错误时显示 |
 | `home/HomeFeedVideoSource.kt` | `Features/Home/HomeFeedVideoSource.swift` | 推荐刷新索引、首页分类信息流类型、flush 场景与分页大小 |
 | `home/HomeFollowFeedMappingPolicy.kt` | `Features/Home/HomeFollowFeedMappingPolicy.swift` | 关注流动态转视频 aid 回退与 bvid 非空纳入条件 |
+| `home/HomeFollowFeedProcessor.kt` | `Features/Home/HomeFollowFeedProcessor.swift` | 关注动态转视频卡、时长/统计文本解析与增量刷新合并 |
 | `home/HomeFourByThreeCoverLookup.kt` | `Features/Home/HomeFourByThreeCoverLookup.swift` | 4:3 档按需取官方 cover43 的状态/占位/预取与个人卡封面 |
 | `home/HomeHeaderReturn.kt` | `Features/Home/HomeHeaderReturn.swift` | 首页顶部控件返回落位阶段更新（取消不回退为已返回）与单次消费 |
 | `home/HomeHeroCarouselPolicy.kt` | `Features/Home/HomeHeroCarouselPolicy.swift` | 首页 Hero 轮播数量/宽高比例/布局/卡片变换与预览透明度 |
 | `home/HomeLiveTabRoutingPolicy.kt` | `Features/Home/HomeLiveTabRoutingPolicy.swift` | 首页顶栏直播/追番嵌入页、返回目标页与滚动目标解析 |
+| `home/HomeMemoryRecovery.kt` | `Features/Home/HomeMemoryRecovery.swift` | 首页内存恢复快照模型、支持分类、锚点索引与版式变化后的偏移恢复 |
 | `home/HomeNotInterestedPolicy.kt` | `Features/Home/HomeNotInterestedPolicy.swift` | 不感兴趣动作/撤销恢复/反馈关键词提取与本地过滤 |
 | `home/HomeOverlayMotionPolicy.kt` | `Features/Home/HomeOverlayMotionPolicy.swift` | 首页刷新提示/撤销按钮/预览浮层/侧边导航动效时长规格 |
 | `home/HomePagerPageWork.kt` | `Features/Home/HomePagerPageWork.swift` | 首页 Pager 页面可见/收集更新/附加工作权限判定 |
@@ -588,7 +591,7 @@
 - `article/ArticleCollectionScreen.kt`（4397 B） [platform_hint: android_compose_ui]
 - …其余 8 个见 CSV
 
-### `audio`（未核销 55 / 共 79）
+### `audio`（未核销 54 / 共 79）
 
 - `audio/screen/MusicPlayerContent.kt`（348622 B）
 - `audio/screen/ListenVideoScreen.kt`（106780 B） [platform_hint: android_compose_ui]
@@ -598,7 +601,7 @@
 - `audio/screen/AudioNowPlayingBar.kt`（53309 B） [platform_hint: android_compose_ui]
 - `audio/screen/ExternalPlaylistImportDialog.kt`（51475 B） [platform_hint: android_compose_ui]
 - `audio/screen/Music3DCoverFlow.kt`（43800 B）
-- …其余 47 个见 CSV
+- …其余 46 个见 CSV
 
 ### `bangumi`（未核销 35 / 共 48）
 
@@ -670,7 +673,7 @@
 - `following/FanManagementViewModel.kt`（3201 B）
 - `following/RemoveFanConfirmDialog.kt`（1140 B） [platform_hint: android_compose_ui]
 
-### `home`（未核销 141 / 共 226）
+### `home`（未核销 139 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -680,7 +683,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 133 个见 CSV
+- …其余 131 个见 CSV
 
 ### `list`（未核销 26 / 共 48）
 

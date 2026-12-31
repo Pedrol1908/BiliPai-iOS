@@ -791,6 +791,9 @@ VERIFIED_PORTS = {
     "message/ChatStructuredMessages.kt": ("Features/Message/ChatStructuredMessages.swift", "私信通知/推荐卡片/提示消息 JSON 解析"),
     "home/components/SideBarMotionSpec.kt": ("Features/Home/SideBarMotionSpec.swift", "导航图标跨选缩放/抬升/摇摆与弹簧参数"),
     "settings/share/SettingsShareModels.kt": ("Features/Settings/SettingsShareModels.swift", "设置分享/导入导出配置模型与预览/结果/会话结构"),
+    "home/HomeMemoryRecovery.kt": ("Features/Home/HomeMemoryRecovery.swift", "首页内存恢复快照模型、支持分类、锚点索引与版式变化后的偏移恢复"),
+    "home/HomeFollowFeedProcessor.kt": ("Features/Home/HomeFollowFeedProcessor.swift", "关注动态转视频卡、时长/统计文本解析与增量刷新合并"),
+    "audio/player/BackgroundAudioProtocol.kt": ("Features/Audio/BackgroundAudioProtocol.swift", "后台音频快照模型、持久化清理、可转移判定、分P展开与下一曲索引"),
 }
 
 FEATURE_AREA = {

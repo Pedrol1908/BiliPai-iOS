@@ -94,7 +94,7 @@ audio,audio/player/AudioLibraryPolicy.kt,2074,ported_verified,Features/Audio/Aud
 audio,audio/player/AudioMediaLibrary.kt,4815,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/AudioNowPlayingSession.kt,1126,ported_verified,Features/Audio/AudioNowPlayingSession.swift,Features/Audio,,听歌会话活跃/音频模式返回/悬浮条可见/沉浸封面主色状态发布
 audio,audio/player/BackgroundAudioConnection.kt,5899,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/player/BackgroundAudioProtocol.kt,6353,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/player/BackgroundAudioProtocol.kt,6353,ported_verified,Features/Audio/BackgroundAudioProtocol.swift,Features/Audio,,后台音频快照模型、持久化清理、可转移判定、分P展开与下一曲索引
 audio,audio/player/BackgroundAudioService.kt,84073,open,,Features/Audio,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/MusicPlaybackContract.kt,3611,ported_verified,Features/Audio/MusicPlaybackContract.swift,Features/Audio,,音乐播放来源/归属、队列控制状态与播放器 UI 状态模型
 audio,audio/player/PlayerVolumeFadeController.kt,5023,ported_verified,Features/Audio/PlayerVolumeFadeController.swift,Features/Audio,,定时关闭渐弱淡出与静音淡入（始终恢复/落到目标音量）
@@ -395,7 +395,7 @@ home,home/HomeFeedSkeletonVisualSpec.kt,929,ported_verified,Features/Home/HomeFe
 home,home/HomeFeedStateCollection.kt,1794,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFeedVideoSource.kt,4358,ported_verified,Features/Home/HomeFeedVideoSource.swift,Features/Home,,推荐刷新索引、首页分类信息流类型、flush 场景与分页大小
 home,home/HomeFollowFeedMappingPolicy.kt,345,ported_verified,Features/Home/HomeFollowFeedMappingPolicy.swift,Features/Home,,关注流动态转视频 aid 回退与 bvid 非空纳入条件
-home,home/HomeFollowFeedProcessor.kt,5425,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeFollowFeedProcessor.kt,5425,ported_verified,Features/Home/HomeFollowFeedProcessor.swift,Features/Home,,关注动态转视频卡、时长/统计文本解析与增量刷新合并
 home,home/HomeFollowFeedSource.kt,2925,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFourByThreeCoverLookup.kt,3708,ported_verified,Features/Home/HomeFourByThreeCoverLookup.swift,Features/Home,,4:3 档按需取官方 cover43 的状态/占位/预取与个人卡封面
 home,home/HomeGlassVisualPolicy.kt,28104,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -406,7 +406,7 @@ home,home/HomeHeroCarouselDrawerGesture.kt,3610,open,,Features/Home,android_comp
 home,home/HomeHeroCarouselPolicy.kt,7944,ported_verified,Features/Home/HomeHeroCarouselPolicy.swift,Features/Home,,首页 Hero 轮播数量/宽高比例/布局/卡片变换与预览透明度
 home,home/HomeImageWorkBudget.kt,3127,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeLiveTabRoutingPolicy.kt,2138,ported_verified,Features/Home/HomeLiveTabRoutingPolicy.swift,Features/Home,,首页顶栏直播/追番嵌入页、返回目标页与滚动目标解析
-home,home/HomeMemoryRecovery.kt,6210,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeMemoryRecovery.kt,6210,ported_verified,Features/Home/HomeMemoryRecovery.swift,Features/Home,,首页内存恢复快照模型、支持分类、锚点索引与版式变化后的偏移恢复
 home,home/HomeNativePagerDrawerGesture.kt,6111,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeNotInterestedPolicy.kt,9647,ported_verified,Features/Home/HomeNotInterestedPolicy.swift,Features/Home,,不感兴趣动作/撤销恢复/反馈关键词提取与本地过滤
 home,home/HomeOverlayMotionPolicy.kt,1104,ported_verified,Features/Home/HomeOverlayMotionPolicy.swift,Features/Home,,首页刷新提示/撤销按钮/预览浮层/侧边导航动效时长规格
