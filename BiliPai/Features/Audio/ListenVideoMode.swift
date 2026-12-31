@@ -8,6 +8,7 @@ struct ListenVideoMode: View {
     @StateObject private var model: ListenModeModel
     @State private var importLyrics = false
     @State private var showHistory = false
+    @State private var showLocalAudio = false
     @Environment(\.dismiss) private var dismiss
 
     init(api: BiliAPI, vault: CredentialVault, queue: [FeedItem]) {
@@ -30,6 +31,7 @@ struct ListenVideoMode: View {
                     Button { Task { await model.loadMusicRanking() } } label: { Image(systemName: "music.note.list") }
                     Button { importLyrics = true } label: { Image(systemName: "text.bubble") }
                     Button { showHistory = true } label: { Image(systemName: "clock.arrow.circlepath") }
+                    Button { showLocalAudio = true } label: { Image(systemName: "music.note.house") }
                 }
                 Spacer()
                 if model.vinylMode { vinylDisc } else { coverCard }
@@ -71,6 +73,9 @@ struct ListenVideoMode: View {
             ListenHistorySheet { entry in
                 model.playEntry(entry)
             }
+        }
+        .sheet(isPresented: $showLocalAudio) {
+            LocalAudioLibrarySheet()
         }
         .fileImporter(isPresented: $importLyrics, allowedContentTypes: [.plainText]) { result in
             if case .success(let url) = result { model.importLyrics(url: url) }

@@ -1,0 +1,257 @@
+import SwiftUI
+import AVFoundation
+import MediaPlayer
+import UIKit
+import UniformTypeIdentifiers
+
+@MainActor
+final class LocalAudioPlayerModel: ObservableObject {
+    @Published private(set) var track: LocalAudioTrack
+    @Published private(set) var isPlaying = false
+    @Published private(set) var currentTime: TimeInterval = 0
+    @Published private(set) var duration: TimeInterval = 0
+    private var player: AVPlayer?
+    private var ticker: Timer?
+    private let tracks: [LocalAudioTrack]
+    private var index: Int
+
+    init(tracks: [LocalAudioTrack], initialIndex: Int) {
+        let safeIndex = tracks.indices.contains(initialIndex) ? initialIndex : 0
+        self.tracks = tracks
+        self.index = safeIndex
+        self.track = tracks[safeIndex]
+    }
+
+    func start() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        NowPlayingController.shared.register()
+        NowPlayingController.shared.onToggle = { [weak self] in self?.toggle() }
+        NowPlayingController.shared.onNext = { [weak self] in self?.next() }
+        NowPlayingController.shared.onPrevious = { [weak self] in self?.previous() }
+        loadCurrent()
+    }
+
+    private func loadCurrent() {
+        player?.pause()
+        let p = AVPlayer(url: track.url)
+        player = p
+        currentTime = 0
+        duration = track.duration > 0 ? track.duration : (p.currentItem?.duration.seconds ?? 0)
+        p.play()
+        isPlaying = true
+        NowPlayingController.shared.update(title: track.displayTitle, artist: track.displayArtist, duration: duration)
+        ticker?.invalidate()
+        ticker = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, let p = self.player else { return }
+                let t = p.currentTime().seconds
+                if t.isFinite { self.currentTime = max(0, t) }
+                if let d = p.currentItem?.duration.seconds, d.isFinite, d > 0 { self.duration = d }
+                if self.isPlaying, self.duration > 1, self.currentTime >= self.duration - 0.2 {
+                    if self.index + 1 < self.tracks.count {
+                        self.next()
+                    } else {
+                        self.isPlaying = false
+                        p.pause()
+                    }
+                }
+            }
+        }
+    }
+
+    func toggle() {
+        guard let player else { return }
+        if isPlaying { player.pause() } else { player.play() }
+        isPlaying.toggle()
+    }
+
+    func seek(_ time: TimeInterval) {
+        let clamped = min(max(time, 0), max(duration, 0))
+        player?.seek(to: CMTime(seconds: clamped, preferredTimescale: 600))
+        currentTime = clamped
+    }
+
+    func next() {
+        guard index + 1 < tracks.count else { return }
+        index += 1
+        track = tracks[index]
+        loadCurrent()
+    }
+
+    func previous() {
+        guard index > 0 else { return }
+        index -= 1
+        track = tracks[index]
+        loadCurrent()
+    }
+
+    func stop() {
+        ticker?.invalidate()
+        ticker = nil
+        player?.pause()
+        player = nil
+        isPlaying = false
+    }
+}
+
+/// 本地音乐库（对齐上游 LocalAudioLibraryPage：导入/扫描本地音频、元数据标签、专辑封面、列表播放）
+struct LocalAudioLibrarySheet: View {
+    @ObservedObject private var store = LocalAudioStore.shared
+    @State private var showImporter = false
+    @State private var playTracks: [LocalAudioTrack] = []
+    @State private var playIndex = 0
+    @State private var showPlayer = false
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if store.loading && store.tracks.isEmpty {
+                    ProgressView().tint(BiliPalette.rose).frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if store.tracks.isEmpty {
+                    VStack(spacing: 10) {
+                        Image(systemName: "music.note.list").font(.largeTitle).foregroundStyle(BiliPalette.rose)
+                        Text("暂无本地音频").font(.subheadline.weight(.semibold))
+                        Text("支持 mp3/flac/m4a/aac/wav/ogg/opus 等格式")
+                            .font(.caption2).foregroundStyle(.secondary)
+                        Button("导入音频文件") { showImporter = true }
+                            .buttonStyle(.borderedProminent).tint(BiliPalette.rose)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    List {
+                        ForEach(Array(store.tracks.enumerated()), id: \.element.id) { idx, track in
+                            HStack(spacing: 8) {
+                                Button {
+                                    playTracks = store.tracks
+                                    playIndex = idx
+                                    showPlayer = true
+                                } label: {
+                                    HStack(spacing: 10) {
+                                        artwork(track, size: 48)
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(track.displayTitle).font(.subheadline.weight(.semibold)).lineLimit(1)
+                                            Text(track.displayArtist).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                        }
+                                        Spacer()
+                                        Text(Self.durationText(track.duration)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                                    }
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                Button { store.remove(track) } label: {
+                                    Image(systemName: "trash").font(.caption).foregroundStyle(.secondary)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                    .listStyle(.plain)
+                }
+            }
+            .navigationTitle("本地音乐")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) { Button("完成") { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) { Button { showImporter = true } label: { Image(systemName: "plus") } }
+            }
+            .task { await store.load() }
+            .fileImporter(isPresented: $showImporter, allowedContentTypes: [.audio], allowsMultipleSelection: true) { result in
+                if case .success(let urls) = result { Task { await store.importFiles(urls) } }
+            }
+            .sheet(isPresented: $showPlayer) {
+                if !playTracks.isEmpty {
+                    LocalAudioPlayerSheet(tracks: playTracks, initialIndex: playIndex)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func artwork(_ track: LocalAudioTrack, size: CGFloat) -> some View {
+        if let data = track.artworkData, let image = UIImage(data: data) {
+            Image(uiImage: image).resizable().scaledToFill()
+                .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+        } else {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(BiliPalette.brandGradient)
+                .frame(width: size, height: size)
+                .overlay(Image(systemName: "music.note").foregroundStyle(.white))
+        }
+    }
+
+    private static func durationText(_ seconds: TimeInterval) -> String {
+        let total = max(0, Int(seconds))
+        if total >= 3600 { return String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60) }
+        return String(format: "%d:%02d", total / 60, total % 60)
+    }
+}
+
+struct LocalAudioPlayerSheet: View {
+    @StateObject private var model: LocalAudioPlayerModel
+    @Environment(\.dismiss) private var dismiss
+
+    init(tracks: [LocalAudioTrack], initialIndex: Int) {
+        _model = StateObject(wrappedValue: LocalAudioPlayerModel(tracks: tracks, initialIndex: initialIndex))
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                Spacer()
+                if let data = model.track.artworkData, let image = UIImage(data: data) {
+                    Image(uiImage: image).resizable().scaledToFill()
+                        .frame(width: 240, height: 240)
+                        .clipShape(RoundedRectangle(cornerRadius: 20))
+                        .shadow(color: .black.opacity(0.2), radius: 16, y: 6)
+                } else {
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(BiliPalette.brandGradient)
+                        .frame(width: 240, height: 240)
+                        .overlay(Image(systemName: "music.note").font(.system(size: 64)).foregroundStyle(.white))
+                }
+                VStack(spacing: 6) {
+                    Text(model.track.displayTitle).font(.headline).lineLimit(2).multilineTextAlignment(.center)
+                    Text(model.track.displayArtist).font(.subheadline).foregroundStyle(.secondary)
+                    if !model.track.album.isEmpty {
+                        Text(model.track.album).font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+                VStack(spacing: 4) {
+                    Slider(value: Binding(get: { model.currentTime }, set: { model.seek($0) }), in: 0...max(1, model.duration))
+                        .tint(BiliPalette.rose)
+                    HStack {
+                        Text(Self.timeText(model.currentTime)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                        Spacer()
+                        Text(Self.timeText(model.duration)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.horizontal, 24)
+                HStack(spacing: 36) {
+                    Button { model.previous() } label: { Image(systemName: "backward.fill").font(.title2) }
+                    Button { model.toggle() } label: {
+                        Image(systemName: model.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                            .font(.system(size: 56))
+                    }
+                    .foregroundStyle(BiliPalette.rose)
+                    Button { model.next() } label: { Image(systemName: "forward.fill").font(.title2) }
+                }
+                Spacer()
+            }
+            .padding(20)
+            .navigationTitle("本地播放")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } } }
+            .task { model.start() }
+            .onDisappear { model.stop() }
+        }
+    }
+
+    private static func timeText(_ t: TimeInterval) -> String {
+        let total = max(0, Int(t.isFinite ? t : 0))
+        if total >= 3600 { return String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60) }
+        return String(format: "%02d:%02d", total / 60, total % 60)
+    }
+}

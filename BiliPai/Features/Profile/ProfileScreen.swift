@@ -117,6 +117,12 @@ struct ProfileScreen: View {
                 quickEntry("trophy.fill", "赛事", .orange)
             }
             .buttonStyle(.plain)
+            NavigationLink {
+                LocalAudioLibrarySheet()
+            } label: {
+                quickEntry("music.note", "本地音乐", .green)
+            }
+            .buttonStyle(.plain)
         }
     }
 

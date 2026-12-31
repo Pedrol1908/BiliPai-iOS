@@ -1,0 +1,101 @@
+import Foundation
+import AVFoundation
+import Combine
+
+/// 本地音频库（对齐上游 LocalAudioLibraryPage / LocalAudioScanner / LocalAudioTagReader 的 iOS 等效实现）
+@MainActor
+final class LocalAudioStore: ObservableObject {
+    static let shared = LocalAudioStore()
+    @Published private(set) var tracks: [LocalAudioTrack] = []
+    @Published private(set) var loading = false
+    @Published var errorMessage: String?
+
+    private let folderName = "LocalAudio"
+    static let supportedExtensions: Set<String> = [
+        "mp3", "flac", "m4a", "aac", "wav", "ogg", "opus", "alac", "aif", "aiff", "aifc", "caf", "m4b"
+    ]
+
+    private var directory: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent(folderName, isDirectory: true)
+    }
+
+    private init() {}
+
+    func load() async {
+        guard !loading else { return }
+        loading = true
+        errorMessage = nil
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let files = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+                .filter { Self.supportedExtensions.contains($0.pathExtension.lowercased()) }
+            var loaded: [LocalAudioTrack] = []
+            for url in files {
+                loaded.append(await Self.makeTrack(url: url))
+            }
+            tracks = loaded.sorted { $0.displayTitle.localizedCompare($1.displayTitle) == .orderedAscending }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        loading = false
+    }
+
+    func importFiles(_ urls: [URL]) async {
+        errorMessage = nil
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            for url in urls {
+                let accessing = url.startAccessingSecurityScopedResource()
+                defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+                let ext = url.pathExtension.lowercased()
+                guard Self.supportedExtensions.contains(ext) else { continue }
+                var dest = directory.appendingPathComponent(url.lastPathComponent)
+                if FileManager.default.fileExists(atPath: dest.path) {
+                    let base = url.deletingPathExtension().lastPathComponent
+                    let stamp = Int(Date().timeIntervalSince1970)
+                    dest = directory.appendingPathComponent("\(base)-\(stamp).\(ext)")
+                }
+                try FileManager.default.copyItem(at: url, to: dest)
+            }
+            await load()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    func remove(_ track: LocalAudioTrack) {
+        try? FileManager.default.removeItem(at: track.url)
+        tracks.removeAll { $0.id == track.id }
+    }
+
+    private static func makeTrack(url: URL) async -> LocalAudioTrack {
+        let asset = AVURLAsset(url: url)
+        let duration = (try? await asset.load(.duration))?.seconds ?? 0
+        let metadata = (try? await asset.load(.commonMetadata)) ?? []
+        var title = ""
+        var artist = ""
+        var album = ""
+        var artwork: Data?
+        for item in metadata {
+            guard let key = item.commonKey else { continue }
+            switch key {
+            case .commonKeyTitle: title = item.stringValue ?? ""
+            case .commonKeyArtist: artist = item.stringValue ?? ""
+            case .commonKeyAlbumName: album = item.stringValue ?? ""
+            case .commonKeyArtwork: artwork = item.dataValue
+            default: break
+            }
+        }
+        return LocalAudioTrack(
+            id: url.path,
+            url: url,
+            fileName: url.deletingPathExtension().lastPathComponent,
+            title: title.trimmingCharacters(in: .whitespacesAndNewlines),
+            artist: artist.trimmingCharacters(in: .whitespacesAndNewlines),
+            album: album.trimmingCharacters(in: .whitespacesAndNewlines),
+            duration: duration.isFinite ? max(0, duration) : 0,
+            artworkData: artwork
+        )
+    }
+}
