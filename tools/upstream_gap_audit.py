@@ -580,6 +580,14 @@ VERIFIED_PORTS = {
     "video/playback/session/PlaybackHistorySession.kt": ("Features/Player/PlaybackHistorySession.swift", "绑定媒体真正播放后才允许写历史、进度捕获与结束位置"),
     "video/playback/loader/PlaybackRequest.kt": ("Features/Player/PlaybackRequest.swift", "播放请求在途匹配、权益变更重试、进度 cid 解析与创建时语言/编码归一化"),
     "video/state/PlayerLifecyclePlaybackPolicy.kt": ("Features/Player/PlayerLifecyclePlaybackPolicy.swift", "生命周期暂停/恢复意图、缓冲中保留恢复意图、播放原因清除与音量恢复判定"),
+    "home/HomePagerPageWork.kt": ("Features/Home/HomePagerPageWork.swift", "首页 Pager 页面可见/收集更新/附加工作权限判定"),
+    "home/HomeLiveTabRoutingPolicy.kt": ("Features/Home/HomeLiveTabRoutingPolicy.swift", "首页顶栏直播/追番嵌入页、返回目标页与滚动目标解析"),
+    "video/state/VideoPlayerMetadata.kt": ("Features/Detail/VideoPlayerMetadata.swift", "播放器媒体身份/标题/作者/封面元数据映射"),
+    "video/ui/overlay/PiliEpisodeNavigation.kt": ("Features/Detail/PiliEpisodeNavigation.swift", "分P/外部队列/合集/相关推荐上一集下一集遍历（反向、循环、自动连播）"),
+    "video/ui/overlay/MiniPlayerOverlayChromePolicy.kt": ("Features/Player/MiniPlayerOverlayChromePolicy.swift", "迷你播放器控制层显示/进度条透明度与按宽高布局按钮"),
+    "video/ui/components/ReplyCommentImageSaver.kt": ("Features/Comment/ReplyCommentImageSaver.swift", "评论分享图片作者/正文/精确时间与点赞/二维码地址/生成时间规格"),
+    "video/playback/policy/OnlineCountPolling.kt": ("Features/Player/OnlineCountPolling.swift", "在线人数请求可见性过滤与 30 秒轮询"),
+    "video/playback/policy/PluginPollingPolicy.kt": ("Features/Player/PluginPollingPolicy.swift", "插件 750ms/采样 5s 轮询间隔、位置更新 400ms 节流与任务循环"),
 }
 
 FEATURE_AREA = {
