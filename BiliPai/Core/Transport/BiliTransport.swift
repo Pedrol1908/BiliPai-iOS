@@ -173,6 +173,25 @@ final class BiliTransport {
         return envelope.data ?? EmptyPayload()
     }
 
+    /// 表单 POST 返回原始 Data（用于返回结构不固定/需手动校验 code 的接口，如直播弹幕发送）
+    func postFormRaw(_ path: String, params: [(String, String)]) async throws -> Data {
+        let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: []) : buildURL(path: path, params: [])
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", forHTTPHeaderField: "User-Agent")
+        req.setValue("https://live.bilibili.com/", forHTTPHeaderField: "Referer")
+        let cookie = vault.cookieHeader
+        if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
+        req.httpBody = Data(params.map { "\($0.0)=\(WBISigner.encoded($0.1))" }.joined(separator: "&").utf8)
+        let (data, response) = try await session.data(for: req)
+        if let http = response as? HTTPURLResponse {
+            vault.absorbSetCookie(from: http)
+            guard (200..<300).contains(http.statusCode) else { throw BiliError.transport("HTTP \(http.statusCode)") }
+        }
+        return data
+    }
+
     /// 表单 POST 并解码业务 data（如视频笔记保存返回 note_id）
     func postFormDecoding<T: Decodable>(_ path: String, params: [(String, String)]) async throws -> T {
         let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: []) : buildURL(path: path, params: [])

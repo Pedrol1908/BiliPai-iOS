@@ -275,6 +275,8 @@ struct LiveRoomScreen: View {
     @State private var showVote = false
     @State private var showEmoticons = false
     @State private var redPocket: LiveRedPocketInfo?
+    @State private var danmakuText = ""
+    @State private var sendingDanmaku = false
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -373,6 +375,29 @@ struct LiveRoomScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(.regularMaterial)
                 }
+                if detail != nil {
+                    HStack(spacing: 8) {
+                        TextField("发条弹幕…", text: $danmakuText)
+                            .textFieldStyle(.roundedBorder)
+                            .onSubmit { Task { await sendDanmaku() } }
+                        Button {
+                            Task { await sendDanmaku() }
+                        } label: {
+                            if sendingDanmaku {
+                                ProgressView().scaleEffect(0.8)
+                            } else {
+                                Label("发送", systemImage: "paperplane.fill")
+                                    .font(.caption.weight(.semibold))
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(BiliPalette.rose)
+                        .disabled(sendingDanmaku || danmakuText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
+                    .background(.regularMaterial)
+                }
             }
         }
         .toolbar {
@@ -417,6 +442,23 @@ struct LiveRoomScreen: View {
         } catch {
             likeMessage = error.localizedDescription
         }
+    }
+
+    /// 发送直播弹幕（上游 sendLiveDanmaku / msg/send）
+    private func sendDanmaku() async {
+        let text = danmakuText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, !sendingDanmaku else { return }
+        let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
+        guard roomID > 0 else { likeMessage = "缺少直播间房间号"; return }
+        sendingDanmaku = true
+        do {
+            let result = try await api.sendLiveDanmaku(roomID: roomID, message: text)
+            danmakuText = ""
+            likeMessage = result.audited ? "弹幕已发送，等待审核" : "弹幕已发送"
+        } catch {
+            likeMessage = error.localizedDescription
+        }
+        sendingDanmaku = false
     }
 
     private func load() async {

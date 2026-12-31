@@ -18,6 +18,11 @@ final class SpaceModel: ObservableObject {
     @Published private(set) var articleError: String?
     private var articlePage = 1
     private var articleHasMore = true
+    @Published private(set) var cheese: [SpaceCheeseItem] = []
+    @Published private(set) var cheeseLoading = false
+    @Published private(set) var cheeseError: String?
+    private var cheesePage = 1
+    private var cheeseHasMore = true
     private var opusNext = ""
     private var opusHasMore = true
     @Published private(set) var loading = false
@@ -105,6 +110,34 @@ final class SpaceModel: ObservableObject {
         }
         articleLoading = false
     }
+
+    /// UP主空间课堂（上游 getSpaceCheese / pugv/app/web/season/page）
+    func loadCheese(reset: Bool = false) async {
+        guard !cheeseLoading else { return }
+        if reset { cheesePage = 1; cheeseHasMore = true }
+        else if !cheeseHasMore { return }
+        cheeseLoading = true
+        cheeseError = nil
+        do {
+            let page = try await api.spaceCheese(mid: mid, page: cheesePage)
+            if reset {
+                cheese = page.items
+            } else {
+                let existing = Set(cheese.map { $0.id })
+                cheese.append(contentsOf: page.items.filter { !existing.contains($0.id) })
+            }
+            cheeseHasMore = page.hasNext && !page.items.isEmpty
+            cheesePage += 1
+        } catch {
+            cheeseError = error.localizedDescription
+        }
+        cheeseLoading = false
+    }
+}
+
+struct SpaceTabItem: Identifiable {
+    let id: Int
+    let title: String
 }
 
 struct SpaceScreen: View {
@@ -113,6 +146,18 @@ struct SpaceScreen: View {
     let vault: CredentialVault
     @StateObject private var model: SpaceModel
     @State private var mode = 0
+
+    private var tabs: [SpaceTabItem] {
+        [
+            SpaceTabItem(id: 0, title: "投稿 \(model.videos.count)"),
+            SpaceTabItem(id: 1, title: "动态 \(model.dynamics.count)"),
+            SpaceTabItem(id: 2, title: "图文 \(model.opusItems.count)"),
+            SpaceTabItem(id: 3, title: "合集"),
+            SpaceTabItem(id: 4, title: "音频 \(model.audios.count)"),
+            SpaceTabItem(id: 5, title: "专栏 \(model.articles.count)"),
+            SpaceTabItem(id: 6, title: "课堂 \(model.cheese.count)")
+        ]
+    }
 
     init(mid: Int, api: BiliAPI, vault: CredentialVault) {
         self.mid = mid
@@ -126,15 +171,22 @@ struct SpaceScreen: View {
             LazyVStack(spacing: 14) {
                 profileCard
                 followRow
-                Picker("空间内容", selection: $mode) {
-                    Text("投稿 \(model.videos.count)").tag(0)
-                    Text("动态 \(model.dynamics.count)").tag(1)
-                    Text("图文 \(model.opusItems.count)").tag(2)
-                    Text("合集").tag(3)
-                    Text("音频 \(model.audios.count)").tag(4)
-                    Text("专栏 \(model.articles.count)").tag(5)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(tabs) { tab in
+                            Button { mode = tab.id } label: {
+                                Text(tab.title).font(.caption.weight(.semibold))
+                                    .foregroundStyle(mode == tab.id ? .white : .primary)
+                                    .padding(.horizontal, 12).padding(.vertical, 6)
+                                    .background {
+                                        if mode == tab.id { Capsule().fill(BiliPalette.rose) }
+                                        else { Capsule().fill(.ultraThinMaterial) }
+                                    }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 }
-                .pickerStyle(.segmented)
                 if let error = model.errorMessage, model.videos.isEmpty {
                     FeedStateView(message: error) { Task { await model.load() } }
                 } else if mode == 0 {
@@ -147,8 +199,10 @@ struct SpaceScreen: View {
                     SpaceCollectionsView(mid: mid, api: api, vault: vault)
                 } else if mode == 4 {
                     audioList
-                } else {
+                } else if mode == 5 {
                     articleSection
+                } else {
+                    cheeseSection
                 }
             }
             .padding(14)
@@ -167,10 +221,64 @@ struct SpaceScreen: View {
             if mode == 5 && model.articles.isEmpty && !model.articleLoading {
                 await model.loadArticles(reset: true)
             }
+            if mode == 6 && model.cheese.isEmpty && !model.cheeseLoading {
+                await model.loadCheese(reset: true)
+            }
         }
         .navigationDestination(for: String.self) { bvid in
             VideoDetailView(bvid: bvid, api: api, vault: vault)
         }
+    }
+
+    @ViewBuilder
+    private var cheeseSection: some View {
+        if model.cheeseLoading && model.cheese.isEmpty {
+            ProgressView().tint(BiliPalette.rose).padding(.top, 40).frame(maxWidth: .infinity)
+        } else if let error = model.cheeseError, model.cheese.isEmpty {
+            FeedStateView(message: error) { Task { await model.loadCheese(reset: true) } }
+        } else if model.cheese.isEmpty {
+            Text("暂无课堂课程").font(.footnote).foregroundStyle(.secondary).padding(.top, 20).frame(maxWidth: .infinity)
+        } else {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 14) {
+                ForEach(model.cheese) { item in
+                    NavigationLink {
+                        if let url = URL(string: item.displayURL) {
+                            WebScreen(url: url, title: item.displayTitle)
+                        }
+                    } label: {
+                        cheeseCard(item)
+                    }
+                    .buttonStyle(.plain)
+                    .onAppear {
+                        if item.id == model.cheese.last?.id {
+                            Task { await model.loadCheese() }
+                        }
+                    }
+                }
+            }
+            if model.cheeseLoading {
+                ProgressView().tint(BiliPalette.rose).padding(.vertical, 8).frame(maxWidth: .infinity)
+            } else if let error = model.cheeseError {
+                Text(error).font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func cheeseCard(_ item: SpaceCheeseItem) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            PosterImage(url: item.cover, ratio: 16.0 / 9.0, cornerRadius: 12)
+            Text(item.displayTitle).font(.subheadline.weight(.semibold)).lineLimit(2)
+            if let marks = item.marks, !marks.isEmpty {
+                Text(marks.prefix(2).joined(separator: " · "))
+                    .font(.caption2).foregroundStyle(BiliPalette.sky).lineLimit(1)
+            }
+            if let ctime = item.ctime, !ctime.isEmpty {
+                Text(ctime).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(radius: 14)
     }
 
     @ViewBuilder
