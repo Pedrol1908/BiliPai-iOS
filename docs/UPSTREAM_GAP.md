@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**573**
+- 已核销（ported_verified）：**576**
 - 同名/词干候选（name_match_candidate）：**150**
-- 未核销缺口（open + name_match_candidate）：**1315**
+- 未核销缺口（open + name_match_candidate）：**1312**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -28,7 +28,7 @@
 | `download` | 46 | 25 | 2 | 21 | 9 | Features/Download |
 | `dynamic` | 100 | 29 | 9 | 71 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 97 | 10 | 129 | 47 | Features/Home |
+| `home` | 226 | 99 | 10 | 127 | 47 | Features/Home |
 | `list` | 48 | 22 | 4 | 26 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 26 | 7 | 64 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
@@ -49,7 +49,7 @@
 | `space` | 36 | 7 | 5 | 29 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 169 | 32 | 411 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 170 | 32 | 410 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -191,6 +191,7 @@
 | `home/HomeCardEnterAnimationPolicy.kt` | `Features/Home/HomeCardEnterAnimationPolicy.swift` | 卡片挂载进场动画门控与共享过渡协同 |
 | `home/HomeCategoryContentState.kt` | `Features/Home/HomeCategoryContentState.swift` | 首页分类/热门子分类内容缓存、镜像同步与当前内容投影 |
 | `home/HomeCoverPrefetchLedger.kt` | `Features/Home/HomeCoverPrefetchLedger.swift` | 容量 256 的封面预取 LRU 记录，命中刷新访问顺序 |
+| `home/HomeCoverPreloadScheduler.kt` | `Features/Home/HomeCoverPreloadScheduler.swift` | 近/远车道独立推进、窗口变化不取消在途请求与按方向排序的预取索引 |
 | `home/HomeCoverPreloadWindowPolicy.kt` | `Features/Home/HomeCoverPreloadWindowPolicy.swift` | 封面预取近/远场窗口、滚动速度分级与解码字节预算 |
 | `home/HomeCoverRequestPolicy.kt` | `Features/Home/HomeCoverRequestPolicy.swift` | 4:3 官方封面优先、32px 桶宽请求规格/缓存键与图片 URL 规格 |
 | `home/HomeDockBackdropReusePolicy.kt` | `Features/Home/HomeDockBackdropReusePolicy.swift` | 首页背景/导航 Dock 复用 Haze 的纯布尔协调规则 |
@@ -230,6 +231,7 @@
 | `home/HomeTopContentSpacingPolicy.kt` | `Features/Home/HomeTopContentSpacingPolicy.swift` | 顶部搜索行高度/标签间距、滚动距离与 MD3 非玻璃 12dp 收紧量 |
 | `home/HomeTopTabGesturePolicy.kt` | `Features/Home/HomeTopTabGesturePolicy.swift` | 顶部标签拖拽折叠/展开阈值、自动折叠状态与折叠手柄高度 |
 | `home/HomeTopTabRevealPolicy.kt` | `Features/Home/HomeTopTabRevealPolicy.swift` | 首页隐藏顶部分类时有效高度与统一面板/非统一面板顶栏高度计算 |
+| `home/HomeUnreadBadgeUpdates.kt` | `Features/Home/HomeUnreadBadgeUpdates.swift` | 首页消息未读角标显示模式（隐藏/圆点/数字）与显示值解析 |
 | `home/HomeUpAvatarCacheStore.kt` | `Features/Home/HomeUpAvatarCacheStore.swift` | 首页 UP 主头像 URL 文件缓存（最多 320 条/7 天 TTL） |
 | `home/HomeVideoClickRequest.kt` | `Features/Home/HomeVideoClickRequest.swift` | 首页视频点击请求模型、分类路由与竖屏缓存回退 |
 | `home/HomeVisibleItemKeyCache.kt` | `Features/Home/HomeVisibleItemKeyCache.swift` | 可见项 key 集合未变化时复用旧集合 |
@@ -611,6 +613,7 @@
 | `video/viewmodel/PlaybackCompletionPolicy.kt` | `Features/Player/PlaybackCompletionPolicy.swift` | 播放完成行为到结束动作映射、自动续播优先级、重复模式与评论交互抑制 |
 | `video/viewmodel/PlaybackResumeNoticePolicy.kt` | `Features/Detail/PlaybackResumeNoticePolicy.swift` | 续播位置提示条件/到达判定、分P续播提示模型与解析 |
 | `video/viewmodel/PlayerToastPolicy.kt` | `Features/Player/PlayerToastPolicy.swift` | 播放器提示/清晰度居中高亮提示模型 |
+| `video/viewmodel/RelatedVideoPublicationGate.kt` | `Features/Player/RelatedVideoPublicationGate.swift` | 相关推荐等待主加载/发布许可并校验请求仍为当前代次 |
 | `video/viewmodel/SponsorContributionDraftMemory.kt` | `Features/Detail/SponsorContributionDraftMemory.swift` | 显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆 |
 | `video/viewmodel/SponsorContributionEditorState.kt` | `Features/Detail/SponsorContributionEditorState.swift` | 赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化 |
 | `video/viewmodel/SubReplyPageRequest.kt` | `Features/Detail/SubReplyPageRequest.swift` | 楼中楼分页下一页请求与失败重试请求保留 |
@@ -750,7 +753,7 @@
 - `following/FanManagementViewModel.kt`（3201 B）
 - `following/RemoveFanConfirmDialog.kt`（1140 B） [platform_hint: android_compose_ui]
 
-### `home`（未核销 129 / 共 226）
+### `home`（未核销 127 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -760,7 +763,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 121 个见 CSV
+- …其余 119 个见 CSV
 
 ### `list`（未核销 26 / 共 48）
 
@@ -949,7 +952,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 411 / 共 580）
+### `video`（未核销 410 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -959,7 +962,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 403 个见 CSV
+- …其余 402 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

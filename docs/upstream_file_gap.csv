@@ -370,7 +370,7 @@ home,home/HomeComponents.kt,4646,open,,Features/Home,android_compose_ui,无直�
 home,home/HomeContentFilterProjection.kt,5826,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeCoverPrefetchLedger.kt,2092,ported_verified,Features/Home/HomeCoverPrefetchLedger.swift,Features/Home,,容量 256 的封面预取 LRU 记录，命中刷新访问顺序
 home,home/HomeCoverPreloadDeviceProfile.kt,4315,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeCoverPreloadScheduler.kt,1779,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeCoverPreloadScheduler.kt,1779,ported_verified,Features/Home/HomeCoverPreloadScheduler.swift,Features/Home,,近/远车道独立推进、窗口变化不取消在途请求与按方向排序的预取索引
 home,home/HomeCoverPreloadWindowPolicy.kt,11700,ported_verified,Features/Home/HomeCoverPreloadWindowPolicy.swift,Features/Home,android_compat,封面预取近/远场窗口、滚动速度分级与解码字节预算
 home,home/HomeCoverRequestPolicy.kt,3058,ported_verified,Features/Home/HomeCoverRequestPolicy.swift,Features/Home,,4:3 官方封面优先、32px 桶宽请求规格/缓存键与图片 URL 规格
 home,home/HomeDockBackdropReusePolicy.kt,3693,ported_verified,Features/Home/HomeDockBackdropReusePolicy.swift,Features/Home,,首页背景/导航 Dock 复用 Haze 的纯布尔协调规则
@@ -439,7 +439,7 @@ home,home/HomeTopContentSpacingPolicy.kt,2099,ported_verified,Features/Home/Home
 home,home/HomeTopTabGesturePolicy.kt,1662,ported_verified,Features/Home/HomeTopTabGesturePolicy.swift,Features/Home,,顶部标签拖拽折叠/展开阈值、自动折叠状态与折叠手柄高度
 home,home/HomeTopTabRevealPolicy.kt,1055,ported_verified,Features/Home/HomeTopTabRevealPolicy.swift,Features/Home,,首页隐藏顶部分类时有效高度与统一面板/非统一面板顶栏高度计算
 home,home/HomeUiState.kt,8892,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeUnreadBadgeUpdates.kt,1116,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeUnreadBadgeUpdates.kt,1116,ported_verified,Features/Home/HomeUnreadBadgeUpdates.swift,Features/Home,,首页消息未读角标显示模式（隐藏/圆点/数字）与显示值解析
 home,home/HomeUpAvatarCacheStore.kt,6951,ported_verified,Features/Home/HomeUpAvatarCacheStore.swift,Features/Home,,首页 UP 主头像 URL 文件缓存（最多 320 条/7 天 TTL）
 home,home/HomeVideoClickRequest.kt,1107,ported_verified,Features/Home/HomeVideoClickRequest.swift,Features/Home,,首页视频点击请求模型、分类路由与竖屏缓存回退
 home,home/HomeVideoPreviewHost.kt,9404,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1833,7 +1833,7 @@ video,video/viewmodel/PlaybackCompletionPolicy.kt,2661,ported_verified,Features/
 video,video/viewmodel/PlaybackResumeNoticePolicy.kt,2816,ported_verified,Features/Detail/PlaybackResumeNoticePolicy.swift,Features/Detail + Features/Player + Features/Video,,续播位置提示条件/到达判定、分P续播提示模型与解析
 video,video/viewmodel/PlayerToastPolicy.kt,755,ported_verified,Features/Player/PlayerToastPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器提示/清晰度居中高亮提示模型
 video,video/viewmodel/RelatedVideoFilter.kt,2329,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/RelatedVideoPublicationGate.kt,753,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/RelatedVideoPublicationGate.kt,753,ported_verified,Features/Player/RelatedVideoPublicationGate.swift,Features/Detail + Features/Player + Features/Video,,相关推荐等待主加载/发布许可并校验请求仍为当前代次
 video,video/viewmodel/ReplyPreviewReactionViewModel.kt,3705,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/ReplyTranslationViewModel.kt,3383,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/SponsorContributionDraftMemory.kt,3476,ported_verified,Features/Detail/SponsorContributionDraftMemory.swift,Features/Detail + Features/Player + Features/Video,,显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆

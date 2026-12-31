@@ -871,6 +871,9 @@ VERIFIED_PORTS = {
     "video/ui/feedback/TriplePressHapticPolicy.kt": ("Features/Detail/TriplePressHapticPolicy.swift", "三连蓄力进度节点、单调触感节奏追踪、强度倍率与富触感回调分发"),
     "plugin/SponsorBlockCommunityPolicy.kt": ("Features/Plugin/SponsorBlockCommunityPolicy.swift", "分类行为/说明/颜色/允许动作、服务器 URL 规范化、用户 ID 校验与数据源模式（配合 SponsorBlockModels.swift）"),
     "audio/lyrics/LyricsMatchingPolicy.kt": ("Features/Audio/LyricsMatchingPolicy.swift", "歌词候选标题/歌手/时长评分、版本一致性、自动采用门槛、排序与 LCS/二元组 Dice 相似度"),
+    "home/HomeCoverPreloadScheduler.kt": ("Features/Home/HomeCoverPreloadScheduler.swift", "近/远车道独立推进、窗口变化不取消在途请求与按方向排序的预取索引"),
+    "home/HomeUnreadBadgeUpdates.kt": ("Features/Home/HomeUnreadBadgeUpdates.swift", "首页消息未读角标显示模式（隐藏/圆点/数字）与显示值解析"),
+    "video/viewmodel/RelatedVideoPublicationGate.kt": ("Features/Player/RelatedVideoPublicationGate.swift", "相关推荐等待主加载/发布许可并校验请求仍为当前代次"),
 }
 
 FEATURE_AREA = {
