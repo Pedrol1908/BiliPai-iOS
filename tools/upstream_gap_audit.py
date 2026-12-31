@@ -551,6 +551,15 @@ VERIFIED_PORTS = {
     "video/ui/overlay/SpecialDanmakuThermalPolicy.kt": ("Features/Detail/SpecialDanmakuThermalPolicy.swift", "按热控等级与活跃弹幕数量选择 0/60Hz/30Hz 最小帧间隔"),
     "video/ui/overlay/FullscreenDoubleTapPolicy.kt": ("Features/Detail/FullscreenDoubleTapPolicy.swift", "全屏双击左右快退/快进/暂停动作与递增代次秒数提示事件"),
     "video/screen/AudioModeSourcePolicy.kt": ("Features/Detail/AudioModeSourcePolicy.swift", "听视频入口首屏 bvid/cid 匹配、Loading 后放行与在途切歌时跳过入口加载"),
+    "home/components/LiquidDockHapticPolicy.kt": ("Features/Home/LiquidDockHapticPolicy.swift", "Dock 拖动槽位切换触感：起点阈值、0.58 槽位滞回、50ms 冷却与跳槽不补发"),
+    "video/playback/policy/VideoUiWorkPolicy.kt": ("Features/Detail/VideoUiWorkPolicy.swift", "按媒体/令牌/分P/后台/消费者类型判定视频 UI 工作许可（可见/隐藏/过期）"),
+    "video/playback/next/PiliPlaybackOrder.kt": ("Features/Player/PiliPlaybackOrder.swift", "合集/分P按发布时间排序（缺失置后保持相对顺序）与最近 128 条反向播放状态"),
+    "video/ui/components/PlayerAspectRatioSession.kt": ("Features/Detail/PlayerAspectRatioSession.swift", "按 owner/内容 key 复用临时宽高比会话，每 owner 最多 16 条"),
+    "video/screen/VideoDetailBackPolicy.kt": ("Features/Detail/VideoDetailBackPolicy.swift", "竖屏/横屏全屏/剧场/横屏评论/连续播放阶段下详情本地返回目标决策"),
+    "home/HomeTopContentSpacingPolicy.kt": ("Features/Home/HomeTopContentSpacingPolicy.swift", "顶部搜索行高度/标签间距、滚动距离与 MD3 非玻璃 12dp 收紧量"),
+    "video/danmaku/DanmakuSegmentWindowPolicy.kt": ("Features/Detail/DanmakuSegmentWindowPolicy.swift", "6 分钟弹幕分段索引、相邻三段窗口、替换/请求/取消挂起窗口判定"),
+    "video/danmaku/DanmakuTapAnchor.kt": ("Features/Detail/DanmakuTapAnchor.swift", "弹幕局部命中边界换算为窗口坐标并裁剪到可见视口"),
+    "video/ui/gesture/Md3GestureLevelHapticPolicy.kt": ("Features/Detail/Md3GestureLevelHapticPolicy.swift", "手势百分比 5% 档位与 0/100 边界触感、70ms 冷却与边界锁存"),
 }
 
 FEATURE_AREA = {
