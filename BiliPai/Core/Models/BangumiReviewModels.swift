@@ -30,13 +30,6 @@ struct BangumiReviewItem: Codable, Identifiable {
     let score: FlexibleInt?
     let author: BangumiReviewAuthor?
     let stat: BangumiReviewStat?
-
-    enum CodingKeys: String, CodingKey {
-        case title, content, score, author, stat
-        case reviewId = "review_id"
-        case articleId = "article_id"
-        case pushTimeStr = "push_time_str"
-    }
 }
 
 struct BangumiReviewListData: Codable {

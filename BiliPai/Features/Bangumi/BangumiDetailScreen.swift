@@ -29,7 +29,7 @@ final class BangumiDetailModel: ObservableObject {
         do {
             let d = try await api.bangumiSeason(seasonID: seasonID)
             detail = d
-            following = (d.is_follow?.value ?? 0) > 0
+            following = (d.isFollow?.value ?? 0) > 0
             await loadReviews(reset: true)
         } catch { feedback = error.localizedDescription }
         loading = false
@@ -37,7 +37,7 @@ final class BangumiDetailModel: ObservableObject {
 
     /// 加载番剧点评（短评/长评、排序、游标分页）
     func loadReviews(reset: Bool = false) async {
-        guard let mediaID = detail?.media_id?.value, mediaID > 0 else { return }
+        guard let mediaID = detail?.mediaId?.value, mediaID > 0 else { return }
         guard !reviewsLoading else { return }
         if reset { reviewCursor = ""; reviewHasMore = true }
         else if !reviewHasMore { return }
@@ -66,7 +66,7 @@ final class BangumiDetailModel: ObservableObject {
     }
 
     func likeReview(_ review: BangumiReviewItem) async {
-        guard let mediaID = detail?.media_id?.value, let reviewID = review.reviewId?.value else { return }
+        guard let mediaID = detail?.mediaId?.value, let reviewID = review.reviewId?.value else { return }
         do {
             _ = try await api.likeBangumiReview(mediaID: mediaID, reviewID: reviewID)
             feedback = "已点赞点评"
@@ -74,7 +74,7 @@ final class BangumiDetailModel: ObservableObject {
     }
 
     func dislikeReview(_ review: BangumiReviewItem) async {
-        guard let mediaID = detail?.media_id?.value, let reviewID = review.reviewId?.value else { return }
+        guard let mediaID = detail?.mediaId?.value, let reviewID = review.reviewId?.value else { return }
         do {
             _ = try await api.dislikeBangumiReview(mediaID: mediaID, reviewID: reviewID)
             feedback = "已踩点评"
@@ -82,7 +82,7 @@ final class BangumiDetailModel: ObservableObject {
     }
 
     func deleteReview(_ review: BangumiReviewItem) async {
-        guard let mediaID = detail?.media_id?.value, let reviewID = review.reviewId?.value else { return }
+        guard let mediaID = detail?.mediaId?.value, let reviewID = review.reviewId?.value else { return }
         do {
             _ = try await api.deleteBangumiShortReview(mediaID: mediaID, reviewID: reviewID)
             reviews.removeAll { $0.id == review.id }
@@ -138,6 +138,53 @@ struct BangumiDetailScreen: View {
                             if let feedback = model.feedback { Text(feedback).font(.caption2).foregroundStyle(BiliPalette.sky) }
                         }
                     }
+                    if let stat = detail.stat {
+                        HStack(spacing: 14) {
+                            if let v = stat.views?.value { MetricText(symbol: "play", value: compactCount(v)) }
+                            if let v = stat.danmakus?.value { MetricText(symbol: "bubble.left", value: compactCount(v)) }
+                            if let v = stat.favorites?.value { MetricText(symbol: "star", value: compactCount(v)) }
+                            if let v = stat.likes?.value { MetricText(symbol: "hand.thumbsup", value: compactCount(v)) }
+                        }
+                        .font(.caption)
+                    }
+                    if detail.seasonTitle != nil || detail.seasonTypeName != nil || !(detail.styles ?? []).isEmpty || !(detail.areas ?? []).isEmpty || detail.actors != nil || detail.staff != nil {
+                        VStack(alignment: .leading, spacing: 6) {
+                            if let st = detail.seasonTitle, !st.isEmpty { infoLine("系列", st) }
+                            if let tn = detail.seasonTypeName, !tn.isEmpty { infoLine("类型", tn) }
+                            if let styles = detail.styles, !styles.isEmpty { infoLine("风格", styles.joined(separator: " / ")) }
+                            if let areas = detail.areas, !areas.isEmpty {
+                                let names = areas.compactMap { $0.name }.filter { !$0.isEmpty }
+                                if !names.isEmpty { infoLine("地区", names.joined(separator: " / ")) }
+                            }
+                            if let actors = detail.actors, !actors.isEmpty { infoLine("声优", actors) }
+                            if let staff = detail.staff, !staff.isEmpty { infoLine("制作", staff) }
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .glassSurface(radius: 12)
+                    }
+                    if let seasons = detail.seasons, !seasons.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("关联季度").font(.subheadline.weight(.bold))
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 10) {
+                                    ForEach(seasons) { season in
+                                        if season.id > 0 {
+                                            NavigationLink {
+                                                BangumiDetailScreen(seasonID: season.id, api: api, vault: vault)
+                                            } label: {
+                                                VStack(spacing: 4) {
+                                                    PosterImage(url: season.cover, ratio: 3 / 4, cornerRadius: 8).frame(width: 76)
+                                                    Text(season.displayTitle).font(.caption2.weight(.semibold)).lineLimit(1).frame(width: 76)
+                                                }
+                                            }
+                                            .buttonStyle(.plain)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if let episodes = detail.episodes, !episodes.isEmpty {
                         Text("选集 · \(episodes.count)").font(.subheadline.weight(.bold))
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 70), spacing: 8)], spacing: 8) {
@@ -174,7 +221,7 @@ struct BangumiDetailScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await model.load() }
         .sheet(isPresented: $showComposer) {
-            if let mediaID = model.detail?.media_id?.value, mediaID > 0 {
+            if let mediaID = model.detail?.mediaId?.value, mediaID > 0 {
                 BangumiReviewComposerSheet(api: api, mediaID: mediaID, existing: editingReview) {
                     Task { await model.loadReviews(reset: true) }
                 }
@@ -190,8 +237,15 @@ struct BangumiDetailScreen: View {
                 vault: vault,
                 upName: model.detail?.title ?? "",
                 coverURL: ep.cover ?? model.detail?.cover,
-                epID: ep.ep_id?.value ?? 0
+                epID: ep.epId?.value ?? 0
             )
+        }
+    }
+
+    private func infoLine(_ title: String, _ value: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text(title).font(.caption2).foregroundStyle(.secondary).frame(width: 34, alignment: .leading)
+            Text(value).font(.caption2).foregroundStyle(.primary).lineLimit(3)
         }
     }
 

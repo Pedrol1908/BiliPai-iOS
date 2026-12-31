@@ -65,7 +65,7 @@ final class BangumiModel: ObservableObject {
         timeline = (try? await api.bangumiTimeline()) ?? []
         let weekday = Calendar.current.component(.weekday, from: Date())
         let biliWeekday = weekday == 1 ? 7 : weekday - 1
-        if let idx = timeline.firstIndex(where: { $0.day_of_week?.value == biliWeekday }) {
+        if let idx = timeline.firstIndex(where: { $0.dayOfWeek?.value == biliWeekday }) {
             selectedDay = idx
         } else if !timeline.isEmpty {
             selectedDay = min(selectedDay, timeline.count - 1)
@@ -386,11 +386,11 @@ struct BangumiScreen: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .top, spacing: 10) {
                         ForEach(day.episodes ?? []) { ep in
-                            NavigationLink(value: ep.season_id?.value ?? 0) {
+                            NavigationLink(value: ep.seasonId?.value ?? 0) {
                                 VStack(alignment: .leading, spacing: 4) {
                                     PosterImage(url: ep.cover, ratio: 3 / 4, cornerRadius: 10).frame(width: 96)
                                     Text(ep.title ?? "").font(.caption2).lineLimit(2).frame(width: 96, alignment: .leading)
-                                    if let index = ep.pub_index {
+                                    if let index = ep.pubIndex {
                                         Text("更新至 \(index)").font(.caption2).foregroundStyle(BiliPalette.rose)
                                     }
                                 }
