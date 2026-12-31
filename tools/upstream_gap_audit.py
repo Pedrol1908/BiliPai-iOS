@@ -795,6 +795,13 @@ VERIFIED_PORTS = {
     "home/HomeFollowFeedProcessor.kt": ("Features/Home/HomeFollowFeedProcessor.swift", "关注动态转视频卡、时长/统计文本解析与增量刷新合并"),
     "audio/player/BackgroundAudioProtocol.kt": ("Features/Audio/BackgroundAudioProtocol.swift", "后台音频快照模型、持久化清理、可转移判定、分P展开与下一曲索引"),
     "message/MessagePreviewParser.kt": ("Features/Message/MessagePreviewParser.swift", "私信会话预览/分享卡/视频卡/专栏卡 JSON 解析与 BV 规范化（配合 BiliIdUtils av2bv/bv2av）"),
+    "video/ui/components/ControlCenterMotionSpec.kt": ("Features/Player/ControlCenterMotionSpec.swift", "控制中心面板拖拽进度/关闭判定/释放速度钳制与液态玻璃弹簧规格"),
+    "home/HomeStateProjection.kt": ("Features/Home/HomeStateProjection.swift", "首页字段同步只读投影与变化去重订阅"),
+    "download/DownloadForegroundServicePolicy.kt": ("Features/Download/DownloadForegroundServicePolicy.swift", "Android 前台服务类型与 Android 15 数据同步超时预算"),
+    "audio/lyrics/FileLyricsCache.kt": ("Features/Audio/FileLyricsCache.swift", "歌词文档内存 LRU（16 条）+ 磁盘 JSON 缓存与跨平台文件名"),
+    "widget/KeepsakeMoodWidgetPolicy.kt": ("Features/Profile/KeepsakeMoodWidgetPolicy.swift", "纪念册小组件展示模型、问候语、每日一句与深链解析"),
+    "home/components/LiquidGlassSelectionContentPolicy.kt": ("Features/Home/LiquidGlassSelectionContentPolicy.swift", "底栏液态玻璃选中内容色（可见/导出）与前景层级判定"),
+    "dynamic/components/ImageSaveLocationPolicy.kt": ("Features/Dynamic/ImageSaveLocationPolicy.swift", "图片保存目标判定（SAF 树 URI/MediaStore）与默认相册相对路径"),
 }
 
 FEATURE_AREA = {

@@ -3,7 +3,7 @@ import Foundation
 /// 上游 LyricsTimelinePolicy.kt 的 Swift 对照：歌词时间线归并、辅助歌词对齐、当前行二分与聚焦滚动偏移。
 let LYRIC_AUXILIARY_ALIGNMENT_TOLERANCE_MS: Int64 = 650
 
-struct LyricTimelineLine: Equatable {
+struct LyricTimelineLine: Equatable, Codable {
     var startTimeMs: Int64
     var endTimeMs: Int64
     var text: String
@@ -12,7 +12,7 @@ struct LyricTimelineLine: Equatable {
     var spans: [String] = []
 }
 
-struct LyricDocument: Equatable {
+struct LyricDocument: Equatable, Codable {
     var offsetMs: Int64 = 0
     var lines: [LyricTimelineLine] = []
 }
