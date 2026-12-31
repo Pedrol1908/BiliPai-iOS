@@ -12,6 +12,9 @@ struct CommentBlockSettingsView: View {
             Section("总开关") {
                 Toggle("启用评论本地屏蔽", isOn: $store.enabled)
                 Toggle("屏蔽带货评论", isOn: $store.blockGoodsReply)
+                Toggle("屏蔽重复刷屏评论", isOn: $store.blockRepeatedReplies)
+                Text("同一评论区相似长评论（≥24 字）在 15 分钟内由 3 位以上作者发布时隐藏。")
+                    .font(.caption).foregroundStyle(.secondary)
                 Picker("作者等级屏蔽", selection: $store.maxBlockedLevel) {
                     Text("关闭").tag(-1)
                     ForEach(0...6, id: \.self) { level in

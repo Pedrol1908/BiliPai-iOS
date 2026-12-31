@@ -35,6 +35,7 @@ final class CommentBlockStore: ObservableObject {
 
     @Published var enabled: Bool { didSet { save() } }
     @Published var blockGoodsReply: Bool { didSet { save() } }
+    @Published var blockRepeatedReplies: Bool { didSet { save() } }
     @Published var mentionMode: Int { didSet { save() } }
     @Published var pureEmotionOnly: Bool { didSet { save() } }
     @Published var maxBlockedLevel: Int { didSet { save() } }
@@ -49,6 +50,7 @@ final class CommentBlockStore: ObservableObject {
     private init() {
         enabled = defaults.object(forKey: prefix + "enabled") as? Bool ?? true
         blockGoodsReply = defaults.object(forKey: prefix + "blockGoodsReply") as? Bool ?? false
+        blockRepeatedReplies = defaults.object(forKey: prefix + "blockRepeatedReplies") as? Bool ?? false
         mentionMode = defaults.object(forKey: prefix + "mentionMode") as? Int ?? 0
         pureEmotionOnly = defaults.object(forKey: prefix + "pureEmotion") as? Bool ?? false
         maxBlockedLevel = defaults.object(forKey: prefix + "maxLevel") as? Int ?? -1
@@ -65,6 +67,7 @@ final class CommentBlockStore: ObservableObject {
     func reload() {
         enabled = defaults.object(forKey: prefix + "enabled") as? Bool ?? true
         blockGoodsReply = defaults.object(forKey: prefix + "blockGoodsReply") as? Bool ?? false
+        blockRepeatedReplies = defaults.object(forKey: prefix + "blockRepeatedReplies") as? Bool ?? false
         mentionMode = defaults.object(forKey: prefix + "mentionMode") as? Int ?? 0
         pureEmotionOnly = defaults.object(forKey: prefix + "pureEmotion") as? Bool ?? false
         maxBlockedLevel = defaults.object(forKey: prefix + "maxLevel") as? Int ?? -1
@@ -77,6 +80,7 @@ final class CommentBlockStore: ObservableObject {
     private func save() {
         defaults.set(enabled, forKey: prefix + "enabled")
         defaults.set(blockGoodsReply, forKey: prefix + "blockGoodsReply")
+        defaults.set(blockRepeatedReplies, forKey: prefix + "blockRepeatedReplies")
         defaults.set(mentionMode, forKey: prefix + "mentionMode")
         defaults.set(pureEmotionOnly, forKey: prefix + "pureEmotion")
         defaults.set(maxBlockedLevel, forKey: prefix + "maxLevel")
@@ -89,7 +93,7 @@ final class CommentBlockStore: ObservableObject {
     var isActive: Bool {
         guard enabled else { return false }
         return !authors.isEmpty || !nicknames.isEmpty || !exactNicknames.isEmpty || !keywords.isEmpty
-            || mentionMode != 0 || pureEmotionOnly || (maxBlockedLevel >= 0 && maxBlockedLevel <= 6)
+            || mentionMode != 0 || pureEmotionOnly || blockRepeatedReplies || (maxBlockedLevel >= 0 && maxBlockedLevel <= 6)
     }
 
     func entries(for type: CommentBlockRuleType) -> [String] {

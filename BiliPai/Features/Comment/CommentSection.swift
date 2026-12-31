@@ -36,19 +36,22 @@ final class CommentModel: ObservableObject {
             let payload = try await api.comments(aid: aid, sort: sort, type: type)
             var list = payload.topReplies ?? []
             list.append(contentsOf: payload.replies ?? [])
+            let repeatedIDs: Set<Int> = CommentBlockStore.shared.blockRepeatedReplies ? RepeatedReplyDetector.detect(list) : []
             for comment in list {
                 let message = comment.content?.message ?? ""
                 let blocked = CommentBlockStore.shared.blocks(comment)
                 let jsBlocked = JSPluginRuntime.shared.shouldHideComment(message)
                 let blockedUp = BlockedUpStore.shared.isBlocked(comment.mid?.value)
-                if blocked || jsBlocked || blockedUp {
-                    let reason = blockedUp ? "UP 主黑名单" : (blocked ? "评论屏蔽规则" : "JS 过滤器")
+                let repeated = repeatedIDs.contains(comment.rpid?.value ?? 0)
+                if blocked || jsBlocked || blockedUp || repeated {
+                    let reason = repeated ? "重复刷屏检测" : (blockedUp ? "UP 主黑名单" : (blocked ? "评论屏蔽规则" : "JS 过滤器"))
                     let keyword: String? = blocked ? CommentBlockStore.shared.keywords.first { !$0.isEmpty && message.localizedCaseInsensitiveContains($0) } : nil
                     FilterHistoryStore.shared.record(kind: "评论", reason: reason, text: message, author: comment.member?.uname ?? "", authorMid: comment.mid?.value, keyword: keyword)
                 }
             }
             comments = list.filter { comment in
-                !BlockedUpStore.shared.isBlocked(comment.mid?.value)
+                !repeatedIDs.contains(comment.rpid?.value ?? 0)
+                    && !BlockedUpStore.shared.isBlocked(comment.mid?.value)
                     && !CommentBlockStore.shared.blocks(comment)
                     && !JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
             }
@@ -121,19 +124,22 @@ final class CommentModel: ObservableObject {
         do {
             let payload = try await api.subComments(aid: aid, root: root, page: nextPage, type: type)
             let rawReplies = payload.replies ?? []
+            let repeatedIDs: Set<Int> = CommentBlockStore.shared.blockRepeatedReplies ? RepeatedReplyDetector.detect(rawReplies) : []
             for sub in rawReplies {
                 let message = sub.content?.message ?? ""
                 let blocked = CommentBlockStore.shared.blocks(sub)
                 let jsBlocked = JSPluginRuntime.shared.shouldHideComment(message)
                 let blockedUp = BlockedUpStore.shared.isBlocked(sub.mid?.value)
-                if blocked || jsBlocked || blockedUp {
-                    let reason = blockedUp ? "UP 主黑名单" : (blocked ? "评论屏蔽规则" : "JS 过滤器")
+                let repeated = repeatedIDs.contains(sub.rpid?.value ?? 0)
+                if blocked || jsBlocked || blockedUp || repeated {
+                    let reason = repeated ? "重复刷屏检测" : (blockedUp ? "UP 主黑名单" : (blocked ? "评论屏蔽规则" : "JS 过滤器"))
                     let keyword: String? = blocked ? CommentBlockStore.shared.keywords.first { !$0.isEmpty && message.localizedCaseInsensitiveContains($0) } : nil
                     FilterHistoryStore.shared.record(kind: "评论", reason: reason, text: message, author: sub.member?.uname ?? "", authorMid: sub.mid?.value, keyword: keyword)
                 }
             }
             let incoming = rawReplies.filter { sub in
-                !BlockedUpStore.shared.isBlocked(sub.mid?.value)
+                !repeatedIDs.contains(sub.rpid?.value ?? 0)
+                    && !BlockedUpStore.shared.isBlocked(sub.mid?.value)
                     && !CommentBlockStore.shared.blocks(sub)
                     && !JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
             }
