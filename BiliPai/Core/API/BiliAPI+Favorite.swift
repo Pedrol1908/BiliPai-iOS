@@ -109,6 +109,24 @@ extension BiliAPI {
         ])
     }
 
+    /// 移动收藏资源到其他收藏夹（上游 moveFavResources / x/v3/fav/resource/move）
+    @discardableResult
+    func moveFavoriteResources(sourceMediaID: Int, targetMediaID: Int, mid: Int, resources: String) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/resource/move", params: [
+            ("src_media_id", "\(sourceMediaID)"), ("tar_media_id", "\(targetMediaID)"), ("mid", "\(mid)"),
+            ("resources", resources), ("platform", "web"), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 复制收藏资源到其他收藏夹（上游 copyFavResources / x/v3/fav/resource/copy）
+    @discardableResult
+    func copyFavoriteResources(sourceMediaID: Int, targetMediaID: Int, mid: Int, resources: String) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/resource/copy", params: [
+            ("src_media_id", "\(sourceMediaID)"), ("tar_media_id", "\(targetMediaID)"), ("mid", "\(mid)"),
+            ("resources", resources), ("platform", "web"), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
     /// 清理失效收藏（上游 cleanInvalidFavResource / x/v3/fav/resource/clean）
     @discardableResult
     func cleanInvalidFavoriteResources(folderID: Int) async throws -> EmptyPayload {

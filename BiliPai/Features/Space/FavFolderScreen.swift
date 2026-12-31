@@ -57,6 +57,33 @@ final class FavFolderModel: ObservableObject {
     }
 
     /// 清理失效收藏（上游 cleanInvalidFavResource）
+    func loadFolders(uid: Int) async -> [FavoriteFolder] {
+        ((try? await api.favorites(uid: uid)) ?? []).filter { $0.id != folderID }
+    }
+
+    func moveItem(_ item: FeedItem, to targetFolderID: Int, mid: Int) async -> Bool {
+        guard let aid = item.aid?.value else { return false }
+        do {
+            _ = try await api.moveFavoriteResources(sourceMediaID: folderID, targetMediaID: targetFolderID, mid: mid, resources: "\(aid):2")
+            items.removeAll { $0.id == item.id }
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
+        }
+    }
+
+    func copyItem(_ item: FeedItem, to targetFolderID: Int, mid: Int) async -> Bool {
+        guard let aid = item.aid?.value else { return false }
+        do {
+            _ = try await api.copyFavoriteResources(sourceMediaID: folderID, targetMediaID: targetFolderID, mid: mid, resources: "\(aid):2")
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
+        }
+    }
+
     func cleanInvalid() async {
         do {
             _ = try await api.cleanInvalidFavoriteResources(folderID: folderID)
@@ -73,6 +100,9 @@ struct FavFolderScreen: View {
     let vault: CredentialVault
     @StateObject private var model: FavFolderModel
     @State private var batchHint: String?
+    @State private var moveItem: FeedItem?
+    @State private var moveIsCopy = false
+    @State private var targetFolders: [FavoriteFolder] = []
 
     init(folder: FavoriteFolder, api: BiliAPI, vault: CredentialVault) {
         self.folder = folder
@@ -95,6 +125,18 @@ struct FavFolderScreen: View {
                                 .buttonStyle(.plain)
                                 .task { if item.bvid == model.items.last?.bvid { await model.loadMore() } }
                                 .contextMenu {
+                                    Button {
+                                        moveItem = item
+                                        moveIsCopy = false
+                                    } label: {
+                                        Label("移动到其他收藏夹", systemImage: "folder")
+                                    }
+                                    Button {
+                                        moveItem = item
+                                        moveIsCopy = true
+                                    } label: {
+                                        Label("复制到其他收藏夹", systemImage: "doc.on.doc")
+                                    }
                                     Button(role: .destructive) {
                                         Task { await model.removeItem(item) }
                                     } label: {
@@ -144,6 +186,39 @@ struct FavFolderScreen: View {
                     Image(systemName: "ellipsis.circle")
                 }
                 .disabled(model.items.isEmpty)
+            }
+        }
+        .sheet(item: $moveItem) { item in
+            NavigationStack {
+                List(targetFolders) { folder in
+                    Button {
+                        guard let mid = vault.profile?.mid else { return }
+                        Task {
+                            let ok = moveIsCopy
+                                ? await model.copyItem(item, to: folder.id, mid: mid)
+                                : await model.moveItem(item, to: folder.id, mid: mid)
+                            if ok { batchHint = moveIsCopy ? "已复制到「\(folder.title ?? "收藏夹")」" : "已移动到「\(folder.title ?? "收藏夹")」" }
+                            moveItem = nil
+                        }
+                    } label: {
+                        HStack {
+                            Image(systemName: "folder.fill").foregroundStyle(BiliPalette.rose)
+                            Text(folder.title ?? "收藏夹")
+                            Spacer()
+                            Text("\(folder.mediaCount?.value ?? 0)").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+                .overlay { if targetFolders.isEmpty { Text("暂无其他收藏夹").font(.footnote).foregroundStyle(.secondary) } }
+                .navigationTitle(moveIsCopy ? "复制到收藏夹" : "移动到收藏夹")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("取消") { moveItem = nil } } }
+                .task {
+                    if targetFolders.isEmpty, let mid = vault.profile?.mid {
+                        targetFolders = await model.loadFolders(uid: mid)
+                    }
+                }
             }
         }
         .overlay(alignment: .bottom) {
