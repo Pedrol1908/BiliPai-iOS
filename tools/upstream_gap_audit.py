@@ -407,6 +407,23 @@ VERIFIED_PORTS = {
     "video/ui/components/VideoCommentBackToTopPolicy.kt": ("Features/Comment/VideoCommentBackToTopPolicy.swift", "视频评论区回到顶部按钮阈值"),
     "video/screen/VideoDetailTopBarActionPolicy.kt": ("Features/Detail/VideoDetailTopBarActionPolicy.swift", "详情顶栏返回/主页动作选择"),
     "home/HomeFollowFeedMappingPolicy.kt": ("Features/Home/HomeFollowFeedMappingPolicy.swift", "关注流动态转视频 aid 回退与 bvid 非空纳入条件"),
+    "home/subscription/SubscriptionArticleReadingPolicy.kt": ("Features/Home/SubscriptionArticleReadingPolicy.swift", "订阅文章分享文案过滤空行与仅保留 http(s) 链接"),
+    "video/policy/FavoriteFolderIdPolicy.kt": ("Features/Profile/FavoriteFolderIdPolicy.swift", "收藏夹 media_id 优先 id 再回退 fid"),
+    "video/screen/VideoInitialPagePolicy.kt": ("Features/Detail/VideoInitialPagePolicy.swift", "按请求 cid 查找初始分P索引"),
+    "home/HomeAvatarActionPolicy.kt": ("Features/Home/HomeAvatarActionPolicy.swift", "首页头像打开抽屉/个人页/登录动作"),
+    "video/note/VideoNoteVisibilityPolicy.kt": ("Features/Video/VideoNoteVisibilityPolicy.swift", "视频笔记加载、卡片与正文显示条件"),
+    "video/ui/overlay/MiniPlayerOverlayPollingPolicy.kt": ("Features/Player/MiniPlayerOverlayPollingPolicy.swift", "迷你播放器进度轮询条件与播放/暂停间隔"),
+    "video/danmaku/DanmakuClickPolicy.kt": ("Features/Player/DanmakuClickPolicy.swift", "同步弹幕点击命中测试数量上限 8000"),
+    "video/ui/section/FullscreenRelatedVisibility.kt": ("Features/Detail/FullscreenRelatedVisibility.swift", "全屏抽屉相关视频与队列可见性"),
+    "video/ui/section/VideoDetailMotionBudgetPolicy.kt": ("Features/Detail/VideoDetailMotionBudgetPolicy.swift", "切 Tab/滚动时降低详情动效预算"),
+    "video/player/AudioBarReturnPolicy.kt": ("Features/Player/AudioBarReturnPolicy.swift", "退出视频时音频条激活条件"),
+    "plugin/CdnHeadProbePolicy.kt": ("Features/Plugin/CdnHeadProbePolicy.swift", "CDN 首包探测超时与剩余预算"),
+    "article/ArticleDetailLayoutPolicy.kt": ("Features/Article/ArticleDetailLayoutPolicy.swift", "专栏详情底部留白与图片宽高比"),
+    "video/danmaku/DanmakuRenderPauseState.kt": ("Features/Player/DanmakuRenderPauseState.swift", "按渲染目标临时暂停弹幕"),
+    "space/FavoriteDetailPolicy.kt": ("Features/Space/FavoriteDetailPolicy.swift", "收藏夹详情排序枚举与最后服务器页数"),
+    "video/screen/AudioModeRenderPolicy.kt": ("Features/Player/AudioModeRenderPolicy.swift", "音频模式/画中画控制项显示策略"),
+    "video/danmaku/DanmakuNativePrototypePolicy.kt": ("Features/Player/DanmakuNativePrototypePolicy.swift", "连续 3 次性能采样超阈值触发原生弹幕渲染实验"),
+    "video/ui/components/QualitySelectionPolicy.kt": ("Features/Player/QualitySelectionPolicy.swift", "清晰度不可用原因（大会员/登录/不可切换）"),
 }
 
 FEATURE_AREA = {
