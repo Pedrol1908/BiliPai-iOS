@@ -280,6 +280,7 @@ struct LiveRoomScreen: View {
     @State private var followingAnchor = false
     @State private var showLiveShare = false
     @State private var showLiveMessageShare = false
+    @State private var showShareDynamic = false
     @State private var superChats: [LiveSuperChatMessage] = []
     @State private var liveQuality = 80
     @State private var showDanmakuSettings = false
@@ -469,6 +470,9 @@ struct LiveRoomScreen: View {
                     Button { showLiveMessageShare = true } label: {
                         Label("分享到私信", systemImage: "paperplane")
                     }
+                    Button { showShareDynamic = true } label: {
+                        Label("分享到动态", systemImage: "square.and.pencil")
+                    }
                     Button { showDanmakuSettings = true } label: {
                         Label("弹幕显示设置", systemImage: "textformat.size")
                     }
@@ -521,6 +525,11 @@ struct LiveRoomScreen: View {
             let author = detail?.anchorInfo?.baseInfo?.uname ?? room.uname ?? "主播"
             let authorID = detail?.anchorInfo?.baseInfo?.mid?.value ?? detail?.roomInfo?.uid?.value ?? room.uid?.value ?? 0
             LiveShareToMessageSheet(api: api, vault: vault, roomID: roomID, title: title, coverURL: cover, author: author, authorID: authorID)
+        }
+        .sheet(isPresented: $showShareDynamic) {
+            let roomID = detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0
+            let title = detail?.roomInfo?.title ?? room.title ?? "直播间"
+            DynamicComposerSheet(api: api, vault: vault, initialText: "\(title)\nhttps://live.bilibili.com/\(roomID)") { }
         }
         .sheet(isPresented: $showLiveShare) {
             let roomID = detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0
