@@ -94,6 +94,9 @@ struct PlayerContent: View {
     @State private var showOcr = false
     @State private var showDanmakuList = false
     @State private var showDanmakuFilter = false
+    @State private var subtitleExportURL: URL?
+    @State private var showSubtitleExport = false
+    @State private var subtitleExportError: String?
     @State private var longPressActive = false
     @State private var seekToast: String?
     @State private var gestureHUD: String?
@@ -282,6 +285,17 @@ struct PlayerContent: View {
                     .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { showDanmakuFilter = false } } }
             }
         }
+        .sheet(isPresented: $showSubtitleExport) {
+            if let subtitleExportURL { ShareSheet(items: [subtitleExportURL]) }
+        }
+        .alert("字幕导出失败", isPresented: Binding(
+            get: { subtitleExportError != nil },
+            set: { if !$0 { subtitleExportError = nil } }
+        )) {
+            Button("好", role: .cancel) { subtitleExportError = nil }
+        } message: {
+            Text(subtitleExportError ?? "")
+        }
         .task { await model.load() }
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
@@ -314,6 +328,24 @@ struct PlayerContent: View {
                 LastPlaybackStore.shared.save(bvid: bvid, cid: cid, aid: aid, title: title, time: engine.currentTime)
             }
             engine.unload()
+        }
+    }
+
+    private func exportSubtitle(_ format: SubtitleExportFormat) {
+        let content = format == .srt
+            ? SubtitleExportCodec.encodeSRT(entries: model.subtitleEntries, localCues: model.localCues)
+            : SubtitleExportCodec.encodeVTT(entries: model.subtitleEntries, localCues: model.localCues)
+        guard !content.isEmpty else {
+            subtitleExportError = "当前没有可导出的字幕"
+            return
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("subtitle.\(format.fileExtension)")
+        do {
+            try content.write(to: url, atomically: true, encoding: .utf8)
+            subtitleExportURL = url
+            showSubtitleExport = true
+        } catch {
+            subtitleExportError = error.localizedDescription
         }
     }
 
@@ -399,6 +431,10 @@ struct PlayerContent: View {
                     Button { showOcr = true } label: { Label("识别画面文字", systemImage: "text.viewfinder") }
                     Button { showDanmakuList = true } label: { Label("弹幕列表", systemImage: "list.bullet") }
                     Button { showDanmakuFilter = true } label: { Label("弹幕关键词屏蔽", systemImage: "text.badge.xmark") }
+                    if !model.subtitleEntries.isEmpty || !model.localCues.isEmpty {
+                        Button { exportSubtitle(.srt) } label: { Label("导出字幕 SRT", systemImage: "captions.bubble") }
+                        Button { exportSubtitle(.vtt) } label: { Label("导出字幕 VTT", systemImage: "captions.bubble") }
+                    }
                 } label: {
                     Image(systemName: "photo.on.rectangle").foregroundStyle(.white)
                 }
