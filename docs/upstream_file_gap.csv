@@ -139,10 +139,10 @@ bangumi,bangumi/BangumiHubBlurPolicy.kt,1161,ported_verified,Features/Bangumi/Ba
 bangumi,bangumi/BangumiHubContent.kt,76657,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiHubSkeletons.kt,10410,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiHubViewModel.kt,42119,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/BangumiPlayerFactory.kt,1564,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/BangumiPlayerOverlayPolicy.kt,9875,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/BangumiPlayerScreen.kt,124704,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/BangumiPlayerViewModel.kt,119915,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/BangumiPlayerFactory.kt,1564,name_match_candidate,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
+bangumi,bangumi/BangumiPlayerOverlayPolicy.kt,9875,ported_verified,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,,番剧播放浮层：快进 90s、画质标签/选项、选集分页、待播态与控制栏/进度保存门控
+bangumi,bangumi/BangumiPlayerScreen.kt,124704,name_match_candidate,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+bangumi,bangumi/BangumiPlayerViewModel.kt,119915,name_match_candidate,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/BangumiReviewCard.kt,7390,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiReviewScreen.kt,32325,name_match_candidate,Core/Models/BangumiReviewModels.swift,Features/Bangumi,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/BangumiScreen.kt,26250,name_match_candidate,Features/Bangumi/BangumiScreen.swift,Features/Bangumi,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
@@ -170,11 +170,11 @@ bangumi,bangumi/ui/player/BangumiEpisodeBadge.kt,1453,open,,Features/Bangumi,,�
 bangumi,bangumi/ui/player/BangumiEpisodeChoices.kt,10859,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/ui/player/BangumiIntroductionPanel.kt,12148,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/ui/player/BangumiLargeScreenLayout.kt,8909,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/ui/player/BangumiPlayerComponents.kt,120073,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/ui/player/BangumiPlayerComponents.kt,120073,name_match_candidate,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/ui/player/BangumiPlayerContent.kt,77328,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/ui/player/BangumiPlayerFeatures.kt,12488,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/ui/player/BangumiPlayerForegroundRecovery.kt,13376,open,,Features/Bangumi,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/ui/player/BangumiPlayerOverlayHost.kt,25437,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/ui/player/BangumiPlayerOverlayHost.kt,25437,name_match_candidate,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/ui/player/BangumiPlayerSkeleton.kt,4431,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/ui/player/BangumiPortraitIntroduction.kt,9802,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 cast,cast/BiliPaiMediaRoute2ProviderService.kt,15676,open,,系统 AirPlay/ShareSheet（无独立投屏实现）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -294,14 +294,14 @@ dynamic,dynamic/components/DynamicCreateReserveDialog.kt,8203,open,,Features/Dyn
 dynamic,dynamic/components/DynamicCreateVoteDialog.kt,11811,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicDateTimeDialog.kt,7282,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicDetailImageLayoutTransition.kt,16058,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/components/DynamicDraftStore.kt,4967,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/DynamicDraftStore.kt,4967,ported_verified,Features/Dynamic/DynamicDraftPolicy.swift,Features/Dynamic,,动态草稿图片约束（15MB 上限、MIME→扩展名、草稿键账号隔离）与清理决策
 dynamic,dynamic/components/DynamicEmoteCatalog.kt,7370,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicFeedSkeletonCard.kt,6738,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicFilterSheet.kt,9610,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicImageCropDialog.kt,8307,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicLinkCard.kt,12383,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicLinkCardPolicy.kt,13695,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/components/DynamicMajorCardPolicy.kt,8418,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/DynamicMajorCardPolicy.kt,8418,ported_verified,Features/Dynamic/DynamicMajorCardPolicy.swift,Features/Dynamic,,动态大卡模型（通用/音乐/课程/收藏夹/充电专属/屏蔽/不可用）与按钮文案解析
 dynamic,dynamic/components/DynamicMenuActionPolicy.kt,16317,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicPublishComposer.kt,53134,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicPublishPickers.kt,15908,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -552,7 +552,7 @@ home,home/components/cards/VideoCardDurationBadgeVisualPolicy.kt,779,ported_veri
 home,home/components/cards/VideoCardHistoryProgressPolicy.kt,1372,ported_verified,Features/Home/VideoCardHistoryProgressPolicy.swift,Features/Home,,首页卡片历史进度状态/进度条显示与比例
 home,home/components/cards/VideoCardMenuState.kt,854,ported_verified,Features/Home/VideoCardMenuState.swift,Features/Home,,卡片菜单与 AI 总结弹层状态
 home,home/components/cards/VideoCardOnlineCountStore.kt,9348,ported_verified,Features/Home/VideoCardOnlineCountStore.swift,Features/Home,,卡片在线人数缓存键/展示文本、60 秒 TTL、并发去重与容量清理
-home,home/components/cards/VideoCardPublishTimeState.kt,3979,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/cards/VideoCardPublishTimeState.kt,3979,ported_verified,Features/Home/VideoCardPublishTimePolicy.swift,Features/Home,,缺失发布时间按需补取（150ms 延迟、2 并发、账号隔离缓存）与卡片时间回退
 home,home/components/cards/VideoCardScrollLiteVisualPolicy.kt,15396,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardShellReturnChrome.kt,6741,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardSourceInteraction.kt,2639,ported_verified,Features/Home/VideoCardSourceInteraction.swift,Features/Home,,卡片按压/待处理点击的瞬时输入状态与点击时间戳
@@ -641,7 +641,7 @@ live,live/LiveBrowseRequestPolicy.kt,1178,ported_verified,Features/Live/LiveBrow
 live,live/LiveCardContainerTransition.kt,6055,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveCdnHealthStore.kt,17539,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveChromePalette.kt,4920,ported_verified,Features/Live/LiveChromePalette.swift,Features/Live,android_compose_ui,直播间浅/深色界面调色板（强调色/背景/表面/气泡/边框/文字）
-live,live/LiveContentFilterProjection.kt,5022,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveContentFilterProjection.kt,5022,ported_verified,Features/Live/LiveContentFilterProjection.swift,Features/Live,,直播推荐可见房间计数、自动补页门控与直播屏蔽规则匹配
 live,live/LiveCoverSaveDialog.kt,1620,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveDanmakuAdvancedSettings.kt,7028,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveDanmakuDraftPolicy.kt,957,ported_verified,Features/Live/LiveDanmakuDraftPolicy.swift,Features/Live,,直播弹幕草稿选中文本替换为表情标记并重置光标/组合区
@@ -729,7 +729,7 @@ login,login/BiliPaiQrDecoder.kt,4929,ported_verified,Features/Login/BiliPaiQrDec
 login,login/BiliPaiTransferChunks.kt,3043,ported_verified,Features/Login/BiliPaiTransferChunks.swift,Features/Login + Features/Profile/QRLoginSheet,,设备传输二维码分块 Base64URL 编码拆分、解析与校验合并
 login,login/BiliPaiTransferContent.kt,21175,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiTransferCrypto.kt,7901,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/BiliPaiTransferKeyStore.kt,1438,open,,Features/Login + Features/Profile/QRLoginSheet,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/BiliPaiTransferKeyStore.kt,1438,ported_verified,Features/Login/BiliPaiTransferKeyStore.swift,Features/Login + Features/Profile/QRLoginSheet,android_runtime,二维码传输设备身份 RSA 2048 密钥对（安全存储、X.509 SPKI 导出与 SHA-256 指纹）
 login,login/BiliPaiTransferScanner.kt,22537,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiTransferSession.kt,9317,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BilibiliLoginQr.kt,2191,ported_verified,Features/Login/BilibiliLoginQr.swift,Features/Login + Features/Profile/QRLoginSheet,,解析网页/TV 登录二维码链接、校验 32 位 hex key 与生成确认页/来源地址
@@ -1008,7 +1008,7 @@ settings,settings/AppSegmentedControl.kt,4845,open,,Features/Settings,,无直接
 settings,settings/AppThemeMode.kt,610,ported_verified,Features/Settings/AppThemeMode.swift,Features/Settings,,跟随系统/浅色/深色枚举、存储值互转与 fromValue
 settings,settings/AppUpdateAutoCheckGate.kt,334,ported_verified,Features/Settings/AppUpdateAutoCheckGate.swift,Features/Settings,,同进程内自动更新检查单次门控；已提供 AppUpdateModel.autoCheckIfNeeded 接入
 settings,settings/AppearanceRecipeDialog.kt,6380,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/AppearanceRecipeStore.kt,4466,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/AppearanceRecipeStore.kt,4466,ported_verified,Features/Settings/AppearanceRecipeUndoPolicy.swift,Features/Settings,,外观场景配方应用与撤销（仅恢复实际改变且当前值仍匹配的键）
 settings,settings/AppearanceThemeSegmentPolicy.kt,16169,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppearanceUiPresetDescriptionPolicy.kt,737,ported_verified,Features/Settings/AppearanceUiPresetDescriptionPolicy.swift,Features/Settings,,Material3/Miuix 界面风格标题与简介选择
 settings,settings/AppearanceUiPresetSegmentPolicy.kt,456,ported_verified,Features/Settings/AppearanceUiPresetSegmentPolicy.swift,Features/Settings,,Material3/Miuix 界面风格分段选项
@@ -1247,7 +1247,7 @@ space,space/SpaceChargeBadgePolicy.kt,638,ported_verified,Features/Space/SpaceCh
 space,space/SpaceCollectionPreview.kt,2438,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceContributionPagingSource.kt,1048,ported_verified,Features/Discover/SpaceContributionPagingPolicy.swift,Features/Space,,空间投稿分页按 itemKey 去重、fresh 为空即终止并推进页码
 space,space/SpaceDynamicLoadPolicy.kt,19601,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
-space,space/SpaceDynamicNavigationPolicy.kt,3516,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
+space,space/SpaceDynamicNavigationPolicy.kt,3516,ported_verified,Features/Discover/SpaceDynamicNavigationPolicy.swift,Features/Space,,空间动态/专栏点击目标解析（转发外层优先、已知 cv 号优先于 opus 跳转链接）
 space,space/SpaceHeaderPresentationPolicy.kt,7657,ported_verified,Features/Space/SpaceHeaderPresentationPolicy.swift,Features/Space,,空间头部关注按钮文案、置顶栏渐隐、Banner 缩放/模糊与触感档位
 space,space/SpaceLoadPolicy.kt,36927,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceLoadingSkeleton.kt,8940,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1387,7 +1387,7 @@ video,video/player/AudioModePlaybackDiagnostics.kt,3291,open,,Features/Detail + 
 video,video/player/MiniPlayerManager.kt,229973,name_match_candidate,Features/Detail/MiniPlayerOverlayLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/player/PiliVideoContentActions.kt,24283,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackMediaNotificationProvider.kt,3548,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/player/PlaybackNotificationColorPolicy.kt,7939,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/player/PlaybackNotificationColorPolicy.kt,7939,ported_verified,Features/Player/PlaybackNotificationColorPolicy.swift,Features/Detail + Features/Player + Features/Video,android_service,播放通知 colorized 门控、深色判定与通知主色来源选择
 video,video/player/PlaybackPageOwnership.kt,1158,ported_verified,Features/Player/PlaybackPageOwnership.swift,Features/Detail + Features/Player + Features/Video,,播放器身份引用计数与页面回收判定
 video,video/player/PlaybackService.kt,16414,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/player/PlaybackSuperIslandSharePolicy.kt,9713,ported_verified,Features/Player/PlaybackSuperIslandSharePolicy.swift,Features/Detail + Features/Player + Features/Video,,小米 HyperOS 超级岛分享数据、设备判定与 miui.focus.param.media JSON
@@ -1509,7 +1509,7 @@ video,video/state/PlayerLifecyclePlaybackPolicy.kt,2355,ported_verified,Features
 video,video/state/VideoDetailPlayerFactory.kt,5986,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/state/VideoPlayerMetadata.kt,882,ported_verified,Features/Detail/VideoPlayerMetadata.swift,Features/Detail + Features/Player + Features/Video,,播放器媒体身份/标题/作者/封面元数据映射
 video,video/state/VideoPlayerState.kt,93604,name_match_candidate,Features/Player/VideoPlayerScreen.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
-video,video/subtitle/BiliSubtitlePolicy.kt,8160,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/subtitle/BiliSubtitlePolicy.kt,8160,ported_verified,Features/Detail/BiliSubtitlePolicy.swift,Features/Detail + Features/Player + Features/Video,,字幕 URL 规范化/信任校验、轨道键、默认显示模式、文本定位与悬浮层挂载门控
 video,video/subtitle/PiliSubtitleSession.kt,10435,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/subtitle/PiliSubtitleTools.kt,35162,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/subtitle/SubtitleDocumentCodec.kt,4937,ported_verified,Features/Subtitle/SubtitleDocumentCodec.swift,Features/Detail + Features/Player + Features/Video,,字幕文档格式/身份、正偏移换算、字节解码与 JSON/VTT/SRT 编解码
@@ -1822,7 +1822,7 @@ video,video/util/VideoScreenshotUtils.kt,11924,open,,Features/Detail + Features/
 video,video/viewmodel/AiSummaryRetryPolicy.kt,1385,ported_verified,Features/Detail/AiSummaryRetryPolicy.swift,Features/Detail + Features/Player + Features/Video,,AI 总结重试延迟序列、后台至少 15s 与可重试失败上限 2 次
 video,video/viewmodel/AiSummaryUiPolicy.kt,4542,ported_verified,Features/Detail/AiSummaryUiPolicy.swift,Features/Detail + Features/Player + Features/Video,,AI 总结加载中/排队/登录/无语音/失败等提示状态与文案
 video,video/viewmodel/BpxPlayerTrackMergePolicy.kt,4270,ported_verified,Features/Player/BpxPlayerTrackMergePolicy.swift,Features/Detail + Features/Player + Features/Video,,BPX 章节标记合入进度点、外挂字幕 cue 转换与虚拟字幕轨合并
-video,video/viewmodel/CommentContentProjection.kt,4345,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/CommentContentProjection.kt,4345,ported_verified,Features/Detail/ReplyListProjection.swift,Features/Detail + Features/Player + Features/Video,,评论/楼中楼投影缓存与过滤（内容、规则与身份快照一致时复用结果）
 video,video/viewmodel/CommentMention.kt,2494,ported_verified,Features/Comment/CommentMention.swift,Features/Detail + Features/Player + Features/Video,,@ 提及位置/文本匹配与编辑后提及列表重算（UTF-16 偏移）
 video,video/viewmodel/CommentPaginationPolicy.kt,934,ported_verified,Features/Detail/CommentPaginationPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论分页/楼中楼计数与排序模式纯判定（含 core-data 共享实现）
 video,video/viewmodel/CommentScrollMemory.kt,850,ported_verified,Features/Detail/CommentScrollMemory.swift,Features/Detail + Features/Player + Features/Video,,当前评论主体与排序会话位置保存/清空

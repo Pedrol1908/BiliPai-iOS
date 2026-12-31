@@ -61,6 +61,6 @@
 ## 结论（修正）
 
 - **撤回此前“全部写完”的结论**：本表是功能归并台账，不是上游文件级迁移证明。
-- 上游 `feature/` 下 40 个包共有 **1888 个 main Kotlin 文件**；当前审计结果：**已核销 724 个（agreement 4 + download 28 + common 2 + watchlater 2 + story 1 + web 8 + comment 4 + dynamic 33 + appfunctions 1 + bangumi 14 + aicu 2 + settings 44 + live 32 + list 26 + profile 9 + personal 4 + home 110 + search 13 + onboarding 5 + login 14 + video 256 + following 4 + audio 34 + plugin 14 + article 10 + space 9 + screenshot 3 + anime4k 6 + message 13 + cast 4 + share 3 + livesite 3 + nearby 4 + privacy 1 + widget 2 + tile 1 + wear 1）**、同名/词干候选 **155 个（仍需逐行核验）**、其余 **1009 个 open**，**未核销合计 1164 个**。逐文件明细见 `docs/upstream_file_gap.csv`。
-- 当前 iOS 工程 **929 个 Swift 文件、约 64847 行**（含上述 724 个已核销策略文件）；此后每次新增/核销都需同步更新 `UPSTREAM_GAP.md`，不能再以粗粒度 ◐ 宣称完成。
+- 上游 `feature/` 下 40 个包共有 **1888 个 main Kotlin 文件**；当前审计结果：**已核销 735 个（agreement 4 + download 28 + common 2 + watchlater 2 + story 1 + web 8 + comment 4 + dynamic 35 + appfunctions 1 + bangumi 15 + aicu 2 + settings 45 + live 33 + list 26 + profile 9 + personal 4 + home 111 + search 13 + onboarding 5 + login 15 + video 259 + following 4 + audio 34 + plugin 14 + article 10 + space 10 + screenshot 3 + anime4k 6 + message 13 + cast 4 + share 3 + livesite 3 + nearby 4 + privacy 1 + widget 2 + tile 1 + wear 1）**、同名/词干候选 **160 个（仍需逐行核验）**、其余 **993 个 open**，**未核销合计 1153 个**。逐文件明细见 `docs/upstream_file_gap.csv`。
+- 当前 iOS 工程 **940 个 Swift 文件、约 65924 行**（含上述 735 个已核销策略文件）；此后每次新增/核销都需同步更新 `UPSTREAM_GAP.md`，不能再以粗粒度 ◐ 宣称完成。
 - 剩余按缺口优先级推进：先处理与用户路径直接相关的功能文件（download/live/dynamic/video/settings/home/profile 等），再处理平台专属等效或明确标注“不迁移”的依据。

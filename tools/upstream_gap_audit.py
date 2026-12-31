@@ -1022,6 +1022,17 @@ VERIFIED_PORTS = {
     "live/LiveFollowRowState.kt": ("Features/Live/LiveFollowRowState.swift", "关注横栏位置与已处理刷新轮次保存，重挂载不重复消费旧刷新状态"),
     "video/viewmodel/RelatedVideoFilter.kt": ("Features/Detail/RelatedVideoFilter.swift", "保留推荐接口尺寸信息与条目身份，同时复用视频过滤规则及过滤后的顺序"),
     "video/danmaku/BasDanmakuFilterPolicy.kt": ("Features/Detail/BasDanmakuFilterPolicy.swift", "BAS 弹幕显示判定（特殊弹幕开关、权重过滤、彩色过滤与屏蔽规则）"),
+    "live/LiveContentFilterProjection.kt": ("Features/Live/LiveContentFilterProjection.swift", "直播推荐可见房间计数、自动补页门控与直播屏蔽规则匹配"),
+    "home/components/cards/VideoCardPublishTimeState.kt": ("Features/Home/VideoCardPublishTimePolicy.swift", "缺失发布时间按需补取（150ms 延迟、2 并发、账号隔离缓存）与卡片时间回退"),
+    "space/SpaceDynamicNavigationPolicy.kt": ("Features/Discover/SpaceDynamicNavigationPolicy.swift", "空间动态/专栏点击目标解析（转发外层优先、已知 cv 号优先于 opus 跳转链接）"),
+    "settings/AppearanceRecipeStore.kt": ("Features/Settings/AppearanceRecipeUndoPolicy.swift", "外观场景配方应用与撤销（仅恢复实际改变且当前值仍匹配的键）"),
+    "login/BiliPaiTransferKeyStore.kt": ("Features/Login/BiliPaiTransferKeyStore.swift", "二维码传输设备身份 RSA 2048 密钥对（安全存储、X.509 SPKI 导出与 SHA-256 指纹）"),
+    "video/viewmodel/CommentContentProjection.kt": ("Features/Detail/ReplyListProjection.swift", "评论/楼中楼投影缓存与过滤（内容、规则与身份快照一致时复用结果）"),
+    "dynamic/components/DynamicDraftStore.kt": ("Features/Dynamic/DynamicDraftPolicy.swift", "动态草稿图片约束（15MB 上限、MIME→扩展名、草稿键账号隔离）与清理决策"),
+    "dynamic/components/DynamicMajorCardPolicy.kt": ("Features/Dynamic/DynamicMajorCardPolicy.swift", "动态大卡模型（通用/音乐/课程/收藏夹/充电专属/屏蔽/不可用）与按钮文案解析"),
+    "bangumi/BangumiPlayerOverlayPolicy.kt": ("Features/Bangumi/BangumiPlayerOverlayPolicy.swift", "番剧播放浮层：快进 90s、画质标签/选项、选集分页、待播态与控制栏/进度保存门控"),
+    "video/player/PlaybackNotificationColorPolicy.kt": ("Features/Player/PlaybackNotificationColorPolicy.swift", "播放通知 colorized 门控、深色判定与通知主色来源选择"),
+    "video/subtitle/BiliSubtitlePolicy.kt": ("Features/Detail/BiliSubtitlePolicy.swift", "字幕 URL 规范化/信任校验、轨道键、默认显示模式、文本定位与悬浮层挂载门控"),
 }
 
 FEATURE_AREA = {
