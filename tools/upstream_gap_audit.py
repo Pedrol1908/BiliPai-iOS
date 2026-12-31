@@ -283,6 +283,38 @@ VERIFIED_PORTS = {
         "Features/Settings/CardTransitionMethodLabels.swift",
         "卡片转场方式枚举、设置 ID 与标签",
     ),
+    "search/TopicDetailVisualPolicy.kt": (
+        "Features/Discover/TopicDetailVisualPolicy.swift",
+        "话题详情参与按钮样式/尺寸、排序控件宽度与骨架显示条件",
+    ),
+    "search/SearchResultCardAppearancePolicy.kt": (
+        "Features/Discover/SearchResultCardAppearancePolicy.swift",
+        "搜索卡片模糊开关、视频卡片与结果卡片玻璃/普通外观参数",
+    ),
+    "search/SearchArticleNavigationPolicy.kt": (
+        "Features/Discover/SearchArticleNavigationPolicy.swift",
+        "专栏网页 URL 构建、opus 重定向解析、原生专栏/动态目标判定与异步 HEAD 解析",
+    ),
+    "home/HomeTopTabRevealPolicy.kt": (
+        "Features/Home/HomeTopTabRevealPolicy.swift",
+        "首页隐藏顶部分类时有效高度与统一面板/非统一面板顶栏高度计算",
+    ),
+    "home/HomeDrawerGesturePolicy.kt": (
+        "Features/Home/HomeDrawerGesturePolicy.swift",
+        "抽屉打开状态手势启用与首分页右滑打开抽屉条件",
+    ),
+    "home/HomeWaterfallMotionSpec.kt": (
+        "Features/Home/HomeWaterfallMotionSpec.swift",
+        "瀑布流淡入/展开/淡出与横幅入场时长参数",
+    ),
+    "home/components/HomeRefreshMotionSpec.kt": (
+        "Features/Home/HomeRefreshMotionSpec.swift",
+        "MD3/iOS 下拉刷新弹簧阻尼与刚度参数",
+    ),
+    "live/LivePlaybackPreferencesPolicy.kt": (
+        "Features/Live/LivePlaybackPreferencesPolicy.swift",
+        "直播清晰度选项、CDN 主机归一化校验与替换 CDN 主机保留路径鉴权参数",
+    ),
 }
 
 FEATURE_AREA = {
