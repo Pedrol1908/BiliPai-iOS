@@ -391,6 +391,22 @@ VERIFIED_PORTS = {
         "Features/Login/BiliPaiTransferChunks.swift",
         "设备传输二维码分块 Base64URL 编码拆分、解析与校验合并",
     ),
+    "video/subtitle/SubtitleFeaturePolicy.kt": ("Features/Subtitle/SubtitleFeaturePolicy.swift", "字幕功能开关"),
+    "home/HomeDrawerLogoutPolicy.kt": ("Features/Home/HomeDrawerLogoutPolicy.swift", "退出回调缺失时回退个人页点击"),
+    "video/ui/components/PlayerSleepTimerPolicy.kt": ("Features/Player/PlayerSleepTimerPolicy.swift", "睡眠定时预设分钟去重排序"),
+    "video/ui/section/VideoPlayerTopBarPolicy.kt": ("Features/Player/VideoPlayerTopBarPolicy.swift", "全屏 Home 按钮回调缺失时回退返回"),
+    "home/HomeWatchLaterPolicy.kt": ("Features/Home/HomeWatchLaterPolicy.swift", "稍后再看 aid 有效则用 aid 否则回退 id"),
+    "following/FollowingLayoutPolicy.kt": ("Features/Following/FollowingLayoutPolicy.swift", "关注列表最大宽度 720 与批量分组弹窗最大高度 320"),
+    "video/screen/VideoDetailCoverContentScale.kt": ("Features/Detail/VideoDetailCoverContentScale.swift", "详情封面填充视口 ContentMode.fill"),
+    "list/CommonListMotionSpec.kt": ("Features/Common/CommonListMotionSpec.swift", "通用列表共享元素弹簧阻尼 0.82/刚度 260"),
+    "home/PopularFeedPolicy.kt": ("Features/Home/PopularFeedPolicy.swift", "热门综合分区支持加载更多与每周必看取最大期数"),
+    "bangumi/policy/BangumiPlaybackUrlPolicy.kt": ("Features/Bangumi/BangumiPlaybackUrlPolicy.swift", "收集番剧 Durl 可播放 URL（主 URL 或首个非空备用 URL）"),
+    "video/ui/overlay/FullscreenPlayerOverlayPollingPolicy.kt": ("Features/Player/FullscreenPlayerOverlayPollingPolicy.swift", "全屏控制栏自动隐藏条件"),
+    "video/ui/pager/PortraitSharePolicy.kt": ("Features/Player/PortraitSharePolicy.swift", "竖屏分享文案标题+视频链接"),
+    "audio/screen/ListenVideoLayoutPolicy.kt": ("Features/Audio/ListenVideoLayoutPolicy.swift", "听视频宽度 >=600dp 使用宽屏网格否则紧凑列表"),
+    "video/ui/components/VideoCommentBackToTopPolicy.kt": ("Features/Comment/VideoCommentBackToTopPolicy.swift", "视频评论区回到顶部按钮阈值"),
+    "video/screen/VideoDetailTopBarActionPolicy.kt": ("Features/Detail/VideoDetailTopBarActionPolicy.swift", "详情顶栏返回/主页动作选择"),
+    "home/HomeFollowFeedMappingPolicy.kt": ("Features/Home/HomeFollowFeedMappingPolicy.swift", "关注流动态转视频 aid 回退与 bvid 非空纳入条件"),
 }
 
 FEATURE_AREA = {
