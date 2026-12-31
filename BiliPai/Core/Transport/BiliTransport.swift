@@ -281,8 +281,16 @@ final class BiliTransport {
 
     /// JSON body POST（动态点赞等新版接口要求 JSON 请求体）
     @discardableResult
-    func postJSON(_ path: String, query: [(String, String)], body: [String: Any]) async throws -> EmptyPayload {
-        let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: query) : buildURL(path: path, params: query)
+    func postJSON(_ path: String, query: [(String, String)], body: [String: Any], wbi: Bool = false) async throws -> EmptyPayload {
+        let finalQuery = wbi ? signer.signed(query) : query
+        let url: URL
+        if path.hasPrefix("http") {
+            url = buildAbsoluteURL(path, params: finalQuery)
+        } else if wbi {
+            url = buildWBIURL(path: path, params: finalQuery)
+        } else {
+            url = buildURL(path: path, params: finalQuery)
+        }
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
         req.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")

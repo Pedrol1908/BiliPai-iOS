@@ -192,6 +192,32 @@ extension BiliAPI {
         ], body: body)
     }
 
+    /// 编辑自己的动态（上游 editFeedDynamic / x/dynamic/feed/edit/dyn：WBI 签名 query + JSON dyn_req，当前支持修改文字）
+    @discardableResult
+    func editDynamic(dynamicID: String, content: String) async throws -> EmptyPayload {
+        guard vault.isLoggedIn else { throw BiliError.api(code: -101, message: "请先登录后再编辑动态") }
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { throw BiliError.api(code: -400, message: "动态内容不能为空") }
+        if !transport.signer.isReady { await refreshWBI() }
+        let mid = vault.profile?.mid ?? 0
+        let uploadID = "\(mid)_\(Int(Date().timeIntervalSince1970))_\(Int.random(in: 1000...9999))"
+        let metaJSON = "{\"app_meta\":{\"from\":\"create.dynamic.web\",\"mobi_app\":\"web\"}}"
+        let dynReq: [String: Any] = [
+            "content": ["contents": [["raw_text": text, "type": 1, "biz_id": ""]]],
+            "scene": 1,
+            "attach_card": NSNull(),
+            "upload_id": uploadID,
+            "meta": ["app_meta": ["from": "create.dynamic.web", "mobi_app": "web"]]
+        ]
+        let body: [String: Any] = ["dyn_req": dynReq, "dyn_id_str": dynamicID]
+        return try await transport.postJSON("/x/dynamic/feed/edit/dyn", query: [
+            ("platform", "web"), ("csrf", csrf),
+            ("x-bili-device-req-json", "{\"platform\":\"web\",\"device\":\"pc\",\"spmid\":\"333.1368\"}"),
+            ("w_dyn_req.upload_id", uploadID), ("w_dyn_req.meta", metaJSON)
+        ], body: body, wbi: true)
+    }
+
     /// 删除自己的动态（上游 DynamicDeletePolicy / x/dynamic/feed/operate/remove）
     func deleteDynamic(dynamicID: String, dynType: Int? = nil, ridStr: String? = nil) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""

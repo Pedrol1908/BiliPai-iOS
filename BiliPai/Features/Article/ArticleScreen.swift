@@ -25,6 +25,8 @@ struct ArticleScreen: View {
                         .font(.footnote)
                         .foregroundStyle(.primary)
                         .lineSpacing(6)
+                    Divider()
+                    CommentSection(api: api, vault: api.vault, aid: articleID, type: 12)
                 }
                 .padding(16)
             } else if let error {

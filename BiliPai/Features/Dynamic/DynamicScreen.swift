@@ -64,6 +64,8 @@ struct DynamicScreen: View {
     @State private var activeSheet: DynamicSheet?
     @State private var deleteEntry: DynamicEntry?
     @State private var showComposer = false
+    @State private var editingID: String?
+    @State private var editingText = ""
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -91,7 +93,11 @@ struct DynamicScreen: View {
                     .frame(width: 150)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { showComposer = true } label: {
+                    Button {
+                        editingID = nil
+                        editingText = ""
+                        showComposer = true
+                    } label: {
                         Image(systemName: "square.and.pencil")
                     }
                 }
@@ -108,7 +114,7 @@ struct DynamicScreen: View {
                 Text("动态删除后将无法恢复，请谨慎操作")
             }
             .sheet(isPresented: $showComposer) {
-                DynamicComposerSheet(api: api, vault: vault) {
+                DynamicComposerSheet(api: api, vault: vault, editingID: editingID, initialText: editingText) {
                     Task { await model.load() }
                 }
             }
@@ -233,6 +239,15 @@ struct DynamicScreen: View {
                 .buttonStyle(.plain)
                 if isOwnDynamic(entry) {
                     Menu {
+                        if parsed.images.isEmpty, let dynID = dynamicIDString(entry) {
+                            Button {
+                                editingID = dynID
+                                editingText = parsed.text
+                                showComposer = true
+                            } label: {
+                                Label("编辑动态", systemImage: "pencil")
+                            }
+                        }
                         Button {
                             Task { await setTop(entry, true) }
                         } label: {

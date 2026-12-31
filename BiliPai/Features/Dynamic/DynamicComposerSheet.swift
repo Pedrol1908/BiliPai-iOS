@@ -6,6 +6,8 @@ import UIKit
 struct DynamicComposerSheet: View {
     let api: BiliAPI
     let vault: CredentialVault
+    let editingID: String?
+    let initialText: String
     let onPosted: () -> Void
     @State private var content = ""
     @State private var posting = false
@@ -14,6 +16,15 @@ struct DynamicComposerSheet: View {
     @State private var selectedImages: [UIImage] = []
     @State private var loadingImages = false
     @Environment(\.dismiss) private var dismiss
+
+    init(api: BiliAPI, vault: CredentialVault, editingID: String? = nil, initialText: String = "", onPosted: @escaping () -> Void) {
+        self.api = api
+        self.vault = vault
+        self.editingID = editingID
+        self.initialText = initialText
+        self.onPosted = onPosted
+        _content = State(initialValue: initialText)
+    }
 
     var body: some View {
         NavigationStack {
@@ -27,8 +38,9 @@ struct DynamicComposerSheet: View {
                         Text("\(content.count)/1000").font(.caption2).foregroundStyle(content.count > 1000 ? Color.orange : Color.secondary)
                     }
                 }
-                Section("图片（最多 9 张）") {
-                    if !selectedImages.isEmpty {
+                if editingID == nil {
+                    Section("图片（最多 9 张）") {
+                        if !selectedImages.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
                                 ForEach(Array(selectedImages.enumerated()), id: \.offset) { idx, image in
@@ -52,14 +64,19 @@ struct DynamicComposerSheet: View {
                             }
                         }
                     }
-                    PhotosPicker(selection: $selectedItems, maxSelectionCount: 9, matching: .images) {
-                        Label("选择图片", systemImage: "photo.on.rectangle")
-                    }
-                    if loadingImages {
-                        HStack(spacing: 6) {
-                            ProgressView().scaleEffect(0.8)
-                            Text("正在读取图片…").font(.caption2).foregroundStyle(.secondary)
+                        PhotosPicker(selection: $selectedItems, maxSelectionCount: 9, matching: .images) {
+                            Label("选择图片", systemImage: "photo.on.rectangle")
                         }
+                        if loadingImages {
+                            HStack(spacing: 6) {
+                                ProgressView().scaleEffect(0.8)
+                                Text("正在读取图片…").font(.caption2).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                } else {
+                    Section {
+                        Text("编辑动态当前支持修改文字内容").font(.caption2).foregroundStyle(.secondary)
                     }
                 }
                 if let errorMessage {
@@ -68,7 +85,7 @@ struct DynamicComposerSheet: View {
                     }
                 }
             }
-            .navigationTitle("发动态")
+            .navigationTitle(editingID == nil ? "发动态" : "编辑动态")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button("取消") { dismiss() } }
@@ -122,7 +139,9 @@ struct DynamicComposerSheet: View {
         errorMessage = nil
         Task {
             do {
-                if imagesToUpload.isEmpty {
+                if let editingID {
+                    _ = try await api.editDynamic(dynamicID: editingID, content: trimmed)
+                } else if imagesToUpload.isEmpty {
                     _ = try await api.createDynamic(content: trimmed)
                 } else {
                     var uploaded: [DynamicUploadImageData] = []
