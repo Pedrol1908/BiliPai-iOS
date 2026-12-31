@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ArticleScreen: View {
     let articleID: Int
@@ -9,6 +10,8 @@ struct ArticleScreen: View {
     @State private var favorited = false
     @State private var actionHint: String?
     @State private var showShare = false
+    @State private var showSystemShare = false
+    @State private var showDynamicComposer = false
     @AppStorage("bilipai.article.fontScale") private var articleFontScale = 1.0
 
     var body: some View {
@@ -56,7 +59,19 @@ struct ArticleScreen: View {
                 } label: {
                     Image(systemName: "textformat.size")
                 }
-                Button { showShare = true } label: { Image(systemName: "square.and.arrow.up") }
+                Menu {
+                    Button { showSystemShare = true } label: { Label("系统分享", systemImage: "square.and.arrow.up") }
+                    Button { showShare = true } label: { Label("分享到私信", systemImage: "paperplane") }
+                    Button { showDynamicComposer = true } label: { Label("分享到动态", systemImage: "square.and.pencil") }
+                    Button {
+                        UIPasteboard.general.string = shareContent
+                        actionHint = "已复制专栏链接"
+                    } label: {
+                        Label("复制链接", systemImage: "link")
+                    }
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
             }
         }
         .sheet(isPresented: $showShare) {
@@ -64,10 +79,20 @@ struct ArticleScreen: View {
                 api: api,
                 vault: api.vault,
                 title: "分享专栏",
-                content: "\(detail?.title ?? "B站专栏")\nhttps://www.bilibili.com/read/cv\(articleID)"
+                content: shareContent
             )
         }
+        .sheet(isPresented: $showSystemShare) {
+            ShareSheet(items: [shareContent])
+        }
+        .sheet(isPresented: $showDynamicComposer) {
+            DynamicComposerSheet(api: api, vault: api.vault, initialText: shareContent) { }
+        }
         .task { await load() }
+    }
+
+    private var shareContent: String {
+        "\(detail?.title ?? "B站专栏")\nhttps://www.bilibili.com/read/cv\(articleID)"
     }
 
     private var actionBar: some View {

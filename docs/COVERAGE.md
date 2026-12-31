@@ -42,7 +42,7 @@
 | `following` | `Features/Following/FollowingFeedView.swift` | ✅ 关注 UP 主动态流 + 关注/粉丝管理 |
 | `cast` | `AirPlayRoutePicker` | ✅ AirPlay |
 | `aicu` | `Features/Aicu/AISummarySheet.swift` | ✅ AI 视频总结（服务端 summary + 分段大纲时间戳） |
-| `article` | `Features/Article/ArticleScreen.swift` + `HTMLText` + `ArticleCollection` | ✅ 专栏阅读、HTML 转纯文本、合集导航（上一篇/下一篇，viewinfo data.list）、搜索专栏分类、**点赞（`x/article/like` type 1/3）与收藏（`x/article/favorites/add|del`）**、**专栏评论区（复用 CommentSection，type=12，支持评论/回复/点赞/翻译/图片）**、**专栏字号调整（工具栏字号菜单：小 0.9/标准 1.0/大 1.15/超大 1.3，`@AppStorage` 持久化 `bilipai.article.fontScale`）**、**专栏分享到私信（`TextShareToMessageSheet` 复用 `messageShareTargets` + `imSend` 发送标题与 `bilibili.com/read/cv<id>` 链接）** |
+| `article` | `Features/Article/ArticleScreen.swift` + `HTMLText` + `ArticleCollection` | ✅ 专栏阅读、HTML 转纯文本、合集导航（上一篇/下一篇，viewinfo data.list）、搜索专栏分类、**点赞（`x/article/like` type 1/3）与收藏（`x/article/favorites/add|del`）**、**专栏评论区（复用 CommentSection，type=12，支持评论/回复/点赞/翻译/图片）**、**专栏字号调整（工具栏字号菜单：小 0.9/标准 1.0/大 1.15/超大 1.3，`@AppStorage` 持久化 `bilipai.article.fontScale`）**、**专栏分享（工具栏分享菜单支持系统分享、分享到私信 `TextShareToMessageSheet`、分享到动态 `DynamicComposerSheet` 与复制标题+`bilibili.com/read/cv<id>` 链接）** |
 | `screenshot` | `Features/Screenshot/ScreenshotSaver.swift` | ✅ ImageRenderer 截图卡片 + 水印 + 保存相册 |
 | `web` | `Features/Web/WebScreen.swift` | ✅ WKWebView 内嵌浏览器（前进/后退/刷新/进度） |
 | `appfunctions` / `tile` / `widget` / `wear` | `Features/Intents` + `BiliPaiWidget`（WidgetKit appex） | ✅ App Intents 快捷指令 + 主屏小组件；tile/wear iOS 无对应，由小组件/控制中心替代 |
