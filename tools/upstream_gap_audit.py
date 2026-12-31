@@ -728,6 +728,15 @@ VERIFIED_PORTS = {
     "list/VideoProgressDisplayPolicy.kt": ("Features/Profile/VideoProgressDisplayPolicy.swift", "移动端列表入口转发共享进度显示策略"),
     "home/components/cards/VideoCardHistoryProgressPolicy.kt": ("Features/Home/VideoCardHistoryProgressPolicy.swift", "首页卡片历史进度状态/进度条显示与比例"),
     "settings/SettingsLegacyCurrentValuePolicy.kt": ("Features/Settings/SettingsLegacyCurrentValuePolicy.swift", "历史设置搜索条目当前值推导"),
+    "list/HistoryDeletePolicy.kt": ("Features/Profile/HistoryDeletePolicy.swift", "历史记录 render/lookup/delete key、删除动画模式、会话与并行度"),
+    "list/HistoryMemoryPolicy.kt": ("Features/Profile/HistoryMemoryPolicy.swift", "那年今日/久违重温拾遗记录选择与封面归一化"),
+    "home/policy/HomePagerSyncPolicy.kt": ("Features/Home/HomePagerSyncPolicy.swift", "首页 Pager 用户滚动/分类内嵌/同步切换/初始页与回退分类"),
+    "home/policy/HomeFeedScrollRestorePolicy.kt": ("Features/Home/HomeFeedScrollRestorePolicy.swift", "首页滚动锚点捕获/返回目标校准/恢复计划与底栏占位"),
+    "personal/CompletionKeepsakePolicy.kt": ("Features/Profile/CompletionKeepsakePolicy.swift", "完结纪念提示生成、筛选与按月份分组"),
+    "plugin/CdnTransferPolicy.kt": ("Features/Plugin/CdnTransferPolicy.swift", "CDN 区间解析/分段/自适应切片/对冲判定与健康度衰减"),
+    "audio/lyrics/LyricsDisplayPolicy.kt": ("Features/Audio/LyricsDisplayPolicy.swift", "歌词展示投影、活跃行/稳定行、卡拉OK词尾钳制与伪副行过滤"),
+    "search/SearchMotionBudgetPolicy.kt": ("Features/Discover/SearchMotionBudgetPolicy.swift", "搜索动效预算、Haze 源/卡片过渡、返回动作与落地页点击保护"),
+    "download/DownloadStoragePolicy.kt": ("Features/Download/DownloadStoragePolicy.swift", "下载/导出文件名清洗、结构化命名、目录与展示路径"),
 }
 
 FEATURE_AREA = {
