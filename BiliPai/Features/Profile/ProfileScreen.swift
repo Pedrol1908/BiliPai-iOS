@@ -338,6 +338,11 @@ struct ProfileScreen: View {
                     } label: {
                         Label("登录活动", systemImage: "key.horizontal")
                     }
+                    NavigationLink {
+                        PersonalRecapView(api: api)
+                    } label: {
+                        Label("观看回顾", systemImage: "chart.bar.fill")
+                    }
                 }
                 Section("播放") {
                     Picker("默认倍速", selection: $vault.defaultRate) {
