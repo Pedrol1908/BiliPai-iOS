@@ -719,6 +719,15 @@ VERIFIED_PORTS = {
     "cast/OutputSwitcherRoutePolicy.kt": ("Features/Settings/OutputSwitcherRoutePolicy.swift", "DLNA/近场路由 ID、设备类型、发现门控与失败原因"),
     "home/HomeStartupFeedStore.kt": ("Features/Home/HomeStartupFeedStore.swift", "最近一次推荐首屏快照 JSON 持久化（12 卡/24 小时 TTL）"),
     "download/DownloadCdnPolicy.kt": ("Features/Download/DownloadCdnPolicy.swift", "下载 CDN 候选/备份、纯音频批量音轨与切换 CDN 判定"),
+    "home/TodayWatchRecommendationBuilder.kt": ("Features/Home/TodayWatchRecommendationBuilder.swift", "推荐插件结果到今日推荐计划（模式/UP 排行/队列/解释/分数/置信度）映射"),
+    "home/subscription/SubscriptionFeedFilterPolicy.kt": ("Features/Home/SubscriptionFeedFilterPolicy.swift", "订阅分组摘要/分类 chip/同步后选中分组/未读计数与筛选"),
+    "settings/SettingsAssistantCatalogPolicy.kt": ("Features/Settings/SettingsAssistantCatalogPolicy.swift", "设置助手分类总览、目录分组与按分类/关键词过滤"),
+    "article/ArticleMediaCardInteractionPolicy.kt": ("Features/Article/ArticleMediaCardInteractionPolicy.swift", "失效媒体卡目标、内容 id 归一化与预约提示"),
+    "video/ui/pager/PortraitDetailVideoListPolicy.kt": ("Features/Detail/PortraitDetailVideoListPolicy.swift", "竖屏详情相关视频列表优先稍后再看，否则推荐并过滤当前稿件"),
+    "video/playback/session/PlaybackSessionStore.kt": ("Features/Player/PlaybackSessionStore.swift", "播放会话当前媒体/请求令牌/屏蔽编码/续播建议/完成动作状态存储"),
+    "list/VideoProgressDisplayPolicy.kt": ("Features/Profile/VideoProgressDisplayPolicy.swift", "移动端列表入口转发共享进度显示策略"),
+    "home/components/cards/VideoCardHistoryProgressPolicy.kt": ("Features/Home/VideoCardHistoryProgressPolicy.swift", "首页卡片历史进度状态/进度条显示与比例"),
+    "settings/SettingsLegacyCurrentValuePolicy.kt": ("Features/Settings/SettingsLegacyCurrentValuePolicy.swift", "历史设置搜索条目当前值推导"),
 }
 
 FEATURE_AREA = {
