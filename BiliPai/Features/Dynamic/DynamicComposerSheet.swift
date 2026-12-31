@@ -9,6 +9,7 @@ struct DynamicComposerSheet: View {
     let editingID: String?
     let initialText: String
     let onPosted: () -> Void
+    private static let draftKey = "bilipai.dynamic.draft"
     @State private var content = ""
     @State private var posting = false
     @State private var errorMessage: String?
@@ -23,7 +24,8 @@ struct DynamicComposerSheet: View {
         self.editingID = editingID
         self.initialText = initialText
         self.onPosted = onPosted
-        _content = State(initialValue: initialText)
+        let savedDraft = editingID == nil && initialText.isEmpty ? (UserDefaults.standard.string(forKey: Self.draftKey) ?? "") : ""
+        _content = State(initialValue: initialText.isEmpty ? savedDraft : initialText)
     }
 
     var body: some View {
@@ -36,6 +38,16 @@ struct DynamicComposerSheet: View {
                     HStack {
                         Spacer()
                         Text("\(content.count)/1000").font(.caption2).foregroundStyle(content.count > 1000 ? Color.orange : Color.secondary)
+                    }
+                    if editingID == nil {
+                        Text("草稿会自动保存在本机，发布成功后自动清除。").font(.caption2).foregroundStyle(.secondary)
+                        if !content.isEmpty {
+                            Button("丢弃草稿", role: .destructive) {
+                                content = ""
+                                UserDefaults.standard.removeObject(forKey: Self.draftKey)
+                            }
+                            .font(.caption)
+                        }
                     }
                 }
                 if editingID == nil {
@@ -100,6 +112,12 @@ struct DynamicComposerSheet: View {
                 guard !items.isEmpty else { return }
                 Task { await loadSelectedImages(items) }
             }
+            .onChange(of: content) { _, newValue in
+                if editingID == nil {
+                    if newValue.isEmpty { UserDefaults.standard.removeObject(forKey: Self.draftKey) }
+                    else { UserDefaults.standard.set(newValue, forKey: Self.draftKey) }
+                }
+            }
         }
     }
 
@@ -154,6 +172,7 @@ struct DynamicComposerSheet: View {
                     }
                     _ = try await api.createDynamicWithImages(content: trimmed, images: uploaded)
                 }
+                if editingID == nil { UserDefaults.standard.removeObject(forKey: Self.draftKey) }
                 posting = false
                 onPosted()
                 dismiss()
