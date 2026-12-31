@@ -1,5 +1,13 @@
 import Foundation
 
+struct RelationStatus: Codable {
+    let attribute: FlexibleInt?
+}
+
+struct RelationStatusPayload: Codable {
+    let relation: RelationStatus?
+}
+
 extension BiliAPI {
     // MARK: - 视频互动
     func likeVideo(bvid: String, liked: Bool) async throws -> EmptyPayload {
@@ -56,5 +64,12 @@ extension BiliAPI {
 
     func userStat(mid: Int) async throws -> UserStatPayload {
         try await transport.request("/x/relation/stat", params: [("vmid", "\(mid)")])
+    }
+
+    /// 查询是否已关注（上游 /x/relation：attribute 2/6 为已关注/互关）
+    func relationFollowing(mid: Int) async throws -> Bool {
+        let payload: RelationStatusPayload = try await transport.request("/x/relation", params: [("fid", "\(mid)")])
+        let attr = payload.relation?.attribute?.value ?? 0
+        return attr == 2 || attr == 6
     }
 }

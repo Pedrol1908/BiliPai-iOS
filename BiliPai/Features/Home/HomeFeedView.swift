@@ -196,12 +196,13 @@ struct HomeFeedView: View {
 
 struct VideoCard: View {
     let item: FeedItem
+    @ObservedObject private var displayPrefs = ContentDisplayPreferences.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ZStack(alignment: .bottomTrailing) {
                 PosterImage(url: item.pic)
-                if let duration = item.duration?.value, duration > 0 {
+                if displayPrefs.showDuration, let duration = item.duration?.value, duration > 0 {
                     Text(videoDuration(duration))
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.white)
@@ -216,13 +217,19 @@ struct VideoCard: View {
                 .lineLimit(2)
                 .foregroundStyle(.primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            HStack(spacing: 6) {
-                Text(item.owner?.name ?? "UP主")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                Spacer()
-                MetricText(symbol: "play", value: compactCount(item.stat?.view?.value ?? 0))
+            if displayPrefs.showUpName || displayPrefs.showViewCount {
+                HStack(spacing: 6) {
+                    if displayPrefs.showUpName {
+                        Text(item.owner?.name ?? "UP主")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    Spacer()
+                    if displayPrefs.showViewCount {
+                        MetricText(symbol: "play", value: compactCount(item.stat?.view?.value ?? 0))
+                    }
+                }
             }
         }
     }

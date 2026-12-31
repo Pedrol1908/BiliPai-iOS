@@ -277,6 +277,7 @@ struct LiveRoomScreen: View {
     @State private var redPocket: LiveRedPocketInfo?
     @State private var danmakuText = ""
     @State private var sendingDanmaku = false
+    @State private var followingAnchor = false
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -342,6 +343,16 @@ struct LiveRoomScreen: View {
                             }
                             .buttonStyle(.bordered)
                             .tint(BiliPalette.rose)
+                            if let anchorID = detail.uid?.value, anchorID > 0 {
+                                Button {
+                                    Task { await toggleAnchorFollow(anchorID) }
+                                } label: {
+                                    Label(followingAnchor ? "已关注" : "关注主播", systemImage: followingAnchor ? "person.badge.minus" : "person.badge.plus")
+                                        .font(.caption.weight(.semibold))
+                                }
+                                .buttonStyle(.bordered)
+                                .tint(BiliPalette.rose)
+                            }
                         }
                         if let likeMessage {
                             Text(likeMessage).font(.caption2).foregroundStyle(BiliPalette.rose)
@@ -433,6 +444,18 @@ struct LiveRoomScreen: View {
         }
     }
 
+    /// 关注/取消关注主播（复用 /x/relation/modify）
+    private func toggleAnchorFollow(_ anchorID: Int) async {
+        guard vault.isLoggedIn else { likeMessage = "请先登录后关注主播"; return }
+        do {
+            _ = try await api.modifyRelation(fid: anchorID, follow: !followingAnchor)
+            followingAnchor.toggle()
+            likeMessage = followingAnchor ? "已关注主播" : "已取消关注主播"
+        } catch {
+            likeMessage = error.localizedDescription
+        }
+    }
+
     /// 点赞直播间（上游 clickLike / likeReportV3，WBI 签名表单）
     private func likeLive(roomID: Int) async {
         guard roomID > 0 else { return }
@@ -468,6 +491,10 @@ struct LiveRoomScreen: View {
         let roomID = room.roomid?.value ?? 0
         do {
             detail = try await api.liveRoomDetail(roomID: roomID)
+            let anchorID = detail?.room_info?.uid?.value ?? room.uid?.value ?? 0
+            if vault.isLoggedIn, anchorID > 0 {
+                followingAnchor = (try? await api.relationFollowing(mid: anchorID)) ?? false
+            }
             redPocket = try? await api.liveRedPocket(roomID: roomID)
             if vault.isLoggedIn {
                 Task { _ = try? await api.reportLiveRoomEntry(roomID: roomID) }

@@ -11,6 +11,7 @@ struct VideoDetailView: View {
     @State private var showSpace = false
     @State private var showSummary = false
     @State private var selectedBgm: BgmInfo?
+    @ObservedObject private var displayPrefs = ContentDisplayPreferences.shared
 
     init(bvid: String, api: BiliAPI, vault: CredentialVault) {
         self.bvid = bvid
@@ -39,8 +40,12 @@ struct VideoDetailView: View {
                     if !model.tags.isEmpty { tagsSection }
                     if !model.bgmList.isEmpty { bgmSection }
                     if let aid = detail.aid?.value, aid > 0 {
-                        VideoNotesSection(api: api, aid: aid)
-                        CommentSection(api: api, vault: vault, aid: aid)
+                        if displayPrefs.showVideoNotes {
+                            VideoNotesSection(api: api, aid: aid)
+                        }
+                        if displayPrefs.showComments {
+                            CommentSection(api: api, vault: vault, aid: aid)
+                        }
                     }
                     if vault.showDetailRelatedVideos && !model.related.isEmpty { relatedGrid }
                 }
@@ -168,11 +173,13 @@ struct VideoDetailView: View {
             }
             .buttonStyle(.bordered)
             .tint(BiliPalette.sky)
-            Button { showSummary = true } label: {
-                Label("AI 总结", systemImage: "sparkles").font(.caption.weight(.semibold))
+            if displayPrefs.showAiSummary {
+                Button { showSummary = true } label: {
+                    Label("AI 总结", systemImage: "sparkles").font(.caption.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .tint(BiliPalette.violet)
             }
-            .buttonStyle(.bordered)
-            .tint(BiliPalette.violet)
             if let mid = detail.owner?.mid?.value {
                 Button { showSpace = true } label: {
                     Label("空间", systemImage: "person.crop.circle").font(.caption.weight(.semibold))

@@ -141,6 +141,7 @@ final class AppearanceSettings: ObservableObject {
 struct AppearanceSettingsSheet: View {
     @ObservedObject var settings = AppearanceSettings.shared
     @ObservedObject var filterStore = AppearanceSettings.shared.filterStore
+    @ObservedObject var displayPrefs = ContentDisplayPreferences.shared
     @State private var ruleText = ""
     @State private var status = ""
     @State private var jsName = ""
@@ -202,6 +203,14 @@ struct AppearanceSettingsSheet: View {
                             Label("撤销上一次配方", systemImage: "arrow.uturn.backward")
                         }
                     }
+                }
+                Section("内容显示") {
+                    Toggle("显示 UP 主名称", isOn: $displayPrefs.showUpName)
+                    Toggle("显示播放量", isOn: $displayPrefs.showViewCount)
+                    Toggle("显示视频时长", isOn: $displayPrefs.showDuration)
+                    Toggle("显示 AI 视频总结入口", isOn: $displayPrefs.showAiSummary)
+                    Toggle("显示视频笔记区", isOn: $displayPrefs.showVideoNotes)
+                    Toggle("显示评论区", isOn: $displayPrefs.showComments)
                 }
                 Section("外观") {
                     Picker("主题模式", selection: $settings.themeMode) {

@@ -88,6 +88,7 @@ enum SettingsBackupManager {
         if key.hasPrefix("bilipai.settings.v1") { return true }
         if key.hasPrefix("bilipai.commentBlock.") { return true }
         if key.hasPrefix("bilipai.danmakuFilter.") { return true }
+        if key.hasPrefix("bilipai.display.") { return true }
         return fixedKeys.contains(key)
     }
 
