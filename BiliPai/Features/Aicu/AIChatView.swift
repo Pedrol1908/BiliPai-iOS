@@ -1,10 +1,16 @@
 import Foundation
 import SwiftUI
 
-struct AIChatMessage: Identifiable, Equatable {
-    let id = UUID()
+struct AIChatMessage: Identifiable, Equatable, Codable {
+    let id: UUID
     let role: String
     var content: String
+
+    init(id: UUID = UUID(), role: String, content: String) {
+        self.id = id
+        self.role = role
+        self.content = content
+    }
 }
 
 enum AIChatError: LocalizedError {
@@ -28,7 +34,21 @@ final class AIChatModel: ObservableObject {
     @Published private(set) var sending = false
     @Published var errorMessage: String?
     private let settings = AIChatSettings.shared
+    private let historyKey = "bilipai.ai.history.v1"
 
+    init() {
+        if let data = UserDefaults.standard.data(forKey: historyKey),
+           let saved = try? JSONDecoder().decode([AIChatMessage].self, from: data) {
+            messages = saved
+        }
+    }
+
+    private func persist() {
+        let trimmed = messages.count > 100 ? Array(messages.suffix(100)) : messages
+        if let data = try? JSONEncoder().encode(trimmed) {
+            UserDefaults.standard.set(data, forKey: historyKey)
+        }
+    }
     func send() async {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !sending else { return }
@@ -42,9 +62,11 @@ final class AIChatModel: ObservableObject {
         sending = true
         errorMessage = nil
         defer { sending = false }
+        persist()
         do {
             let reply = try await request(messages: messages)
             messages.append(AIChatMessage(role: "assistant", content: reply))
+            persist()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -53,6 +75,7 @@ final class AIChatModel: ObservableObject {
     func clear() {
         messages = []
         errorMessage = nil
+        UserDefaults.standard.removeObject(forKey: historyKey)
     }
 
     private func request(messages: [AIChatMessage]) async throws -> String {

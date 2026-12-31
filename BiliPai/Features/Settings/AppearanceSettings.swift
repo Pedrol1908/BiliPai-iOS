@@ -1,5 +1,6 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import Foundation
 
 struct AppearanceRecipe: Identifiable, Equatable {
     let id: String
@@ -146,6 +147,30 @@ final class AppearanceSettings: ObservableObject {
     func clearImageCache() {
         guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return }
         for item in (try? FileManager.default.contentsOfDirectory(at: caches, includingPropertiesForKeys: nil)) ?? [] {
+            try? FileManager.default.removeItem(at: item)
+        }
+    }
+
+    /// 缓存目录占用（字节）
+    var cacheSizeBytes: Int64 {
+        guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return 0 }
+        var total: Int64 = 0
+        if let enumerator = FileManager.default.enumerator(at: caches, includingPropertiesForKeys: [.fileSizeKey]) {
+            for case let url as URL in enumerator {
+                let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+                total += Int64(size)
+            }
+        }
+        return total
+    }
+
+    func clearNetworkCache() {
+        URLCache.shared.removeAllCachedResponses()
+    }
+
+    func clearTemporaryFiles() {
+        let tmp = FileManager.default.temporaryDirectory
+        for item in (try? FileManager.default.contentsOfDirectory(at: tmp, includingPropertiesForKeys: nil)) ?? [] {
             try? FileManager.default.removeItem(at: item)
         }
     }
@@ -385,6 +410,16 @@ struct AppearanceSettingsSheet: View {
                         settings.clearImageCache()
                         status = "缓存已清理"
                     }
+                    Button("清理网络缓存") {
+                        settings.clearNetworkCache()
+                        status = "网络缓存已清理"
+                    }
+                    Button("清理临时文件", role: .destructive) {
+                        settings.clearTemporaryFiles()
+                        status = "临时文件已清理"
+                    }
+                    Text("缓存占用：\(ByteCountFormatter.string(fromByteCount: settings.cacheSizeBytes, countStyle: .file))")
+                        .font(.caption).foregroundStyle(.secondary)
                     Button("清除搜索历史") {
                         UserDefaults.standard.removeObject(forKey: "bilipai.search.history")
                         status = "搜索历史已清除"
