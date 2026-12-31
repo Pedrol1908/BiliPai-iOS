@@ -25,6 +25,7 @@ struct BiliPaiApp: App {
 struct RootTabView: View {
     let api: BiliAPI
     let vault: CredentialVault
+    @ObservedObject private var appearance = AppearanceSettings.shared
     @State private var selection = 0
 
     var body: some View {
@@ -46,5 +47,6 @@ struct RootTabView: View {
                 .tag(4)
         }
         .toolbarBackground(.ultraThinMaterial, for: .tabBar)
+        .preferredColorScheme(appearance.preferredColorScheme)
     }
 }

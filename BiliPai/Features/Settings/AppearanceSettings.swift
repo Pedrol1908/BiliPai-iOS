@@ -6,6 +6,7 @@ final class AppearanceSettings: ObservableObject {
     @Published var glassEnabled: Bool { didSet { UserDefaults.standard.set(glassEnabled, forKey: "bilipai.glass") } }
     @Published var eyeProtection: Bool { didSet { UserDefaults.standard.set(eyeProtection, forKey: "bilipai.eye") } }
     @Published var eyeWarmth: Double { didSet { UserDefaults.standard.set(eyeWarmth, forKey: "bilipai.eye.warmth") } }
+    @Published var themeMode: String { didSet { UserDefaults.standard.set(themeMode, forKey: "bilipai.theme.mode") } }
     @Published var filterStore = FeedFilterStore()
 
     init() {
@@ -14,6 +15,16 @@ final class AppearanceSettings: ObservableObject {
         glassEnabled = u.object(forKey: "bilipai.glass") as? Bool ?? true
         eyeProtection = u.object(forKey: "bilipai.eye") as? Bool ?? false
         eyeWarmth = u.object(forKey: "bilipai.eye.warmth") as? Double ?? 0.25
+        themeMode = u.string(forKey: "bilipai.theme.mode") ?? "system"
+    }
+
+    /// 主题模式（对齐上游 AppThemeMode：跟随系统 / 浅色 / 深色）
+    var preferredColorScheme: ColorScheme? {
+        switch themeMode {
+        case "light": return .light
+        case "dark": return .dark
+        default: return nil
+        }
     }
 
     var accent: Color { useRoseAccent ? BiliPalette.rose : BiliPalette.sky }
@@ -41,6 +52,11 @@ struct AppearanceSettingsSheet: View {
         NavigationStack {
             Form {
                 Section("外观") {
+                    Picker("主题模式", selection: $settings.themeMode) {
+                        Text("跟随系统").tag("system")
+                        Text("浅色").tag("light")
+                        Text("深色").tag("dark")
+                    }
                     Toggle("主色使用 B 站粉", isOn: $settings.useRoseAccent)
                     Toggle("液态玻璃 / 毛玻璃", isOn: $settings.glassEnabled)
                     Toggle("夜间护眼滤镜", isOn: $settings.eyeProtection)
