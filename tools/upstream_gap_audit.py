@@ -979,6 +979,16 @@ VERIFIED_PORTS = {
     "download/BatchDownloadCandidateLoader.kt": ("Features/Download/BatchDownloadCandidateLoaderPolicy.swift", "仅补取缺少分 P 的稿件详情、最多 4 并发、失败集合与详情合并"),
     "video/viewmodel/CommentSearchLoader.kt": ("Features/Detail/CommentSearchLoaderPolicy.swift", "评论搜索有界顺序加载的结果计数、请求上限与主/楼中楼游标校验"),
     "video/ui/components/DanmakuReportForm.kt": ("Features/Detail/DanmakuReportPolicy.swift", "弹幕举报原因合法性、原因 11 必填说明与提交内容裁剪"),
+    "video/playback/policy/AdaptiveDashTrackPolicy.kt": ("Features/Player/AdaptiveDashTrackPolicy.swift", "按画质模式/编码支持筛选视频轨、同编码保留多码率并挑选音频轨"),
+    "video/playback/policy/EntryPlaybackHeadPrefetch.kt": ("Features/Player/EntryPlaybackHeadPrefetchPolicy.swift", "进场等待起播许可期间为 HTTP/HTTPS 音视频轨规划头部字节预取目标"),
+    "video/playback/loader/PlaybackLoadPreferences.kt": ("Features/Player/PlaybackLoadPreferencesPolicy.swift", "单次加载请求复用的播放偏好模型与蓝牙 Hi-Res 路由音质门控"),
+    "video/ui/section/VideoPlayerSubtitleControlCallbacks.kt": ("Features/Detail/VideoPlayerSubtitleControlCallbacksPolicy.swift", "字幕总开关开启时按可用主/副轨选择默认显示模式，关闭回退 OFF"),
+    "video/ui/section/VideoOwnerLiveBadge.kt": ("Features/Detail/VideoOwnerLiveBadgePolicy.swift", "UP 开播徽章显示条件、房间号从字段或直播 URL 解析与点击门控"),
+    "video/ui/components/PlaybackHttp3Notice.kt": ("Features/Detail/PlaybackHttp3NoticePolicy.swift", "HTTP/3 首次提示的焦点门控、700ms 延迟与 1800ms 展示时长"),
+    "video/ui/components/CommentContentReveal.kt": ("Features/Detail/CommentContentRevealPolicy.swift", "评论内联展开的初始可见性与 Miuix/MD3/减弱动效分支"),
+    "video/ui/components/CircularGesturePercentText.kt": ("Features/Detail/CircularGesturePercentTextPolicy.swift", "圆形手势百分比钳制/文本格式/显示取整与缓动参数"),
+    "video/ui/overlay/TabletopDetailControls.kt": ("Features/Detail/TabletopDetailControlsPolicy.swift", "桌面态下屏高度足够容纳最小下屏高度+控制栏且非伴随分栏时才停靠"),
+    "video/ui/pager/PortraitRecommendationFeedLoader.kt": ("Features/Detail/PortraitRecommendationFeedLoaderPolicy.swift", "竖屏续播推荐管线（Story 优先、首页回退、相关推荐兜底与尝试上限）"),
 }
 
 FEATURE_AREA = {
