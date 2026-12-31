@@ -36,6 +36,12 @@ final class VideoDetailModel: ObservableObject {
         loading = false
     }
 
+    /// 重新加载收藏夹列表（新建收藏夹后刷新）
+    func reloadFolders() async {
+        guard vault.isLoggedIn, let mid = vault.profile?.mid else { return }
+        folders = (try? await api.favorites(uid: mid)) ?? []
+    }
+
     func selectPage(_ page: VideoPage) {
         selectedCID = page.cid?.value ?? selectedCID
     }

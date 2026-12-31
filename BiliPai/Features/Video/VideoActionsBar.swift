@@ -61,12 +61,14 @@ struct VideoActionsBar: View {
     let coverURL: String?
     let authorName: String?
     let authorID: Int?
+    let onFoldersChanged: (() -> Void)?
     @StateObject private var model: VideoActionsModel
     @State private var showShare = false
     @State private var showShareOptions = false
     @State private var showFolders = false
+    @State private var showNewFolder = false
 
-    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, title: String, folders: [FavoriteFolder], coverURL: String? = nil, authorName: String? = nil, authorID: Int? = nil) {
+    init(api: BiliAPI, vault: CredentialVault, bvid: String, aid: Int, title: String, folders: [FavoriteFolder], coverURL: String? = nil, authorName: String? = nil, authorID: Int? = nil, onFoldersChanged: (() -> Void)? = nil) {
         self.api = api
         self.vault = vault
         self.bvid = bvid
@@ -76,6 +78,7 @@ struct VideoActionsBar: View {
         self.coverURL = coverURL
         self.authorName = authorName
         self.authorID = authorID
+        self.onFoldersChanged = onFoldersChanged
         _model = StateObject(wrappedValue: VideoActionsModel(api: api, vault: vault, bvid: bvid, aid: aid, folders: folders))
     }
 
@@ -112,13 +115,29 @@ struct VideoActionsBar: View {
         }
         .sheet(isPresented: $showFolders) {
             NavigationStack {
-                List(folders) { folder in
-                    Button(folder.title ?? "收藏夹") {
-                        Task { await model.favorite(folderID: folder.id); showFolders = false }
+                List {
+                    Section {
+                        Button { showNewFolder = true } label: {
+                            Label("新建收藏夹", systemImage: "folder.badge.plus")
+                        }
+                    }
+                    Section("选择收藏夹") {
+                        ForEach(folders) { folder in
+                            Button(folder.title ?? "收藏夹") {
+                                Task { await model.favorite(folderID: folder.id); showFolders = false }
+                            }
+                        }
                     }
                 }
                 .navigationTitle("选择收藏夹")
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("取消") { showFolders = false } } }
+                .sheet(isPresented: $showNewFolder) {
+                    FavoriteFolderEditorSheet(api: api, folder: nil) {
+                        showNewFolder = false
+                        showFolders = false
+                        onFoldersChanged?()
+                    }
+                }
             }
         }
     }
