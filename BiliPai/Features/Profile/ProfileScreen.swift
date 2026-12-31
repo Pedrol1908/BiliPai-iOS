@@ -59,6 +59,7 @@ struct ProfileScreen: View {
                 LazyVStack(spacing: 18) {
                     accountCard
                     quickEntries
+                    if AnnualReportPolicy.isAvailable() { annualReportBanner }
                     if vault.isLoggedIn {
                         historySection
                         if !model.folders.isEmpty || !model.collectedFolders.isEmpty { favoriteSection }
@@ -132,6 +133,27 @@ struct ProfileScreen: View {
         }
         .padding(16)
         .glassSurface(radius: 20)
+    }
+
+    private var annualReportBanner: some View {
+        NavigationLink {
+            if let url = AnnualReportPolicy.reportURL {
+                WebScreen(url: url, title: "年度报告")
+            }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "sparkles").foregroundStyle(BiliPalette.rose)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Bilibili 2026 年度报告").font(.subheadline.weight(.semibold))
+                    Text("活动期间可查看，点击进入官方页面").font(.caption2).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
+            }
+            .padding(12)
+            .glassSurface(radius: 14)
+        }
+        .buttonStyle(.plain)
     }
 
     private var quickEntries: some View {

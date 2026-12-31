@@ -1863,7 +1863,7 @@ watchlater,watchlater/WatchLaterScreen.kt,121644,name_match_candidate,Features/W
 wear,wear/BiliPaiWearableListenerService.kt,7606,open,,无（Wear OS，iOS 无对应）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 wear,wear/WearRemoteProtocol.kt,2897,open,,无（Wear OS，iOS 无对应）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/AnnualReportChild.kt,2290,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-web,web/AnnualReportPolicy.kt,2209,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+web,web/AnnualReportPolicy.kt,2209,ported_verified,Features/Web/AnnualReportPolicy.swift,Features/Web + Features/Plugin,,年度报告活动期判断、URL 白名单、会话匹配与内嵌文档；已在活动期于 ProfileScreen 展示入口并打开官方页面
 web,web/AnnualReportWindow.kt,13929,open,,Features/Web + Features/Plugin,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/BilibiliToyWebPolicy.kt,3979,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/BrowserWebView.kt,8252,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1879,7 +1879,7 @@ web,web/PublicWebLinkPreviews.kt,39491,open,,Features/Web + Features/Plugin,,无
 web,web/WebCookiePolicy.kt,2715,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/WebCookieSync.kt,3271,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/WebHostBridgeProvider.kt,6555,name_match_candidate,Features/Web/WebScreen.swift,Features/Web + Features/Plugin,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
-web,web/WebViewNavigationPolicy.kt,7961,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+web,web/WebViewNavigationPolicy.kt,7961,ported_verified,Features/Web/WebViewNavigationPolicy.swift,Features/Web + Features/Plugin,,外链打开、站内放行、创作者周报/音乐详情/空间子页白名单、bilibili 深链转网页 URL；已接入 WebScreen WKWebView 导航决策
 web,web/WebViewProcessTimerBudget.kt,1260,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/WebViewScreen.kt,14226,name_match_candidate,Features/Web/WebScreen.swift,Features/Web + Features/Plugin,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 widget,widget/KeepsakeMoodWidgetPolicy.kt,3586,open,,BiliPaiWidget（WidgetKit）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销

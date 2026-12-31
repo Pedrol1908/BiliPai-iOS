@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import WebKit
 
 final class WebBridge: ObservableObject {
@@ -65,6 +66,30 @@ private struct WebContainer: UIViewRepresentable {
         func observe(_ webView: WKWebView) {
             progressObservation = webView.observe(\.estimatedProgress, options: [.new]) { [weak self] view, _ in
                 DispatchQueue.main.async { self?.parent.progress = view.estimatedProgress }
+            }
+        }
+
+        func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            guard let urlString = navigationAction.request.url?.absoluteString else {
+                decisionHandler(.allow)
+                return
+            }
+            let hasUserGesture = navigationAction.navigationType == .linkActivated || navigationAction.navigationType == .formSubmitted
+            switch WebViewNavigationPolicy.resolve(urlString: urlString, hasUserGesture: hasUserGesture) {
+            case .allowWebLoad:
+                decisionHandler(.allow)
+            case .block:
+                decisionHandler(.cancel)
+            case .loadInWebView(let target):
+                decisionHandler(.cancel)
+                if let targetURL = URL(string: target) {
+                    webView.load(URLRequest(url: targetURL))
+                }
+            case .openExternal(let raw):
+                decisionHandler(.cancel)
+                if let externalURL = URL(string: raw) {
+                    DispatchQueue.main.async { UIApplication.shared.open(externalURL) }
+                }
             }
         }
 

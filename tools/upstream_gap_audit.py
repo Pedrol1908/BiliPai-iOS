@@ -83,6 +83,14 @@ VERIFIED_PORTS = {
         "Features/WatchLater/WatchLaterLayoutPolicy.swift",
         "列表最大宽度 480 与自适应列数计算；已接入 WatchLaterScreen 最大宽度约束",
     ),
+    "web/AnnualReportPolicy.kt": (
+        "Features/Web/AnnualReportPolicy.swift",
+        "年度报告活动期判断、URL 白名单、会话匹配与内嵌文档；已在活动期于 ProfileScreen 展示入口并打开官方页面",
+    ),
+    "web/WebViewNavigationPolicy.kt": (
+        "Features/Web/WebViewNavigationPolicy.swift",
+        "外链打开、站内放行、创作者周报/音乐详情/空间子页白名单、bilibili 深链转网页 URL；已接入 WebScreen WKWebView 导航决策",
+    ),
 }
 
 FEATURE_AREA = {
