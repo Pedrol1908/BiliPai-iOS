@@ -190,7 +190,7 @@ category,category/CategoryScreen.kt,23058,name_match_candidate,Features/Category
 comment,comment/CommentDetailScreen.kt,14654,open,,Features/Comment + BiliAPI+CommentTranslate,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/CommentDetailViewModel.kt,41218,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/CommentLikeFeedback.kt,2114,ported_verified,Features/Comment/CommentLikeFeedbackPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,失败始终提示、成功按提示条开关显示；已接入 CommentModel.toggleLike、评论页提示与评论屏蔽设置开关
-comment,comment/CommentPagingSession.kt,3207,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
+comment,comment/CommentPagingSession.kt,3207,ported_verified,Features/Detail/CommentPagingPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,评论分页请求推进、防环与分页状态发布
 comment,comment/SentCommentReplyStore.kt,6491,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/SubReplyPagingSource.kt,2473,ported_verified,Features/Detail/SubReplyPagingPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,楼中楼游标分页键推进、缺失/卡死游标校验与历史偏移记录
 comment,comment/dualengine/DualEngineLocalOnnx.kt,11107,open,,Features/Comment + BiliAPI+CommentTranslate,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1284,7 +1284,7 @@ video,video/SystemVideoCardTransition.kt,37942,open,,Features/Detail + Features/
 video,video/VideoActivity.kt,51796,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/VideoActivityLauncher.kt,10144,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/VideoDetailOpeningSeed.kt,6296,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/VideoOpenRequest.kt,4762,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/VideoOpenRequest.kt,4762,ported_verified,Features/Player/VideoOpenRequest.swift,Features/Detail + Features/Player + Features/Video,,视频入口模型、系统卡片转场竖屏修正与字典序列化
 video,video/VivoVideoCardTransition.kt,10911,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ambient/AmbientEnvironment.kt,2842,ported_verified,Features/Player/AmbientEnvironment.swift,Features/Detail + Features/Player + Features/Video,,环境光节能/严重状态判定（省电/低电量/热状态阈值）
 video,video/ambient/AmbientFrameController.kt,18791,name_match_candidate,Features/Player/AmbientFramePolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1319,7 +1319,7 @@ video,video/danmaku/DanmakuContentSegments.kt,1666,ported_verified,Features/Deta
 video,video/danmaku/DanmakuExportCodec.kt,9789,name_match_candidate,Features/Player/DanmakuExportCodec.swift,Features/Detail + Features/Player + Features/Video,,exact 文件名/词干匹配；仅作候选，未逐行核验
 video,video/danmaku/DanmakuKeywordFilterPolicy.kt,20318,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/danmaku/DanmakuManager.kt,161343,name_match_candidate,Core/Danmaku/DanmakuLayout.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
-video,video/danmaku/DanmakuMerger.kt,5166,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/danmaku/DanmakuMerger.kt,5166,ported_verified,Features/Detail/DanmakuMerger.swift,Features/Detail + Features/Player + Features/Video,,按内容分组与固定时间窗口聚类合并重复弹幕并标记 xN 计数
 video,video/danmaku/DanmakuNativePrototypePolicy.kt,726,ported_verified,Features/Player/DanmakuNativePrototypePolicy.swift,Features/Detail + Features/Player + Features/Video,,连续 3 次性能采样超阈值触发原生弹幕渲染实验
 video,video/danmaku/DanmakuOverlayViewPolicy.kt,24464,name_match_candidate,Core/Danmaku/DanmakuLayout.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/danmaku/DanmakuPlaybackSyncPolicy.kt,11267,ported_verified,Features/Detail/DanmakuPlaybackSyncPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕时间偏移/倍速换算、漂移同步节奏、播放状态/seek/前台恢复动作与显式重同步顺序
@@ -1490,7 +1490,7 @@ video,video/screen/VideoDetailWholeCardReturn.kt,7258,open,,Features/Detail + Fe
 video,video/screen/VideoFavoriteActionPolicy.kt,1414,ported_verified,Features/Detail/VideoFavoriteActionPolicy.swift,Features/Detail + Features/Player + Features/Video,,长按/听视频始终开收藏夹选择，其余按快捷收藏设置分流
 video,video/screen/VideoInitialPagePolicy.kt,399,ported_verified,Features/Detail/VideoInitialPagePolicy.swift,Features/Detail + Features/Player + Features/Video,,按请求 cid 查找初始分P索引
 video,video/screen/VideoInputDiagnostics.kt,4092,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/VideoNavigationCidPolicy.kt,4062,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoNavigationCidPolicy.kt,4062,ported_verified,Features/Detail/VideoNavigationCidPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频导航选项键、全屏/横竖屏意图、目标 CID 与封面解析
 video,video/screen/VideoOnlineCountVisibilityEffect.kt,1121,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoUiWorkVisibility.kt,2495,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/share/VideoShareAnchor.kt,1609,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1512,7 +1512,7 @@ video,video/state/VideoPlayerState.kt,93604,name_match_candidate,Features/Player
 video,video/subtitle/BiliSubtitlePolicy.kt,8160,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/subtitle/PiliSubtitleSession.kt,10435,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/subtitle/PiliSubtitleTools.kt,35162,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/subtitle/SubtitleDocumentCodec.kt,4937,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/subtitle/SubtitleDocumentCodec.kt,4937,ported_verified,Features/Subtitle/SubtitleDocumentCodec.swift,Features/Detail + Features/Player + Features/Video,,字幕文档格式/身份、正偏移换算、字节解码与 JSON/VTT/SRT 编解码
 video,video/subtitle/SubtitleFeaturePolicy.kt,182,ported_verified,Features/Subtitle/SubtitleFeaturePolicy.swift,Features/Detail + Features/Player + Features/Video,,字幕功能开关
 video,video/subtitle/SubtitleFontFile.kt,2665,ported_verified,Features/Subtitle/SubtitleFontFilePolicy.swift,Features/Detail + Features/Player + Features/Video,,字幕字体导入校验（ttf/otf/ttc、32MB、非空、临时文件发布）与路径安全校验
 video,video/subtitle/SubtitlePositionTimeline.kt,627,ported_verified,Features/Detail/SubtitlePositionTimeline.swift,Features/Detail + Features/Player + Features/Video,,字幕正偏移延后显示与句尾空窗保留位置时间线
@@ -1532,7 +1532,7 @@ video,video/ui/components/CoinDialog.kt,733,open,,Features/Detail + Features/Pla
 video,video/ui/components/CoinTossDialog.kt,18259,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CoinTossMotion.kt,1045,ported_verified,Features/Player/CoinTossMotion.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,投币 400ms 动画帧：角色/箱体/硬币位移、透明度与两枚投币闪电帧
 video,video/ui/components/CollectionAccessBadge.kt,2037,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/CollectionEpisodePolicy.kt,5054,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/CollectionEpisodePolicy.kt,5054,ported_verified,Features/Detail/CollectionEpisodePolicy.swift,Features/Detail + Features/Player + Features/Video,,合集当前集定位、懒列表索引、正序/倒序/最近观看排序与发布时间文案
 video,video/ui/components/CollectionRow.kt,5353,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CollectionSheet.kt,29162,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CollectionSubscriptionButton.kt,7620,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1656,7 +1656,7 @@ video,video/ui/components/VideoPlayerMenuEntries.kt,13433,open,,Features/Detail 
 video,video/ui/components/VideoScreenshotSharePrompt.kt,5036,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/VideoSettingsPanel.kt,94454,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/VideoSettingsPanelActionPolicy.kt,1132,ported_verified,Features/Player/VideoSettingsPanelActionPolicy.swift,Features/Detail + Features/Player + Features/Video,,按宽度档位返回设置面板按钮高度/最小宽度/内边距/图标尺寸
-video,video/ui/feedback/LikeBurstAnchor.kt,4365,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/feedback/LikeBurstAnchor.kt,4365,ported_verified,Features/Detail/LikeBurstAnchorPolicy.swift,Features/Detail + Features/Player + Features/Video,,按钮锚点槽位（代际号防竞态清除、3500ms 延迟）与动作锚点登记表
 video,video/ui/feedback/TripleActionMotionSpec.kt,1179,ported_verified,Features/Detail/TripleActionMotionSpec.swift,Features/Detail + Features/Player + Features/Video,,三连庆祝动效时长规格与减少动态效果模式
 video,video/ui/feedback/TripleActionVisualStatePolicy.kt,1433,ported_verified,Features/Detail/TripleActionVisualStatePolicy.swift,Features/Detail + Features/Player + Features/Video,,三连本地点赞/投币数/收藏状态与已投满/最多投失败视为已投
 video,video/ui/feedback/TriplePressHapticPolicy.kt,4003,ported_verified,Features/Detail/TriplePressHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,android_runtime,三连蓄力进度节点、单调触感节奏追踪、强度倍率与富触感回调分发
@@ -1821,7 +1821,7 @@ video,video/usecase/VideoPlaybackUseCase.kt,61981,open,,Features/Detail + Featur
 video,video/util/VideoScreenshotUtils.kt,11924,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/AiSummaryRetryPolicy.kt,1385,ported_verified,Features/Detail/AiSummaryRetryPolicy.swift,Features/Detail + Features/Player + Features/Video,,AI 总结重试延迟序列、后台至少 15s 与可重试失败上限 2 次
 video,video/viewmodel/AiSummaryUiPolicy.kt,4542,ported_verified,Features/Detail/AiSummaryUiPolicy.swift,Features/Detail + Features/Player + Features/Video,,AI 总结加载中/排队/登录/无语音/失败等提示状态与文案
-video,video/viewmodel/BpxPlayerTrackMergePolicy.kt,4270,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/BpxPlayerTrackMergePolicy.kt,4270,ported_verified,Features/Player/BpxPlayerTrackMergePolicy.swift,Features/Detail + Features/Player + Features/Video,,BPX 章节标记合入进度点、外挂字幕 cue 转换与虚拟字幕轨合并
 video,video/viewmodel/CommentContentProjection.kt,4345,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/CommentMention.kt,2494,ported_verified,Features/Comment/CommentMention.swift,Features/Detail + Features/Player + Features/Video,,@ 提及位置/文本匹配与编辑后提及列表重算（UTF-16 偏移）
 video,video/viewmodel/CommentPaginationPolicy.kt,934,ported_verified,Features/Detail/CommentPaginationPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论分页/楼中楼计数与排序模式纯判定（含 core-data 共享实现）
@@ -1840,9 +1840,9 @@ video,video/viewmodel/SponsorContributionDraftMemory.kt,3476,ported_verified,Fea
 video,video/viewmodel/SponsorContributionEditorState.kt,3767,ported_verified,Features/Detail/SponsorContributionEditorState.swift,Features/Detail + Features/Player + Features/Video,,赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化
 video,video/viewmodel/SubReplyPageRequest.kt,641,ported_verified,Features/Detail/SubReplyPageRequest.swift,Features/Detail + Features/Player + Features/Video,,楼中楼分页下一页请求与失败重试请求保留
 video,video/viewmodel/SubReplySortPolicy.kt,4269,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/VideoCodecSessionPolicy.kt,3799,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/VideoCodecSessionPolicy.kt,3799,ported_verified,Features/Player/VideoCodecSessionPolicy.swift,Features/Detail + Features/Player + Features/Video,,编码族键归一化、会话级编码偏好/回退链与播放 URL 反查编码
 video,video/viewmodel/VideoCommentCountPolicy.kt,566,ported_verified,Features/Detail/VideoCommentCountPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论计数优先服务器权威值，详情种子回退与负值归零
-video,video/viewmodel/VideoCommentLoadPolicy.kt,4980,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/VideoCommentLoadPolicy.kt,4980,ported_verified,Features/Detail/VideoCommentLoadPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论分页常量、骨架槽位估算、缓存键与进程级 LRU 首屏缓存
 video,video/viewmodel/VideoCommentPagePreparation.kt,2259,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoCommentViewModel.kt,83962,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoComposerDraftState.kt,3592,ported_verified,Features/Detail/VideoComposerDraftState.swift,Features/Detail + Features/Player + Features/Video,,弹幕/评论草稿模型、会话草稿表更新/完成与按视频切换重置

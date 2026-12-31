@@ -937,6 +937,16 @@ VERIFIED_PORTS = {
     "video/ui/components/DanmakuSameSendConfirmation.kt": ("Features/Detail/DanmakuSameSendConfirmationPolicy.swift", "重复弹幕确认弹窗按钮可用性与文案"),
     "video/ui/pager/PortraitPageSupplement.kt": ("Features/Detail/PortraitPageSupplementPolicy.swift", "竖屏页 PlayerInfo/热度曲线按需加载门控与密度回退"),
     "video/playback/loader/PlaybackLoadResult.kt": ("Features/Player/PlaybackLoadResult.swift", "加载结果与请求/缓存进度组合映射"),
+    "video/viewmodel/VideoCodecSessionPolicy.kt": ("Features/Player/VideoCodecSessionPolicy.swift", "编码族键归一化、会话级编码偏好/回退链与播放 URL 反查编码"),
+    "video/screen/VideoNavigationCidPolicy.kt": ("Features/Detail/VideoNavigationCidPolicy.swift", "视频导航选项键、全屏/横竖屏意图、目标 CID 与封面解析"),
+    "video/viewmodel/BpxPlayerTrackMergePolicy.kt": ("Features/Player/BpxPlayerTrackMergePolicy.swift", "BPX 章节标记合入进度点、外挂字幕 cue 转换与虚拟字幕轨合并"),
+    "video/subtitle/SubtitleDocumentCodec.kt": ("Features/Subtitle/SubtitleDocumentCodec.swift", "字幕文档格式/身份、正偏移换算、字节解码与 JSON/VTT/SRT 编解码"),
+    "video/viewmodel/VideoCommentLoadPolicy.kt": ("Features/Detail/VideoCommentLoadPolicy.swift", "评论分页常量、骨架槽位估算、缓存键与进程级 LRU 首屏缓存"),
+    "video/ui/components/CollectionEpisodePolicy.kt": ("Features/Detail/CollectionEpisodePolicy.swift", "合集当前集定位、懒列表索引、正序/倒序/最近观看排序与发布时间文案"),
+    "video/ui/feedback/LikeBurstAnchor.kt": ("Features/Detail/LikeBurstAnchorPolicy.swift", "按钮锚点槽位（代际号防竞态清除、3500ms 延迟）与动作锚点登记表"),
+    "video/VideoOpenRequest.kt": ("Features/Player/VideoOpenRequest.swift", "视频入口模型、系统卡片转场竖屏修正与字典序列化"),
+    "video/danmaku/DanmakuMerger.kt": ("Features/Detail/DanmakuMerger.swift", "按内容分组与固定时间窗口聚类合并重复弹幕并标记 xN 计数"),
+    "comment/CommentPagingSession.kt": ("Features/Detail/CommentPagingPolicy.swift", "评论分页请求推进、防环与分页状态发布"),
 }
 
 FEATURE_AREA = {
