@@ -573,6 +573,13 @@ VERIFIED_PORTS = {
     "settings/policy/VisualEffectTogglePolicy.kt": ("Features/Settings/VisualEffectTogglePolicy.swift", "顶栏模糊/渐进模糊与底栏模糊/液态玻璃开启时互斥、关闭保留对方状态"),
     "settings/AnimationSettingsPolicy.kt": ("Features/Settings/AnimationSettingsPolicy.swift", "液态玻璃通透/柔化/磨砂预览文案与百分比强度标签"),
     "settings/SettingsRootCategoryCopy.kt": ("Features/Settings/SettingsRootCategoryCopy.swift", "设置根分类枚举及标题/副标题文案"),
+    "video/danmaku/DanmakuTypeFilterPolicy.kt": ("Features/Detail/DanmakuTypeFilterPolicy.swift", "普通/高级/合并弹幕类型与彩色/特殊开关过滤、白色 RGB 判定"),
+    "home/HomePublishTimePrefetchPolicy.kt": ("Features/Home/HomePublishTimePrefetchPolicy.swift", "预取视口前后一行发布时间范围、账号代次键与 512 条去重记忆"),
+    "home/HomeCoverPrefetchLedger.kt": ("Features/Home/HomeCoverPrefetchLedger.swift", "容量 256 的封面预取 LRU 记录，命中刷新访问顺序"),
+    "home/components/Md3BottomBarFitPolicy.kt": ("Features/Home/Md3BottomBarFitPolicy.swift", "MD3 悬浮导航栏宽度不足时先收留白/选中文字，保留 48dp 按钮"),
+    "video/playback/session/PlaybackHistorySession.kt": ("Features/Player/PlaybackHistorySession.swift", "绑定媒体真正播放后才允许写历史、进度捕获与结束位置"),
+    "video/playback/loader/PlaybackRequest.kt": ("Features/Player/PlaybackRequest.swift", "播放请求在途匹配、权益变更重试、进度 cid 解析与创建时语言/编码归一化"),
+    "video/state/PlayerLifecyclePlaybackPolicy.kt": ("Features/Player/PlayerLifecyclePlaybackPolicy.swift", "生命周期暂停/恢复意图、缓冲中保留恢复意图、播放原因清除与音量恢复判定"),
 }
 
 FEATURE_AREA = {
