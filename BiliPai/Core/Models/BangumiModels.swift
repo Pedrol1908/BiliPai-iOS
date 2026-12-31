@@ -27,6 +27,7 @@ struct BangumiEpisode: Codable, Identifiable {
 
 struct BangumiSeasonDetail: Codable {
     let season_id: FlexibleInt?
+    let media_id: FlexibleInt?
     let title: String?
     let cover: String?
     let evaluate: String?
