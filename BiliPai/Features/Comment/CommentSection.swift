@@ -203,6 +203,24 @@ final class CommentModel: ObservableObject {
         translating.remove(rpid)
     }
 
+    /// 删除自己的评论并同步移除楼中楼中的对应回复
+    func deleteComment(_ comment: CommentReply) async {
+        guard let rpid = comment.rpid?.value, rpid > 0 else { return }
+        guard vault.isLoggedIn else { errorMessage = "请先登录后删除评论"; return }
+        errorMessage = nil
+        do {
+            _ = try await api.deleteComment(aid: aid, rpid: rpid, type: type)
+            comments.removeAll { $0.rpid?.value == rpid }
+            var updated = expandedReplies
+            for key in updated.keys {
+                updated[key]?.removeAll { $0.rpid?.value == rpid }
+            }
+            expandedReplies = updated
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
     func toggleLike(_ comment: CommentReply) async {
         guard let rpid = comment.rpid?.value else { return }
         guard vault.isLoggedIn else { return }
@@ -542,6 +560,13 @@ struct CommentSection: View {
                 reportComment = comment
             } label: {
                 Label("举报评论", systemImage: "exclamationmark.bubble")
+            }
+            if let mid = comment.mid?.value, mid == vault.profile?.mid {
+                Button(role: .destructive) {
+                    Task { await model.deleteComment(comment) }
+                } label: {
+                    Label("删除评论", systemImage: "trash")
+                }
             }
             if let mid = comment.mid?.value, mid > 0 {
                 Button(role: .destructive) {

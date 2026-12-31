@@ -38,6 +38,15 @@ extension BiliAPI {
         ])
     }
 
+    /// 删除自己的评论（上游 deleteReply / x/v2/reply/del）
+    @discardableResult
+    func deleteComment(aid: Int, rpid: Int, type: Int = 1) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm("/x/v2/reply/del", params: [
+            ("oid", "\(aid)"), ("type", "\(type)"), ("rpid", "\(rpid)"), ("csrf", csrf)
+        ])
+    }
+
     func addComment(aid: Int, text: String, root: Int? = nil, reply: Int? = nil, type: Int = 1, pictures: String? = nil, syncToDynamic: Bool = false) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""
         var params = [("csrf", csrf), ("oid", "\(aid)"), ("type", "\(type)"), ("plat", "1"), ("message", text)]
