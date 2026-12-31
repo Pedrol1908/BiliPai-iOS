@@ -146,6 +146,7 @@ struct SpaceScreen: View {
     let vault: CredentialVault
     @StateObject private var model: SpaceModel
     @State private var mode = 0
+    @State private var showUpowerRank = false
 
     private var tabs: [SpaceTabItem] {
         [
@@ -227,6 +228,9 @@ struct SpaceScreen: View {
         }
         .navigationDestination(for: String.self) { bvid in
             VideoDetailView(bvid: bvid, api: api, vault: vault)
+        }
+        .sheet(isPresented: $showUpowerRank) {
+            SpaceUpowerRankSheet(upMid: mid, upName: model.card?.name ?? "UP主", api: api)
         }
     }
 
@@ -434,6 +438,11 @@ struct SpaceScreen: View {
                 FollowListView(api: api, vault: vault, mid: mid, mode: 1)
             } label: {
                 Text("粉丝 \(compactCount(model.card?.fans?.value ?? 0))").font(.caption.weight(.semibold))
+                    .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
+            }
+            .buttonStyle(.plain)
+            Button { showUpowerRank = true } label: {
+                Text("充电排行").font(.caption.weight(.semibold))
                     .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
             }
             .buttonStyle(.plain)

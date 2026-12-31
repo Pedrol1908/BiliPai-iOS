@@ -28,9 +28,10 @@ extension BiliAPI {
             ("roomid", "\(roomID)"), ("msg", text), ("color", "\(color)"),
             ("fontsize", "\(fontSize)"), ("mode", "\(mode)"), ("bubble", "0"),
             ("rnd", "\(Int(Date().timeIntervalSince1970))"),
+            ("reply_type", "0"), ("web_location", "444.8"),
             ("csrf", csrf), ("csrf_token", csrf)
         ]
-        let data = try await transport.postFormRaw("https://api.live.bilibili.com/msg/send", params: params)
+        let data = try await transport.postFormRaw("https://api.live.bilibili.com/msg/send", params: params, wbi: true)
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw BiliError.decoding("直播弹幕返回格式异常")
         }
