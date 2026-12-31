@@ -858,6 +858,9 @@ VERIFIED_PORTS = {
     "video/interaction/InteractiveVideoVariablePolicy.kt": ("Features/Detail/InteractiveVideoVariablePolicy.swift", "互动视频变量表达式解析、条件求值与原生赋值动作执行"),
     "settings/PlaybackConsolidatedPolicy.kt": ("Features/Settings/PlaybackConsolidatedPolicy.swift", "离开播放行为、双指调速、视频笔记显示、显示缩放与底栏滚动模式合并语义与解析"),
     "video/ui/gesture/GestureLevelOverlayPolicy.kt": ("Features/Detail/GestureLevelOverlayPolicy.swift", "亮度/音量手势反馈三种皮肤、布局对齐、颜色规格与图标档位"),
+    "video/danmaku/DanmakuPlaybackSyncPolicy.kt": ("Features/Detail/DanmakuPlaybackSyncPolicy.swift", "弹幕时间偏移/倍速换算、漂移同步节奏、播放状态/seek/前台恢复动作与显式重同步顺序"),
+    "search/SearchVideoFilterPolicy.kt": ("Features/Discover/SearchVideoFilterPolicy.swift", "搜索视频筛选选项/分区/发布时间范围、时长选择与筛选条/类型标签滚动布局"),
+    "settings/SettingsNavHierarchyPolicy.kt": ("Features/Settings/SettingsNavHierarchyPolicy.swift", "设置路由子树/层级深度/父路由/分类归属与 iOS push-pop 过渡判定"),
 }
 
 FEATURE_AREA = {

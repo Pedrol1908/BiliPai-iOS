@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**560**
-- 同名/词干候选（name_match_candidate）：**148**
-- 未核销缺口（open + name_match_candidate）：**1328**
+- 已核销（ported_verified）：**563**
+- 同名/词干候选（name_match_candidate）：**149**
+- 未核销缺口（open + name_match_candidate）：**1325**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -43,13 +43,13 @@
 | `privacy` | 2 | 1 | 1 | 1 | 0 | Features/Settings/PrivacyLockManager |
 | `profile` | 34 | 7 | 5 | 27 | 10 | Features/Profile |
 | `screenshot` | 8 | 3 | 1 | 5 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
-| `search` | 32 | 9 | 3 | 23 | 6 | Features/Discover |
-| `settings` | 232 | 41 | 25 | 191 | 63 | Features/Settings |
+| `search` | 32 | 10 | 4 | 22 | 6 | Features/Discover |
+| `settings` | 232 | 42 | 25 | 190 | 63 | Features/Settings |
 | `share` | 10 | 2 | 0 | 8 | 4 | Features/Share |
 | `space` | 36 | 6 | 5 | 30 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 164 | 31 | 416 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 165 | 31 | 415 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -392,6 +392,7 @@
 | `search/SearchResultCardAppearancePolicy.kt` | `Features/Discover/SearchResultCardAppearancePolicy.swift` | 搜索卡片模糊开关、视频卡片与结果卡片玻璃/普通外观参数 |
 | `search/SearchResultNavigationPolicy.kt` | `Features/Discover/SearchResultNavigationPolicy.swift` | 视频/直播/课程/网页/空间搜索目标解析与课程 URL 解析 |
 | `search/SearchTabletLayoutPolicy.kt` | `Features/Discover/SearchTabletLayoutPolicy.swift` | 搜索宽屏内容最大宽度、网格列/卡宽与分栏布局策略 |
+| `search/SearchVideoFilterPolicy.kt` | `Features/Discover/SearchVideoFilterPolicy.swift` | 搜索视频筛选选项/分区/发布时间范围、时长选择与筛选条/类型标签滚动布局 |
 | `search/TopicDetailVisualPolicy.kt` | `Features/Discover/TopicDetailVisualPolicy.swift` | 话题详情参与按钮样式/尺寸、排序控件宽度与骨架显示条件 |
 | `settings/AnimationSettingsPolicy.kt` | `Features/Settings/AnimationSettingsPolicy.swift` | 液态玻璃通透/柔化/磨砂预览文案与百分比强度标签 |
 | `settings/AppLanguage.kt` | `Features/Settings/AppLanguage.swift` | 应用语言枚举、locale 标签、重启提示与启动应用条件 |
@@ -411,6 +412,7 @@
 | `settings/SettingsEntranceMotionPolicy.kt` | `Features/Settings/SettingsEntranceMotionPolicy.swift` | 设置卡片动效等级与入口启动条件 |
 | `settings/SettingsLegacyCurrentValuePolicy.kt` | `Features/Settings/SettingsLegacyCurrentValuePolicy.swift` | 历史设置搜索条目当前值推导 |
 | `settings/SettingsNavDestination.kt` | `Features/Settings/SettingsNavDestination.swift` | 设置导航首页/搜索/分类目的地与标题解析 |
+| `settings/SettingsNavHierarchyPolicy.kt` | `Features/Settings/SettingsNavHierarchyPolicy.swift` | 设置路由子树/层级深度/父路由/分类归属与 iOS push-pop 过渡判定 |
 | `settings/SettingsRootCategoryCopy.kt` | `Features/Settings/SettingsRootCategoryCopy.swift` | 设置根分类枚举及标题/副标题文案 |
 | `settings/SettingsScreenPolicy.kt` | `Features/Settings/SettingsScreenPolicy.swift` | 设置页底栏滚动显隐、返回目标优先级与底栏预留高度 |
 | `settings/SettingsVisualSpec.kt` | `Features/Settings/SettingsVisualSpec.swift` | 设置页视觉尺寸规范（水平边距/分组间距/圆角/图标气泡等）与滚动宿主枚举 |
@@ -455,6 +457,7 @@
 | `video/danmaku/DanmakuCloudRuleSyncPolicy.kt` | `Features/Detail/DanmakuCloudRuleSyncPolicy.swift` | 云端弹幕屏蔽规则类型/CRC32/本地规则互转与新增/删除计算 |
 | `video/danmaku/DanmakuContentSegments.kt` | `Features/Detail/DanmakuContentSegments.swift` | 弹幕文本与内嵌/房间表情标记分段匹配 |
 | `video/danmaku/DanmakuNativePrototypePolicy.kt` | `Features/Player/DanmakuNativePrototypePolicy.swift` | 连续 3 次性能采样超阈值触发原生弹幕渲染实验 |
+| `video/danmaku/DanmakuPlaybackSyncPolicy.kt` | `Features/Detail/DanmakuPlaybackSyncPolicy.swift` | 弹幕时间偏移/倍速换算、漂移同步节奏、播放状态/seek/前台恢复动作与显式重同步顺序 |
 | `video/danmaku/DanmakuRenderPauseState.kt` | `Features/Player/DanmakuRenderPauseState.swift` | 按渲染目标临时暂停弹幕 |
 | `video/danmaku/DanmakuSegmentWindowPolicy.kt` | `Features/Detail/DanmakuSegmentWindowPolicy.swift` | 6 分钟弹幕分段索引、相邻三段窗口、替换/请求/取消挂起窗口判定 |
 | `video/danmaku/DanmakuSettingsPolicy.kt` | `Features/Player/DanmakuSettingsPolicy.swift` | 弹幕默认透明度/字号/速度/显示区域/线高/合并窗口等常量与透明度归一化 |
@@ -878,7 +881,7 @@
 - `screenshot/AppScreenshotCapture.kt`（8432 B）
 - `screenshot/AppScreenshotGestureDetector.kt`（7368 B）
 
-### `search`（未核销 23 / 共 32）
+### `search`（未核销 22 / 共 32）
 
 - `search/SearchScreen.kt`（204364 B） [platform_hint: android_compose_ui]
 - `search/SearchResultPageContent.kt`（79885 B）
@@ -888,9 +891,9 @@
 - `search/SearchVideoFilterSheet.kt`（27201 B） [platform_hint: android_compose_ui]
 - `search/SearchSuggestPage.kt`（24384 B）
 - `search/SearchTopBar.kt`（24324 B） [platform_hint: android_compose_ui]
-- …其余 15 个见 CSV
+- …其余 14 个见 CSV
 
-### `settings`（未核销 191 / 共 232）
+### `settings`（未核销 190 / 共 232）
 
 - `settings/screen/PlaybackSettingsScreen.kt`（300210 B） [platform_hint: android_compose_ui]
 - `settings/highlights/UpdateHighlightPolicy.kt`（220870 B）
@@ -900,7 +903,7 @@
 - `settings/SettingsAssistantScreen.kt`（135569 B） [platform_hint: android_compose_ui]
 - `settings/SettingsAdditionalDirectory.kt`（125586 B）
 - `settings/SettingsAssistantViewModel.kt`（105763 B）
-- …其余 183 个见 CSV
+- …其余 182 个见 CSV
 
 ### `share`（未核销 8 / 共 10）
 
@@ -936,7 +939,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 416 / 共 580）
+### `video`（未核销 415 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -946,7 +949,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 408 个见 CSV
+- …其余 407 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 
