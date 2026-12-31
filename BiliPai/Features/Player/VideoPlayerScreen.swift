@@ -84,6 +84,7 @@ struct PlayerContent: View {
     @State private var screenshotToast: String?
     @State private var showClipStudio = false
     @State private var showPostcard = false
+    @State private var showOcr = false
     @State private var longPressActive = false
     @State private var seekToast: String?
     @State private var gestureHUD: String?
@@ -245,6 +246,9 @@ struct PlayerContent: View {
                 position: engine.currentTime, nearby: model.nearbyDanmaku(at: engine.currentTime), bvid: bvid
             )
         }
+        .sheet(isPresented: $showOcr) {
+            VideoFrameOcrSheet(videoURL: model.videoSourceURL, coverURL: coverURL, position: engine.currentTime)
+        }
         .task { await model.load() }
         .onChange(of: engine.currentTime) { _, time in
             if let a = model.loopA, let b = model.loopB, b - a >= 0.5, time >= b {
@@ -355,7 +359,10 @@ struct PlayerContent: View {
                 } label: {
                     Image(systemName: "camera").foregroundStyle(.white)
                 }
-                Button { showPostcard = true } label: {
+                Menu {
+                    Button { showPostcard = true } label: { Label("台词明信片", systemImage: "photo.on.rectangle") }
+                    Button { showOcr = true } label: { Label("识别画面文字", systemImage: "text.viewfinder") }
+                } label: {
                     Image(systemName: "photo.on.rectangle").foregroundStyle(.white)
                 }
                 Button { showingSubtitlePicker.toggle() } label: {

@@ -36,6 +36,7 @@ struct VideoDetailView: View {
                     if let hint = actionHint { Text(hint).font(.caption).foregroundStyle(BiliPalette.sky) }
                     if let pages = detail.pages, pages.count > 1 { partSelector(pages) }
                     if let desc = detail.desc, !desc.isEmpty { description(desc) }
+                    if !model.tags.isEmpty { tagsSection }
                     if !model.bgmList.isEmpty { bgmSection }
                     if let aid = detail.aid?.value, aid > 0 {
                         VideoNotesSection(api: api, aid: aid)
@@ -84,6 +85,22 @@ struct VideoDetailView: View {
                 api: api,
                 vault: vault
             )
+        }
+    }
+
+    private var tagsSection: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(model.tags) { tag in
+                    if let name = tag.tagName, !name.isEmpty {
+                        Text("#\(name)")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(BiliPalette.sky)
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(.ultraThinMaterial, in: Capsule())
+                    }
+                }
+            }
         }
     }
 

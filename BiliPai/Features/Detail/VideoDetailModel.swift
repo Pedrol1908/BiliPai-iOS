@@ -6,6 +6,7 @@ final class VideoDetailModel: ObservableObject {
     @Published private(set) var related: [FeedItem] = []
     @Published private(set) var folders: [FavoriteFolder] = []
     @Published private(set) var bgmList: [BgmInfo] = []
+    @Published private(set) var tags: [VideoTag] = []
     @Published private(set) var selectedCID: Int = 0
     @Published private(set) var loading = true
     @Published private(set) var errorMessage: String?
@@ -25,6 +26,7 @@ final class VideoDetailModel: ObservableObject {
             if let aid = info.aid?.value, let cid = info.cid?.value, aid > 0, cid > 0 {
                 bgmList = (try? await api.bgmList(aid: aid, cid: cid)) ?? []
             }
+            tags = (try? await api.videoTags(bvid: bvid, cid: info.cid?.value ?? 0)) ?? []
             if vault.isLoggedIn, let mid = vault.profile?.mid {
                 folders = (try? await api.favorites(uid: mid)) ?? []
             }
