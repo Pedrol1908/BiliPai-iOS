@@ -26,7 +26,7 @@ struct ArticleScreen: View {
                         .foregroundStyle(.primary)
                         .lineSpacing(6)
                     Divider()
-                    CommentSection(api: api, vault: api.vault, aid: articleID, type: 12)
+                    CommentSection(api: api, vault: api.vault, aid: articleID, type: 12, contextTitle: detail.title ?? "")
                 }
                 .padding(16)
             } else if let error {

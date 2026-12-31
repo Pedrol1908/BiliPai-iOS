@@ -50,7 +50,7 @@ struct VideoDetailView: View {
                             VideoNotesSection(api: api, aid: aid)
                         }
                         if displayPrefs.showComments {
-                            CommentSection(api: api, vault: vault, aid: aid)
+                            CommentSection(api: api, vault: vault, aid: aid, contextTitle: detail.title ?? "")
                         }
                     }
                     if vault.showDetailRelatedVideos && !model.related.isEmpty { relatedGrid }

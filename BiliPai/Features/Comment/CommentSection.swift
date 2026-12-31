@@ -163,17 +163,20 @@ struct CommentSection: View {
     let vault: CredentialVault
     let aid: Int
     let type: Int
+    let contextTitle: String
     @StateObject private var model: CommentModel
     @State private var selectedItems: [PhotosPickerItem] = []
     @State private var selectedImages: [UIImage] = []
     @State private var loadingImages = false
     @State private var sending = false
+    @State private var shareComment: CommentReply?
 
-    init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1) {
+    init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1, contextTitle: String = "") {
         self.api = api
         self.vault = vault
         self.aid = aid
         self.type = type
+        self.contextTitle = contextTitle
         _model = StateObject(wrappedValue: CommentModel(api: api, vault: vault, aid: aid, type: type))
     }
 
@@ -269,6 +272,9 @@ struct CommentSection: View {
             }
         }
         .task { await model.load() }
+        .sheet(item: $shareComment) { comment in
+            CommentShareImageSheet(comment: comment, contextTitle: contextTitle)
+        }
         .onChange(of: selectedItems) { _, items in
             guard !items.isEmpty else { return }
             Task { await loadSelectedImages(items) }
@@ -392,6 +398,11 @@ struct CommentSection: View {
                 UIPasteboard.general.string = comment.content?.message ?? ""
             } label: {
                 Label("复制评论", systemImage: "doc.on.doc")
+            }
+            Button {
+                shareComment = comment
+            } label: {
+                Label("生成分享图片", systemImage: "photo") 
             }
             if let mid = comment.mid?.value, mid > 0 {
                 Button(role: .destructive) {

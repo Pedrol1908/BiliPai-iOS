@@ -11,7 +11,7 @@ struct DynamicCommentsSheet: View {
         NavigationStack {
             ScrollView {
                 if let oid = entry.numericID, oid > 0 {
-                    CommentSection(api: api, vault: vault, aid: oid, type: 17)
+                    CommentSection(api: api, vault: vault, aid: oid, type: 17, contextTitle: "动态评论")
                         .padding(14)
                 } else {
                     FeedStateView(message: "该动态缺少评论 ID", retry: nil)

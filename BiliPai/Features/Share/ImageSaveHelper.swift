@@ -22,6 +22,10 @@ enum ImageSaveHelper {
         guard let url = URL(string: urlString), !urlString.isEmpty else { throw ImageSaveError.invalidURL }
         let (data, _) = try await URLSession.shared.data(from: url)
         guard let image = UIImage(data: data) else { throw ImageSaveError.invalidImage }
+        try await saveImage(image)
+    }
+
+    static func saveImage(_ image: UIImage) async throws {
         let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
         guard status == .authorized || status == .limited else { throw ImageSaveError.denied }
         try await PHPhotoLibrary.shared().performChanges {
