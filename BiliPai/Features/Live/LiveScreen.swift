@@ -1,5 +1,6 @@
 import SwiftUI
 import AVKit
+import UIKit
 
 struct LiveArea: Identifiable {
     let id: Int
@@ -273,6 +274,7 @@ struct LiveRoomScreen: View {
     @State private var showRank = false
     @State private var showVote = false
     @State private var showEmoticons = false
+    @State private var redPocket: LiveRedPocketInfo?
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -342,6 +344,28 @@ struct LiveRoomScreen: View {
                         if let likeMessage {
                             Text(likeMessage).font(.caption2).foregroundStyle(BiliPalette.rose)
                         }
+                        if let pocket = redPocket {
+                            Button {
+                                if !pocket.danmu.isEmpty {
+                                    UIPasteboard.general.string = pocket.danmu
+                                    likeMessage = "已复制红包口令「\(pocket.danmu)」"
+                                }
+                            } label: {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text("天选红包 · \(pocket.senderName)")
+                                        .font(.caption.weight(.semibold)).foregroundStyle(BiliPalette.rose)
+                                    Text("口令：\(pocket.danmu) · 剩余 \(pocket.remainingSeconds) 秒")
+                                        .font(.caption2).foregroundStyle(.primary)
+                                    if !pocket.awardsText.isEmpty {
+                                        Text(pocket.awardsText).font(.caption2).foregroundStyle(.secondary)
+                                    }
+                                }
+                                .padding(8)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .glassSurface(radius: 10)
+                            }
+                            .buttonStyle(.plain)
+                        }
                         Text(errorMessage ?? "").font(.caption).foregroundStyle(.orange)
                         Spacer()
                     }
@@ -399,6 +423,7 @@ struct LiveRoomScreen: View {
         let roomID = room.roomid?.value ?? 0
         do {
             detail = try await api.liveRoomDetail(roomID: roomID)
+            redPocket = try? await api.liveRedPocket(roomID: roomID)
             if vault.isLoggedIn {
                 Task { _ = try? await api.reportLiveRoomEntry(roomID: roomID) }
             }
