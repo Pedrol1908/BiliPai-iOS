@@ -64,6 +64,28 @@ final class LocalAudioStore: ObservableObject {
         }
     }
 
+    /// 导入整个文件夹内支持的音频文件（递归扫描，跳过隐藏文件）
+    func importFolder(_ folder: URL) async {
+        errorMessage = nil
+        let accessing = folder.startAccessingSecurityScopedResource()
+        defer { if accessing { folder.stopAccessingSecurityScopedResource() } }
+        guard let enumerator = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles]) else {
+            errorMessage = "无法读取所选文件夹"
+            return
+        }
+        var urls: [URL] = []
+        for case let fileURL as URL in enumerator {
+            if Self.supportedExtensions.contains(fileURL.pathExtension.lowercased()) {
+                urls.append(fileURL)
+            }
+        }
+        guard !urls.isEmpty else {
+            errorMessage = "所选文件夹内没有支持的音频文件"
+            return
+        }
+        await importFiles(urls)
+    }
+
     func remove(_ track: LocalAudioTrack) {
         try? FileManager.default.removeItem(at: track.url)
         tracks.removeAll { $0.id == track.id }

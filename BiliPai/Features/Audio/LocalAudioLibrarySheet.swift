@@ -157,6 +157,7 @@ private struct LocalAudioGroup: Identifiable {
 struct LocalAudioLibrarySheet: View {
     @ObservedObject private var store = LocalAudioStore.shared
     @State private var showImporter = false
+    @State private var showFolderImporter = false
     @State private var playTracks: [LocalAudioTrack] = []
     @State private var playIndex = 0
     @State private var showPlayer = false
@@ -197,8 +198,12 @@ struct LocalAudioLibrarySheet: View {
                         Text("暂无本地音频").font(.subheadline.weight(.semibold))
                         Text("支持 mp3/flac/m4a/aac/wav/ogg/opus 等格式")
                             .font(.caption2).foregroundStyle(.secondary)
-                        Button("导入音频文件") { showImporter = true }
-                            .buttonStyle(.borderedProminent).tint(BiliPalette.rose)
+                        HStack(spacing: 10) {
+                            Button("导入音频文件") { showImporter = true }
+                                .buttonStyle(.borderedProminent).tint(BiliPalette.rose)
+                            Button("导入文件夹") { showFolderImporter = true }
+                                .buttonStyle(.bordered)
+                        }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
@@ -243,11 +248,19 @@ struct LocalAudioLibrarySheet: View {
             .searchable(text: $query, prompt: "搜索本地音乐")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button("完成") { dismiss() } }
-                ToolbarItem(placement: .topBarTrailing) { Button { showImporter = true } label: { Image(systemName: "plus") } }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button { showImporter = true } label: { Image(systemName: "plus") }
+                    Button { showFolderImporter = true } label: { Image(systemName: "folder.badge.plus") }
+                }
             }
             .task { await store.load() }
             .fileImporter(isPresented: $showImporter, allowedContentTypes: [.audio], allowsMultipleSelection: true) { result in
                 if case .success(let urls) = result { Task { await store.importFiles(urls) } }
+            }
+            .fileImporter(isPresented: $showFolderImporter, allowedContentTypes: [.folder], allowsMultipleSelection: false) { result in
+                if case .success(let urls) = result, let folder = urls.first {
+                    Task { await store.importFolder(folder) }
+                }
             }
             .sheet(isPresented: $showPlayer) {
                 if !playTracks.isEmpty {
