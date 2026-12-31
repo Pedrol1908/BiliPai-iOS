@@ -170,6 +170,15 @@ struct SpaceArchivesScreen: View {
     let api: BiliAPI
     let vault: CredentialVault
     @StateObject private var model: SpaceArchivesModel
+    @State private var query = ""
+
+    private var filteredItems: [SeasonArchiveItem] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return model.items }
+        return model.items.filter { item in
+            (item.title ?? "").localizedCaseInsensitiveContains(q) || (item.author ?? "").localizedCaseInsensitiveContains(q)
+        }
+    }
 
     init(mid: Int, collectionID: Int, title: String, isSeries: Bool, api: BiliAPI, vault: CredentialVault) {
         self.mid = mid
@@ -191,8 +200,21 @@ struct SpaceArchivesScreen: View {
                 } else if model.items.isEmpty {
                     FeedStateView(message: "该合集暂无视频", retry: nil)
                 } else {
-                    ForEach(model.items) { item in
-                        archiveRow(item)
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(.secondary)
+                        TextField("搜索合集内视频", text: $query).font(.caption)
+                        if !query.isEmpty {
+                            Button { query = "" } label: { Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(.secondary) }.buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    if filteredItems.isEmpty {
+                        Text("没有匹配的视频").font(.footnote).foregroundStyle(.secondary).padding(.top, 20)
+                    } else {
+                        ForEach(filteredItems) { item in
+                            archiveRow(item)
+                        }
                     }
                 }
             }
