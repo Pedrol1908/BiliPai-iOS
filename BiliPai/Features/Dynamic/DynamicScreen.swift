@@ -82,6 +82,7 @@ struct DynamicScreen: View {
     @State private var editingText = ""
     @State private var query = ""
     @State private var expandedDynamicIDs: Set<String> = []
+    @State private var previewImage: DynamicImagePreviewItem?
 
     private var filteredItems: [DynamicEntry] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -182,6 +183,9 @@ struct DynamicScreen: View {
             .refreshable { await model.load() }
             .task { if model.items.isEmpty { await model.load() } }
             .overlay { if model.loading { ProgressView().tint(BiliPalette.rose) } }
+            .sheet(item: $previewImage) { item in
+                DynamicImagePreviewSheet(url: item.url)
+            }
     }
 
     private func dynamicRow(_ entry: DynamicEntry) -> some View {
@@ -221,8 +225,13 @@ struct DynamicScreen: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(parsed.images.prefix(4), id: \.self) { url in
-                            PosterImage(url: url, ratio: 1, cornerRadius: 10)
-                                .frame(width: 110)
+                            Button {
+                                previewImage = DynamicImagePreviewItem(url: url)
+                            } label: {
+                                PosterImage(url: url, ratio: 1, cornerRadius: 10)
+                                    .frame(width: 110)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
