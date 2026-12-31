@@ -413,6 +413,11 @@ struct AppearanceSettingsSheet: View {
                         Label("空间隐私设置", systemImage: "eye.slash")
                     }
                     NavigationLink {
+                        OpenSourceLicensesView()
+                    } label: {
+                        Label("开源许可", systemImage: "doc.text")
+                    }
+                    NavigationLink {
                         DiagnosticsView()
                     } label: {
                         Label("诊断信息", systemImage: "stethoscope")

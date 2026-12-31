@@ -23,6 +23,16 @@ struct AboutView: View {
                     SectionCard(title: "隐私说明", text: "登录 Cookie、观看历史与离线缓存仅保存在本机 UserDefaults / Documents，不上传任何第三方服务器。网络请求直接访问 B 站公开接口。")
                     SectionCard(title: "开源许可", text: "上游 BiliPai 采用 GPLv3。本 iOS 实现为独立编写的 Swift 代码，同样遵循开源与署名要求，分发时请保留版权声明。")
                     SectionCard(title: "第三方组件", text: "仅使用 Apple 系统框架：SwiftUI、AVFoundation、AVKit、CryptoKit、CoreImage、WidgetKit、AppIntents、MediaPlayer、Compression。无第三方 SDK。")
+                    NavigationLink {
+                        OpenSourceLicensesView()
+                    } label: {
+                        Label("查看开源许可与第三方组件", systemImage: "doc.text")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(12)
+                            .glassSurface(radius: 12)
+                    }
+                    .buttonStyle(.plain)
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             Text("版本更新").font(.subheadline.weight(.semibold))
