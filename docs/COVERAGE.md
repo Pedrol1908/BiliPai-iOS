@@ -1,6 +1,8 @@
 # 上游 BiliPai → BiliPai-iOS 覆盖台账
 
-上游 `jay3-yy/BiliPai` 共 8171 个条目、5477 个 Kotlin 文件、18 个 Gradle 模块、40 个 feature 包。本文件按上游包逐一记录 Swift 适配状态，每轮推进并在 GitHub Actions 上编译 + 模拟器验证。
+上游 `jay3-yy/BiliPai` 共 8171 个条目、5477 个 Kotlin 文件、18 个 Gradle 模块、40 个 feature 包。本文件按上游包逐一记录 Swift 适配状态。
+
+最近一次完整构建验证：2026-12-31，提交 `c9d3902`，GitHub Actions run `52902743425`（job `163781327366`）——Swift 全量编译（201 个 Swift 文件约 28095 行）、模拟器 smoke test 与未签名 IPA 打包流程全部通过。
 
 ## 核心模块
 
