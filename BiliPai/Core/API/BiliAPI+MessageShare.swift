@@ -52,6 +52,21 @@ extension BiliAPI {
         return ProtobufMessage.fields(response).pbNumber(1)
     }
 
+    /// 视频分享卡片内容（source=2 视频，含 bvid/标题/封面/UP主）
+    static func videoShareCardContent(bvid: String, title: String, coverURL: String?, author: String?) -> String {
+        var card: [String: Any] = [
+            "id": bvid,
+            "title": title.isEmpty ? "B站视频" : title,
+            "headline": "",
+            "source": 2,
+            "author": author ?? ""
+        ]
+        if let coverURL, !coverURL.isEmpty { card["thumb"] = coverURL }
+        guard let data = try? JSONSerialization.data(withJSONObject: card, options: []),
+              let text = String(data: data, encoding: .utf8) else { return "{}" }
+        return text
+    }
+
     /// 动态分享卡片内容（适配上游 buildDynamicShareCardContent）
     @MainActor
     static func dynamicShareCardContent(for entry: DynamicEntry) -> String {

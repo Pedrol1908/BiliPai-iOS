@@ -3,11 +3,15 @@ import UIKit
 
 /// 视频分享面板（复制链接/复制标题和链接/系统分享）
 struct VideoShareOptionsSheet: View {
+    let api: BiliAPI
+    let vault: CredentialVault
     let bvid: String
     let title: String
     let coverURL: String?
+    let author: String?
     let onSystemShare: () -> Void
     @State private var hint: String?
+    @State private var showMessageShare = false
     @Environment(\.dismiss) private var dismiss
 
     private var urlString: String { VideoShare.url(bvid: bvid).absoluteString }
@@ -35,6 +39,9 @@ struct VideoShareOptionsSheet: View {
                             UIPasteboard.general.string = "\(title)\n\(urlString)"
                             hint = "标题和链接已复制"
                         }
+                        shareAction("分享到私信", icon: "paperplane") {
+                            showMessageShare = true
+                        }
                         shareAction("系统分享", icon: "square.and.arrow.up") {
                             dismiss()
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { onSystemShare() }
@@ -50,7 +57,10 @@ struct VideoShareOptionsSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } } }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
+        .sheet(isPresented: $showMessageShare) {
+            VideoShareToMessageSheet(api: api, vault: vault, bvid: bvid, title: title, coverURL: coverURL, author: author)
+        }
     }
 
     private func shareAction(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
