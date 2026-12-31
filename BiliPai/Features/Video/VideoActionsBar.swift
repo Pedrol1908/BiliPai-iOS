@@ -79,12 +79,15 @@ struct VideoActionsBar: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 10) {
                 actionButton(model.liked ? "hand.thumbsup.fill" : "hand.thumbsup", "点赞", active: model.liked) {
+                    HapticSettings.shared.likeFeedback()
                     Task { await model.toggleLike() }
                 }
                 actionButton(model.coined ? "dot.circle.and.cursor" : "yensquare", "投币", active: model.coined) {
+                    HapticSettings.shared.likeFeedback()
                     Task { await model.coin() }
                 }
                 actionButton(model.favorited ? "star.fill" : "star", "收藏", active: model.favorited) {
+                    HapticSettings.shared.likeFeedback()
                     if folders.isEmpty { Task { await model.favorite(folderID: 0) } }
                     else { showFolders = true }
                 }

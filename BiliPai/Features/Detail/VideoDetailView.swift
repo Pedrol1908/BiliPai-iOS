@@ -111,6 +111,7 @@ struct VideoDetailView: View {
         do {
             _ = try await api.modifyRelation(fid: mid, follow: !ownerFollowing)
             ownerFollowing.toggle()
+            HapticSettings.shared.followFeedback()
             actionHint = ownerFollowing ? "已关注 UP 主" : "已取消关注"
         } catch {
             actionHint = error.localizedDescription

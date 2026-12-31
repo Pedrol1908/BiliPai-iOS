@@ -143,6 +143,7 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var filterStore = AppearanceSettings.shared.filterStore
     @ObservedObject var displayPrefs = ContentDisplayPreferences.shared
     @ObservedObject var dismissStore = FeedDismissStore.shared
+    @ObservedObject var haptics = HapticSettings.shared
     @State private var ruleText = ""
     @State private var status = ""
     @State private var jsName = ""
@@ -289,6 +290,14 @@ struct AppearanceSettingsSheet: View {
                     }
                     Text("可用钩子：shouldHide(item) 过滤首页/搜索/分区/关注流；filterDanmaku(text) 屏蔽视频弹幕；filterLiveDanmaku(text) 屏蔽直播弹幕；filterComment(text) 屏蔽评论（返回 true 即屏蔽）。\n示例：function shouldHide(item) { return item.title.indexOf('广告') >= 0 }").font(.caption2).foregroundStyle(.secondary)
                     if !jsStatus.isEmpty { Text(jsStatus).font(.caption).foregroundStyle(.secondary) }
+                }
+                Section("触感反馈") {
+                    Toggle("启用触感反馈", isOn: $haptics.enabled)
+                    if haptics.enabled {
+                        Toggle("点赞 / 投币 / 收藏", isOn: $haptics.likeEnabled)
+                        Toggle("关注 / 取消关注", isOn: $haptics.followEnabled)
+                        Toggle("发送弹幕 / 表情", isOn: $haptics.danmakuEnabled)
+                    }
                 }
                 Section("系统") {
                     NavigationLink {

@@ -11,6 +11,7 @@ struct ProfileScreen: View {
     @State private var showAbout = false
     @State private var editingFolder: FavoriteFolder?
     @State private var showFolderEditor = false
+    @ObservedObject private var speedOptions = SpeedOptionsStore.shared
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -345,6 +346,28 @@ struct ProfileScreen: View {
                     .disabled(!vault.sleepFadeEnabled)
                     Toggle("继续播放提示", isOn: $vault.showResumeNotice)
                     Toggle("显示详情页相关推荐", isOn: $vault.showDetailRelatedVideos)
+                }
+                Section("倍速菜单") {
+                    ForEach(speedOptions.options, id: \.self) { rate in
+                        HStack {
+                            Text(String(format: "%.2fx", rate)).font(.subheadline)
+                            Spacer()
+                            Button(role: .destructive) {
+                                speedOptions.remove(rate)
+                            } label: {
+                                Image(systemName: "minus.circle")
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(speedOptions.options.count <= 1)
+                        }
+                    }
+                    Menu("添加倍速") {
+                        ForEach(SpeedOptionsStore.presets.filter { preset in !speedOptions.options.contains(where: { abs($0 - preset) < 0.001 }) }, id: \.self) { rate in
+                            Button(String(format: "%.2fx", rate)) {
+                                speedOptions.add(rate)
+                            }
+                        }
+                    }
                 }
                 Section("弹幕") {
                     Toggle("显示弹幕", isOn: $vault.danmakuEnabled)

@@ -79,6 +79,7 @@ struct PlayerContent: View {
     let onNext: () -> Void
     @StateObject private var engine = DualStreamEngine()
     @StateObject private var model: PlayerModel
+    @ObservedObject private var speedOptions = SpeedOptionsStore.shared
     @StateObject private var pip = PiPHolder()
     @State private var controlsVisible = true
     @State private var showingQuality = false
@@ -479,7 +480,7 @@ struct PlayerContent: View {
                             .foregroundStyle(model.danmakuVisible ? BiliPalette.rose : .white)
                     }
                     Menu {
-                        ForEach([0.75, 1.0, 1.25, 1.5, 2.0], id: \.self) { rate in
+                        ForEach(speedOptions.options, id: \.self) { rate in
                             Button {
                                 model.setRate(Float(rate))
                             } label: {

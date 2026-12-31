@@ -458,6 +458,7 @@ struct LiveRoomScreen: View {
             let result = try await api.sendLiveDanmaku(
                 roomID: roomID, message: unique, dmType: 1, emoticonOptions: "[object Object]"
             )
+            HapticSettings.shared.danmakuFeedback()
             likeMessage = result.audited ? "表情已发送，等待审核" : "表情已发送"
         } catch {
             likeMessage = error.localizedDescription
@@ -470,6 +471,7 @@ struct LiveRoomScreen: View {
         do {
             _ = try await api.modifyRelation(fid: anchorID, follow: !followingAnchor)
             followingAnchor.toggle()
+            HapticSettings.shared.followFeedback()
             likeMessage = followingAnchor ? "已关注主播" : "已取消关注主播"
         } catch {
             likeMessage = error.localizedDescription
@@ -484,6 +486,7 @@ struct LiveRoomScreen: View {
             let anchorID = detail?.room_info?.uid?.value ?? room.uid?.value ?? 0
             _ = try await api.likeLiveRoom(roomID: roomID, anchorID: anchorID)
             liked = true
+            HapticSettings.shared.likeFeedback()
             likeMessage = "已点赞直播间"
         } catch {
             likeMessage = error.localizedDescription
@@ -500,6 +503,7 @@ struct LiveRoomScreen: View {
         do {
             let result = try await api.sendLiveDanmaku(roomID: roomID, message: text)
             danmakuText = ""
+            HapticSettings.shared.danmakuFeedback()
             likeMessage = result.audited ? "弹幕已发送，等待审核" : "弹幕已发送"
         } catch {
             likeMessage = error.localizedDescription
