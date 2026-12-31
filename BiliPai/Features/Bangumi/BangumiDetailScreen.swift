@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @MainActor
 final class BangumiDetailModel: ObservableObject {
@@ -108,6 +109,8 @@ struct BangumiDetailScreen: View {
     @State private var selectedEpisode: BangumiEpisode?
     @State private var showComposer = false
     @State private var editingReview: BangumiReviewItem?
+    @State private var showShareSheet = false
+    @State private var showShareToMessage = false
 
     init(seasonID: Int, api: BiliAPI, vault: CredentialVault) {
         self.seasonID = seasonID
@@ -219,7 +222,29 @@ struct BangumiDetailScreen: View {
         }
         .navigationTitle("番剧详情")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button { showShareSheet = true } label: { Label("系统分享", systemImage: "square.and.arrow.up") }
+                    Button { showShareToMessage = true } label: { Label("分享到私信", systemImage: "paperplane") }
+                    Button {
+                        UIPasteboard.general.string = shareLink
+                        model.feedback = "已复制番剧链接"
+                    } label: {
+                        Label("复制链接", systemImage: "link")
+                    }
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+            }
+        }
         .task { await model.load() }
+        .sheet(isPresented: $showShareSheet) {
+            ShareSheet(items: [shareContent])
+        }
+        .sheet(isPresented: $showShareToMessage) {
+            TextShareToMessageSheet(api: api, vault: vault, content: shareContent)
+        }
         .sheet(isPresented: $showComposer) {
             if let mediaID = model.detail?.mediaId?.value, mediaID > 0 {
                 BangumiReviewComposerSheet(api: api, mediaID: mediaID, existing: editingReview) {
@@ -241,6 +266,10 @@ struct BangumiDetailScreen: View {
             )
         }
     }
+
+    private var shareLink: String { "https://www.bilibili.com/bangumi/play/ss\(seasonID)" }
+
+    private var shareContent: String { "\(model.detail?.title ?? "番剧")\n\(shareLink)" }
 
     private func infoLine(_ title: String, _ value: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
