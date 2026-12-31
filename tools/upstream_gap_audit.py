@@ -560,6 +560,14 @@ VERIFIED_PORTS = {
     "video/danmaku/DanmakuSegmentWindowPolicy.kt": ("Features/Detail/DanmakuSegmentWindowPolicy.swift", "6 分钟弹幕分段索引、相邻三段窗口、替换/请求/取消挂起窗口判定"),
     "video/danmaku/DanmakuTapAnchor.kt": ("Features/Detail/DanmakuTapAnchor.swift", "弹幕局部命中边界换算为窗口坐标并裁剪到可见视口"),
     "video/ui/gesture/Md3GestureLevelHapticPolicy.kt": ("Features/Detail/Md3GestureLevelHapticPolicy.swift", "手势百分比 5% 档位与 0/100 边界触感、70ms 冷却与边界锁存"),
+    "live/LiveMatchGradeInteractionPolicy.kt": ("Features/Esports/LiveMatchGradeInteractionPolicy.swift", "赛事选手评分/评论字段、评论查询分页 JSON 与已确认个人评分合并"),
+    "live/LiveAreaScreenPolicy.kt": ("Features/Live/LiveAreaScreenPolicy.swift", "直播分区热标优先稳定排序、收藏标签切换、父分区 Tab 宽度与液态指示器条件"),
+    "live/LiveMatchBracketPolicy.kt": ("Features/Esports/LiveMatchBracketPolicy.swift", "淘汰赛括号节点/连线/列行布局（64 节点/深度 8 截断）与评分标签"),
+    "privacy/PrivacyAuthenticationPolicy.kt": ("Features/Settings/PrivacyAuthenticationPolicy.swift", "隐私认证原因/请求结果与受保护导航路由集合判定"),
+    "video/ui/overlay/PlaybackOrderDisplayPolicy.kt": ("Features/Player/PlaybackOrderDisplayPolicy.swift", "播放完成行为紧凑/完整标签"),
+    "home/HomeSleepReminderPolicy.kt": ("Features/Home/HomeSleepReminderPolicy.swift", "睡眠提醒窗口/夜次、剩余比例、预设时间与格式化"),
+    "video/ui/components/CommentTranslationPolicy.kt": ("Features/Comment/CommentTranslationPolicy.swift", "评论翻译入口语言构成判定（去 URL/@/表情/回复前缀，统计中/拉丁/非拉丁字符）"),
+    "home/HomeReturnState.kt": ("Features/Home/HomeReturnState.swift", "首页锚点冻结/消费、视频导航代次、可见性变化与返回保护窗"),
 }
 
 FEATURE_AREA = {

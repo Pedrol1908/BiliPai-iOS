@@ -423,13 +423,13 @@ home,home/HomeRefreshFeedbackHost.kt,9052,open,,Features/Home,,无直接同名 S
 home,home/HomeRefreshOverlays.kt,11841,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeRefreshUiPolicy.kt,5666,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeReturnAnimationPolicy.kt,1121,ported_verified,Features/Home/HomeReturnAnimationPolicy.swift,Features/Home,,返回动画抑制时长：转场时长+buffer+平板额外 buffer 或 220/240ms
-home,home/HomeReturnState.kt,2474,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeReturnState.kt,2474,ported_verified,Features/Home/HomeReturnState.swift,Features/Home,,首页锚点冻结/消费、视频导航代次、可见性变化与返回保护窗
 home,home/HomeScreen.kt,235436,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeScrollOffsetPolicy.kt,1471,ported_verified,Features/Home/HomeScrollOffsetPolicy.swift,Features/Home,,累计首页全局滚动偏移并忽略小于 0.5px 增量
 home,home/HomeScrollRequestPolicy.kt,600,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeSleepReminderMotion.kt,6721,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeSleepReminderOverlay.kt,27511,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeSleepReminderPolicy.kt,2393,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeSleepReminderOverlay.kt,27511,name_match_candidate,Features/Home/HomeSleepReminderPolicy.swift,Features/Home,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+home,home/HomeSleepReminderPolicy.kt,2393,ported_verified,Features/Home/HomeSleepReminderPolicy.swift,Features/Home,,睡眠提醒窗口/夜次、剩余比例、预设时间与格式化
 home,home/HomeStartupFeedStore.kt,3413,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeStateProjection.kt,1287,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeSystemBarsPolicy.kt,1645,ported_verified,Features/Home/HomeSystemBarsPolicy.swift,Features/Home,,首页顶层系统栏接管与状态栏深色图标（采样亮度/前景亮度/皮肤颜色模式/强制色调）判定
@@ -632,8 +632,8 @@ list,list/PersonalRecapWindowSelector.kt,2120,open,,Features/Space/FavFolderScre
 list,list/VideoProgressDisplayPolicy.kt,710,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/WatchLaterDestinationDialog.kt,3432,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveAreaDetailScreen.kt,23785,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveAreaScreen.kt,22868,name_match_candidate,Core/Models/LiveAreaModels.swift,Features/Live,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
-live,live/LiveAreaScreenPolicy.kt,2231,name_match_candidate,Core/Models/LiveAreaModels.swift,Features/Live,,stem 文件名/词干匹配；仅作候选，未逐行核验
+live,live/LiveAreaScreen.kt,22868,name_match_candidate,Core/Models/LiveAreaModels.swift;Features/Live/LiveAreaScreenPolicy.swift,Features/Live,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+live,live/LiveAreaScreenPolicy.kt,2231,ported_verified,Features/Live/LiveAreaScreenPolicy.swift,Features/Live,,直播分区热标优先稳定排序、收藏标签切换、父分区 Tab 宽度与液态指示器条件
 live,live/LiveAudioOnlyPlaybackPolicy.kt,1352,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveBiliPaiVisualPolicy.kt,8885,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveBlockEditor.kt,7280,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -661,9 +661,9 @@ live,live/LiveHomeSelectableChip.kt,3015,open,,Features/Live,,无直接同名 Sw
 live,live/LiveHomeSkeleton.kt,4726,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveListScreen.kt,79112,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveListTabColorPolicy.kt,970,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveMatchBracketPolicy.kt,2236,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveMatchBracketPolicy.kt,2236,ported_verified,Features/Esports/LiveMatchBracketPolicy.swift,Features/Live,,淘汰赛括号节点/连线/列行布局（64 节点/深度 8 截断）与评分标签
 live,live/LiveMatchGradeDialog.kt,9706,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveMatchGradeInteractionPolicy.kt,2159,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveMatchGradeInteractionPolicy.kt,2159,ported_verified,Features/Esports/LiveMatchGradeInteractionPolicy.swift,Features/Live,,赛事选手评分/评论字段、评论查询分页 JSON 与已确认个人评分合并
 live,live/LiveMatchGradeViewModel.kt,14217,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveMatchPlayerGradeSheet.kt,10052,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveMatchScreen.kt,20449,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -704,7 +704,7 @@ live,live/components/LiveDanmakuActionToolbar.kt,4386,open,,Features/Live,androi
 live,live/components/LiveDanmakuControlIcon.kt,885,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveInteractionSheets.kt,27412,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveLandscapeInteractionWindow.kt,13102,open,,Features/Live,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/components/LiveMatchBracket.kt,4613,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/components/LiveMatchBracket.kt,4613,name_match_candidate,Features/Esports/LiveMatchBracketPolicy.swift,Features/Live,,stem 文件名/词干匹配；仅作候选，未逐行核验
 live,live/components/LiveMedalBadge.kt,2663,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveMoreRoomsSheet.kt,12354,name_match_candidate,Features/Live/LiveMoreRoomsSheet.swift,Features/Live,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 live,live/components/LivePlaybackPreferencesDialog.kt,16501,name_match_candidate,Features/Live/LivePlaybackPreferencesPolicy.swift,Features/Live,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -916,8 +916,8 @@ plugin,plugin/js/BiliPaiJsLayoutPresetStore.kt,2995,open,,Features/Plugin,,无�
 plugin,plugin/js/BiliPaiJsPluginContentScreen.kt,43656,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/js/ExternalMediaDanmaku.kt,1853,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/js/ExternalMediaPlayerScreen.kt,18502,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-privacy,privacy/PrivacyAuthenticationPolicy.kt,2261,open,,Features/Settings/PrivacyLockManager,,无直接同名 Swift 文件，需按功能缺口逐项核销
-privacy,privacy/PrivacyAuthenticationPrompt.kt,4722,open,,Features/Settings/PrivacyLockManager,,无直接同名 Swift 文件，需按功能缺口逐项核销
+privacy,privacy/PrivacyAuthenticationPolicy.kt,2261,ported_verified,Features/Settings/PrivacyAuthenticationPolicy.swift,Features/Settings/PrivacyLockManager,,隐私认证原因/请求结果与受保护导航路由集合判定
+privacy,privacy/PrivacyAuthenticationPrompt.kt,4722,name_match_candidate,Features/Settings/PrivacyAuthenticationPolicy.swift,Features/Settings/PrivacyLockManager,,stem 文件名/词干匹配；仅作候选，未逐行核验
 profile,profile/AccountLedgerPolicy.kt,1672,ported_verified,Features/Profile/AccountLedgerPolicy.swift,Features/Profile,,硬币/经验明细类型标题与增减量 Decimal 格式化
 profile,profile/AccountLedgerScreen.kt,9723,name_match_candidate,Features/Profile/AccountLedgerPolicy.swift,Features/Profile,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 profile,profile/AccountLedgerViewModel.kt,2703,name_match_candidate,Features/Profile/AccountLedgerPolicy.swift,Features/Profile,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1550,7 +1550,7 @@ video,video/ui/components/CommentSectionNotice.kt,1148,open,,Features/Detail + F
 video,video/ui/components/CommentSortFilterBar.kt,14967,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CommentThreadDrag.kt,7539,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CommentThreadNavigationBlur.kt,2470,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/CommentTranslationPolicy.kt,2477,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/CommentTranslationPolicy.kt,2477,ported_verified,Features/Comment/CommentTranslationPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论翻译入口语言构成判定（去 URL/@/表情/回复前缀，统计中/拉丁/非拉丁字符）
 video,video/ui/components/CommunityDanmakuPackDialog.kt,25380,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CompatibleVideoSurface.kt,2557,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/ControlCenterMotionSpec.kt,1596,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1714,7 +1714,7 @@ video,video/ui/overlay/PiliPlayerMenuSession.kt,25427,open,,Features/Detail + Fe
 video,video/ui/overlay/PiliPlayerSleepTimer.kt,7084,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PiliSponsorMenuSession.kt,9768,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PlaybackButtonComponents.kt,1202,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/PlaybackOrderDisplayPolicy.kt,2425,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/PlaybackOrderDisplayPolicy.kt,2425,ported_verified,Features/Player/PlaybackOrderDisplayPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放完成行为紧凑/完整标签
 video,video/ui/overlay/PlaybackOrderSelectionSheet.kt,2039,name_match_candidate,Features/Player/PlaybackOrderSelectionSheetPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/overlay/PlaybackOrderSelectionSheetPolicy.kt,509,ported_verified,Features/Player/PlaybackOrderSelectionSheetPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放完成行为选项顺序
 video,video/ui/overlay/PlayerActionCountBadge.kt,4610,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
