@@ -79,6 +79,14 @@ final class AIChatModel: ObservableObject {
         UserDefaults.standard.removeObject(forKey: historyKey)
     }
 
+    /// 导出当前对话为可分享文本
+    func exportText() -> String {
+        messages.map { msg in
+            let speaker = msg.role == "user" ? "我" : "AI"
+            return "\(speaker)：\(msg.content)"
+        }.joined(separator: "\n\n")
+    }
+
     private func request(messages: [AIChatMessage]) async throws -> String {
         var base = settings.baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
         if !base.hasSuffix("/") { base += "/" }
@@ -115,6 +123,7 @@ final class AIChatModel: ObservableObject {
 /// AI 对话页（OpenAI 兼容 chat/completions）
 struct AIChatView: View {
     @StateObject private var model = AIChatModel()
+    @State private var showShare = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -156,9 +165,18 @@ struct AIChatView: View {
         .navigationTitle("AI 对话")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    showShare = true
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+                .disabled(model.messages.isEmpty)
                 Button("清空") { model.clear() }.disabled(model.messages.isEmpty || model.sending)
             }
+        }
+        .sheet(isPresented: $showShare) {
+            ShareSheet(items: [model.exportText()])
         }
     }
 
@@ -185,6 +203,9 @@ struct AIChatView: View {
 /// AI 模型设置页（OpenAI / DeepSeek / Ollama 预设）
 struct AISettingsView: View {
     @ObservedObject private var settings = AIChatSettings.shared
+    @State private var testing = false
+    @State private var testMessage: String?
+    @State private var testOK: Bool?
 
     var body: some View {
         Form {
@@ -213,6 +234,22 @@ struct AISettingsView: View {
                     settings.model = "llama3.1"
                 }
             }
+            Section("连接测试") {
+                Button {
+                    Task { await testConnection() }
+                } label: {
+                    HStack(spacing: 8) {
+                        if testing { ProgressView().scaleEffect(0.7) }
+                        Text(testing ? "测试中…" : "测试连接")
+                    }
+                }
+                .disabled(testing || settings.baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || settings.model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                if let testMessage {
+                    Text(testMessage)
+                        .font(.caption)
+                        .foregroundStyle(testOK == true ? Color.green : Color.red)
+                }
+            }
             Section("说明") {
                 Text("API Key 仅保存在本机 UserDefaults，不会随设置备份导出。接口需兼容 /chat/completions。")
                     .font(.caption2).foregroundStyle(.secondary)
@@ -220,5 +257,64 @@ struct AISettingsView: View {
         }
         .navigationTitle("AI 模型设置")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @MainActor
+    private func testConnection() async {
+        let base = settings.baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        let model = settings.model.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !base.isEmpty, !model.isEmpty else {
+            testOK = false
+            testMessage = "请填写接口地址与模型名称"
+            return
+        }
+        var endpoint = base
+        if !endpoint.hasSuffix("/") { endpoint += "/" }
+        guard let url = URL(string: endpoint + "chat/completions") else {
+            testOK = false
+            testMessage = "AI 接口地址无效"
+            return
+        }
+        testing = true
+        testOK = nil
+        testMessage = "正在连接 \(model)…"
+        defer { testing = false }
+        do {
+            var req = URLRequest(url: url)
+            req.httpMethod = "POST"
+            req.timeoutInterval = 20
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            let key = settings.apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !key.isEmpty { req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization") }
+            let body: [String: Any] = [
+                "model": model,
+                "messages": [["role": "user", "content": "ping"]],
+                "stream": false,
+                "max_tokens": 1
+            ]
+            req.httpBody = try JSONSerialization.data(withJSONObject: body)
+            let (data, response) = try await URLSession.shared.data(for: req)
+            guard let http = response as? HTTPURLResponse else {
+                testOK = false
+                testMessage = "AI 返回格式无法解析"
+                return
+            }
+            if (200..<300).contains(http.statusCode) {
+                if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any], json["choices"] != nil {
+                    testOK = true
+                    testMessage = "连接成功：\(model) 可用"
+                } else {
+                    testOK = false
+                    testMessage = "接口可达但返回不是 chat/completions 格式（HTTP \(http.statusCode)）"
+                }
+            } else {
+                let responseText = String(data: data, encoding: .utf8) ?? ""
+                testOK = false
+                testMessage = "连接失败（HTTP \(http.statusCode)）：\(String(responseText.prefix(160)))"
+            }
+        } catch {
+            testOK = false
+            testMessage = "连接失败：\(error.localizedDescription)"
+        }
     }
 }
