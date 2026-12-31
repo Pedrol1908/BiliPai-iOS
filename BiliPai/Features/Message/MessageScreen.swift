@@ -7,7 +7,7 @@ final class MessageModel: ObservableObject {
     @Published private(set) var sessions: [IMSession] = []
     @Published private(set) var messages: [IMMessage] = []
     @Published var activeSession: IMSession?
-    @Published var draft = ""
+    @Published var draft = "" { didSet { saveDraft() } }
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
     @Published private(set) var sendingImage = false
@@ -49,8 +49,26 @@ final class MessageModel: ObservableObject {
         } catch { errorMessage = error.localizedDescription }
     }
 
+    private var draftKey: String? {
+        guard let talker = activeSession?.talkerId?.value else { return nil }
+        return "bilipai.im.draft.\(talker)"
+    }
+
+    private func saveDraft() {
+        guard let key = draftKey else { return }
+        let trimmed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty { UserDefaults.standard.removeObject(forKey: key) }
+        else { UserDefaults.standard.set(draft, forKey: key) }
+    }
+
+    private func loadDraft() {
+        guard let key = draftKey else { draft = ""; return }
+        draft = UserDefaults.standard.string(forKey: key) ?? ""
+    }
+
     func open(_ session: IMSession) async {
         activeSession = session
+        loadDraft()
         guard let talker = session.talkerId?.value else { return }
         do {
             messages = try await api.imMessages(talkerID: talker)
@@ -251,6 +269,21 @@ struct MessageScreen: View {
                     }
                 }
                 .padding(14)
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(["😂", "👍", "❤️", "收到", "好的", "谢谢", "晚安", "在吗", "？"], id: \.self) { item in
+                        Button {
+                            model.draft += item
+                        } label: {
+                            Text(item).font(.caption)
+                                .padding(.horizontal, 10).padding(.vertical, 5)
+                                .background(.ultraThinMaterial, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 12)
             }
             if let error = model.errorMessage {
                 Text(error).font(.caption).foregroundStyle(.orange).padding(.horizontal, 12)
