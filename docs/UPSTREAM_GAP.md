@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**532**
+- 已核销（ported_verified）：**535**
 - 同名/词干候选（name_match_candidate）：**145**
-- 未核销缺口（open + name_match_candidate）：**1356**
+- 未核销缺口（open + name_match_candidate）：**1353**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -46,10 +46,10 @@
 | `search` | 32 | 9 | 3 | 23 | 6 | Features/Discover |
 | `settings` | 232 | 40 | 25 | 192 | 63 | Features/Settings |
 | `share` | 10 | 2 | 0 | 8 | 4 | Features/Share |
-| `space` | 36 | 5 | 5 | 31 | 7 | Features/Space |
+| `space` | 36 | 6 | 5 | 30 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 152 | 29 | 428 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 154 | 29 | 426 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 7 | 4 | 13 | 4 | Features/Web + Features/Plugin |
@@ -424,6 +424,7 @@
 | `share/ReplyShareContext.kt` | `Features/Share/ReplyShareContext.swift` | 评论所在内容身份与各业务类型分享 URL 构建 |
 | `space/FavoriteDetailPolicy.kt` | `Features/Space/FavoriteDetailPolicy.swift` | 收藏夹详情排序枚举与最后服务器页数 |
 | `space/FavoriteResourceOrderPolicy.kt` | `Features/Space/FavoriteResourceOrderPolicy.swift` | 收藏内容排序移动与批量排序 payload 生成 |
+| `space/SpaceArticlePresentationPolicy.kt` | `Features/Space/SpaceArticlePresentationPolicy.swift` | 空间专栏统计文本、Opus 封面框/封面选择/标题行数、文集计数与卡片角标统计 |
 | `space/SpaceChargeBadgePolicy.kt` | `Features/Space/SpaceChargeBadgePolicy.swift` | 空间视频充电专属角标判定 |
 | `space/SpaceScrollPolicy.kt` | `Features/Space/SpaceScrollPolicy.swift` | 空间顶部吸顶条件、头部收尾进度与分页头部对齐 |
 | `space/SpaceSupporterPolicy.kt` | `Features/Space/SpaceSupporterPolicy.swift` | 空间头部充电/大航海支持者分组与前 3 头像展示数据 |
@@ -568,6 +569,7 @@
 | `video/ui/section/VideoPlayerUiLayoutPolicy.kt` | `Features/Detail/VideoPlayerUiLayoutPolicy.swift` | 播放器手势/恢复按钮/长按徽标尺寸与矮窗口收紧 |
 | `video/viewmodel/AiSummaryRetryPolicy.kt` | `Features/Detail/AiSummaryRetryPolicy.swift` | AI 总结重试延迟序列、后台至少 15s 与可重试失败上限 2 次 |
 | `video/viewmodel/AiSummaryUiPolicy.kt` | `Features/Detail/AiSummaryUiPolicy.swift` | AI 总结加载中/排队/登录/无语音/失败等提示状态与文案 |
+| `video/viewmodel/CommentMention.kt` | `Features/Comment/CommentMention.swift` | @ 提及位置/文本匹配与编辑后提及列表重算（UTF-16 偏移） |
 | `video/viewmodel/CommentScrollMemory.kt` | `Features/Detail/CommentScrollMemory.swift` | 当前评论主体与排序会话位置保存/清空 |
 | `video/viewmodel/CommentSearchWorkGate.kt` | `Features/Detail/CommentSearchWorkGate.swift` | 评论搜索消费者许可集合与隐藏时跳过补拉请求 |
 | `video/viewmodel/FavoriteSaveUiPolicy.kt` | `Features/Player/FavoriteSaveUiPolicy.swift` | 收藏夹选择变化后的收藏状态、计数增减与成员变更 |
@@ -576,6 +578,7 @@
 | `video/viewmodel/PlayerToastPolicy.kt` | `Features/Player/PlayerToastPolicy.swift` | 播放器提示/清晰度居中高亮提示模型 |
 | `video/viewmodel/SubReplyPageRequest.kt` | `Features/Detail/SubReplyPageRequest.swift` | 楼中楼分页下一页请求与失败重试请求保留 |
 | `video/viewmodel/VideoCommentCountPolicy.kt` | `Features/Detail/VideoCommentCountPolicy.swift` | 评论计数优先服务器权威值，详情种子回退与负值归零 |
+| `video/viewmodel/VideoComposerDraftState.kt` | `Features/Detail/VideoComposerDraftState.swift` | 弹幕/评论草稿模型、会话草稿表更新/完成与按视频切换重置 |
 | `video/viewmodel/VideoComposerViewModel.kt` | `Features/Detail/VideoComposerViewModel.swift` | 视频评论/弹幕草稿状态、主体绑定与发送事件 |
 | `video/viewmodel/VideoDomainBinding.kt` | `Features/Detail/VideoDomainBinding.swift` | 视频主体代次变化时重新绑定领域状态 |
 | `video/viewmodel/VideoInteractionStatusRetry.kt` | `Features/Detail/VideoInteractionStatusRetry.swift` | 互动状态查询重试 3 次、递增延迟与 8 秒超时 |
@@ -885,7 +888,7 @@
 - `share/ShareImageDocument.kt`（6576 B）
 - `share/ShareImagePreviewContainer.kt`（5412 B）
 
-### `space`（未核销 31 / 共 36）
+### `space`（未核销 30 / 共 36）
 
 - `space/SpaceScreen.kt`（362016 B） [platform_hint: android_compose_ui]
 - `space/SpaceViewModel.kt`（145080 B）
@@ -895,7 +898,7 @@
 - `space/SpaceSupporterScreens.kt`（18738 B）
 - `space/SpaceProfileEnhancementPolicy.kt`（18701 B）
 - `space/SpaceProfileExtras.kt`（14268 B）
-- …其余 23 个见 CSV
+- …其余 22 个见 CSV
 
 ### `story`（未核销 3 / 共 4）
 
@@ -908,7 +911,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 428 / 共 580）
+### `video`（未核销 426 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -918,7 +921,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 420 个见 CSV
+- …其余 418 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

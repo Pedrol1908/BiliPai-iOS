@@ -830,6 +830,9 @@ VERIFIED_PORTS = {
     "home/components/cards/VideoCardVisibilityState.kt": ("Features/Home/VideoCardVisibilityState.swift", "卡片窗口可见性与图片加载权限合并"),
     "home/policy/HomeScrollCoordinator.kt": ("Features/Home/HomeScrollCoordinator.swift", "首页顶栏折叠/回弹/嵌入式页顶部留白/预滚动分配与全局滚动偏移更新"),
     "home/HomeFeedRequestCoordinator.kt": ("Features/Home/HomeFeedRequestCoordinator.swift", "主线程首页请求所有权、同目标串行与取消清理协调"),
+    "video/viewmodel/CommentMention.kt": ("Features/Comment/CommentMention.swift", "@ 提及位置/文本匹配与编辑后提及列表重算（UTF-16 偏移）"),
+    "video/viewmodel/VideoComposerDraftState.kt": ("Features/Detail/VideoComposerDraftState.swift", "弹幕/评论草稿模型、会话草稿表更新/完成与按视频切换重置"),
+    "space/SpaceArticlePresentationPolicy.kt": ("Features/Space/SpaceArticlePresentationPolicy.swift", "空间专栏统计文本、Opus 封面框/封面选择/标题行数、文集计数与卡片角标统计"),
 }
 
 FEATURE_AREA = {

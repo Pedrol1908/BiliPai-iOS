@@ -1240,7 +1240,7 @@ space,space/FavoriteResourceOrderDialog.kt,14238,name_match_candidate,Features/S
 space,space/FavoriteResourceOrderPolicy.kt,1723,ported_verified,Features/Space/FavoriteResourceOrderPolicy.swift,Features/Space,,收藏内容排序移动与批量排序 payload 生成
 space,space/FavoriteResourceOrderViewModel.kt,6034,name_match_candidate,Features/Space/FavoriteResourceOrderPolicy.swift,Features/Space,,stem 文件名/词干匹配；仅作候选，未逐行核验
 space,space/SeasonSeriesDetailViewModel.kt,30944,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
-space,space/SpaceArticlePresentationPolicy.kt,5296,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
+space,space/SpaceArticlePresentationPolicy.kt,5296,ported_verified,Features/Space/SpaceArticlePresentationPolicy.swift,Features/Space,,空间专栏统计文本、Opus 封面框/封面选择/标题行数、文集计数与卡片角标统计
 space,space/SpaceBannerFusionEffect.kt,10819,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceBannerPullConnection.kt,5958,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceChargeBadgePolicy.kt,638,ported_verified,Features/Space/SpaceChargeBadgePolicy.swift,Features/Space,,空间视频充电专属角标判定
@@ -1823,7 +1823,7 @@ video,video/viewmodel/AiSummaryRetryPolicy.kt,1385,ported_verified,Features/Deta
 video,video/viewmodel/AiSummaryUiPolicy.kt,4542,ported_verified,Features/Detail/AiSummaryUiPolicy.swift,Features/Detail + Features/Player + Features/Video,,AI 总结加载中/排队/登录/无语音/失败等提示状态与文案
 video,video/viewmodel/BpxPlayerTrackMergePolicy.kt,4270,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/CommentContentProjection.kt,4345,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/CommentMention.kt,2494,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/CommentMention.kt,2494,ported_verified,Features/Comment/CommentMention.swift,Features/Detail + Features/Player + Features/Video,,@ 提及位置/文本匹配与编辑后提及列表重算（UTF-16 偏移）
 video,video/viewmodel/CommentPaginationPolicy.kt,934,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/CommentScrollMemory.kt,850,ported_verified,Features/Detail/CommentScrollMemory.swift,Features/Detail + Features/Player + Features/Video,,当前评论主体与排序会话位置保存/清空
 video,video/viewmodel/CommentSearchLoader.kt,3826,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1845,7 +1845,7 @@ video,video/viewmodel/VideoCommentCountPolicy.kt,566,ported_verified,Features/De
 video,video/viewmodel/VideoCommentLoadPolicy.kt,4980,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoCommentPagePreparation.kt,2259,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoCommentViewModel.kt,83962,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/VideoComposerDraftState.kt,3592,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/VideoComposerDraftState.kt,3592,ported_verified,Features/Detail/VideoComposerDraftState.swift,Features/Detail + Features/Player + Features/Video,,弹幕/评论草稿模型、会话草稿表更新/完成与按视频切换重置
 video,video/viewmodel/VideoComposerViewModel.kt,1894,ported_verified,Features/Detail/VideoComposerViewModel.swift,Features/Detail + Features/Player + Features/Video,,视频评论/弹幕草稿状态、主体绑定与发送事件
 video,video/viewmodel/VideoDetailUiState.kt,3122,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoDomainBinding.kt,215,ported_verified,Features/Detail/VideoDomainBinding.swift,Features/Detail + Features/Player + Features/Video,,视频主体代次变化时重新绑定领域状态
