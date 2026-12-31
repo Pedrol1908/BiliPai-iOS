@@ -393,6 +393,14 @@ struct CommentSection: View {
             } label: {
                 Label("复制评论", systemImage: "doc.on.doc")
             }
+            if let mid = comment.mid?.value, mid > 0 {
+                Button(role: .destructive) {
+                    _ = CommentBlockStore.shared.add(String(mid), type: .author)
+                    Task { await model.load() }
+                } label: {
+                    Label("屏蔽此用户", systemImage: "person.crop.circle.badge.xmark")
+                }
+            }
         }
     }
 }

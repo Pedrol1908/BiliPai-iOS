@@ -171,6 +171,11 @@ final class SearchModel: ObservableObject {
         history = []
         UserDefaults.standard.removeObject(forKey: historyKey)
     }
+
+    func removeHistory(_ term: String) {
+        history.removeAll { $0 == term }
+        UserDefaults.standard.set(history, forKey: historyKey)
+    }
 }
 
 struct SearchScreen: View {
@@ -570,9 +575,11 @@ struct SearchScreen: View {
                 Text("输入关键词，使用 wbi 签名搜索 B 站视频")
                     .font(.footnote).foregroundStyle(.secondary)
             } else {
-                FlowChips(items: model.history) { term in
+                FlowChips(items: model.history, onTap: { term in
                     Task { await model.submit(term) }
-                }
+                }, onDelete: { term in
+                    model.removeHistory(term)
+                })
             }
         }
         .padding(.top, 20)
@@ -582,15 +589,25 @@ struct SearchScreen: View {
 struct FlowChips: View {
     let items: [String]
     let onTap: (String) -> Void
+    var onDelete: ((String) -> Void)? = nil
+
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 85), spacing: 8)], spacing: 8) {
             ForEach(items, id: \.self) { item in
-                Button { onTap(item) } label: {
-                    Text(item).font(.caption).lineLimit(1)
-                        .padding(.horizontal, 10).padding(.vertical, 7)
-                        .background(.ultraThinMaterial, in: Capsule())
+                HStack(spacing: 4) {
+                    Button { onTap(item) } label: {
+                        Text(item).font(.caption).lineLimit(1)
+                    }
+                    .buttonStyle(.plain)
+                    if let onDelete {
+                        Button { onDelete(item) } label: {
+                            Image(systemName: "xmark").font(.caption2).foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
-                .buttonStyle(.plain)
+                .padding(.horizontal, 10).padding(.vertical, 7)
+                .background(.ultraThinMaterial, in: Capsule())
             }
         }
     }
