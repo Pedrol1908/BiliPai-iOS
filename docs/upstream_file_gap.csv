@@ -503,7 +503,7 @@ home,home/components/LinkedDockBehavior.kt,3721,open,,Features/Home,,无直接�
 home,home/components/LinkedDockPolicy.kt,8483,ported_verified,Features/Home/LinkedDockPolicy.swift,Features/Home,,联动底栏玻璃/搜索显隐、相位状态机与几何布局
 home,home/components/LiquidDockHapticPolicy.kt,1977,ported_verified,Features/Home/LiquidDockHapticPolicy.swift,Features/Home,android_runtime,Dock 拖动槽位切换触感：起点阈值、0.58 槽位滞回、50ms 冷却与跳槽不补发
 home,home/components/LiquidGlassAdaptiveReadability.kt,13632,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/LiquidGlassReadabilitySampling.kt,1911,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/LiquidGlassReadabilitySampling.kt,1911,ported_verified,Features/Home/LiquidGlassReadabilitySampling.swift,Features/Home,,按绘制通知合并采样液态玻璃可读性（350ms 初始/1500ms 最小间隔）
 home,home/components/LiquidGlassSelectionContentPolicy.kt,2389,ported_verified,Features/Home/LiquidGlassSelectionContentPolicy.swift,Features/Home,,底栏液态玻璃选中内容色（可见/导出）与前景层级判定
 home,home/components/LiquidGlassShader.kt,2017,ported_verified,Features/Home/LiquidGlassShader.swift,Features/Home,,液态玻璃边缘折射 AGSL 着色器源码与键
 home,home/components/LiquidGlassSideBar.kt,43466,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -583,7 +583,7 @@ home,home/subscription/SubscriptionArticleReadingPolicy.kt,375,ported_verified,F
 home,home/subscription/SubscriptionBottomTabScreen.kt,11469,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/subscription/SubscriptionFeedFilterPolicy.kt,4523,ported_verified,Features/Home/SubscriptionFeedFilterPolicy.swift,Features/Home,,订阅分组摘要/分类 chip/同步后选中分组/未读计数与筛选
 home,home/subscription/SubscriptionFeedPage.kt,171412,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-list,list/CommonListAlignedRows.kt,1006,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/CommonListAlignedRows.kt,1006,ported_verified,Features/Discover/CommonListAlignedRows.swift,Features/Space/FavFolderScreen + Features/Profile,,合集资源独占整行、普通视频按列数分组的列表行布局
 list,list/CommonListAppearancePolicy.kt,9281,ported_verified,Features/Profile/CommonListAppearancePolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表卡片外观/顶栏折叠位移/收藏头部布局
 list,list/CommonListBackToTopPolicy.kt,318,ported_verified,Features/Common/CommonListBackToTopPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表回到顶部按钮显示阈值
 list,list/CommonListHeaderLayoutPolicy.kt,566,ported_verified,Features/Common/CommonListHeaderLayoutPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史页/折叠顶栏/采样内容时列表滚动到顶栏下方
@@ -930,7 +930,7 @@ profile,profile/ProfileAccountRepository.kt,6761,open,,Features/Profile,,无直�
 profile,profile/ProfileAvatarEffect.kt,10567,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileAvatarEntrance.kt,3895,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileAvatarExpansion.kt,15820,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
-profile,profile/ProfileBackgroundMotion.kt,2401,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+profile,profile/ProfileBackgroundMotion.kt,2401,ported_verified,Features/Profile/ProfileBackgroundMotion.swift,Features/Profile,android_compose_ui,个人中心页头背景源高度/可见高度帧计算
 profile,profile/ProfileChromePolicy.kt,4471,ported_verified,Features/Profile/ProfileChromePolicy.swift,Features/Profile,,个人中心头图/内容区配色、不透明表面与头图顶栏图标颜色判定
 profile,profile/ProfileDashboardPolicy.kt,1031,ported_verified,Features/Profile/ProfileDashboardPolicy.swift,Features/Profile,,等级经验进度计算与默认快捷入口列表
 profile,profile/ProfileExpandedAvatar.kt,12374,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销

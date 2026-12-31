@@ -881,6 +881,9 @@ VERIFIED_PORTS = {
     "livesite/LiveSiteRegistry.kt": ("Features/Live/LiveSiteRegistry.swift", "第三方直播站点注册表（按注册顺序枚举、按 id 查找）"),
     "home/components/LiquidGlassShader.kt": ("Features/Home/LiquidGlassShader.swift", "液态玻璃边缘折射 AGSL 着色器源码与键"),
     "home/components/liquid/Vibrancy.kt": ("Features/Home/Vibrancy.swift", "玻璃背景饱和度控制（钳制 0...2，亮度 0/对比度 1）"),
+    "profile/ProfileBackgroundMotion.kt": ("Features/Profile/ProfileBackgroundMotion.swift", "个人中心页头背景源高度/可见高度帧计算"),
+    "list/CommonListAlignedRows.kt": ("Features/Discover/CommonListAlignedRows.swift", "合集资源独占整行、普通视频按列数分组的列表行布局"),
+    "home/components/LiquidGlassReadabilitySampling.kt": ("Features/Home/LiquidGlassReadabilitySampling.swift", "按绘制通知合并采样液态玻璃可读性（350ms 初始/1500ms 最小间隔）"),
 }
 
 FEATURE_AREA = {
