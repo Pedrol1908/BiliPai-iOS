@@ -438,6 +438,21 @@ VERIFIED_PORTS = {
     "home/HomeFeedCardDensityPolicy.kt": ("Features/Home/HomeFeedCardDensityPolicy.swift", "首页卡片信息密度：官方样式或大屏多列时压缩元数据"),
     "dynamic/components/DynamicArchiveBadgePolicy.kt": ("Features/Dynamic/DynamicArchiveBadgePolicy.swift", "动态视频角标：充电专属优先，过滤空与投稿视频"),
     "video/player/PlaylistTransportPreferences.kt": ("Features/Player/PlaylistTransportPreferences.swift", "队列播放模式保存值与运行值分离、请求版本与提交/恢复"),
+    "video/ui/components/PlayerPipEntryAction.kt": ("Features/Player/PlayerPipEntryAction.swift", "按迷你播放器模式/系统 PiP 支持/后台播放选择系统 PiP 或应用内迷你窗"),
+    "video/ui/pager/PortraitPlaybackAdvancePolicy.kt": ("Features/Player/PortraitPlaybackAdvancePolicy.swift", "竖屏播放结束后按停止/重播/自动连播/循环选择下一页"),
+    "video/viewmodel/PlayerToastPolicy.kt": ("Features/Player/PlayerToastPolicy.swift", "播放器提示/清晰度居中高亮提示模型"),
+    "video/playback/policy/PlaybackPowerPolicy.kt": ("Features/Player/PlaybackPowerPolicy.swift", "按退出停止/后台音频/迷你播放器模式选择唤醒模式"),
+    "video/danmaku/DanmakuSettingsPolicy.kt": ("Features/Player/DanmakuSettingsPolicy.swift", "弹幕默认透明度/字号/速度/显示区域/线高/合并窗口等常量与透明度归一化"),
+    "video/viewmodel/FavoriteSaveUiPolicy.kt": ("Features/Player/FavoriteSaveUiPolicy.swift", "收藏夹选择变化后的收藏状态、计数增减与成员变更"),
+    "video/share/VideoShareSheetMotion.kt": ("Features/Share/VideoShareSheetMotion.swift", "横屏宽屏视频分享使用侧边弹层"),
+    "video/share/VideoShareFeedbackEvents.kt": ("Features/Share/VideoShareFeedbackEvents.swift", "视频分享准备完成反馈事件通知"),
+    "video/viewmodel/VideoCommentCountPolicy.kt": ("Features/Detail/VideoCommentCountPolicy.swift", "评论计数优先服务器权威值，详情种子回退与负值归零"),
+    "article/ArticleImagePreviewPolicy.kt": ("Features/Article/ArticleImagePreviewPolicy.swift", "专栏正文图片 URL 收集与点击预览初始索引"),
+    "article/ArticleSharedTransitionPolicy.kt": ("Features/Article/ArticleSharedTransitionPolicy.swift", "专栏共享元素槽位/键、封面 16:10 比例与共享返回条件"),
+    "article/ArticleCollectionNavigationPolicy.kt": ("Features/Article/ArticleCollectionNavigationPolicy.swift", "文集文章按 id 去重、位置索引与前后篇解析"),
+    "article/ArticleInteractionPolicy.kt": ("Features/Article/ArticleInteractionPolicy.swift", "专栏互动计数格式化与详情种子字段合并"),
+    "home/HomeReturnAnimationPolicy.kt": ("Features/Home/HomeReturnAnimationPolicy.swift", "返回动画抑制时长：转场时长+buffer+平板额外 buffer 或 220/240ms"),
+    "home/components/cards/VideoPremiumBadgePolicy.kt": ("Features/Home/VideoPremiumBadgePolicy.swift", "视频充电专属/付费角标判定"),
 }
 
 FEATURE_AREA = {
