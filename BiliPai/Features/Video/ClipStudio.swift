@@ -131,6 +131,7 @@ final class ClipStudioModel: ObservableObject {
 struct ClipStudioSheet: View {
     @StateObject private var model: ClipStudioModel
     @State private var showShare = false
+    @State private var saveStatus: String?
     @Environment(\.dismiss) private var dismiss
 
     init(videoURL: String, audioURL: String?, title: String, currentTime: TimeInterval, totalDuration: TimeInterval, cookie: String) {
@@ -155,8 +156,19 @@ struct ClipStudioSheet: View {
                     if model.exporting {
                         ProgressView(value: model.progress)
                         Text(model.stage).font(.caption).foregroundStyle(.secondary)
-                    } else if model.outputURL != nil {
-                        Button("分享 / 保存片段") { showShare = true }
+                    } else if let outputURL = model.outputURL {
+                        Button("分享片段") { showShare = true }
+                        Button {
+                            Task {
+                                do {
+                                    try await ImageSaveHelper.saveVideo(outputURL)
+                                    saveStatus = "片段已保存到相册"
+                                } catch { saveStatus = error.localizedDescription }
+                            }
+                        } label: {
+                            Label("保存片段到相册", systemImage: "square.and.arrow.down")
+                        }
+                        if let saveStatus { Text(saveStatus).font(.caption).foregroundStyle(.secondary) }
                     }
                     if let error = model.errorMessage {
                         Text(error).font(.caption).foregroundStyle(.orange)

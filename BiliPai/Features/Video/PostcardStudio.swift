@@ -217,6 +217,7 @@ struct PostcardStudioSheet: View {
     let bvid: String
     @StateObject private var model: PostcardStudioModel
     @State private var showShare = false
+    @State private var saveStatus: String?
     @Environment(\.dismiss) private var dismiss
 
     init(videoURL: String?, coverURL: String?, title: String, upName: String, position: TimeInterval, nearby: [String], bvid: String) {
@@ -281,6 +282,18 @@ struct PostcardStudioSheet: View {
                         Button { showShare = true } label: {
                             Label("分享明信片", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity).padding(.vertical, 6)
                         }.buttonStyle(.bordered).tint(BiliPalette.sky)
+                        Button {
+                            guard let image = model.renderedImage else { return }
+                            Task {
+                                do {
+                                    try await ImageSaveHelper.saveImage(image)
+                                    saveStatus = "明信片已保存到相册"
+                                } catch { saveStatus = error.localizedDescription }
+                            }
+                        } label: {
+                            Label("保存到相册", systemImage: "square.and.arrow.down").frame(maxWidth: .infinity).padding(.vertical, 6)
+                        }.buttonStyle(.bordered).tint(BiliPalette.rose)
+                        if let saveStatus { Text(saveStatus).font(.caption).foregroundStyle(.secondary) }
                     }
                 }
                 .padding(16)
