@@ -323,16 +323,23 @@ final class PlayerModel: ObservableObject {
         return nil
     }
 
+    private static func preferredStreamURL(_ stream: DASHStream) -> String? {
+        if CdnPreferenceStore.shared.useBackup, let backup = stream.backupUrl?.first, !backup.isEmpty {
+            return backup
+        }
+        return stream.baseUrl
+    }
+
     static func pickStreams(from source: PlaybackSource) -> (String, String?)? {
         if let dash = source.dash {
             let videoCandidates = (dash.video ?? []).filter { stream in
-                guard let url = stream.baseUrl, !url.isEmpty, let codecs = stream.codecs?.lowercased() else { return false }
+                guard let url = preferredStreamURL(stream), !url.isEmpty, let codecs = stream.codecs?.lowercased() else { return false }
                 return !codecs.hasPrefix("av01") && !codecs.hasPrefix("av1")
             }.sorted { ($0.bandwidth?.value ?? 0) > ($1.bandwidth?.value ?? 0) }
-            guard let v = videoCandidates.first?.baseUrl else { return nil }
-            let audio = (dash.audio ?? []).filter { $0.baseUrl != nil }
+            guard let firstVideo = videoCandidates.first, let v = preferredStreamURL(firstVideo) else { return nil }
+            let audio = (dash.audio ?? []).filter { preferredStreamURL($0) != nil }
                 .sorted { ($0.bandwidth?.value ?? 0) > ($1.bandwidth?.value ?? 0) }
-                .first?.baseUrl
+                .first.flatMap(preferredStreamURL)
             return (v, audio)
         }
         if let single = source.durl?.first?.url, !single.isEmpty {

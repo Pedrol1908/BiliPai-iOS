@@ -12,6 +12,7 @@ struct ProfileScreen: View {
     @State private var editingFolder: FavoriteFolder?
     @State private var showFolderEditor = false
     @ObservedObject private var speedOptions = SpeedOptionsStore.shared
+    @ObservedObject private var cdnPref = CdnPreferenceStore.shared
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -320,6 +321,17 @@ struct ProfileScreen: View {
                         Text("4K").tag(116)
                     }
                     Toggle("自动最高画质", isOn: $vault.autoHighestQuality)
+                    Picker("CDN 线路偏好", selection: $cdnPref.mode) {
+                        Text("自动（主线路）").tag("auto")
+                        Text("备用线路优先").tag("backup")
+                    }
+                }
+                Section("账号") {
+                    NavigationLink {
+                        LoginActivityView(api: api, vault: vault)
+                    } label: {
+                        Label("登录活动", systemImage: "key.horizontal")
+                    }
                 }
                 Section("播放") {
                     Picker("默认倍速", selection: $vault.defaultRate) {
