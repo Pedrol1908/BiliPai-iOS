@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**559**
-- 同名/词干候选（name_match_candidate）：**147**
-- 未核销缺口（open + name_match_candidate）：**1329**
+- 已核销（ported_verified）：**560**
+- 同名/词干候选（name_match_candidate）：**148**
+- 未核销缺口（open + name_match_candidate）：**1328**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -49,7 +49,7 @@
 | `space` | 36 | 6 | 5 | 30 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 163 | 30 | 417 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 164 | 31 | 416 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -548,6 +548,7 @@
 | `video/ui/feedback/VideoActionFeedbackMessagePolicy.kt` | `Features/Detail/VideoActionFeedbackMessagePolicy.swift` | 三连全部成功/部分成功/失败文案 |
 | `video/ui/feedback/VideoActionFeedbackPolicy.kt` | `Features/Detail/VideoActionFeedbackPolicy.swift` | 视频反馈锚点/位置、关注与三连提交可用条件 |
 | `video/ui/feedback/VideoTriplePressState.kt` | `Features/Detail/VideoTriplePressState.swift` | 长按三连蓄力进度与按压状态机 |
+| `video/ui/gesture/GestureLevelOverlayPolicy.kt` | `Features/Detail/GestureLevelOverlayPolicy.swift` | 亮度/音量手势反馈三种皮肤、布局对齐、颜色规格与图标档位 |
 | `video/ui/gesture/GlassGestureLevelHapticPolicy.kt` | `Features/Detail/GlassGestureLevelHapticPolicy.swift` | 液态玻璃手势 21 格/4 格大刻度触感、44/64ms 间隔与边界锁存 |
 | `video/ui/gesture/Md3GestureLevelHapticPolicy.kt` | `Features/Detail/Md3GestureLevelHapticPolicy.swift` | 手势百分比 5% 档位与 0/100 边界触感、70ms 冷却与边界锁存 |
 | `video/ui/gesture/TwoFingerSpeedGesturePolicy.kt` | `Features/Detail/TwoFingerSpeedGesturePolicy.swift` | 双指速度手势开关互斥、轴向锁定与按拖距计算倍速档位 |
@@ -935,7 +936,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 417 / 共 580）
+### `video`（未核销 416 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -945,7 +946,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 409 个见 CSV
+- …其余 408 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

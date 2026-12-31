@@ -1664,8 +1664,8 @@ video,video/ui/feedback/VideoActionCountText.kt,3561,ported_verified,Features/De
 video,video/ui/feedback/VideoActionFeedbackMessagePolicy.kt,983,ported_verified,Features/Detail/VideoActionFeedbackMessagePolicy.swift,Features/Detail + Features/Player + Features/Video,,三连全部成功/部分成功/失败文案
 video,video/ui/feedback/VideoActionFeedbackPolicy.kt,3013,ported_verified,Features/Detail/VideoActionFeedbackPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频反馈锚点/位置、关注与三连提交可用条件
 video,video/ui/feedback/VideoTriplePressState.kt,4235,ported_verified,Features/Detail/VideoTriplePressState.swift,Features/Detail + Features/Player + Features/Video,,长按三连蓄力进度与按压状态机
-video,video/ui/gesture/GestureLevelOverlay.kt,73927,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/gesture/GestureLevelOverlayPolicy.kt,9191,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/gesture/GestureLevelOverlay.kt,73927,name_match_candidate,Features/Detail/GestureLevelOverlayPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/ui/gesture/GestureLevelOverlayPolicy.kt,9191,ported_verified,Features/Detail/GestureLevelOverlayPolicy.swift,Features/Detail + Features/Player + Features/Video,,亮度/音量手势反馈三种皮肤、布局对齐、颜色规格与图标档位
 video,video/ui/gesture/GlassGestureLevelHapticPolicy.kt,2592,ported_verified,Features/Detail/GlassGestureLevelHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,gl_renderer,液态玻璃手势 21 格/4 格大刻度触感、44/64ms 间隔与边界锁存
 video,video/ui/gesture/Md3GestureLevelHapticPolicy.kt,2079,ported_verified,Features/Detail/Md3GestureLevelHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,android_runtime,手势百分比 5% 档位与 0/100 边界触感、70ms 冷却与边界锁存
 video,video/ui/gesture/PlayerGestureHandler.kt,22958,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

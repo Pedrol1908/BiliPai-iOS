@@ -857,6 +857,7 @@ VERIFIED_PORTS = {
     "plugin/CdnHostSpeedMemory.kt": ("Features/Plugin/CdnHostSpeedMemory.swift", "CDN 节点测速半衰期衰减、匿名网络指纹与持久化快照模型"),
     "video/interaction/InteractiveVideoVariablePolicy.kt": ("Features/Detail/InteractiveVideoVariablePolicy.swift", "互动视频变量表达式解析、条件求值与原生赋值动作执行"),
     "settings/PlaybackConsolidatedPolicy.kt": ("Features/Settings/PlaybackConsolidatedPolicy.swift", "离开播放行为、双指调速、视频笔记显示、显示缩放与底栏滚动模式合并语义与解析"),
+    "video/ui/gesture/GestureLevelOverlayPolicy.kt": ("Features/Detail/GestureLevelOverlayPolicy.swift", "亮度/音量手势反馈三种皮肤、布局对齐、颜色规格与图标档位"),
 }
 
 FEATURE_AREA = {
