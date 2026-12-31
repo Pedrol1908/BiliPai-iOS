@@ -27,6 +27,12 @@ final class SpaceModel: ObservableObject {
     private var opusHasMore = true
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
+    @Published private(set) var videoLoading = false
+    @Published private(set) var videoError: String?
+    @Published var videoOrder = "pubdate"
+    @Published var videoKeyword = ""
+    private var videoPage = 1
+    private var videoHasMore = true
     private let api: BiliAPI
     let mid: Int
     init(api: BiliAPI, mid: Int) { self.api = api; self.mid = mid }
@@ -36,10 +42,39 @@ final class SpaceModel: ObservableObject {
         errorMessage = nil
         do {
             card = try await api.spaceCard(mid: mid).card
-            videos = try await api.spaceVideos(mid: mid)
-            dynamics = (try? await api.dynamics(hostUID: mid)) ?? []
         } catch { errorMessage = error.localizedDescription }
+        dynamics = (try? await api.dynamics(hostUID: mid)) ?? []
+        await loadVideos(reset: true)
         loading = false
+    }
+
+    /// 投稿列表（支持排序与关键词搜索，分页追加）
+    func loadVideos(reset: Bool = false) async {
+        guard !videoLoading else { return }
+        if reset { videoPage = 1; videoHasMore = true }
+        else if !videoHasMore { return }
+        videoLoading = true
+        videoError = nil
+        do {
+            let pageItems = try await api.spaceVideos(mid: mid, page: videoPage, order: videoOrder, keyword: videoKeyword)
+            if reset {
+                videos = pageItems
+            } else {
+                let existing = Set(videos.compactMap { $0.bvid })
+                videos.append(contentsOf: pageItems.filter { !existing.contains($0.bvid ?? "") })
+            }
+            videoHasMore = pageItems.count >= 20
+            videoPage += 1
+        } catch {
+            videoError = error.localizedDescription
+        }
+        videoLoading = false
+    }
+
+    func selectVideoOrder(_ order: String) async {
+        guard order != videoOrder else { return }
+        videoOrder = order
+        await loadVideos(reset: true)
     }
 
     func loadOpus(reset: Bool = false) async {
@@ -192,7 +227,7 @@ struct SpaceScreen: View {
                 if let error = model.errorMessage, model.videos.isEmpty {
                     FeedStateView(message: error) { Task { await model.load() } }
                 } else if mode == 0 {
-                    videoGrid
+                    videoSection
                 } else if mode == 1 {
                     dynamicList
                 } else if mode == 2 {
@@ -460,11 +495,54 @@ struct SpaceScreen: View {
         }
     }
 
-    private var videoGrid: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
-            ForEach(model.videos) { item in
-                NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
-                    .buttonStyle(.plain)
+    private var videoOrderName: String {
+        switch model.videoOrder {
+        case "click": return "最多播放"
+        case "stow": return "最多收藏"
+        default: return "最新发布"
+        }
+    }
+
+    @ViewBuilder
+    private var videoSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Menu {
+                    Button { Task { await model.selectVideoOrder("pubdate") } } label: { Label("最新发布", systemImage: model.videoOrder == "pubdate" ? "checkmark" : "clock") }
+                    Button { Task { await model.selectVideoOrder("click") } } label: { Label("最多播放", systemImage: model.videoOrder == "click" ? "checkmark" : "play.circle") }
+                    Button { Task { await model.selectVideoOrder("stow") } } label: { Label("最多收藏", systemImage: model.videoOrder == "stow" ? "checkmark" : "star") }
+                } label: {
+                    Label(videoOrderName, systemImage: "arrow.up.arrow.down").font(.caption.weight(.semibold))
+                }
+                TextField("搜索该 UP 主投稿", text: $model.videoKeyword)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit { Task { await model.loadVideos(reset: true) } }
+                Button { Task { await model.loadVideos(reset: true) } } label: {
+                    Image(systemName: "magnifyingglass").foregroundStyle(BiliPalette.rose)
+                }
+                .buttonStyle(.plain)
+            }
+            if let error = model.videoError, model.videos.isEmpty {
+                FeedStateView(message: error) { Task { await model.loadVideos(reset: true) } }
+            } else if model.videos.isEmpty && !model.videoLoading {
+                Text("暂无投稿").font(.footnote).foregroundStyle(.secondary).padding(.top, 20).frame(maxWidth: .infinity)
+            } else {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
+                    ForEach(model.videos) { item in
+                        NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
+                            .buttonStyle(.plain)
+                            .onAppear {
+                                if item.bvid == model.videos.last?.bvid {
+                                    Task { await model.loadVideos() }
+                                }
+                            }
+                    }
+                }
+                if model.videoLoading {
+                    ProgressView().tint(BiliPalette.rose).padding(.vertical, 8)
+                } else if let error = model.videoError {
+                    Text(error).font(.caption2).foregroundStyle(.secondary)
+                }
             }
         }
     }

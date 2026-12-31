@@ -294,11 +294,14 @@ extension BiliAPI {
         try await transport.request("/x/web-interface/card", params: [("mid", "\(mid)")])
     }
 
-    func spaceVideos(mid: Int, page: Int = 1) async throws -> [FeedItem] {
+    func spaceVideos(mid: Int, page: Int = 1, order: String = "pubdate", keyword: String = "") async throws -> [FeedItem] {
         if !transport.signer.isReady { await refreshWBI() }
-        let raw: SpaceArcList = try await transport.request("/x/space/wbi/arc/search", params: [
-            ("mid", "\(mid)"), ("pn", "\(page)"), ("ps", "20")
-        ], wbi: true)
+        var params: [(String, String)] = [
+            ("mid", "\(mid)"), ("pn", "\(page)"), ("ps", "20"), ("order", order)
+        ]
+        let trimmed = keyword.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty { params.append(("keyword", trimmed)) }
+        let raw: SpaceArcList = try await transport.request("/x/space/wbi/arc/search", params: params, wbi: true)
         return (raw.list?.vlist ?? []).map { item in
             FeedItem(bvid: item.bvid, aid: nil, cid: nil, title: item.title, pic: item.pic,
                      desc: nil, duration: nil, pubdate: item.created,
