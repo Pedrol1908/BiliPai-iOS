@@ -970,7 +970,7 @@ search,search/SearchEntryMotionPolicy.kt,1587,ported_verified,Features/Discover/
 search,search/SearchHistoryTransfer.kt,11024,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchLandingUi.kt,61263,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchMotionBudgetPolicy.kt,4075,ported_verified,Features/Discover/SearchMotionBudgetPolicy.swift,Features/Discover,,搜索动效预算、Haze 源/卡片过渡、返回动作与落地页点击保护
-search,search/SearchPagingSession.kt,2286,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
+search,search/SearchPagingSession.kt,2286,ported_verified,Features/Discover/SearchPagingPolicy.swift,Features/Discover,,搜索分页键（页码+游标）、下一页推进判定与加载结果构造
 search,search/SearchResultCardAppearancePolicy.kt,2537,ported_verified,Features/Discover/SearchResultCardAppearancePolicy.swift,Features/Discover,,搜索卡片模糊开关、视频卡片与结果卡片玻璃/普通外观参数
 search,search/SearchResultContainerTransition.kt,5027,open,,Features/Discover,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchResultNavigationPolicy.kt,3575,ported_verified,Features/Discover/SearchResultNavigationPolicy.swift,Features/Discover,,视频/直播/课程/网页/空间搜索目标解析与课程 URL 解析
@@ -1350,8 +1350,8 @@ video,video/note/VideoNoteVisibilityPolicy.kt,457,ported_verified,Features/Video
 video,video/ocr/OnDeviceFrameOcrEngine.kt,2377,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ocr/VideoFrameOcrPolicy.kt,2469,name_match_candidate,Features/Video/VideoFrameOcrSheet.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ocr/VideoFrameOcrSheet.kt,11564,name_match_candidate,Features/Video/VideoFrameOcrSheet.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
-video,video/playback/audio/AudioStreamModels.kt,1568,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/playback/audio/AudioStreamSelectionPolicy.kt,9458,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/audio/AudioStreamModels.kt,1568,ported_verified,Features/Player/AudioStreamModels.swift,Features/Detail + Features/Player + Features/Video,,音频流候选/音质选项/选择决策模型与音质常量
+video,video/playback/audio/AudioStreamSelectionPolicy.kt,9458,ported_verified,Features/Player/AudioStreamSelectionPolicy.swift,Features/Detail + Features/Player + Features/Video,,音频流候选收集、音质选项排序、倍速兼容回退选择与音质控件展示
 video,video/playback/audio/PremiumAudioPlaybackFailurePolicy.kt,909,ported_verified,Features/Player/PremiumAudioPlaybackFailurePolicy.swift,Features/Detail + Features/Player + Features/Video,,Hi-Res 音质音频渲染器解码类失败判定
 video,video/playback/coordinator/PlaybackCoordinator.kt,3751,ported_verified,Features/Player/PlaybackCoordinator.swift,Features/Detail + Features/Player + Features/Video,,播完动作决策/执行、续播建议刷新与消费
 video,video/playback/dash/InMemoryDashManifest.kt,843,ported_verified,Features/Player/InMemoryDashManifest.swift,Features/Detail + Features/Player + Features/Video,,内存 DASH 清单 URI 标识与可重复 open/read 的独立数据源
@@ -1434,7 +1434,7 @@ video,video/screen/TabletVideoLayoutPolicy.kt,7780,ported_verified,Features/Deta
 video,video/screen/VideoCommentHeaderScroll.kt,3482,ported_verified,Features/Detail/VideoCommentHeaderScroll.swift,Features/Detail + Features/Player + Features/Video,,评论浮动标题可见高度与标题淡出滚动进度计算
 video,video/screen/VideoCommentPerformancePolicy.kt,792,ported_verified,Features/Detail/VideoCommentPerformancePolicy.swift,Features/Detail + Features/Player + Features/Video,,评论预加载阈值与播放/滚动时轻量渲染
 video,video/screen/VideoCommentRefreshContainer.kt,6505,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/VideoCommentScrollPositionEffects.kt,2132,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoCommentScrollPositionEffects.kt,2132,ported_verified,Features/Detail/VideoCommentScrollResetPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论排序切换时重置详情/横屏列表滚动位置
 video,video/screen/VideoCompanionPaneContext.kt,1564,ported_verified,Features/Detail/VideoCompanionPaneContext.swift,Features/Detail + Features/Player + Features/Video,,大屏伴随分栏当前播放卡片高亮与连续切普通视频时复用详情宿主判定
 video,video/screen/VideoContentDeferredLayout.kt,5327,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoContentSection.kt,130562,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1480,7 +1480,7 @@ video,video/screen/VideoDetailScreenContent.kt,1005,open,,Features/Detail + Feat
 video,video/screen/VideoDetailScreenStateHolder.kt,319676,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailSessionPolicy.kt,15884,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailSettledPlayerBounds.kt,2643,ported_verified,Features/Detail/VideoDetailSettledPlayerBounds.swift,Features/Detail + Features/Player + Features/Video,,卡片过渡/连续形变期间冻结详情播放器边界判定
-video,video/screen/VideoDetailSkeletonHandoff.kt,2136,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailSkeletonHandoff.kt,2136,ported_verified,Features/Detail/VideoDetailSkeletonHandoffPolicy.swift,Features/Detail + Features/Player + Features/Video,,正文挂载许可与骨架保留判定（分栏独立交接）
 video,video/screen/VideoDetailStateHolderSections.kt,33489,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailTopBarActionPolicy.kt,343,ported_verified,Features/Detail/VideoDetailTopBarActionPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情顶栏返回/主页动作选择
 video,video/screen/VideoDetailTopOverscrollZoom.kt,9114,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1514,7 +1514,7 @@ video,video/subtitle/PiliSubtitleSession.kt,10435,open,,Features/Detail + Featur
 video,video/subtitle/PiliSubtitleTools.kt,35162,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/subtitle/SubtitleDocumentCodec.kt,4937,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/subtitle/SubtitleFeaturePolicy.kt,182,ported_verified,Features/Subtitle/SubtitleFeaturePolicy.swift,Features/Detail + Features/Player + Features/Video,,字幕功能开关
-video,video/subtitle/SubtitleFontFile.kt,2665,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/subtitle/SubtitleFontFile.kt,2665,ported_verified,Features/Subtitle/SubtitleFontFilePolicy.swift,Features/Detail + Features/Player + Features/Video,,字幕字体导入校验（ttf/otf/ttc、32MB、非空、临时文件发布）与路径安全校验
 video,video/subtitle/SubtitlePositionTimeline.kt,627,ported_verified,Features/Detail/SubtitlePositionTimeline.swift,Features/Detail + Features/Player + Features/Video,,字幕正偏移延后显示与句尾空窗保留位置时间线
 video,video/subtitle/SubtitleToolsStore.kt,3497,ported_verified,Features/Subtitle/SubtitleToolsStore.swift,Features/Detail + Features/Player + Features/Video,,字幕工具外观归一化与偏好读写
 video,video/ui/VideoDetailShapes.kt,2011,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1605,7 +1605,7 @@ video,video/ui/components/PlayerPanelPopupBackHandler.kt,632,open,,Features/Deta
 video,video/ui/components/PlayerPanelViewport.kt,2563,ported_verified,Features/Detail/PlayerPanelViewport.swift,Features/Detail + Features/Player + Features/Video,,横屏侧面板可见末端内缩量、多面板最小左边界与占用登记表
 video,video/ui/components/PlayerPipEntryAction.kt,806,ported_verified,Features/Player/PlayerPipEntryAction.swift,Features/Detail + Features/Player + Features/Video,android_media,按迷你播放器模式/系统 PiP 支持/后台播放选择系统 PiP 或应用内迷你窗
 video,video/ui/components/PlayerPopupGeometry.kt,4244,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/PlayerPopupHostState.kt,1938,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/PlayerPopupHostState.kt,1938,ported_verified,Features/Player/PlayerPopupHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,宿主退场/脱离窗口/非活跃时停止创建原生弹窗
 video,video/ui/components/PlayerSelectionPopup.kt,22498,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/PlayerSettingsMenuLayoutPolicy.kt,781,ported_verified,Features/Player/PlayerSettingsMenuLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,按横竖屏计算设置菜单最大宽高
 video,video/ui/components/PlayerSleepTimerPolicy.kt,211,ported_verified,Features/Player/PlayerSleepTimerPolicy.swift,Features/Detail + Features/Player + Features/Video,,睡眠定时预设分钟去重排序
@@ -1703,7 +1703,7 @@ video,video/ui/overlay/MiniPlayerOverlayPositionPolicy.kt,12396,open,,Features/D
 video,video/ui/overlay/MiniPlayerOverlayShellPolicy.kt,1853,ported_verified,Features/Player/MiniPlayerOverlayShellPolicy.swift,Features/Detail + Features/Player + Features/Video,,悬浮迷你播放器外壳圆角/阴影/主题色适配
 video,video/ui/overlay/NativePlayerSideControls.kt,3265,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/NextWatchOverlay.kt,10684,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/PersistentProgressBar.kt,2759,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/PersistentProgressBar.kt,2759,ported_verified,Features/Detail/PersistentProgressBarPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,常驻底部进度条进度比例（时长无效归零、钳制 0...1）
 video,video/ui/overlay/PiliCdnService.kt,487,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PiliCollectionMenuSession.kt,5989,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PiliEpisodeNavigation.kt,2350,ported_verified,Features/Detail/PiliEpisodeNavigation.swift,Features/Detail + Features/Player + Features/Video,,分P/外部队列/合集/相关推荐上一集下一集遍历（反向、循环、自动连播）

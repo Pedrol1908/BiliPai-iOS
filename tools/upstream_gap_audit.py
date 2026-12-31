@@ -916,6 +916,14 @@ VERIFIED_PORTS = {
     "video/subtitle/SubtitleToolsStore.kt": ("Features/Subtitle/SubtitleToolsStore.swift", "字幕工具外观归一化与偏好读写"),
     "video/screen/VideoDetailInlineScrollRecovery.kt": ("Features/Detail/VideoDetailInlineScrollRecovery.swift", "全屏退出停止残留滚动与空闲半页错位修正"),
     "video/ui/section/VideoOutputRouter.kt": ("Features/Player/VideoOutputRouter.swift", "播放器唯一视频输出路由（直出 PlayerView / Anime4K surface）状态机"),
+    "video/playback/audio/AudioStreamModels.kt": ("Features/Player/AudioStreamModels.swift", "音频流候选/音质选项/选择决策模型与音质常量"),
+    "video/playback/audio/AudioStreamSelectionPolicy.kt": ("Features/Player/AudioStreamSelectionPolicy.swift", "音频流候选收集、音质选项排序、倍速兼容回退选择与音质控件展示"),
+    "video/ui/components/PlayerPopupHostState.kt": ("Features/Player/PlayerPopupHostPolicy.swift", "宿主退场/脱离窗口/非活跃时停止创建原生弹窗"),
+    "video/ui/overlay/PersistentProgressBar.kt": ("Features/Detail/PersistentProgressBarPolicy.swift", "常驻底部进度条进度比例（时长无效归零、钳制 0...1）"),
+    "video/subtitle/SubtitleFontFile.kt": ("Features/Subtitle/SubtitleFontFilePolicy.swift", "字幕字体导入校验（ttf/otf/ttc、32MB、非空、临时文件发布）与路径安全校验"),
+    "search/SearchPagingSession.kt": ("Features/Discover/SearchPagingPolicy.swift", "搜索分页键（页码+游标）、下一页推进判定与加载结果构造"),
+    "video/screen/VideoDetailSkeletonHandoff.kt": ("Features/Detail/VideoDetailSkeletonHandoffPolicy.swift", "正文挂载许可与骨架保留判定（分栏独立交接）"),
+    "video/screen/VideoCommentScrollPositionEffects.kt": ("Features/Detail/VideoCommentScrollResetPolicy.swift", "评论排序切换时重置详情/横屏列表滚动位置"),
 }
 
 FEATURE_AREA = {
