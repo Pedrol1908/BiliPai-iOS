@@ -839,11 +839,11 @@ plugin,plugin/AdFilterInsightPolicy.kt,12061,open,,Features/Plugin,,无直接同
 plugin,plugin/AdFilterPlugin.kt,60646,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/Anime4KPlugin.kt,12251,open,,Features/Plugin,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/BiliPaiFeedFilterPlugin.kt,47197,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/CdnAutoConcurrencyController.kt,9870,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/CdnAutoConcurrencyController.kt,9870,ported_verified,Features/Plugin/CdnAutoConcurrencyController.swift,Features/Plugin,,CDN 并发线程阶梯自适应（起播加速、低缓冲爬坡、吞吐试验回退与限流保护）
 plugin,plugin/CdnDashSegmentPrefetcher.kt,4420,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/CdnFallbackRace.kt,1095,ported_verified,Features/Plugin/CdnFallbackRace.swift,Features/Plugin,,并发校验候选 CDN，首个通过者胜出并取消其余/超时
 plugin,plugin/CdnHeadProbePolicy.kt,583,ported_verified,Features/Plugin/CdnHeadProbePolicy.swift,Features/Plugin,,CDN 首包探测超时与剩余预算
-plugin,plugin/CdnHostSpeedMemory.kt,11641,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/CdnHostSpeedMemory.kt,11641,ported_verified,Features/Plugin/CdnHostSpeedMemory.swift,Features/Plugin,,CDN 节点测速半衰期衰减、匿名网络指纹与持久化快照模型
 plugin,plugin/CdnMirrorPoolPolicy.kt,20273,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/CdnOptimizationPolicy.kt,16774,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/CdnPlaybackDataSource.kt,49745,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1054,7 +1054,7 @@ settings,settings/LiquidGlassSavedPresets.kt,9140,open,,Features/Settings,,无�
 settings,settings/LiquidGlassScenePreference.kt,11676,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/LoginActivityViewModel.kt,3346,name_match_candidate,Features/Settings/LoginActivityView.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/PlaybackCdnPreferenceMenu.kt,33723,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/PlaybackConsolidatedPolicy.kt,11535,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/PlaybackConsolidatedPolicy.kt,11535,ported_verified,Features/Settings/PlaybackConsolidatedPolicy.swift,Features/Settings,,离开播放行为、双指调速、视频笔记显示、显示缩放与底栏滚动模式合并语义与解析
 settings,settings/PlaybackSettingDirectory.kt,83844,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/PlaybackSettingsSelectionPolicy.kt,13266,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/PlaybackSpeedOptionsMenuPreference.kt,2764,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1338,7 +1338,7 @@ video,video/handoff/PlaybackHandoff.kt,6743,open,,Features/Detail + Features/Pla
 video,video/haptics/OfficialVibrationTrackParser.kt,15017,open,,Features/Detail + Features/Player + Features/Video,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/haptics/OfficialVibrationTrackPlayer.kt,11818,open,,Features/Detail + Features/Player + Features/Video,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/interaction/InteractiveVideoChoicePolicy.kt,3956,ported_verified,Features/Detail/InteractiveVideoChoicePolicy.swift,Features/Detail + Features/Player + Features/Video,,互动视频问题触发/轮询间隔/自动选择/倒计时与跳转动作解析
-video,video/interaction/InteractiveVideoVariablePolicy.kt,11544,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/interaction/InteractiveVideoVariablePolicy.kt,11544,ported_verified,Features/Detail/InteractiveVideoVariablePolicy.swift,Features/Detail + Features/Player + Features/Video,,互动视频变量表达式解析、条件求值与原生赋值动作执行
 video,video/note/AiSummaryNoteDraftPolicy.kt,3487,ported_verified,Features/Video/AiSummaryNoteDraftPolicy.swift,Features/Detail + Features/Player + Features/Video,,AI 总结大纲转笔记块、草稿横幅与追加到已有笔记
 video,video/note/VideoNoteContentCodec.kt,6393,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/note/VideoNoteEditorStatePolicy.kt,8828,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

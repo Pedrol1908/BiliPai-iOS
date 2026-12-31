@@ -853,6 +853,10 @@ VERIFIED_PORTS = {
     "video/player/PlaybackSuperIslandSharePolicy.kt": ("Features/Player/PlaybackSuperIslandSharePolicy.swift", "小米 HyperOS 超级岛分享数据、设备判定与 miui.focus.param.media JSON"),
     "home/HomeCoverPreloadWindowPolicy.kt": ("Features/Home/HomeCoverPreloadWindowPolicy.swift", "封面预取近/远场窗口、滚动速度分级与解码字节预算"),
     "video/ui/overlay/WeakNetworkPromptLearningPolicy.kt": ("Features/Detail/WeakNetworkPromptLearningPolicy.swift", "弱网降画质提示灵敏度档位、冷却、Wi-Fi/移动网络分别学习与设置副标题"),
+    "plugin/CdnAutoConcurrencyController.kt": ("Features/Plugin/CdnAutoConcurrencyController.swift", "CDN 并发线程阶梯自适应（起播加速、低缓冲爬坡、吞吐试验回退与限流保护）"),
+    "plugin/CdnHostSpeedMemory.kt": ("Features/Plugin/CdnHostSpeedMemory.swift", "CDN 节点测速半衰期衰减、匿名网络指纹与持久化快照模型"),
+    "video/interaction/InteractiveVideoVariablePolicy.kt": ("Features/Detail/InteractiveVideoVariablePolicy.swift", "互动视频变量表达式解析、条件求值与原生赋值动作执行"),
+    "settings/PlaybackConsolidatedPolicy.kt": ("Features/Settings/PlaybackConsolidatedPolicy.swift", "离开播放行为、双指调速、视频笔记显示、显示缩放与底栏滚动模式合并语义与解析"),
 }
 
 FEATURE_AREA = {
