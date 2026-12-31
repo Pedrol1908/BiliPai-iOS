@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**535**
+- 已核销（ported_verified）：**538**
 - 同名/词干候选（name_match_candidate）：**145**
-- 未核销缺口（open + name_match_candidate）：**1353**
+- 未核销缺口（open + name_match_candidate）：**1350**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -26,7 +26,7 @@
 | `comment` | 11 | 1 | 0 | 10 | 3 | Features/Comment + BiliAPI+CommentTranslate |
 | `common` | 2 | 2 | 0 | 0 | 0 | Core/Models + Core/Transport（分散） |
 | `download` | 46 | 25 | 2 | 21 | 9 | Features/Download |
-| `dynamic` | 100 | 27 | 9 | 73 | 28 | Features/Dynamic |
+| `dynamic` | 100 | 28 | 9 | 72 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
 | `home` | 226 | 93 | 10 | 133 | 47 | Features/Home |
 | `list` | 48 | 22 | 4 | 26 | 13 | Features/Space/FavFolderScreen + Features/Profile |
@@ -49,7 +49,7 @@
 | `space` | 36 | 6 | 5 | 30 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 154 | 29 | 426 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 156 | 29 | 424 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 7 | 4 | 13 | 4 | Features/Web + Features/Plugin |
@@ -169,6 +169,7 @@
 | `dynamic/components/DynamicCardFoldPolicy.kt` | `Features/Dynamic/DynamicCardFoldPolicy.swift` | 动态置顶标/折叠条/风险提示条与相关动态精确展开、缺失重试合并 |
 | `dynamic/components/DynamicCommentActionPolicy.kt` | `Features/Dynamic/DynamicCommentActionPolicy.swift` | 动态评论删除/举报/置顶能力与当前置顶状态解析 |
 | `dynamic/components/DynamicTimePolicy.kt` | `Features/Dynamic/DynamicTimePolicy.swift` | 优先使用发布秒级时间戳格式化为刚刚/分钟/小时/天前，缺失时回退原始文本；已接入 DynamicScreen 作者时间显示 |
+| `dynamic/components/DynamicTranslationPolicy.kt` | `Features/Dynamic/DynamicTranslationPolicy.swift` | 动态正文翻译入口判定与系统翻译链接打开 |
 | `dynamic/components/ImagePreviewDecodePolicy.kt` | `Features/Dynamic/ImagePreviewDecodePolicy.swift` | 预览/评论/九宫格/原图解码像素上限与 ARGB8888 字节估算 |
 | `dynamic/components/ImagePreviewFeedbackPolicy.kt` | `Features/Dynamic/ImagePreviewFeedbackPolicy.swift` | 图片预览保存开始/成功/失败触感等级 |
 | `dynamic/components/ImageRegionPolicy.kt` | `Features/Dynamic/ImageRegionPolicy.swift` | 图片预览按视口区域解码、网格合并与单块最长边 2048 限制 |
@@ -472,6 +473,7 @@
 | `video/playback/resolver/NextPlaybackResolver.kt` | `Features/Player/NextPlaybackResolver.swift` | 外部队列屏蔽合集、顺序播放下一/上一来源、音频策略与导航目标 |
 | `video/playback/session/PlaybackFirstFrameTracker.kt` | `Features/Player/PlaybackFirstFrameListener.swift` | 首帧渲染/已播放状态、启动 seek 重置与换集/空闲状态清理 |
 | `video/playback/session/PlaybackHistorySession.kt` | `Features/Player/PlaybackHistorySession.swift` | 绑定媒体真正播放后才允许写历史、进度捕获与结束位置 |
+| `video/playback/session/PlaybackLifecycleCoordinator.kt` | `Features/Player/PlaybackLifecycleCoordinator.swift` | 多窗口生命周期事件转发、暂停/恢复决策与页面级返回播放状态 |
 | `video/playback/session/PlaybackSessionStore.kt` | `Features/Player/PlaybackSessionStore.swift` | 播放会话当前媒体/请求令牌/屏蔽编码/续播建议/完成动作状态存储 |
 | `video/player/AudioBarReturnPolicy.kt` | `Features/Player/AudioBarReturnPolicy.swift` | 退出视频时音频条激活条件 |
 | `video/player/PlaybackPageOwnership.kt` | `Features/Player/PlaybackPageOwnership.swift` | 播放器身份引用计数与页面回收判定 |
@@ -558,6 +560,7 @@
 | `video/ui/overlay/VideoProgressBarLayoutPolicy.kt` | `Features/Detail/VideoProgressBarLayoutPolicy.swift` | 进度条按窗口宽度分段尺寸与预览区高度 |
 | `video/ui/pager/PortraitCommentPresentationPolicy.kt` | `Features/Detail/PortraitCommentPresentationPolicy.swift` | 竖屏评论半屏可见性、播放器缩放/位移变换、下拉关闭与子评论 sheet 高度比例 |
 | `video/ui/pager/PortraitDetailVideoListPolicy.kt` | `Features/Detail/PortraitDetailVideoListPolicy.swift` | 竖屏详情相关视频列表优先稍后再看，否则推荐并过滤当前稿件 |
+| `video/ui/pager/PortraitMainPlayerSyncPolicy.kt` | `Features/Detail/PortraitMainPlayerSyncPolicy.swift` | 竖屏/主播放器同步、退出恢复目标、进度提交节流与外部导航延迟恢复判定 |
 | `video/ui/pager/PortraitPlaybackAdvancePolicy.kt` | `Features/Player/PortraitPlaybackAdvancePolicy.swift` | 竖屏播放结束后按停止/重播/自动连播/循环选择下一页 |
 | `video/ui/pager/PortraitProgressSyncPolicy.kt` | `Features/Detail/PortraitProgressSyncPolicy.swift` | 竖屏进度同步主体匹配、待提交 seek 保持、提交位置钳制与显示进度 |
 | `video/ui/pager/PortraitSharePolicy.kt` | `Features/Player/PortraitSharePolicy.swift` | 竖屏分享文案标题+视频链接 |
@@ -690,7 +693,7 @@
 - `download/DownloadWorker.kt`（13145 B）
 - …其余 13 个见 CSV
 
-### `dynamic`（未核销 73 / 共 100）
+### `dynamic`（未核销 72 / 共 100）
 
 - `dynamic/DynamicViewModel.kt`（195287 B）
 - `dynamic/components/ImagePreviewDialog.kt`（185959 B） [platform_hint: android_compose_ui]
@@ -700,7 +703,7 @@
 - `dynamic/components/DynamicPublishComposer.kt`（53134 B）
 - `dynamic/components/DynamicCommentSheet.kt`（50845 B） [platform_hint: android_compose_ui]
 - `dynamic/components/DynamicRichTextPolicy.kt`（49401 B）
-- …其余 65 个见 CSV
+- …其余 64 个见 CSV
 
 ### `following`（未核销 7 / 共 11）
 
@@ -911,7 +914,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 426 / 共 580）
+### `video`（未核销 424 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -921,7 +924,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 418 个见 CSV
+- …其余 416 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

@@ -314,7 +314,7 @@ dynamic,dynamic/components/DynamicSidebar.kt,34582,open,,Features/Dynamic,androi
 dynamic,dynamic/components/DynamicSubReplyPreviewHost.kt,4517,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicTimePolicy.kt,497,ported_verified,Features/Dynamic/DynamicTimePolicy.swift,Features/Dynamic,,优先使用发布秒级时间戳格式化为刚刚/分钟/小时/天前，缺失时回退原始文本；已接入 DynamicScreen 作者时间显示
 dynamic,dynamic/components/DynamicTopBar.kt,19853,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/components/DynamicTranslationPolicy.kt,1519,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/DynamicTranslationPolicy.kt,1519,ported_verified,Features/Dynamic/DynamicTranslationPolicy.swift,Features/Dynamic,,动态正文翻译入口判定与系统翻译链接打开
 dynamic,dynamic/components/DynamicUpUpdateWindowSheet.kt,29162,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicUserAvatarRequest.kt,1502,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicUserLiveBadge.kt,7987,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1376,7 +1376,7 @@ video,video/playback/policy/VideoUiWorkPolicy.kt,1987,ported_verified,Features/D
 video,video/playback/resolver/NextPlaybackResolver.kt,4005,ported_verified,Features/Player/NextPlaybackResolver.swift,Features/Detail + Features/Player + Features/Video,,外部队列屏蔽合集、顺序播放下一/上一来源、音频策略与导航目标
 video,video/playback/session/PlaybackFirstFrameTracker.kt,2765,ported_verified,Features/Player/PlaybackFirstFrameListener.swift,Features/Detail + Features/Player + Features/Video,,首帧渲染/已播放状态、启动 seek 重置与换集/空闲状态清理
 video,video/playback/session/PlaybackHistorySession.kt,1621,ported_verified,Features/Player/PlaybackHistorySession.swift,Features/Detail + Features/Player + Features/Video,,绑定媒体真正播放后才允许写历史、进度捕获与结束位置
-video,video/playback/session/PlaybackLifecycleCoordinator.kt,6709,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/session/PlaybackLifecycleCoordinator.kt,6709,ported_verified,Features/Player/PlaybackLifecycleCoordinator.swift,Features/Detail + Features/Player + Features/Video,,多窗口生命周期事件转发、暂停/恢复决策与页面级返回播放状态
 video,video/playback/session/PlaybackReleaseScheduler.kt,4208,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/session/PlaybackSeekController.kt,11181,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/session/PlaybackSessionStore.kt,4137,ported_verified,Features/Player/PlaybackSessionStore.swift,Features/Detail + Features/Player + Features/Video,,播放会话当前媒体/请求令牌/屏蔽编码/续播建议/完成动作状态存储
@@ -1757,7 +1757,7 @@ video,video/ui/pager/PortraitCommentPresentationPolicy.kt,8723,ported_verified,F
 video,video/ui/pager/PortraitCommentSheet.kt,2357,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitDetailSheet.kt,33272,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitDetailVideoListPolicy.kt,2204,ported_verified,Features/Detail/PortraitDetailVideoListPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏详情相关视频列表优先稍后再看，否则推荐并过滤当前稿件
-video,video/ui/pager/PortraitMainPlayerSyncPolicy.kt,4215,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/pager/PortraitMainPlayerSyncPolicy.kt,4215,ported_verified,Features/Detail/PortraitMainPlayerSyncPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏/主播放器同步、退出恢复目标、进度提交节流与外部导航延迟恢复判定
 video,video/ui/pager/PortraitPageGestureModifier.kt,22225,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitPageSupplement.kt,2945,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitPagerSwitchPolicy.kt,18073,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

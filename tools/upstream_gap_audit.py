@@ -833,6 +833,9 @@ VERIFIED_PORTS = {
     "video/viewmodel/CommentMention.kt": ("Features/Comment/CommentMention.swift", "@ 提及位置/文本匹配与编辑后提及列表重算（UTF-16 偏移）"),
     "video/viewmodel/VideoComposerDraftState.kt": ("Features/Detail/VideoComposerDraftState.swift", "弹幕/评论草稿模型、会话草稿表更新/完成与按视频切换重置"),
     "space/SpaceArticlePresentationPolicy.kt": ("Features/Space/SpaceArticlePresentationPolicy.swift", "空间专栏统计文本、Opus 封面框/封面选择/标题行数、文集计数与卡片角标统计"),
+    "video/ui/pager/PortraitMainPlayerSyncPolicy.kt": ("Features/Detail/PortraitMainPlayerSyncPolicy.swift", "竖屏/主播放器同步、退出恢复目标、进度提交节流与外部导航延迟恢复判定"),
+    "video/playback/session/PlaybackLifecycleCoordinator.kt": ("Features/Player/PlaybackLifecycleCoordinator.swift", "多窗口生命周期事件转发、暂停/恢复决策与页面级返回播放状态"),
+    "dynamic/components/DynamicTranslationPolicy.kt": ("Features/Dynamic/DynamicTranslationPolicy.swift", "动态正文翻译入口判定与系统翻译链接打开"),
 }
 
 FEATURE_AREA = {
