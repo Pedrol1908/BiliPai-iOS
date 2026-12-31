@@ -124,7 +124,7 @@ final class DownloadManager: ObservableObject {
     // MARK: - 队列控制
 
     func pause(_ record: DownloadRecord) {
-        guard record.id == activeID, status(of: record) == .downloading else { return }
+        guard record.id == activeID, DownloadQueuePolicy.isActive(status(of: record)) else { return }
         pauseRequested = true
         activeDownloader?.pause()
     }
@@ -200,9 +200,8 @@ final class DownloadManager: ObservableObject {
     private func processQueue() async {
         while true {
             let now = Date()
-            if let next = records.first(where: { record in
-                status(of: record) == .queued && (record.retryNotBefore ?? .distantPast) <= now
-            }) {
+            if let nextID = DownloadQueuePolicy.resolveNextQueuedDownloadIDs(records: records, maxConcurrent: 1, now: now).first,
+               let next = records.first(where: { $0.id == nextID }) {
                 await run(next)
                 continue
             }
@@ -227,22 +226,29 @@ final class DownloadManager: ObservableObject {
 
         let downloader = ResumableFileDownloader()
         activeDownloader = downloader
-        let cookie = api.transport.vault.cookieHeader
-        var headers: [String: String] = [
-            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
-            "Referer": "https://www.bilibili.com/",
-        ]
-        if !cookie.isEmpty { headers["Cookie"] = cookie }
+        var workingRecord = record
+        if DownloadQueuePolicy.shouldRefreshStaleDownloadURLs(createdAt: record.createdAt),
+           let source = try? await api.playback(bvid: record.bvid, cid: record.cid, quality: record.quality),
+           let (videoURL, audioURL) = PlayerModel.pickStreams(from: source) {
+            workingRecord.sourceVideoURL = videoURL
+            workingRecord.sourceAudioURL = audioURL
+            if let currentIndex = records.firstIndex(where: { $0.id == id }) {
+                records[currentIndex].sourceVideoURL = videoURL
+                records[currentIndex].sourceAudioURL = audioURL
+                save()
+            }
+        }
+        let headers = DownloadRequestHeaders.buildHeaders(vault: api.transport.vault)
         var currentTrack = "video"
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try FileManager.default.createDirectory(at: resumeDirectory, withIntermediateDirectories: true)
-            let hasAudio = record.audioPath != nil && record.sourceAudioURL != nil
+            let hasAudio = workingRecord.audioPath != nil && workingRecord.sourceAudioURL != nil
 
             // 1) 视频轨
             let videoDest = directory.appendingPathComponent(record.videoPath)
             let videoResume = try? Data(contentsOf: resumeFileURL("\(id)-video"))
-            if let videoURL = record.sourceVideoURL {
+            if let videoURL = workingRecord.sourceVideoURL {
                 if !FileManager.default.fileExists(atPath: videoDest.path) || videoResume != nil {
                     try await downloader.download(urlString: videoURL, headers: headers, resumeData: videoResume, destination: videoDest) { [weak self] value in
                         Task { @MainActor in
@@ -256,10 +262,10 @@ final class DownloadManager: ObservableObject {
             }
 
             // 2) 音频轨
-            if hasAudio, let audioURL = record.sourceAudioURL {
+            if hasAudio, let audioURL = workingRecord.sourceAudioURL {
                 currentTrack = "audio"
                 setProgress(id: id, value: 0.6)
-                let audioDest = directory.appendingPathComponent(record.audioPath ?? "\(id)-audio.m4a")
+                let audioDest = directory.appendingPathComponent(workingRecord.audioPath ?? "\(id)-audio.m4a")
                 let audioResume = try? Data(contentsOf: resumeFileURL("\(id)-audio"))
                 if !FileManager.default.fileExists(atPath: audioDest.path) || audioResume != nil {
                     try await downloader.download(urlString: audioURL, headers: headers, resumeData: audioResume, destination: audioDest) { [weak self] value in

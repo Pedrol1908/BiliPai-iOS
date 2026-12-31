@@ -222,8 +222,8 @@ download,download/DownloadPreferenceControls.kt,5047,open,,Features/Download,,�
 download,download/DownloadPreferencePolicy.kt,1391,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadProgressUpdateGate.kt,1065,ported_verified,Features/Download/DownloadProgressUpdateGate.swift,Features/Download,,进度单调递增、相同值去重、200ms 最小更新间隔（完成/总量变化除外）；已接入 ResumableFileDownloader 进度回调
 download,download/DownloadQualityDialog.kt,5357,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadQueuePolicy.kt,3345,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadRequestHeaders.kt,1116,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadQueuePolicy.kt,3345,ported_verified,Features/Download/DownloadQueuePolicy.swift,Features/Download,,活动任务判定、排队任务选择、30 分钟过期地址刷新阈值与限速时间片计算；已接入暂停判定、队列调度与过期播放地址刷新
+download,download/DownloadRequestHeaders.kt,1116,ported_verified,Features/Download/DownloadRequestHeaders.swift,Features/Download,,按 SESSDATA/bili_jct/buvid3 组装 Cookie 与 UA/Referer 下载请求头；已接入 DownloadManager.run
 download,download/DownloadResumePolicy.kt,1418,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadRetryPolicy.kt,1516,ported_verified,Features/Download/DownloadRetryPolicy.swift,Features/Download,,30s/60s 两级自动重试退避、可重试网络错误与 408/429/5xx 判定；已接入 DownloadManager 队列等待与失败重试
 download,download/DownloadSplitArchive.kt,972,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销

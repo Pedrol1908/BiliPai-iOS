@@ -67,6 +67,14 @@ VERIFIED_PORTS = {
         "Features/WatchLater/WatchLaterPlaybackPolicy.swift",
         "筛选（全部/未看完）、6 种排序、已看完判定、播放目标解析与管理操作文案；已接入 WatchLaterScreen 筛选/排序/清理已看完",
     ),
+    "download/DownloadRequestHeaders.kt": (
+        "Features/Download/DownloadRequestHeaders.swift",
+        "按 SESSDATA/bili_jct/buvid3 组装 Cookie 与 UA/Referer 下载请求头；已接入 DownloadManager.run",
+    ),
+    "download/DownloadQueuePolicy.kt": (
+        "Features/Download/DownloadQueuePolicy.swift",
+        "活动任务判定、排队任务选择、30 分钟过期地址刷新阈值与限速时间片计算；已接入暂停判定、队列调度与过期播放地址刷新",
+    ),
 }
 
 FEATURE_AREA = {
