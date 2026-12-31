@@ -11,7 +11,7 @@ struct SpaceCheeseItem: Codable, Identifiable {
 
     enum CodingKeys: String, CodingKey {
         case cover, marks, status, title, ctime
-        case seasonId = "season_id"
+        case seasonId
     }
 
     var id: Int { seasonId?.value ?? 0 }

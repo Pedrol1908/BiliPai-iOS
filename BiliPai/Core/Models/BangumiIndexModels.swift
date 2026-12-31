@@ -10,7 +10,7 @@ struct BangumiIndexData: Codable {
 
     enum CodingKeys: String, CodingKey {
         case list, num, size, total
-        case hasNext = "has_next"
+        case hasNext
     }
 
     var hasMore: Bool { (hasNext?.value ?? 0) == 1 }

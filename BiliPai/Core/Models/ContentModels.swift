@@ -68,7 +68,7 @@ struct VideoDetail: Codable {
     let stat: VideoStat?
     let pages: [VideoPage]?
     let dynamic: String?
-    let ugc_season: UgcSeason?
+    let ugcSeason: UgcSeason?
 }
 
 // MARK: - 视频合集（适配上游 UgcSeason / UgcSection / UgcEpisode）
@@ -111,7 +111,7 @@ struct UgcSection: Codable, Identifiable {
     let episodes: [UgcEpisode]?
 
     enum CodingKeys: String, CodingKey {
-        case seasonId = "season_id"
+        case seasonId
         case sectionId = "id"
         case title, episodes
     }
@@ -132,7 +132,7 @@ struct UgcSeason: Codable, Identifiable {
     enum CodingKeys: String, CodingKey {
         case seasonId = "id"
         case title, cover, mid, intro, desc, sections
-        case epCount = "ep_count"
+        case epCount
     }
 
     var id: Int { seasonId?.value ?? 0 }

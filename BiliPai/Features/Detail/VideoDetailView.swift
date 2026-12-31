@@ -39,7 +39,7 @@ struct VideoDetailView: View {
                     }
                     if let hint = actionHint { Text(hint).font(.caption).foregroundStyle(BiliPalette.sky) }
                     if let pages = detail.pages, pages.count > 1 { partSelector(pages) }
-                    if let season = detail.ugc_season, !(season.sections ?? []).isEmpty {
+                    if let season = detail.ugcSeason, !(season.sections ?? []).isEmpty {
                         seasonSection(season)
                     }
                     if let desc = detail.desc, !desc.isEmpty { description(desc) }

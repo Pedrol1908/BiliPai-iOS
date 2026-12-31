@@ -326,7 +326,7 @@ struct LiveRoomScreen: View {
                         .allowsHitTesting(false)
                     }
                 }
-                if let detail = detail?.room_info {
+                if let detail = detail?.roomInfo {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(detail.title ?? room.title ?? "").font(.headline)
                         Text("\(detail.areaName ?? "直播") · \(compactCount(detail.online?.value ?? 0)) 人气")
@@ -461,7 +461,7 @@ struct LiveRoomScreen: View {
                         Label("弹幕显示设置", systemImage: "textformat.size")
                     }
                     Button {
-                        let cover = detail?.room_info?.cover ?? room.userCover ?? room.cover ?? ""
+                        let cover = detail?.roomInfo?.cover ?? room.userCover ?? room.cover ?? ""
                         guard !cover.isEmpty else { likeMessage = "暂无直播封面"; return }
                         Task {
                             do {
@@ -481,35 +481,35 @@ struct LiveRoomScreen: View {
             LiveDanmakuSettingsSheet()
         }
         .sheet(isPresented: $showLiveMessageShare) {
-            let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
-            let title = detail?.room_info?.title ?? room.title ?? "直播间"
-            let cover = detail?.room_info?.cover ?? room.userCover ?? room.cover
-            let author = detail?.anchor_info?.base_info?.uname ?? room.uname ?? "主播"
-            let authorID = detail?.anchor_info?.base_info?.mid?.value ?? detail?.room_info?.uid?.value ?? room.uid?.value ?? 0
+            let roomID = detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0
+            let title = detail?.roomInfo?.title ?? room.title ?? "直播间"
+            let cover = detail?.roomInfo?.cover ?? room.userCover ?? room.cover
+            let author = detail?.anchorInfo?.baseInfo?.uname ?? room.uname ?? "主播"
+            let authorID = detail?.anchorInfo?.baseInfo?.mid?.value ?? detail?.roomInfo?.uid?.value ?? room.uid?.value ?? 0
             LiveShareToMessageSheet(api: api, vault: vault, roomID: roomID, title: title, coverURL: cover, author: author, authorID: authorID)
         }
         .sheet(isPresented: $showLiveShare) {
-            let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
-            let title = detail?.room_info?.title ?? room.title ?? "B站直播间"
+            let roomID = detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0
+            let title = detail?.roomInfo?.title ?? room.title ?? "B站直播间"
             let url = URL(string: "https://live.bilibili.com/\(roomID)") ?? URL(string: "https://live.bilibili.com")!
             ShareSheet(items: [title, url])
         }
         .sheet(isPresented: $showRank) {
             LiveContributionRankSheet(
-                roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
-                ruid: detail?.room_info?.uid?.value ?? room.uid?.value ?? 0,
+                roomID: detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0,
+                ruid: detail?.roomInfo?.uid?.value ?? room.uid?.value ?? 0,
                 api: api
             )
         }
         .sheet(isPresented: $showVote) {
             LiveVoteSheet(
-                roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
+                roomID: detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0,
                 api: api
             )
         }
         .sheet(isPresented: $showEmoticons) {
             LiveEmoticonSheet(
-                roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
+                roomID: detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0,
                 api: api
             ) { emoticon, pkgType in
                 if pkgType == 3 {
@@ -532,7 +532,7 @@ struct LiveRoomScreen: View {
 
     /// 切换直播清晰度（重新请求 getRoomPlayInfo 并替换播放器）
     private func switchLiveQuality(_ qn: Int) async {
-        let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
+        let roomID = detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0
         guard roomID > 0 else { return }
         do {
             guard let urlString = try await api.livePlayURL(roomID: roomID, quality: qn), let url = URL(string: urlString) else {
@@ -551,7 +551,7 @@ struct LiveRoomScreen: View {
 
     /// 发送独立大表情（上游 buildLiveEmoticonSendRequest：msg=emoticon_unique，dm_type=1，emoticonOptions="[object Object]"）
     private func sendStandaloneEmoticon(_ unique: String) async {
-        let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
+        let roomID = detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0
         guard roomID > 0 else { likeMessage = "缺少直播间房间号"; return }
         do {
             let result = try await api.sendLiveDanmaku(
@@ -582,7 +582,7 @@ struct LiveRoomScreen: View {
         guard roomID > 0 else { return }
         guard vault.isLoggedIn else { likeMessage = "请先登录后点赞"; return }
         do {
-            let anchorID = detail?.room_info?.uid?.value ?? room.uid?.value ?? 0
+            let anchorID = detail?.roomInfo?.uid?.value ?? room.uid?.value ?? 0
             _ = try await api.likeLiveRoom(roomID: roomID, anchorID: anchorID)
             liked = true
             HapticSettings.shared.likeFeedback()
@@ -596,7 +596,7 @@ struct LiveRoomScreen: View {
     private func sendDanmaku() async {
         let text = danmakuText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !sendingDanmaku else { return }
-        let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
+        let roomID = detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0
         guard roomID > 0 else { likeMessage = "缺少直播间房间号"; return }
         sendingDanmaku = true
         do {
@@ -614,7 +614,7 @@ struct LiveRoomScreen: View {
         let roomID = room.roomid?.value ?? 0
         do {
             detail = try await api.liveRoomDetail(roomID: roomID)
-            let anchorID = detail?.room_info?.uid?.value ?? room.uid?.value ?? 0
+            let anchorID = detail?.roomInfo?.uid?.value ?? room.uid?.value ?? 0
             if vault.isLoggedIn, anchorID > 0 {
                 followingAnchor = (try? await api.relationFollowing(mid: anchorID)) ?? false
             }

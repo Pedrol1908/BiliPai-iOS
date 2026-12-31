@@ -131,11 +131,11 @@ extension BiliAPI {
                 ("codec", "0,1"), ("qn", "\(quality)"), ("platform", "web"),
             ]
         )
-        for stream in payload.playurl_info?.playurl?.stream ?? [] {
-            guard stream.protocol_name == "http_stream" else { continue }
-            for format in stream.format ?? [] where format.format_name == "flv" || format.format_name == "ts" {
+        for stream in payload.playurlInfo?.playurl?.stream ?? [] {
+            guard stream.protocolName == "http_stream" else { continue }
+            for format in stream.format ?? [] where format.formatName == "flv" || format.formatName == "ts" {
                 for codec in format.codec ?? [] {
-                    if let base = codec.base_url, let info = codec.url_info?.first,
+                    if let base = codec.baseUrl, let info = codec.urlInfo?.first,
                        let host = info.host, let extra = info.extra {
                         return host + base + extra
                     }

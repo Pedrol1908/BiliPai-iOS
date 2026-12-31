@@ -14,7 +14,7 @@ struct SpaceArticleCategory: Codable {
 
     enum CodingKeys: String, CodingKey {
         case id, name
-        case parentId = "parent_id"
+        case parentId
     }
 }
 
@@ -58,17 +58,17 @@ struct SpaceArticleItem: Codable, Identifiable {
 
     enum CodingKeys: String, CodingKey {
         case idValue = "id"
-        case opusId = "opus_id"
+        case opusId
         case titleValue = "title"
         case content, summary, cover, state, author, stats, ctime, mtime
-        case bannerUrl = "banner_url"
-        case jumpUrl = "jump_url"
-        case templateId = "template_id"
-        case publishTime = "publish_time"
-        case isLike = "is_like"
-        case imageUrls = "image_urls"
-        case darkCover = "dark_cover"
-        case displayStats = "display_stats"
+        case bannerUrl
+        case jumpUrl
+        case templateId
+        case publishTime
+        case isLike
+        case imageUrls
+        case darkCover
+        case displayStats
     }
 
     var numericId: Int { opusId?.value ?? idValue?.value ?? 0 }
@@ -105,7 +105,7 @@ struct SpaceArticleData: Codable {
 
     enum CodingKeys: String, CodingKey {
         case articles, items, pn, ps, total, count, offset
-        case hasMore = "has_more"
+        case hasMore
     }
 
     var list: [SpaceArticleItem] { articles ?? items ?? [] }

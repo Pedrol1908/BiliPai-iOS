@@ -21,5 +21,5 @@ struct RelationPayload: Codable {
 struct UserStatPayload: Codable {
     let following: FlexibleInt?
     let follower: FlexibleInt?
-    let dynamic_count: FlexibleInt?
+    let dynamicCount: FlexibleInt?
 }

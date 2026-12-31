@@ -409,7 +409,7 @@ struct PlayerContent: View {
                                 showingSubtitlePicker = false
                                 Task { await model.selectSubtitle(track) }
                             } label: {
-                                Text(track.lan_doc ?? track.lan ?? "字幕").font(.caption.weight(.semibold))
+                                Text(track.lanDoc ?? track.lan ?? "字幕").font(.caption.weight(.semibold))
                                     .foregroundStyle(model.selectedSubtitle?.id == track.id ? .white : .secondary)
                                     .padding(.horizontal, 12).padding(.vertical, 7)
                                     .background(model.selectedSubtitle?.id == track.id ? BiliPalette.rose.opacity(0.9) : .black.opacity(0.55), in: Capsule())

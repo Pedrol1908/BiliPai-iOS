@@ -21,8 +21,8 @@ struct SpaceUpowerLevelInfo: Codable, Identifiable {
 
     enum CodingKeys: String, CodingKey {
         case name
-        case privilegeType = "privilege_type"
-        case memberTotal = "member_total"
+        case privilegeType
+        case memberTotal
     }
 
     var id: Int { privilegeType?.value ?? 0 }
@@ -40,9 +40,9 @@ struct SpaceUpowerRankData: Codable {
 
     enum CodingKeys: String, CodingKey {
         case tabs
-        case rankInfo = "rank_info"
-        case privilegeType = "privilege_type"
-        case levelInfo = "level_info"
+        case rankInfo
+        case privilegeType
+        case levelInfo
     }
 
     var items: [SpaceUpowerRankItem] { rankInfo ?? [] }

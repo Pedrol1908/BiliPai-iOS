@@ -115,7 +115,7 @@ final class ListenModeModel: ObservableObject {
             lyrics = []
             if let tracks = try? await api.subtitleTracks(bvid: bvid, cid: playCID),
                let track = tracks.first(where: { ($0.lan ?? "").hasPrefix("zh") }) ?? tracks.first,
-               let urlString = track.subtitle_url,
+               let urlString = track.subtitleUrl,
                let entries = try? await api.fetchSubtitle(urlString: urlString) {
                 lyrics = entries.compactMap { entry in
                     guard let from = entry.from, let content = entry.content, !content.isEmpty else { return nil }

@@ -33,7 +33,7 @@ extension BiliAPI {
         let payload: AISummaryPayload = try await transport.request("/x/web-interface/view/conclusion/get", params: [
             ("bvid", bvid), ("cid", "\(cid)"), ("up_mid", "\(upMid)")
         ], wbi: true)
-        guard let result = payload.data?.model_result, result.summary != nil || result.outline != nil else {
+        guard let result = payload.data?.modelResult, result.summary != nil || result.outline != nil else {
             throw BiliError.api(code: -404, message: "该视频暂无 AI 总结")
         }
         return result

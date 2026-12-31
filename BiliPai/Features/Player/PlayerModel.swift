@@ -311,7 +311,7 @@ final class PlayerModel: ObservableObject {
     func selectSubtitle(_ track: SubtitleTrack?) async {
         selectedSubtitle = track
         localCues = []
-        guard let track, let url = track.subtitle_url else { subtitleEntries = []; return }
+        guard let track, let url = track.subtitleUrl else { subtitleEntries = []; return }
         subtitleEntries = (try? await api.fetchSubtitle(urlString: url)) ?? []
     }
 

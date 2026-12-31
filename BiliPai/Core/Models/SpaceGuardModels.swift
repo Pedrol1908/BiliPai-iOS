@@ -9,7 +9,7 @@ struct SpaceGuardMemberItem: Codable, Identifiable {
 
     enum CodingKeys: String, CodingKey {
         case uid, username, face
-        case guardLevel = "guard_level"
+        case guardLevel
     }
 
     var id: Int { uid?.value ?? 0 }
@@ -32,8 +32,8 @@ struct SpaceMemberGuardData: Codable {
     let hasMore: FlexibleInt?
 
     enum CodingKeys: String, CodingKey {
-        case guardTopList = "guard_top_list"
-        case hasMore = "has_more"
+        case guardTopList
+        case hasMore
     }
 }
 

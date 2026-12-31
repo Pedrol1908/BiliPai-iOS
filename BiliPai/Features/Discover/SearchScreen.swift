@@ -83,8 +83,8 @@ final class SearchModel: ObservableObject {
                 if more.isEmpty || fresh.isEmpty { hasMore = false }
             case 2:
                 let more = try await api.searchBangumi(keyword: keyword, page: page)
-                let existing = Set(bangumi.compactMap { $0.season_id?.value })
-                let fresh = more.filter { !existing.contains($0.season_id?.value ?? -1) }
+                let existing = Set(bangumi.compactMap { $0.seasonId?.value })
+                let fresh = more.filter { !existing.contains($0.seasonId?.value ?? -1) }
                 bangumi.append(contentsOf: fresh)
                 if more.isEmpty || fresh.isEmpty { hasMore = false }
             case 3:
@@ -125,7 +125,7 @@ final class SearchModel: ObservableObject {
     }
 
     func loadMoreIfNeeded(bangumi item: SearchMediaBangumi) async {
-        guard item.season_id?.value == bangumi.last?.season_id?.value else { return }
+        guard item.seasonId?.value == bangumi.last?.seasonId?.value else { return }
         await loadMore()
     }
 

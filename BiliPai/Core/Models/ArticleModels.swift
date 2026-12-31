@@ -22,7 +22,7 @@ struct ArticleDetail: Codable {
     let title: String?
     let summary: String?
     let content: String?
-    let pub_time: FlexibleInt?
+    let pubTime: FlexibleInt?
     let author: ArticleAuthor?
     var list: ArticleCollection?
 }

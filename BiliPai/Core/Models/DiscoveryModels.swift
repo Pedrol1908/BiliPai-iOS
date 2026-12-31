@@ -8,9 +8,9 @@ struct RegionPayload: Codable {
 struct FollowFeedItem: Codable {
     let title: String?
     let cover: String?
-    let author_name: String?
-    let author_face: String?
-    let author_mid: FlexibleInt?
+    let authorName: String?
+    let authorFace: String?
+    let authorMid: FlexibleInt?
     let pubdate: FlexibleInt?
     let duration: FlexibleInt?
     let bvid: String?
@@ -21,7 +21,7 @@ struct FollowFeedItem: Codable {
     func toFeedItem() -> FeedItem {
         FeedItem(bvid: bvid, aid: aid, cid: cid, title: title, pic: cover, desc: nil,
                  duration: duration, pubdate: pubdate,
-                 owner: Owner(mid: author_mid, name: author_name, face: author_face),
+                 owner: Owner(mid: authorMid, name: authorName, face: authorFace),
                  stat: VideoStat(view: view, danmaku: nil, reply: nil, like: nil, coin: nil, favorite: nil, share: nil))
     }
 }
@@ -34,7 +34,7 @@ struct AISummaryOutline: Codable, Identifiable {
     var id: String { title ?? UUID().uuidString }
     let title: String?
     let timestamp: FlexibleInt?
-    let part_outline: [AISummaryPart]?
+    let partOutline: [AISummaryPart]?
 }
 
 struct AISummaryPart: Codable, Identifiable {
@@ -50,7 +50,7 @@ struct AISummaryModelResult: Codable {
 
 struct AISummaryData: Codable {
     let code: FlexibleInt?
-    let model_result: AISummaryModelResult?
+    let modelResult: AISummaryModelResult?
 }
 
 struct AISummaryPayload: Codable {

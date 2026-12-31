@@ -43,7 +43,7 @@ struct VideoNoteArc: Codable {
 
     enum CodingKeys: String, CodingKey {
         case oid, title, pic, status, desc
-        case oidType = "oid_type"
+        case oidType
     }
 }
 
@@ -62,12 +62,12 @@ struct VideoNoteInfoData: Codable {
 
     enum CodingKeys: String, CodingKey {
         case title, summary, content, tags, arc
-        case cidCount = "cid_count"
-        case auditStatus = "audit_status"
-        case pubStatus = "pub_status"
-        case pubReason = "pub_reason"
-        case pubVersion = "pub_version"
-        case forbidNoteEntrance = "forbid_note_entrance"
+        case cidCount
+        case auditStatus
+        case pubStatus
+        case pubReason
+        case pubVersion
+        case forbidNoteEntrance
     }
 }
 
@@ -79,14 +79,8 @@ struct VideoNoteInfoResponse: Codable {
 
 struct VideoNoteArchiveListData: Codable {
     let noteIds: [String]?
-    let snakeNoteIds: [String]?
 
-    enum CodingKeys: String, CodingKey {
-        case noteIds
-        case snakeNoteIds = "note_ids"
-    }
-
-    var ids: [String] { noteIds ?? snakeNoteIds ?? [] }
+    var ids: [String] { noteIds ?? [] }
 }
 
 struct VideoNoteArchiveListResponse: Codable {
@@ -99,7 +93,7 @@ struct VideoNoteSaveData: Codable {
     let noteId: FlexibleInt?
 
     enum CodingKeys: String, CodingKey {
-        case noteId = "note_id"
+        case noteId
     }
 }
 
@@ -113,7 +107,7 @@ struct VideoNoteForbidData: Codable {
     let forbidNoteEntrance: Bool?
 
     enum CodingKeys: String, CodingKey {
-        case forbidNoteEntrance = "forbid_note_entrance"
+        case forbidNoteEntrance
     }
 }
 

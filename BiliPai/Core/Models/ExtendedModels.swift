@@ -92,7 +92,7 @@ struct LiveRoomInfo: Codable {
 }
 
 struct LiveAnchorInfo: Codable {
-    let base_info: LiveAnchorBase?
+    let baseInfo: LiveAnchorBase?
 }
 
 struct LiveAnchorBase: Codable {
@@ -102,8 +102,8 @@ struct LiveAnchorBase: Codable {
 }
 
 struct LiveRoomDetail: Codable {
-    let room_info: LiveRoomInfo?
-    let anchor_info: LiveAnchorInfo?
+    let roomInfo: LiveRoomInfo?
+    let anchorInfo: LiveAnchorInfo?
 }
 
 struct LiveRoomDetailPayload: Codable {
@@ -116,24 +116,24 @@ struct LiveURLInfo: Codable {
 }
 
 struct LiveCodec: Codable {
-    let codec_name: String?
-    let current_qn: FlexibleInt?
-    let url_info: [LiveURLInfo]?
-    let base_url: String?
+    let codecName: String?
+    let currentQn: FlexibleInt?
+    let urlInfo: [LiveURLInfo]?
+    let baseUrl: String?
 }
 
 struct LiveFormat: Codable {
-    let format_name: String?
+    let formatName: String?
     let codec: [LiveCodec]?
 }
 
 struct LiveStream: Codable {
-    let protocol_name: String?
+    let protocolName: String?
     let format: [LiveFormat]?
 }
 
 struct LivePlayURLPayload: Codable {
-    let playurl_info: LivePlayURLInfo?
+    let playurlInfo: LivePlayURLInfo?
 }
 
 struct LivePlayURLInfo: Codable {
@@ -201,7 +201,7 @@ struct SpaceCard: Codable {
 
 struct SpaceCardPayload: Codable {
     let card: SpaceCard?
-    let archive_count: FlexibleInt?
+    let archiveCount: FlexibleInt?
 }
 
 struct SpaceVideoList: Codable {
@@ -223,12 +223,12 @@ struct SearchUser: Codable, Identifiable {
 }
 
 struct SearchMediaBangumi: Codable, Identifiable {
-    var id: Int { season_id?.value ?? 0 }
-    let season_id: FlexibleInt?
+    var id: Int { seasonId?.value ?? 0 }
+    let seasonId: FlexibleInt?
     let title: String?
     let cover: String?
     let rating: MediaRating?
-    let pub_date: String?
+    let pubDate: String?
 }
 
 struct MediaRating: Codable {
@@ -250,7 +250,7 @@ struct SearchMixedData: Codable {
     let usign: String?
     let face: String?
     let fans: FlexibleInt?
-    let season_id: FlexibleInt?
+    let seasonId: FlexibleInt?
     let title: String?
     let cover: String?
 }
@@ -266,11 +266,11 @@ struct SubtitleDocument: Codable {
 }
 
 struct SubtitleTrack: Codable, Identifiable {
-    var id: String { subtitle_id ?? lan ?? UUID().uuidString }
-    let subtitle_id: String?
+    var id: String { subtitleId ?? lan ?? UUID().uuidString }
+    let subtitleId: String?
     let lan: String?
-    let lan_doc: String?
-    let subtitle_url: String?
+    let lanDoc: String?
+    let subtitleUrl: String?
 }
 
 struct SubtitleInfo: Codable {

@@ -73,7 +73,7 @@ struct AISummarySheet: View {
                             ForEach(outline) { section in
                                 VStack(alignment: .leading, spacing: 8) {
                                     Text(section.title ?? "").font(.footnote.weight(.semibold)).foregroundStyle(BiliPalette.sky)
-                                    ForEach(section.part_outline ?? []) { part in
+                                    ForEach(section.partOutline ?? []) { part in
                                         HStack(alignment: .top, spacing: 8) {
                                             Text(Self.timeText(part.timestamp?.value ?? 0))
                                                 .font(.caption2.monospacedDigit())
@@ -137,7 +137,7 @@ struct AISummarySheet: View {
             let seconds = outline.timestamp?.value ?? 0
             blocks.append(.timestamp(seconds: seconds, cid: cid, index: 0, cidCount: 1, label: VideoNoteContentCodec.formatTimestamp(seconds)))
             blocks.append(.text(" \(outline.title ?? "")\n", bold))
-            for part in outline.part_outline ?? [] {
+            for part in outline.partOutline ?? [] {
                 let t = part.timestamp?.value ?? 0
                 blocks.append(.timestamp(seconds: t, cid: cid, index: 0, cidCount: 1, label: VideoNoteContentCodec.formatTimestamp(t)))
                 blocks.append(.text(" \(part.content ?? "")\n", VideoNoteTextStyle()))
