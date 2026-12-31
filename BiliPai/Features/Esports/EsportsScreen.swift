@@ -197,6 +197,8 @@ struct MatchDetailSheet: View {
     let vault: CredentialVault
     @StateObject private var model: MatchDetailModel
     @State private var showGrades = false
+    @State private var showComments = false
+    @State private var liveRoom: LiveRoom?
     @Environment(\.dismiss) private var dismiss
 
     init(contest: EsportsContest, api: BiliAPI, vault: CredentialVault) {
@@ -219,12 +221,35 @@ struct MatchDetailSheet: View {
                     } else {
                         fallback
                     }
-                    if contest.cid > 0 {
-                        Button { showGrades = true } label: {
-                            Label("查看选手评分", systemImage: "star.bubble")
+                    HStack(spacing: 12) {
+                        if contest.cid > 0 {
+                            Button { showGrades = true } label: {
+                                Label("查看选手评分", systemImage: "star.bubble")
+                                    .font(.subheadline.weight(.semibold))
+                                    .padding(.horizontal, 16).padding(.vertical, 9)
+                                    .glassSurface(radius: 12)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        if contest.cid > 0 {
+                            Button { showComments = true } label: {
+                                Label("赛事讨论", systemImage: "bubble.left.and.bubble.right")
+                                    .font(.subheadline.weight(.semibold))
+                                    .padding(.horizontal, 16).padding(.vertical, 9)
+                                    .glassSurface(radius: 12)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    if let info = model.contest, let liveID = info.liveRoom?.value ?? contest.liveRoom?.value, liveID > 0 {
+                        Button {
+                            liveRoom = LiveRoom(roomid: FlexibleInt(liveID), uid: nil, uname: nil, title: info.season?.title ?? contest.season?.title ?? "赛事直播", userCover: nil, cover: nil, online: nil, areaName: nil, parentAreaName: nil, liveStatus: FlexibleInt(1))
+                        } label: {
+                            Label("进入直播间", systemImage: "play.tv.fill")
                                 .font(.subheadline.weight(.semibold))
-                                .padding(.horizontal, 16).padding(.vertical, 9)
-                                .glassSurface(radius: 12)
+                                .padding(.horizontal, 18).padding(.vertical, 10)
+                                .background(BiliPalette.rose, in: Capsule())
+                                .foregroundStyle(.white)
                         }
                         .buttonStyle(.plain)
                     }
@@ -240,6 +265,22 @@ struct MatchDetailSheet: View {
             }
             .sheet(isPresented: $showGrades) {
                 MatchGradeSheet(contest: contest, api: api, vault: vault)
+            }
+            .sheet(isPresented: $showComments) {
+                NavigationStack {
+                    ScrollView {
+                        CommentSection(api: api, vault: vault, aid: contest.cid, type: 27, contextTitle: contest.season?.title ?? "电竞赛事")
+                            .padding(14)
+                    }
+                    .navigationTitle("赛事讨论")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { showComments = false } } }
+                }
+            }
+            .fullScreenCover(item: $liveRoom) { room in
+                NavigationStack {
+                    LiveRoomScreen(room: room, api: api, vault: vault)
+                }
             }
         }
     }
