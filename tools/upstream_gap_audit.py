@@ -588,6 +588,13 @@ VERIFIED_PORTS = {
     "video/ui/components/ReplyCommentImageSaver.kt": ("Features/Comment/ReplyCommentImageSaver.swift", "评论分享图片作者/正文/精确时间与点赞/二维码地址/生成时间规格"),
     "video/playback/policy/OnlineCountPolling.kt": ("Features/Player/OnlineCountPolling.swift", "在线人数请求可见性过滤与 30 秒轮询"),
     "video/playback/policy/PluginPollingPolicy.kt": ("Features/Player/PluginPollingPolicy.swift", "插件 750ms/采样 5s 轮询间隔、位置更新 400ms 节流与任务循环"),
+    "download/OfflinePlaybackErrorPolicy.kt": ("Features/Download/OfflinePlaybackErrorPolicy.swift", "离线播放文件丢失/无权限/损坏/解码失败/通用错误提示与可重试标记"),
+    "download/DownloadSponsorSnapshot.kt": ("Features/Download/DownloadSponsorSnapshot.swift", "空降片段缓存快照模型与本地来源/已同源快照时跳过下载判定"),
+    "settings/screen/BlockedListFileService.kt": ("Features/Settings/BlockedListFileService.swift", "黑名单 JSON 文件导出/导入与 bilipai-blocked-ups-<epochMs>.json 文件名"),
+    "audio/screen/MusicTurntableMotionPolicy.kt": ("Features/Audio/MusicTurntableMotionPolicy.swift", "唱针播放/静止角度、搓盘 dp→ms 换算 ±60s、2s 离散刻度与提示格式"),
+    "audio/screen/AudioNowPlayingVisibilityPolicy.kt": ("Features/Audio/AudioNowPlayingVisibilityPolicy.swift", "听视频播放器/底部栏冲突路由判定与悬浮条可见性条件"),
+    "audio/lyrics/halcyon/HalcyonLyricSettings.kt": ("Features/Audio/HalcyonLyricSettings.swift", "Halcyon 歌词延迟/流速度/模糊/字号/字重等默认值常量"),
+    "settings/SettingsNavDestination.kt": ("Features/Settings/SettingsNavDestination.swift", "设置导航首页/搜索/分类目的地与标题解析"),
 }
 
 FEATURE_AREA = {

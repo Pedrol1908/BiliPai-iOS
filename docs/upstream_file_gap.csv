@@ -83,7 +83,7 @@ audio,audio/lyrics/halcyon/AppleMusicKaraokeText.kt,62203,open,,Features/Audio,,
 audio,audio/lyrics/halcyon/AppleMusicLyricLine.kt,33408,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/AppleMusicLyricsView.kt,34441,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/HalcyonLyricModels.kt,11781,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/lyrics/halcyon/HalcyonLyricSettings.kt,2122,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/halcyon/HalcyonLyricSettings.kt,2122,ported_verified,Features/Audio/HalcyonLyricSettings.swift,Features/Audio,,Halcyon 歌词延迟/流速度/模糊/字号/字重等默认值常量
 audio,audio/lyrics/halcyon/HalcyonLyricTextHelpers.kt,2518,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/PlayerBlurBackground.kt,22948,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/PlayerFlowBackground.kt,3562,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -103,7 +103,7 @@ audio,audio/player/SystemMediaPreferences.kt,10498,open,,Features/Audio,,无直�
 audio,audio/screen/AudioNowPlayingBar.kt,53309,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/AudioNowPlayingBarMotionPolicy.kt,3321,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/AudioNowPlayingBarPresenceMotionPolicy.kt,3407,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/screen/AudioNowPlayingVisibilityPolicy.kt,1736,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/screen/AudioNowPlayingVisibilityPolicy.kt,1736,ported_verified,Features/Audio/AudioNowPlayingVisibilityPolicy.swift,Features/Audio,,听视频播放器/底部栏冲突路由判定与悬浮条可见性条件
 audio,audio/screen/AudioNowPlayingWindowSnapshot.kt,4044,open,,Features/Audio,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/ExternalPlaylistImportDialog.kt,51475,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/ListenVideoCollectionPlayer.kt,5533,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -120,7 +120,7 @@ audio,audio/screen/MusicPlayerContent.kt,348622,open,,Features/Audio,,无直接�
 audio,audio/screen/MusicPlayerIcons.kt,34278,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/MusicPlayerLayoutPolicy.kt,10380,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/MusicPlayerVisualPolicy.kt,5511,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/screen/MusicTurntableMotionPolicy.kt,1722,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/screen/MusicTurntableMotionPolicy.kt,1722,ported_verified,Features/Audio/MusicTurntableMotionPolicy.swift,Features/Audio,,唱针播放/静止角度、搓盘 dp→ms 换算 ±60s、2s 离散刻度与提示格式
 audio,audio/screen/MusicWavyProgressPolicy.kt,1476,ported_verified,Features/Audio/MusicWavyProgressPolicy.swift,Features/Audio,,音乐波浪进度条显示条件、常量与进度值/比例互转
 audio,audio/screen/MusicWavySlider.kt,10783,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/PlayHistorySheet.kt,8732,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -227,7 +227,7 @@ download,download/DownloadRequestHeaders.kt,1116,ported_verified,Features/Downlo
 download,download/DownloadResumePolicy.kt,1418,ported_verified,Features/Download/DownloadResumePolicy.swift,Features/Download,,按已存在字节/总字节/Range 支持解析断点续传计划
 download,download/DownloadRetryPolicy.kt,1516,ported_verified,Features/Download/DownloadRetryPolicy.swift,Features/Download,,30s/60s 两级自动重试退避、可重试网络错误与 408/429/5xx 判定；已接入 DownloadManager 队列等待与失败重试
 download,download/DownloadSplitArchive.kt,972,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadSponsorSnapshot.kt,1718,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadSponsorSnapshot.kt,1718,ported_verified,Features/Download/DownloadSponsorSnapshot.swift,Features/Download,,空降片段缓存快照模型与本地来源/已同源快照时跳过下载判定
 download,download/DownloadStoragePolicy.kt,5633,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadSubtitleAssetService.kt,9916,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTask.kt,4899,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -239,7 +239,7 @@ download,download/DownloadTrackMuxer.kt,10529,open,,Features/Download,,无直接
 download,download/DownloadWorker.kt,13145,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/FeedBatchDownload.kt,45320,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/OfflineEpisodeQueuePolicy.kt,4394,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/OfflinePlaybackErrorPolicy.kt,1713,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/OfflinePlaybackErrorPolicy.kt,1713,ported_verified,Features/Download/OfflinePlaybackErrorPolicy.swift,Features/Download,,离线播放文件丢失/无权限/损坏/解码失败/通用错误提示与可重试标记
 download,download/OfflinePlaybackSessionPolicy.kt,1440,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/OfflineSponsorPlayback.kt,6088,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/OfflineVideoPlaybackPolicy.kt,5047,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1089,7 +1089,7 @@ settings,settings/SettingsItemAnchor.kt,4971,open,,Features/Settings,,无直接�
 settings,settings/SettingsItemPath.kt,3326,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsLegacyCurrentValuePolicy.kt,3889,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsLocalBackHandler.kt,927,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/SettingsNavDestination.kt,784,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsNavDestination.kt,784,ported_verified,Features/Settings/SettingsNavDestination.swift,Features/Settings,,设置导航首页/搜索/分类目的地与标题解析
 settings,settings/SettingsNavHierarchyPolicy.kt,11929,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsNavigationContainerOrigin.kt,7181,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsOptionPreviewThumb.kt,18959,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1142,7 +1142,7 @@ settings,settings/policy/SettingsTabletLayoutPolicy.kt,1537,ported_verified,Feat
 settings,settings/policy/VisualEffectTogglePolicy.kt,1955,ported_verified,Features/Settings/VisualEffectTogglePolicy.swift,Features/Settings,,顶栏模糊/渐进模糊与底栏模糊/液态玻璃开启时互斥、关闭保留对方状态
 settings,settings/screen/AnimationSettingsScreen.kt,91507,name_match_candidate,Features/Settings/AnimationSettingsPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/screen/AppearanceSettingsScreen.kt,213021,name_match_candidate,Features/Settings/AppearanceSettings.swift;Features/Settings/AppearanceSettingsLayoutPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
-settings,settings/screen/BlockedListFileService.kt,1478,open,,Features/Settings,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/screen/BlockedListFileService.kt,1478,ported_verified,Features/Settings/BlockedListFileService.swift,Features/Settings,android_service,黑名单 JSON 文件导出/导入与 bilipai-blocked-ups-<epochMs>.json 文件名
 settings,settings/screen/BlockedListScreen.kt,25952,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/BottomBarSettingsScreen.kt,86710,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/CommentArchivePolicy.kt,582,ported_verified,Features/Settings/CommentArchivePolicy.swift,Features/Settings,,由评论 oid/type 生成视频/专栏/动态原内容地址
