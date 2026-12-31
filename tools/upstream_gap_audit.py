@@ -506,6 +506,18 @@ VERIFIED_PORTS = {
     "audio/screen/MusicArtworkRotationPolicy.kt": ("Features/Audio/MusicArtworkRotationPolicy.swift", "封面旋转条件与按播放倍速调整旋转周期（下限 250ms）"),
     "download/DownloadResumePolicy.kt": ("Features/Download/DownloadResumePolicy.swift", "按已存在字节/总字节/Range 支持解析断点续传计划"),
     "following/FollowGroupOrderPolicy.kt": ("Features/Following/FollowGroupOrderPolicy.swift", "自定义关注分组移动、按顺序重排与保存替换"),
+    "video/playback/policy/PlaybackTransitionPolicy.kt": ("Features/Player/PlaybackTransitionPolicy.swift", "切画质过渡位置容差 500ms 保持/释放与显示画质选择"),
+    "video/playback/dash/InMemoryDashManifest.kt": ("Features/Player/InMemoryDashManifest.swift", "内存 DASH 清单 URI 标识与可重复 open/read 的独立数据源"),
+    "home/TodayWatchQueuePolicy.kt": ("Features/Home/TodayWatchQueuePolicy.swift", "从今日推荐单消费视频、清理解释/评分/置信度并在低于预览上限时补货"),
+    "home/HomeHeaderReturn.kt": ("Features/Home/HomeHeaderReturn.swift", "首页顶部控件返回落位阶段更新（取消不回退为已返回）与单次消费"),
+    "settings/DonationPreviewMotion.kt": ("Features/Settings/DonationPreviewMotion.swift", "赞赏码预览容器尺寸按进度插值"),
+    "dynamic/components/ZoomableImageGesturePolicy.kt": ("Features/Dynamic/ZoomableImageGesturePolicy.swift", "图片预览单指手势按轴锁定水平分页/垂直退出/图片交互"),
+    "message/ForegroundMessageRefreshRequests.kt": ("Features/Message/ForegroundMessageRefreshRequests.swift", "前台消息刷新目标绑定/解绑、在途状态与身份匹配请求转交"),
+    "list/ListScopedSearchPolicy.kt": ("Features/Common/ListScopedSearchPolicy.swift", "底栏页内搜索开关与历史/收藏/稍后再看/动态通道解析"),
+    "list/HistoryPlaybackPolicy.kt": ("Features/Profile/HistoryPlaybackPolicy.swift", "历史播放 cid 回退、秒级续播位置与显示进度"),
+    "list/CommonListVideoNavigationPolicy.kt": ("Features/Profile/CommonListVideoNavigationPolicy.swift", "通用列表视频点击 lookupKey/bvid/cid/封面/竖屏导航请求解析"),
+    "plugin/googlecast/GoogleCastRoutePolicy.kt": ("Features/Plugin/GoogleCastRoutePolicy.swift", "过滤默认/蓝牙/不支持投屏路由并生成插件路由（空名称回退 Unknown Device）"),
+    "download/DownloadListNavigationPolicy.kt": ("Features/Download/DownloadListNavigationPolicy.swift", "下载任务离线/在线点击目标、全部暂停/继续包含条件与离线文件解析"),
 }
 
 FEATURE_AREA = {

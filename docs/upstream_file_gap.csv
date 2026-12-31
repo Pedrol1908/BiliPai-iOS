@@ -212,7 +212,7 @@ download,download/DownloadCdnPolicy.kt,2870,open,,Features/Download,,无直接�
 download,download/DownloadCleanupPolicy.kt,1870,ported_verified,Features/Download/DownloadCleanupPolicy.swift,Features/Download,,生成视频/音频/封面/续传 data/part/source 清理目标；已接入 DownloadManager.delete
 download,download/DownloadDanmakuAssetService.kt,6214,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadForegroundServicePolicy.kt,847,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadListNavigationPolicy.kt,1410,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadListNavigationPolicy.kt,1410,ported_verified,Features/Download/DownloadListNavigationPolicy.swift,Features/Download,,下载任务离线/在线点击目标、全部暂停/继续包含条件与离线文件解析
 download,download/DownloadListQueryPolicy.kt,12193,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadListScreen.kt,124053,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadManager.kt,95615,name_match_candidate,Features/Download/DownloadManager.swift,Features/Download,android_runtime,exact 文件名/词干匹配；仅作候选，未逐行核验
@@ -338,7 +338,7 @@ dynamic,dynamic/components/RepostDialog.kt,4392,name_match_candidate,Features/Dy
 dynamic,dynamic/components/UltraHdrPreviewPolicy.kt,998,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/VideoCards.kt,30929,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ZoomableImage.kt,41421,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/components/ZoomableImageGesturePolicy.kt,1006,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/ZoomableImageGesturePolicy.kt,1006,ported_verified,Features/Dynamic/ZoomableImageGesturePolicy.swift,Features/Dynamic,,图片预览单指手势按轴锁定水平分页/垂直退出/图片交互
 dynamic,dynamic/components/ZoomableImageMotionPolicy.kt,1732,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ZoomableImageScalePolicy.kt,2737,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/model/LiveContentModels.kt,1004,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -399,7 +399,7 @@ home,home/HomeFollowFeedProcessor.kt,5425,open,,Features/Home,,无直接同名 S
 home,home/HomeFollowFeedSource.kt,2925,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFourByThreeCoverLookup.kt,3708,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeGlassVisualPolicy.kt,28104,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeHeaderReturn.kt,1581,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeHeaderReturn.kt,1581,ported_verified,Features/Home/HomeHeaderReturn.swift,Features/Home,,首页顶部控件返回落位阶段更新（取消不回退为已返回）与单次消费
 home,home/HomeHeaderScrollConnection.kt,11311,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeHeaderScrollState.kt,5912,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeHeroCarouselDrawerGesture.kt,3610,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -456,7 +456,7 @@ home,home/TodayWatchCandidatePoolPolicy.kt,1330,ported_verified,Features/Home/To
 home,home/TodayWatchHistorySource.kt,3263,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchMotionPolicy.kt,533,ported_verified,Features/Home/TodayWatchMotionPolicy.swift,Features/Home,,今日必看瀑布流非线性延迟（基准/指数/上限钳制）
 home,home/TodayWatchPolicy.kt,28879,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/TodayWatchQueuePolicy.kt,1528,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/TodayWatchQueuePolicy.kt,1528,ported_verified,Features/Home/TodayWatchQueuePolicy.swift,Features/Home,,从今日推荐单消费视频、清理解释/评分/置信度并在低于预览上限时补货
 home,home/TodayWatchRecommendationBuilder.kt,2442,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchRefreshPolicy.kt,714,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/TodayWatchStartupRevealPolicy.kt,1294,ported_verified,Features/Home/TodayWatchStartupRevealPolicy.swift,Features/Home,,冷启动 20s 窗口内今日推荐单自动曝光等待/曝光/跳过判定
@@ -591,7 +591,7 @@ list,list/CommonListMotionSpec.kt,271,ported_verified,Features/Common/CommonList
 list,list/CommonListPaginationPolicy.kt,2942,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/CommonListScreen.kt,304373,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/CommonListSearchPolicy.kt,816,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
-list,list/CommonListVideoNavigationPolicy.kt,1304,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/CommonListVideoNavigationPolicy.kt,1304,ported_verified,Features/Profile/CommonListVideoNavigationPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表视频点击 lookupKey/bvid/cid/封面/竖屏导航请求解析
 list,list/FavoriteCategoryPolicy.kt,3901,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/FavoriteCategoryScreen.kt,49743,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/FavoriteCollectionPolicy.kt,10762,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -615,10 +615,10 @@ list,list/HistoryNavigationPolicy.kt,3645,open,,Features/Space/FavFolderScreen +
 list,list/HistoryPaginationPolicy.kt,478,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/HistoryPagingSource.kt,2702,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/HistoryPersonalCard.kt,23800,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-list,list/HistoryPlaybackPolicy.kt,895,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/HistoryPlaybackPolicy.kt,895,ported_verified,Features/Profile/HistoryPlaybackPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史播放 cid 回退、秒级续播位置与显示进度
 list,list/HistoryRecapCard.kt,18322,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/InteractionVideosPagingSource.kt,1454,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
-list,list/ListScopedSearchPolicy.kt,1169,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/ListScopedSearchPolicy.kt,1169,ported_verified,Features/Common/ListScopedSearchPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,底栏页内搜索开关与历史/收藏/稍后再看/动态通道解析
 list,list/ListViewModel.kt,87159,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/PersonalRecapCardRenderer.kt,13549,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/PersonalRecapCharts.kt,7876,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -761,7 +761,7 @@ message,message/ChatSettingsScreen.kt,6208,open,,Features/Message + Features/Sha
 message,message/ChatStructuredMessages.kt,5613,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/ChatTimelinePolicy.kt,1665,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/ChatViewModel.kt,30876,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
-message,message/ForegroundMessageRefreshRequests.kt,1210,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/ForegroundMessageRefreshRequests.kt,1210,ported_verified,Features/Message/ForegroundMessageRefreshRequests.swift,Features/Message + Features/Share,android_service,前台消息刷新目标绑定/解绑、在途状态与身份匹配请求转交
 message,message/ForegroundMessageSync.kt,8850,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/InboxScreen.kt,43747,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/InboxSessionPaginationPolicy.kt,4382,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -909,8 +909,8 @@ plugin,plugin/googlecast/CastOptionsProvider.kt,1195,open,,Features/Plugin,andro
 plugin,plugin/googlecast/GoogleCastMediaLoader.kt,4889,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/googlecast/GoogleCastPlaybackController.kt,5467,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/googlecast/GoogleCastPlugin.kt,4482,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/googlecast/GoogleCastRouteManager.kt,5785,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/googlecast/GoogleCastRoutePolicy.kt,607,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/googlecast/GoogleCastRouteManager.kt,5785,name_match_candidate,Features/Plugin/GoogleCastRoutePolicy.swift,Features/Plugin,android_media,stem 文件名/词干匹配；仅作候选，未逐行核验
+plugin,plugin/googlecast/GoogleCastRoutePolicy.kt,607,ported_verified,Features/Plugin/GoogleCastRoutePolicy.swift,Features/Plugin,android_media,过滤默认/蓝牙/不支持投屏路由并生成插件路由（空名称回退 Unknown Device）
 plugin,plugin/googlecast/Media3CastPlaybackController.kt,14338,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/js/BiliPaiJsLayoutPresetStore.kt,2995,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/js/BiliPaiJsPluginContentScreen.kt,43656,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1035,7 +1035,7 @@ settings,settings/DarkThemeStyle.kt,563,ported_verified,Features/Settings/DarkTh
 settings,settings/DonateDialog.kt,29803,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/DonationDialogContainer.kt,11044,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/DonationPreviewContainer.kt,6837,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/DonationPreviewMotion.kt,848,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/DonationPreviewMotion.kt,848,ported_verified,Features/Settings/DonationPreviewMotion.swift,Features/Settings,android_compose_ui,赞赏码预览容器尺寸按进度插值
 settings,settings/DonationQrResource.kt,686,ported_verified,Features/Settings/DonationQrResource.swift,Features/Settings,,赞赏码渠道枚举与资源名映射
 settings,settings/DonationQrSaver.kt,2969,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/EffectPreviewActions.kt,2735,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1354,7 +1354,7 @@ video,video/playback/audio/AudioStreamModels.kt,1568,open,,Features/Detail + Fea
 video,video/playback/audio/AudioStreamSelectionPolicy.kt,9458,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/audio/PremiumAudioPlaybackFailurePolicy.kt,909,ported_verified,Features/Player/PremiumAudioPlaybackFailurePolicy.swift,Features/Detail + Features/Player + Features/Video,,Hi-Res 音质音频渲染器解码类失败判定
 video,video/playback/coordinator/PlaybackCoordinator.kt,3751,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/playback/dash/InMemoryDashManifest.kt,843,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/dash/InMemoryDashManifest.kt,843,ported_verified,Features/Player/InMemoryDashManifest.swift,Features/Detail + Features/Player + Features/Video,,内存 DASH 清单 URI 标识与可重复 open/read 的独立数据源
 video,video/playback/loader/PlaybackLoadPreferences.kt,3290,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/loader/PlaybackLoadResult.kt,1498,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/loader/PlaybackLoader.kt,2850,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1368,7 +1368,7 @@ video,video/playback/policy/OnlineCountPolling.kt,1978,open,,Features/Detail + F
 video,video/playback/policy/PlaybackAncillaryTaskPolicy.kt,2531,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/policy/PlaybackPostLoadPlan.kt,2539,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/policy/PlaybackPowerPolicy.kt,730,ported_verified,Features/Player/PlaybackPowerPolicy.swift,Features/Detail + Features/Player + Features/Video,,按退出停止/后台音频/迷你播放器模式选择唤醒模式
-video,video/playback/policy/PlaybackTransitionPolicy.kt,1473,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/policy/PlaybackTransitionPolicy.kt,1473,ported_verified,Features/Player/PlaybackTransitionPolicy.swift,Features/Detail + Features/Player + Features/Video,,切画质过渡位置容差 500ms 保持/释放与显示画质选择
 video,video/playback/policy/PluginPollingPolicy.kt,1463,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/policy/VideoAbLoopPolicy.kt,8280,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/policy/VideoHdrPresentationPolicy.kt,3370,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
