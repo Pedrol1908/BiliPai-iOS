@@ -828,6 +828,8 @@ VERIFIED_PORTS = {
     "video/ui/feedback/VideoTriplePressState.kt": ("Features/Detail/VideoTriplePressState.swift", "长按三连蓄力进度与按压状态机"),
     "video/screen/VideoDetailPresentationState.kt": ("Features/Detail/VideoDetailPresentationState.swift", "详情页返回相位、内容初始页解析与视频/分P/页签/全屏/PiP/导航标志状态"),
     "home/components/cards/VideoCardVisibilityState.kt": ("Features/Home/VideoCardVisibilityState.swift", "卡片窗口可见性与图片加载权限合并"),
+    "home/policy/HomeScrollCoordinator.kt": ("Features/Home/HomeScrollCoordinator.swift", "首页顶栏折叠/回弹/嵌入式页顶部留白/预滚动分配与全局滚动偏移更新"),
+    "home/HomeFeedRequestCoordinator.kt": ("Features/Home/HomeFeedRequestCoordinator.swift", "主线程首页请求所有权、同目标串行与取消清理协调"),
 }
 
 FEATURE_AREA = {

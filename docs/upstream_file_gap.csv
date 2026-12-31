@@ -388,7 +388,7 @@ home,home/HomeFeedMergePolicy.kt,3571,ported_verified,Features/Home/HomeFeedMerg
 home,home/HomeFeedNavigationCallbacks.kt,1271,ported_verified,Features/Home/HomeFeedNavigationCallbacks.swift,Features/Home,,首页视频/UP 主/直播点击回调容器
 home,home/HomeFeedPinchZoomPolicy.kt,32741,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFeedPullToRefreshBox.kt,1398,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeFeedRequestCoordinator.kt,3099,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeFeedRequestCoordinator.kt,3099,ported_verified,Features/Home/HomeFeedRequestCoordinator.swift,Features/Home,,主线程首页请求所有权、同目标串行与取消清理协调
 home,home/HomeFeedReturnEffects.kt,5530,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFeedSkeletonCard.kt,18700,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeFeedSkeletonVisualSpec.kt,929,ported_verified,Features/Home/HomeFeedSkeletonVisualSpec.swift,Features/Home,,首页初始骨架在非热门/直播且无数据无错误时显示
@@ -576,7 +576,7 @@ home,home/policy/HomeBottomBarModePolicy.kt,542,ported_verified,Features/Home/Ho
 home,home/policy/HomeBottomBarScrollPolicy.kt,2782,ported_verified,Features/Home/HomeBottomBarScrollPolicy.swift,Features/Home,,首页底栏滚动显隐意图、采样门槛与 chrome 偏移
 home,home/policy/HomeFeedScrollRestorePolicy.kt,6878,ported_verified,Features/Home/HomeFeedScrollRestorePolicy.swift,Features/Home,,首页滚动锚点捕获/返回目标校准/恢复计划与底栏占位
 home,home/policy/HomePagerSyncPolicy.kt,6530,ported_verified,Features/Home/HomePagerSyncPolicy.swift,Features/Home,,首页 Pager 用户滚动/分类内嵌/同步切换/初始页与回退分类
-home,home/policy/HomeScrollCoordinator.kt,7472,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/policy/HomeScrollCoordinator.kt,7472,ported_verified,Features/Home/HomeScrollCoordinator.swift,Features/Home,,首页顶栏折叠/回弹/嵌入式页顶部留白/预滚动分配与全局滚动偏移更新
 home,home/subscription/ArticleNoteDraftPolicy.kt,4211,ported_verified,Features/Article/ArticleNoteDraftPolicy.swift,Features/Home,,文章摘录/提取式摘要生成视频笔记文档
 home,home/subscription/ArticleNoteEditorSheet.kt,13819,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/subscription/SubscriptionArticleReadingPolicy.kt,375,ported_verified,Features/Home/SubscriptionArticleReadingPolicy.swift,Features/Home,,订阅文章分享文案过滤空行与仅保留 http(s) 链接
