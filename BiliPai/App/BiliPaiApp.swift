@@ -27,6 +27,8 @@ struct RootTabView: View {
     let vault: CredentialVault
     @ObservedObject private var appearance = AppearanceSettings.shared
     @ObservedObject private var tabBar = TabBarSettings.shared
+    @ObservedObject private var privacyLock = PrivacyLockManager.shared
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selection = 0
     @State private var themeClock = Date()
 
@@ -48,6 +50,14 @@ struct RootTabView: View {
         }
         .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { date in
             themeClock = date
+        }
+        .overlay {
+            if privacyLock.enabled && !privacyLock.unlocked {
+                PrivacyLockView()
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { privacyLock.lock() }
         }
     }
 
