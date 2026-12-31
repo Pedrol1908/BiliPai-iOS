@@ -876,6 +876,11 @@ VERIFIED_PORTS = {
     "video/viewmodel/RelatedVideoPublicationGate.kt": ("Features/Player/RelatedVideoPublicationGate.swift", "相关推荐等待主加载/发布许可并校验请求仍为当前代次"),
     "video/screen/VideoCompanionPaneContext.kt": ("Features/Detail/VideoCompanionPaneContext.swift", "大屏伴随分栏当前播放卡片高亮与连续切普通视频时复用详情宿主判定"),
     "video/ui/components/SpeedSelectionPanel.kt": ("Features/Detail/SpeedSelectionPanel.swift", "播放倍速按钮文案格式化（1.0 显示倍速/正常，其余显示倍速值）"),
+    "nearby/NearbyHandoffFeatureGate.kt": ("Features/Live/NearbyHandoffFeatureGate.swift", "设备接力功能总开关"),
+    "livesite/LiveSite.kt": ("Features/Live/LiveSite.swift", "第三方直播站点抽象、分类/房间/详情/画质/流模型"),
+    "livesite/LiveSiteRegistry.kt": ("Features/Live/LiveSiteRegistry.swift", "第三方直播站点注册表（按注册顺序枚举、按 id 查找）"),
+    "home/components/LiquidGlassShader.kt": ("Features/Home/LiquidGlassShader.swift", "液态玻璃边缘折射 AGSL 着色器源码与键"),
+    "home/components/liquid/Vibrancy.kt": ("Features/Home/Vibrancy.swift", "玻璃背景饱和度控制（钳制 0...2，亮度 0/对比度 1）"),
 }
 
 FEATURE_AREA = {

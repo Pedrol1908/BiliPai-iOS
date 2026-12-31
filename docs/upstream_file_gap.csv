@@ -505,7 +505,7 @@ home,home/components/LiquidDockHapticPolicy.kt,1977,ported_verified,Features/Hom
 home,home/components/LiquidGlassAdaptiveReadability.kt,13632,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/LiquidGlassReadabilitySampling.kt,1911,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/LiquidGlassSelectionContentPolicy.kt,2389,ported_verified,Features/Home/LiquidGlassSelectionContentPolicy.swift,Features/Home,,底栏液态玻璃选中内容色（可见/导出）与前景层级判定
-home,home/components/LiquidGlassShader.kt,2017,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/LiquidGlassShader.kt,2017,ported_verified,Features/Home/LiquidGlassShader.swift,Features/Home,,液态玻璃边缘折射 AGSL 着色器源码与键
 home,home/components/LiquidGlassSideBar.kt,43466,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/LiquidGlassTuning.kt,11217,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/LiquidIndicator.kt,34271,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -566,7 +566,7 @@ home,home/components/liquid/CombinedBackdrop.kt,2000,open,,Features/Home,android
 home,home/components/liquid/InnerShadow.kt,1645,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/liquid/Lens.kt,1012,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/liquid/StableBackdrop.kt,1741,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/liquid/Vibrancy.kt,354,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/liquid/Vibrancy.kt,354,ported_verified,Features/Home/Vibrancy.swift,Features/Home,,玻璃背景饱和度控制（钳制 0...2，亮度 0/对比度 1）
 home,home/components/miuix/DampedDragAnimation.kt,22498,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/miuix/DragGestureInspector.kt,3409,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/miuix/InteractiveHighlight.kt,5324,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -721,8 +721,8 @@ live,live/components/LiveSuperChatSection.kt,19571,open,,Features/Live,,无直�
 live,live/components/LiveSuperChatStrip.kt,8928,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveViewerAvatar.kt,1199,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveVotePanel.kt,5356,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-livesite,livesite/LiveSite.kt,2055,open,,无（仅 B 站直播；外部直播站未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
-livesite,livesite/LiveSiteRegistry.kt,363,open,,无（仅 B 站直播；外部直播站未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
+livesite,livesite/LiveSite.kt,2055,ported_verified,Features/Live/LiveSite.swift,无（仅 B 站直播；外部直播站未迁移）,,第三方直播站点抽象、分类/房间/详情/画质/流模型
+livesite,livesite/LiveSiteRegistry.kt,363,ported_verified,Features/Live/LiveSiteRegistry.swift,无（仅 B 站直播；外部直播站未迁移）,,第三方直播站点注册表（按注册顺序枚举、按 id 查找）
 livesite,livesite/huya/HuyaAnticode.kt,3116,open,,无（仅 B 站直播；外部直播站未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 livesite,livesite/huya/HuyaLiveSite.kt,15090,open,,无（仅 B 站直播；外部直播站未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiQrDecoder.kt,4929,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -800,7 +800,7 @@ nearby,nearby/NearbyDiscovery.kt,6331,open,,无（近场互传未迁移）,,无�
 nearby,nearby/NearbyDuplexConnection.kt,5508,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 nearby,nearby/NearbyFlightMotion.kt,16237,open,,无（近场互传未迁移）,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 nearby,nearby/NearbyGlassSurface.kt,5818,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
-nearby,nearby/NearbyHandoffFeatureGate.kt,243,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
+nearby,nearby/NearbyHandoffFeatureGate.kt,243,ported_verified,Features/Live/NearbyHandoffFeatureGate.swift,无（近场互传未迁移）,,设备接力功能总开关
 nearby,nearby/NearbyHandoffHost.kt,55252,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 nearby,nearby/NearbyHandoffRuntime.kt,8138,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 nearby,nearby/NearbyIdentity.kt,3585,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
