@@ -116,6 +116,16 @@ struct MessageScreen: View {
     @StateObject private var model: MessageModel
     @State private var showCenter = false
     @State private var pickerItem: PhotosPickerItem?
+    @State private var query = ""
+
+    private var filteredSessions: [IMSession] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return model.sessions }
+        return model.sessions.filter { session in
+            (session.accountInfo?.name ?? "").localizedCaseInsensitiveContains(q)
+                || (session.lastMsg?.content ?? "").localizedCaseInsensitiveContains(q)
+        }
+    }
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -131,7 +141,7 @@ struct MessageScreen: View {
                 } else if let error = model.errorMessage, model.sessions.isEmpty {
                     FeedStateView(message: error) { Task { await model.loadSessions() } }
                 } else {
-                    List(model.sessions) { session in
+                    List(filteredSessions) { session in
                         Button {
                             Task { await model.open(session) }
                         } label: {
@@ -173,6 +183,7 @@ struct MessageScreen: View {
                 }
             }
             .navigationTitle("消息")
+            .searchable(text: $query, prompt: "搜索会话")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {

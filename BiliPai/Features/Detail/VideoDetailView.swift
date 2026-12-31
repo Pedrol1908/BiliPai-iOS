@@ -76,8 +76,8 @@ struct VideoDetailView: View {
                 api: api,
                 vault: vault,
                 pages: model.detail?.pages ?? [],
-                upName: detail.owner?.name ?? "",
-                coverURL: detail.pic
+                upName: model.detail?.owner?.name ?? "",
+                coverURL: model.detail?.pic
             )
         }
         .sheet(isPresented: $showSpace) {
