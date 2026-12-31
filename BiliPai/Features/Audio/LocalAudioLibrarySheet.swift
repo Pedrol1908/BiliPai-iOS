@@ -11,6 +11,8 @@ final class LocalAudioPlayerModel: ObservableObject {
     @Published private(set) var currentTime: TimeInterval = 0
     @Published private(set) var duration: TimeInterval = 0
     @Published private(set) var lyrics: [LyricLine] = []
+    @Published var shuffle = false
+    @Published var repeatMode: LocalRepeatMode = .all
     private var player: AVPlayer?
     private var ticker: Timer?
     private let tracks: [LocalAudioTrack]
@@ -52,12 +54,7 @@ final class LocalAudioPlayerModel: ObservableObject {
                 if t.isFinite { self.currentTime = max(0, t) }
                 if let d = p.currentItem?.duration.seconds, d.isFinite, d > 0 { self.duration = d }
                 if self.isPlaying, self.duration > 1, self.currentTime >= self.duration - 0.2 {
-                    if self.index + 1 < self.tracks.count {
-                        self.next()
-                    } else {
-                        self.isPlaying = false
-                        p.pause()
-                    }
+                    self.handleTrackEnded()
                 }
             }
         }
@@ -73,6 +70,43 @@ final class LocalAudioPlayerModel: ObservableObject {
         let clamped = min(max(time, 0), max(duration, 0))
         player?.seek(to: CMTime(seconds: clamped, preferredTimescale: 600))
         currentTime = clamped
+    }
+
+    private func handleTrackEnded() {
+        if repeatMode == .one {
+            seek(0)
+            player?.play()
+            isPlaying = true
+            return
+        }
+        if shuffle, tracks.count > 1 {
+            var nextIndex = index
+            while nextIndex == index { nextIndex = Int.random(in: 0..<tracks.count) }
+            index = nextIndex
+            track = tracks[index]
+            loadCurrent()
+            return
+        }
+        if index + 1 < tracks.count {
+            next()
+        } else if repeatMode == .all, !tracks.isEmpty {
+            index = 0
+            track = tracks[0]
+            loadCurrent()
+        } else {
+            isPlaying = false
+            player?.pause()
+        }
+    }
+
+    func toggleShuffle() { shuffle.toggle() }
+
+    func cycleRepeatMode() {
+        switch repeatMode {
+        case .off: repeatMode = .all
+        case .all: repeatMode = .one
+        case .one: repeatMode = .off
+        }
     }
 
     func next() {
@@ -98,6 +132,12 @@ final class LocalAudioPlayerModel: ObservableObject {
     }
 }
 
+private struct LocalAudioGroup: Identifiable {
+    let id: String
+    let name: String
+    let tracks: [LocalAudioTrack]
+}
+
 /// 本地音乐库（对齐上游 LocalAudioLibraryPage：导入/扫描本地音频、元数据标签、专辑封面、列表播放）
 struct LocalAudioLibrarySheet: View {
     @ObservedObject private var store = LocalAudioStore.shared
@@ -106,6 +146,7 @@ struct LocalAudioLibrarySheet: View {
     @State private var playIndex = 0
     @State private var showPlayer = false
     @State private var query = ""
+    @State private var browseMode = 0
     @Environment(\.dismiss) private var dismiss
 
     private var filteredTracks: [LocalAudioTrack] {
@@ -116,6 +157,18 @@ struct LocalAudioLibrarySheet: View {
                 || track.displayArtist.localizedCaseInsensitiveContains(q)
                 || track.album.localizedCaseInsensitiveContains(q)
         }
+    }
+
+    private var albumGroups: [LocalAudioGroup] {
+        let grouped = Dictionary(grouping: filteredTracks) { $0.album.isEmpty ? "未知专辑" : $0.album }
+        return grouped.map { LocalAudioGroup(id: $0.key, name: $0.key, tracks: $0.value.sorted { $0.displayTitle.localizedCompare($1.displayTitle) == .orderedAscending }) }
+            .sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
+    }
+
+    private var artistGroups: [LocalAudioGroup] {
+        let grouped = Dictionary(grouping: filteredTracks) { $0.displayArtist }
+        return grouped.map { LocalAudioGroup(id: $0.key, name: $0.key, tracks: $0.value.sorted { $0.displayTitle.localizedCompare($1.displayTitle) == .orderedAscending }) }
+            .sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
     }
 
     var body: some View {
@@ -134,34 +187,40 @@ struct LocalAudioLibrarySheet: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    List {
-                        ForEach(Array(filteredTracks.enumerated()), id: \.element.id) { idx, track in
-                            HStack(spacing: 8) {
-                                Button {
-                                    playTracks = filteredTracks
-                                    playIndex = idx
-                                    showPlayer = true
-                                } label: {
-                                    HStack(spacing: 10) {
-                                        artwork(track, size: 48)
-                                        VStack(alignment: .leading, spacing: 3) {
-                                            Text(track.displayTitle).font(.subheadline.weight(.semibold)).lineLimit(1)
-                                            Text(track.displayArtist).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    VStack(spacing: 0) {
+                        Picker("浏览方式", selection: $browseMode) {
+                            Text("歌曲").tag(0)
+                            Text("专辑").tag(1)
+                            Text("艺术家").tag(2)
+                        }
+                        .pickerStyle(.segmented)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        List {
+                            if browseMode == 0 {
+                                ForEach(Array(filteredTracks.enumerated()), id: \.element.id) { idx, track in
+                                    trackRow(track, queue: filteredTracks, index: idx)
+                                }
+                            } else if browseMode == 1 {
+                                ForEach(albumGroups) { group in
+                                    Section(group.name) {
+                                        ForEach(Array(group.tracks.enumerated()), id: \.element.id) { idx, track in
+                                            trackRow(track, queue: group.tracks, index: idx)
                                         }
-                                        Spacer()
-                                        Text(Self.durationText(track.duration)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
                                     }
-                                    .contentShape(Rectangle())
                                 }
-                                .buttonStyle(.plain)
-                                Button { store.remove(track) } label: {
-                                    Image(systemName: "trash").font(.caption).foregroundStyle(.secondary)
+                            } else {
+                                ForEach(artistGroups) { group in
+                                    Section(group.name) {
+                                        ForEach(Array(group.tracks.enumerated()), id: \.element.id) { idx, track in
+                                            trackRow(track, queue: group.tracks, index: idx)
+                                        }
+                                    }
                                 }
-                                .buttonStyle(.plain)
                             }
                         }
+                        .listStyle(.plain)
                     }
-                    .listStyle(.plain)
                 }
             }
             .navigationTitle("本地音乐")
@@ -180,6 +239,32 @@ struct LocalAudioLibrarySheet: View {
                     LocalAudioPlayerSheet(tracks: playTracks, initialIndex: playIndex)
                 }
             }
+        }
+    }
+
+    private func trackRow(_ track: LocalAudioTrack, queue: [LocalAudioTrack], index: Int) -> some View {
+        HStack(spacing: 8) {
+            Button {
+                playTracks = queue
+                playIndex = index
+                showPlayer = true
+            } label: {
+                HStack(spacing: 10) {
+                    artwork(track, size: 48)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(track.displayTitle).font(.subheadline.weight(.semibold)).lineLimit(1)
+                        Text(track.displayArtist).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                    Spacer()
+                    Text(Self.durationText(track.duration)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Button { store.remove(track) } label: {
+                Image(systemName: "trash").font(.caption).foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
         }
     }
 
@@ -250,7 +335,11 @@ struct LocalAudioPlayerSheet: View {
                     }
                 }
                 .padding(.horizontal, 24)
-                HStack(spacing: 36) {
+                HStack(spacing: 28) {
+                    Button { model.toggleShuffle() } label: {
+                        Image(systemName: "shuffle").font(.title3)
+                            .foregroundStyle(model.shuffle ? BiliPalette.rose : .secondary)
+                    }
                     Button { model.previous() } label: { Image(systemName: "backward.fill").font(.title2) }
                     Button { model.toggle() } label: {
                         Image(systemName: model.isPlaying ? "pause.circle.fill" : "play.circle.fill")
@@ -258,6 +347,10 @@ struct LocalAudioPlayerSheet: View {
                     }
                     .foregroundStyle(BiliPalette.rose)
                     Button { model.next() } label: { Image(systemName: "forward.fill").font(.title2) }
+                    Button { model.cycleRepeatMode() } label: {
+                        Image(systemName: model.repeatMode == .one ? "repeat.1" : "repeat").font(.title3)
+                            .foregroundStyle(model.repeatMode == .off ? .secondary : BiliPalette.rose)
+                    }
                 }
                 Spacer()
             }

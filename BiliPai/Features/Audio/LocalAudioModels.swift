@@ -1,5 +1,11 @@
 import Foundation
 
+enum LocalRepeatMode {
+    case off
+    case all
+    case one
+}
+
 struct LocalAudioTrack: Identifiable, Equatable {
     let id: String
     let url: URL
