@@ -15,6 +15,9 @@ struct CommentBlockSettingsView: View {
                 Toggle("屏蔽重复刷屏评论", isOn: $store.blockRepeatedReplies)
                 Text("同一评论区相似长评论（≥24 字）在 15 分钟内由 3 位以上作者发布时隐藏。")
                     .font(.caption).foregroundStyle(.secondary)
+                Toggle("屏蔽 AI 回复账号", isOn: $store.blockAiReplies)
+                Text("依据昵称/正文中 AI、机器人、桌宠等身份线索与自动化回复特征综合评分，达到阈值时隐藏该账号评论。")
+                    .font(.caption).foregroundStyle(.secondary)
                 Picker("作者等级屏蔽", selection: $store.maxBlockedLevel) {
                     Text("关闭").tag(-1)
                     ForEach(0...6, id: \.self) { level in
