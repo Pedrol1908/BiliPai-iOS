@@ -674,8 +674,14 @@ struct LiveRoomScreen: View {
                 }
             }
             socket.onMessage = { (text: String) in
-                guard !DanmakuFilterStore.shared.blocks(text),
-                      !JSPluginRuntime.shared.shouldHideLiveDanmaku(text) else { return }
+                let blocked = DanmakuFilterStore.shared.blocks(text)
+                let jsBlocked = JSPluginRuntime.shared.shouldHideLiveDanmaku(text)
+                if blocked || jsBlocked {
+                    Task { @MainActor in
+                        FilterHistoryStore.shared.record(kind: "弹幕", reason: blocked ? "直播弹幕关键词屏蔽" : "JS 过滤器", text: text)
+                    }
+                    return
+                }
                 Task { @MainActor in
                     self.danmaku.append(text)
                     if self.danmaku.count > 40 { self.danmaku.removeFirst(self.danmaku.count - 40) }

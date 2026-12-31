@@ -145,8 +145,15 @@ final class PlayerModel: ObservableObject {
             currentRate = vault.defaultRate
             engine.setRate(Float(currentRate))
             startProgressTimer()
-            rawDanmaku = await api.danmakuAll(cid: cid, aid: aid)
-            rawDanmaku = rawDanmaku.filter {
+            let fetchedDanmaku = await api.danmakuAll(cid: cid, aid: aid)
+            for item in fetchedDanmaku {
+                let blocked = DanmakuFilterStore.shared.blocks(item.content)
+                let jsBlocked = JSPluginRuntime.shared.shouldHideDanmaku(item.content)
+                if blocked || jsBlocked {
+                    FilterHistoryStore.shared.record(kind: "弹幕", reason: blocked ? "弹幕关键词屏蔽" : "JS 过滤器", text: item.content)
+                }
+            }
+            rawDanmaku = fetchedDanmaku.filter {
                 !DanmakuFilterStore.shared.blocks($0.content)
                     && !JSPluginRuntime.shared.shouldHideDanmaku($0.content)
             }

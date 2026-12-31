@@ -55,7 +55,7 @@ final class FilterHistoryStore: ObservableObject {
 struct FilterHistoryView: View {
     @ObservedObject private var store = FilterHistoryStore.shared
     @State private var kind = "全部"
-    private let kinds = ["全部", "视频", "评论"]
+    private let kinds = ["全部", "视频", "评论", "弹幕"]
 
     private var filtered: [FilterHistoryRecord] {
         kind == "全部" ? store.records : store.records.filter { $0.kind == kind }
