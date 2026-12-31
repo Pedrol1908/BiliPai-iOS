@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**691**
-- 同名/词干候选（name_match_candidate）：**154**
-- 未核销缺口（open + name_match_candidate）：**1197**
+- 已核销（ported_verified）：**703**
+- 同名/词干候选（name_match_candidate）：**155**
+- 未核销缺口（open + name_match_candidate）：**1185**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -18,28 +18,28 @@
 | `aicu` | 4 | 2 | 0 | 2 | 1 | Features/Aicu |
 | `anime4k` | 16 | 5 | 0 | 11 | 16 | 无（GPU 着色器，需 Metal/AVFoundation 评估） |
 | `appfunctions` | 2 | 1 | 1 | 1 | 1 | Features/Intents |
-| `article` | 25 | 9 | 5 | 16 | 7 | Features/Article + Core/API/BiliAPI+Article |
+| `article` | 25 | 10 | 5 | 15 | 7 | Features/Article + Core/API/BiliAPI+Article |
 | `audio` | 79 | 34 | 12 | 45 | 14 | Features/Audio |
 | `bangumi` | 48 | 13 | 5 | 35 | 15 | Features/Bangumi |
 | `cast` | 9 | 4 | 0 | 5 | 9 | 系统 AirPlay/ShareSheet（无独立投屏实现） |
 | `category` | 1 | 0 | 1 | 1 | 1 | Features/Category |
-| `comment` | 11 | 3 | 0 | 8 | 3 | Features/Comment + BiliAPI+CommentTranslate |
+| `comment` | 11 | 4 | 0 | 7 | 3 | Features/Comment + BiliAPI+CommentTranslate |
 | `common` | 2 | 2 | 0 | 0 | 0 | Core/Models + Core/Transport（分散） |
 | `download` | 46 | 28 | 2 | 18 | 9 | Features/Download |
-| `dynamic` | 100 | 31 | 9 | 69 | 28 | Features/Dynamic |
+| `dynamic` | 100 | 32 | 9 | 68 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 108 | 10 | 118 | 47 | Features/Home |
+| `home` | 226 | 109 | 10 | 117 | 47 | Features/Home |
 | `list` | 48 | 26 | 4 | 22 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 30 | 7 | 60 | 29 | Features/Live |
 | `livesite` | 4 | 3 | 0 | 1 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
 | `login` | 27 | 13 | 0 | 14 | 5 | Features/Login + Features/Profile/QRLoginSheet |
 | `matchinfo` | 2 | 0 | 0 | 2 | 1 | Features/Esports/SeasonDetailSheet |
 | `message` | 40 | 13 | 5 | 27 | 23 | Features/Message + Features/Share |
-| `nearby` | 20 | 3 | 0 | 17 | 3 | 无（近场互传未迁移） |
+| `nearby` | 20 | 4 | 0 | 16 | 3 | 无（近场互传未迁移） |
 | `onboarding` | 10 | 5 | 2 | 5 | 3 | Features/Onboarding + Features/Settings |
 | `partition` | 1 | 0 | 0 | 1 | 1 | Features/Category |
 | `personal` | 10 | 4 | 2 | 6 | 5 | Features/Profile/PersonalRecapView |
-| `plugin` | 81 | 13 | 2 | 68 | 22 | Features/Plugin |
+| `plugin` | 81 | 14 | 2 | 67 | 22 | Features/Plugin |
 | `privacy` | 2 | 1 | 1 | 1 | 0 | Features/Settings/PrivacyLockManager |
 | `profile` | 34 | 9 | 5 | 25 | 10 | Features/Profile |
 | `screenshot` | 8 | 3 | 1 | 5 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
@@ -49,7 +49,7 @@
 | `space` | 36 | 8 | 5 | 28 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 240 | 34 | 340 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 246 | 35 | 334 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 1 | 0 | 1 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -72,6 +72,7 @@
 | `anime4k/gl/Anime4KDisplayPolicy.kt` | `Features/Player/Anime4KDisplayPolicy.swift` | Anime4K FIT/CROP/STRETCH 显示缩放变换与非法尺寸回退 |
 | `appfunctions/BiliPaiAppFunctionPolicy.kt` | `Features/Intents/BiliPaiAppFunctionPolicy.swift` | 功能 ID/参数解析与 100 字截断、隐私交付门控、单次回调分发器、稍后再看/听视频结果模型；已接入 SearchBiliPaiIntent 查询参数校验 |
 | `article/ArticleCollectionNavigationPolicy.kt` | `Features/Article/ArticleCollectionNavigationPolicy.swift` | 文集文章按 id 去重、位置索引与前后篇解析 |
+| `article/ArticleContentLoadPolicy.kt` | `Features/Article/ArticleContentLoadPolicy.swift` | 文章/Opus 内容块评分、稀疏度回退判定与 Opus 到文章块转换 |
 | `article/ArticleDetailLayoutPolicy.kt` | `Features/Article/ArticleDetailLayoutPolicy.swift` | 专栏详情底部留白与图片宽高比 |
 | `article/ArticleImagePreviewPolicy.kt` | `Features/Article/ArticleImagePreviewPolicy.swift` | 专栏正文图片 URL 收集与点击预览初始索引 |
 | `article/ArticleInteractionPolicy.kt` | `Features/Article/ArticleInteractionPolicy.swift` | 专栏互动计数格式化与详情种子字段合并 |
@@ -133,6 +134,7 @@
 | `cast/SsdpLocalNetworkPolicy.kt` | `Features/Settings/SsdpLocalNetworkPolicy.swift` | SSDP/DLNA 本地网络评分、候选绑定选择与发现消息判定 |
 | `comment/CommentLikeFeedback.kt` | `Features/Comment/CommentLikeFeedbackPolicy.swift` | 失败始终提示、成功按提示条开关显示；已接入 CommentModel.toggleLike、评论页提示与评论屏蔽设置开关 |
 | `comment/CommentPagingSession.kt` | `Features/Detail/CommentPagingPolicy.swift` | 评论分页请求推进、防环与分页状态发布 |
+| `comment/SentCommentReplyStore.kt` | `Features/Detail/SentCommentReplyStore.swift` | 按评论主体暂存已发送根评论/楼中楼预览、计数与删除/反应合并 |
 | `comment/SubReplyPagingSource.kt` | `Features/Detail/SubReplyPagingPolicy.swift` | 楼中楼游标分页键推进、缺失/卡死游标校验与历史偏移记录 |
 | `common/ListLoadError.kt` | `Design/Palette.swift` | iOS 等效为 FeedStateView（错误消息 + 重试按钮），已在首页/搜索/下载等列表复用 |
 | `common/VideoLazyKeyPolicy.kt` | `Features/Common/VideoLazyKeyPolicy.swift` | 按 bvid/id/aid/cid 身份 + 位置索引生成唯一懒加载 key；已接入 HomeFeedView 推荐视频网格 |
@@ -170,6 +172,7 @@
 | `dynamic/DynamicCommentReplyPolicy.kt` | `Features/Dynamic/DynamicCommentReplyPolicy.swift` | 动态评论回复目标、删除/替换与点赞/点踩本地状态 |
 | `dynamic/DynamicDeferredStartupPolicy.kt` | `Features/Dynamic/DynamicDeferredStartupPolicy.swift` | 动态启动占位状态与延迟缓存应用门控 |
 | `dynamic/DynamicDeletePolicy.kt` | `Features/Dynamic/DynamicDeletePolicy.swift` | 三点菜单删除动作解析、参数回退与删除弹窗默认文案 |
+| `dynamic/DynamicFeedFilterPolicy.kt` | `Features/Dynamic/DynamicFeedFilterPolicy.swift` | 动态类型过滤状态（转发/抽奖/商品/预约/专栏/直播推荐/充电专属）与作者分组过滤 |
 | `dynamic/DynamicForwardCountPolicy.kt` | `Features/Dynamic/DynamicForwardCountPolicy.swift` | 转发确认后本地动态卡片计数乐观 +1 |
 | `dynamic/DynamicIncrementalRefreshPolicy.kt` | `Features/Dynamic/DynamicIncrementalRefreshPolicy.swift` | 动态增量刷新重叠检测、边界/分隔索引、关注 TTL 与按 UP 过滤页签判定 |
 | `dynamic/DynamicLikeCountPolicy.kt` | `Features/Dynamic/DynamicLikeCountPolicy.swift` | 点赞请求门控、点赞状态解析与本地计数/状态乐观增减 |
@@ -222,6 +225,7 @@
 | `home/HomeFollowFeedSource.kt` | `Features/Home/HomeFollowFeedPolicy.swift` | 关注视频流基线探测、增量/整页请求决策与探测到新内容后的整页替换 |
 | `home/HomeFourByThreeCoverLookup.kt` | `Features/Home/HomeFourByThreeCoverLookup.swift` | 4:3 档按需取官方 cover43 的状态/占位/预取与个人卡封面 |
 | `home/HomeHeaderReturn.kt` | `Features/Home/HomeHeaderReturn.swift` | 首页顶部控件返回落位阶段更新（取消不回退为已返回）与单次消费 |
+| `home/HomeHeaderScrollState.kt` | `Features/Home/HomeHeaderScrollState.swift` | 首页顶栏偏移/折叠状态所有者、回顶锁与回顶跟手揭示进度 |
 | `home/HomeHeroCarouselPolicy.kt` | `Features/Home/HomeHeroCarouselPolicy.swift` | 首页 Hero 轮播数量/宽高比例/布局/卡片变换与预览透明度 |
 | `home/HomeImageWorkBudget.kt` | `Features/Home/HomeImageWorkBudget.swift` | 首页卡片辅助工作静默窗口（180ms）与辅助工作允许判定 |
 | `home/HomeLiveTabRoutingPolicy.kt` | `Features/Home/HomeLiveTabRoutingPolicy.swift` | 首页顶栏直播/追番嵌入页、返回目标页与滚动目标解析 |
@@ -393,6 +397,7 @@
 | `message/notification/MessageNotificationProcess.kt` | `Features/Message/MessageNotificationProcessPolicy.swift` | 应用私有进程后缀与轻量服务进程判定 |
 | `message/notification/MessageNotificationStateStore.kt` | `Features/Message/MessageNotificationStateStore.swift` | 账号通知基线模型与 JSON 持久化（UserDefaults 版等效 DataStore） |
 | `nearby/NearbyHandoffFeatureGate.kt` | `Features/Live/NearbyHandoffFeatureGate.swift` | 设备接力功能总开关 |
+| `nearby/NearbyPlaybackProgress.kt` | `Features/Live/NearbyPlaybackProgressPolicy.swift` | 对端播放进度合理区间、按时间戳估算进度、时长格式与确定性主叫方向 |
 | `nearby/NearbySocketLifecycle.kt` | `Features/Live/NearbySocketLifecycle.swift` | 阻塞式 TLS 读写不响应协程取消时同步关闭套接字解除阻塞 |
 | `nearby/NearbyTlsKeyManager.kt` | `Features/Live/NearbyTlsKeyManagerPolicy.swift` | 普通 Socket/SSLEngine 选择同一设备身份别名（算法名或 算法_ 前缀） |
 | `onboarding/FirstLaunchSetupStore.kt` | `Features/Onboarding/FirstLaunchSetupStore.swift` | 首次启动主题/材质设置流程持久化 |
@@ -410,6 +415,7 @@
 | `plugin/CdnHostSpeedMemory.kt` | `Features/Plugin/CdnHostSpeedMemory.swift` | CDN 节点测速半衰期衰减、匿名网络指纹与持久化快照模型 |
 | `plugin/CdnTransferPolicy.kt` | `Features/Plugin/CdnTransferPolicy.swift` | CDN 区间解析/分段/自适应切片/对冲判定与健康度衰减 |
 | `plugin/QuickContentFilterPolicy.kt` | `Features/Plugin/QuickContentFilterPolicy.swift` | 快捷内容过滤目标/动态类型快捷项与候选关键词提取 |
+| `plugin/SponsorBlockCidReplacement.kt` | `Features/Plugin/SponsorBlockCidReplacementPolicy.swift` | SponsorBlock CID 替换候选（单 P、时长匹配、非互动视频）与配置允许条件 |
 | `plugin/SponsorBlockCommunityPolicy.kt` | `Features/Plugin/SponsorBlockCommunityPolicy.swift` | 分类行为/说明/颜色/允许动作、服务器 URL 规范化、用户 ID 校验与数据源模式（配合 SponsorBlockModels.swift） |
 | `plugin/SponsorBlockInsightPolicy.kt` | `Features/Plugin/SponsorBlockInsightPolicy.swift` | 空降助手跳过记录/统计摘要/时段排行/分享文本/时间与节省时长格式化 |
 | `plugin/TodayWatchTasteInsightPolicy.kt` | `Features/Home/TodayWatchTasteInsightPolicy.swift` | 今日推荐口味洞察：偏好 UP Top5、负反馈关键词/UP 与最近不感兴趣视频 |
@@ -519,9 +525,11 @@
 | `video/danmaku/DanmakuTypeFilterPolicy.kt` | `Features/Detail/DanmakuTypeFilterPolicy.swift` | 普通/高级/合并弹幕类型与彩色/特殊开关过滤、白色 RGB 判定 |
 | `video/danmaku/DanmakuViewportPolicy.kt` | `Features/Detail/DanmakuViewportPolicy.swift` | 弹幕视口有效性校验与竖屏上方留白带计算 |
 | `video/danmaku/HotDanmakuPolicy.kt` | `Features/Detail/HotDanmakuPolicy.swift` | 高赞弹幕索引（15s 窗口、点赞>=10）、排序去重与最多 3 条宽度适配 |
+| `video/handoff/PlaybackHandoff.kt` | `Features/Player/PlaybackHandoff.swift` | 跨设备播放接力 V1 载荷、扩展字段编解码、回退 URL 与番剧会话登记表 |
 | `video/interaction/InteractiveVideoChoicePolicy.kt` | `Features/Detail/InteractiveVideoChoicePolicy.swift` | 互动视频问题触发/轮询间隔/自动选择/倒计时与跳转动作解析 |
 | `video/interaction/InteractiveVideoVariablePolicy.kt` | `Features/Detail/InteractiveVideoVariablePolicy.swift` | 互动视频变量表达式解析、条件求值与原生赋值动作执行 |
 | `video/note/AiSummaryNoteDraftPolicy.kt` | `Features/Video/AiSummaryNoteDraftPolicy.swift` | AI 总结大纲转笔记块、草稿横幅与追加到已有笔记 |
+| `video/note/VideoNoteContentCodec.kt` | `Features/Video/VideoNoteContentCodec.swift` | 视频笔记编辑器文档与 Delta JSON 编解码、纯文本/摘要/标签生成 |
 | `video/note/VideoNoteEmotionPolicy.kt` | `Features/Video/VideoNoteEmotionPolicy.swift` | 视频笔记空态/保存反馈/冲突提示文案 |
 | `video/note/VideoNoteSharePolicy.kt` | `Features/Video/VideoNoteSharePolicy.swift` | 原有分享文案实现补充 isDraft 草稿头，对齐上游标题/正文/来源视频/链接 |
 | `video/note/VideoNoteTagPolicy.kt` | `Features/Video/VideoNoteTagPolicy.swift` | 时间戳块编码为含 cid/status/index/seconds/pos 的 JSON 数组 |
@@ -597,6 +605,7 @@
 | `video/share/VideoShareFeedbackEvents.kt` | `Features/Share/VideoShareFeedbackEvents.swift` | 视频分享准备完成反馈事件通知 |
 | `video/share/VideoSharePolicy.kt` | `Features/Share/VideoSharePolicy.swift` | 视频分享负载/文案/卡片文件名/元信息行/目标应用/Activity 候选评分与首选好友入口 |
 | `video/share/VideoShareSheetMotion.kt` | `Features/Share/VideoShareSheetMotion.swift` | 横屏宽屏视频分享使用侧边弹层 |
+| `video/state/PlaybackNetworkDiagnostics.kt` | `Features/Player/PlaybackNetworkDiagnostics.swift` | 播放恢复时间线合并、请求 Range 分类与网络诊断报告生成 |
 | `video/state/PlayerErrorRecoveryPolicy.kt` | `Features/Detail/PlayerErrorRecoveryPolicy.swift` | 播放错误恢复动作决策、网络/解码/超时错误识别 |
 | `video/state/PlayerLifecyclePlaybackPolicy.kt` | `Features/Player/PlayerLifecyclePlaybackPolicy.swift` | 生命周期暂停/恢复意图、缓冲中保留恢复意图、播放原因清除与音量恢复判定 |
 | `video/state/VideoPlayerMetadata.kt` | `Features/Detail/VideoPlayerMetadata.swift` | 播放器媒体身份/标题/作者/封面元数据映射 |
@@ -632,8 +641,10 @@
 | `video/ui/components/PlayerSettingsMenuLayoutPolicy.kt` | `Features/Player/PlayerSettingsMenuLayoutPolicy.swift` | 按横竖屏计算设置菜单最大宽高 |
 | `video/ui/components/PlayerSleepTimerPolicy.kt` | `Features/Player/PlayerSleepTimerPolicy.swift` | 睡眠定时预设分钟去重排序 |
 | `video/ui/components/QualitySelectionPolicy.kt` | `Features/Player/QualitySelectionPolicy.swift` | 清晰度不可用原因（大会员/登录/不可切换） |
+| `video/ui/components/RelatedVideoActionPolicy.kt` | `Features/Detail/RelatedVideoActionPolicy.swift` | 相关推荐反馈原因、隐藏 BVID 过滤与标题关键词提取 |
 | `video/ui/components/RelatedVideoCardLayoutPolicy.kt` | `Features/Detail/RelatedVideoCardLayoutPolicy.swift` | 相关视频卡片宽度阈值 320 决定横向/堆叠布局 |
 | `video/ui/components/ReplyCommentImageSaver.kt` | `Features/Comment/ReplyCommentImageSaver.swift` | 评论分享图片作者/正文/精确时间与点赞/二维码地址/生成时间规格 |
+| `video/ui/components/ReplyPreviewState.kt` | `Features/Detail/ReplyPreviewCache.swift` | 楼中楼预览补拉缓存（账号/主体隔离、60 秒新鲜度、128 条上限） |
 | `video/ui/components/ReportReasonDialog.kt` | `Features/Detail/ReportReasonPolicy.swift` | 举报原因代码与文案列表 |
 | `video/ui/components/SpeedSelectionPanel.kt` | `Features/Detail/SpeedSelectionPanel.swift` | 播放倍速按钮文案格式化（1.0 显示倍速/正常，其余显示倍速值） |
 | `video/ui/components/UpPreviewSheetPolicy.kt` | `Features/Detail/UpPreviewSheetPolicy.swift` | UP 半屏表面色/统计文本/视频点击/拖动关闭/可见进度与联合扩张 |
@@ -668,6 +679,7 @@
 | `video/ui/overlay/MiniPlayerOverlayShellPolicy.kt` | `Features/Player/MiniPlayerOverlayShellPolicy.swift` | 悬浮迷你播放器外壳圆角/阴影/主题色适配 |
 | `video/ui/overlay/PersistentProgressBar.kt` | `Features/Detail/PersistentProgressBarPolicy.swift` | 常驻底部进度条进度比例（时长无效归零、钳制 0...1） |
 | `video/ui/overlay/PiliEpisodeNavigation.kt` | `Features/Detail/PiliEpisodeNavigation.swift` | 分P/外部队列/合集/相关推荐上一集下一集遍历（反向、循环、自动连播） |
+| `video/ui/overlay/PiliHeaderTriplePressState.kt` | `Features/Detail/PiliHeaderTriplePressPolicy.swift` | 顶栏长按三连 200ms 延迟、1200ms 蓄力、400ms 回退与点赞判定 |
 | `video/ui/overlay/PiliPlayerMenuPolicy.kt` | `Features/Player/PiliPlayerMenuPolicy.swift` | 编码族偏好选项、音量放大 1–3 归一化与毫贝转换、可编辑 URL 与播放身份匹配 |
 | `video/ui/overlay/PlaybackOrderDisplayPolicy.kt` | `Features/Player/PlaybackOrderDisplayPolicy.swift` | 播放完成行为紧凑/完整标签 |
 | `video/ui/overlay/PlaybackOrderSelectionSheetPolicy.kt` | `Features/Player/PlaybackOrderSelectionSheetPolicy.swift` | 播放完成行为选项顺序 |
@@ -774,17 +786,17 @@
 
 - `appfunctions/BiliPaiAppFunctionService.kt`（15636 B） [platform_hint: android_service]
 
-### `article`（未核销 16 / 共 25）
+### `article`（未核销 15 / 共 25）
 
 - `article/ArticleDetailScreen.kt`（57815 B） [platform_hint: android_compose_ui]
 - `article/ArticleContentBlockParser.kt`（31136 B）
 - `article/ArticleInteractionBar.kt`（20270 B） [platform_hint: android_compose_ui]
 - `article/ArticleCollectionEntry.kt`（14319 B）
 - `article/ArticleComments.kt`（7591 B）
-- `article/ArticleContentLoadPolicy.kt`（5916 B）
 - `article/ArticleCollectionNavigation.kt`（4639 B）
 - `article/ArticleCollectionScreen.kt`（4397 B） [platform_hint: android_compose_ui]
-- …其余 8 个见 CSV
+- `article/ArticleReadingStore.kt`（4066 B）
+- …其余 7 个见 CSV
 
 ### `audio`（未核销 45 / 共 79）
 
@@ -822,14 +834,13 @@
 
 - `category/CategoryScreen.kt`（23058 B） [platform_hint: android_compose_ui]
 
-### `comment`（未核销 8 / 共 11）
+### `comment`（未核销 7 / 共 11）
 
 - `comment/CommentDetailViewModel.kt`（41218 B）
 - `comment/dualengine/DualEngineModelStore.kt`（17929 B）
 - `comment/CommentDetailScreen.kt`（14654 B） [platform_hint: android_compose_ui]
 - `comment/dualengine/DualEngineLocalOnnx.kt`（11107 B） [platform_hint: android_runtime]
 - `comment/dualengine/DualEngineOrtLoader.kt`（7699 B） [platform_hint: android_runtime]
-- `comment/SentCommentReplyStore.kt`（6491 B）
 - `comment/visibility/PostedCommentVisibility.kt`（5080 B）
 - `comment/dualengine/DualEngineRuntime.kt`（1060 B）
 
@@ -845,7 +856,7 @@
 - `download/DownloadWorker.kt`（13145 B）
 - …其余 10 个见 CSV
 
-### `dynamic`（未核销 69 / 共 100）
+### `dynamic`（未核销 68 / 共 100）
 
 - `dynamic/DynamicViewModel.kt`（195287 B）
 - `dynamic/components/ImagePreviewDialog.kt`（185959 B） [platform_hint: android_compose_ui]
@@ -855,7 +866,7 @@
 - `dynamic/components/DynamicPublishComposer.kt`（53134 B）
 - `dynamic/components/DynamicCommentSheet.kt`（50845 B） [platform_hint: android_compose_ui]
 - `dynamic/components/DynamicRichTextPolicy.kt`（49401 B）
-- …其余 61 个见 CSV
+- …其余 60 个见 CSV
 
 ### `following`（未核销 7 / 共 11）
 
@@ -867,7 +878,7 @@
 - `following/FanManagementViewModel.kt`（3201 B）
 - `following/RemoveFanConfirmDialog.kt`（1140 B） [platform_hint: android_compose_ui]
 
-### `home`（未核销 118 / 共 226）
+### `home`（未核销 117 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -877,7 +888,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 110 个见 CSV
+- …其余 109 个见 CSV
 
 ### `list`（未核销 22 / 共 48）
 
@@ -936,7 +947,7 @@
 - `message/feed/SystemNoticeScreen.kt`（18987 B） [platform_hint: android_compose_ui]
 - …其余 19 个见 CSV
 
-### `nearby`（未核销 17 / 共 20）
+### `nearby`（未核销 16 / 共 20）
 
 - `nearby/NearbyDevicesPanel.kt`（58005 B）
 - `nearby/NearbyHandoffHost.kt`（55252 B）
@@ -946,7 +957,7 @@
 - `nearby/NearbySession.kt`（41175 B）
 - `nearby/NearbyPlaybackBridge.kt`（28437 B）
 - `nearby/NearbyFlightMotion.kt`（16237 B） [platform_hint: android_compose_ui]
-- …其余 9 个见 CSV
+- …其余 8 个见 CSV
 
 ### `onboarding`（未核销 5 / 共 10）
 
@@ -969,7 +980,7 @@
 - `personal/CompletionKeepsakeSheet.kt`（7373 B） [platform_hint: android_compose_ui]
 - `personal/PersonalCardVideoTransition.kt`（5980 B） [platform_hint: android_compose_ui]
 
-### `plugin`（未核销 68 / 共 81）
+### `plugin`（未核销 67 / 共 81）
 
 - `plugin/SponsorBlockPlugin.kt`（91607 B）
 - `plugin/AdFilterPlugin.kt`（60646 B）
@@ -979,7 +990,7 @@
 - `plugin/bpx/BpxVideoDetailSlots.kt`（45505 B）
 - `plugin/js/BiliPaiJsPluginContentScreen.kt`（43656 B） [platform_hint: android_compose_ui]
 - `plugin/LocalSponsorDetector.kt`（43536 B）
-- …其余 60 个见 CSV
+- …其余 59 个见 CSV
 
 ### `privacy`（未核销 1 / 共 2）
 
@@ -1063,7 +1074,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 340 / 共 580）
+### `video`（未核销 334 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -1073,7 +1084,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 332 个见 CSV
+- …其余 326 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

@@ -989,6 +989,18 @@ VERIFIED_PORTS = {
     "video/ui/components/CircularGesturePercentText.kt": ("Features/Detail/CircularGesturePercentTextPolicy.swift", "圆形手势百分比钳制/文本格式/显示取整与缓动参数"),
     "video/ui/overlay/TabletopDetailControls.kt": ("Features/Detail/TabletopDetailControlsPolicy.swift", "桌面态下屏高度足够容纳最小下屏高度+控制栏且非伴随分栏时才停靠"),
     "video/ui/pager/PortraitRecommendationFeedLoader.kt": ("Features/Detail/PortraitRecommendationFeedLoaderPolicy.swift", "竖屏续播推荐管线（Story 优先、首页回退、相关推荐兜底与尝试上限）"),
+    "article/ArticleContentLoadPolicy.kt": ("Features/Article/ArticleContentLoadPolicy.swift", "文章/Opus 内容块评分、稀疏度回退判定与 Opus 到文章块转换"),
+    "dynamic/DynamicFeedFilterPolicy.kt": ("Features/Dynamic/DynamicFeedFilterPolicy.swift", "动态类型过滤状态（转发/抽奖/商品/预约/专栏/直播推荐/充电专属）与作者分组过滤"),
+    "video/note/VideoNoteContentCodec.kt": ("Features/Video/VideoNoteContentCodec.swift", "视频笔记编辑器文档与 Delta JSON 编解码、纯文本/摘要/标签生成"),
+    "comment/SentCommentReplyStore.kt": ("Features/Detail/SentCommentReplyStore.swift", "按评论主体暂存已发送根评论/楼中楼预览、计数与删除/反应合并"),
+    "video/handoff/PlaybackHandoff.kt": ("Features/Player/PlaybackHandoff.swift", "跨设备播放接力 V1 载荷、扩展字段编解码、回退 URL 与番剧会话登记表"),
+    "video/state/PlaybackNetworkDiagnostics.kt": ("Features/Player/PlaybackNetworkDiagnostics.swift", "播放恢复时间线合并、请求 Range 分类与网络诊断报告生成"),
+    "video/ui/overlay/PiliHeaderTriplePressState.kt": ("Features/Detail/PiliHeaderTriplePressPolicy.swift", "顶栏长按三连 200ms 延迟、1200ms 蓄力、400ms 回退与点赞判定"),
+    "video/ui/components/RelatedVideoActionPolicy.kt": ("Features/Detail/RelatedVideoActionPolicy.swift", "相关推荐反馈原因、隐藏 BVID 过滤与标题关键词提取"),
+    "home/HomeHeaderScrollState.kt": ("Features/Home/HomeHeaderScrollState.swift", "首页顶栏偏移/折叠状态所有者、回顶锁与回顶跟手揭示进度"),
+    "video/ui/components/ReplyPreviewState.kt": ("Features/Detail/ReplyPreviewCache.swift", "楼中楼预览补拉缓存（账号/主体隔离、60 秒新鲜度、128 条上限）"),
+    "plugin/SponsorBlockCidReplacement.kt": ("Features/Plugin/SponsorBlockCidReplacementPolicy.swift", "SponsorBlock CID 替换候选（单 P、时长匹配、非互动视频）与配置允许条件"),
+    "nearby/NearbyPlaybackProgress.kt": ("Features/Live/NearbyPlaybackProgressPolicy.swift", "对端播放进度合理区间、按时间戳估算进度、时长格式与确定性主叫方向"),
 }
 
 FEATURE_AREA = {

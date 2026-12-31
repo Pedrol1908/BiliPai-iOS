@@ -12,6 +12,10 @@ struct VideoNoteBlock: Equatable {
     var cid: Int64 = 0
     var index: Int = 0
     var cidCount: Int = 0
+    var italic: Bool = false
+    var underline: Bool = false
+    var strikethrough: Bool = false
+    var label: String = ""
 
     static func makeText(_ text: String, bold: Bool = false, highlight: Bool = false, unorderedList: Bool = false) -> VideoNoteBlock {
         VideoNoteBlock(kind: .text, text: text, bold: bold, highlight: highlight, unorderedList: unorderedList)
