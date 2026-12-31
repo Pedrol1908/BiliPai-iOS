@@ -802,6 +802,14 @@ VERIFIED_PORTS = {
     "widget/KeepsakeMoodWidgetPolicy.kt": ("Features/Profile/KeepsakeMoodWidgetPolicy.swift", "纪念册小组件展示模型、问候语、每日一句与深链解析"),
     "home/components/LiquidGlassSelectionContentPolicy.kt": ("Features/Home/LiquidGlassSelectionContentPolicy.swift", "底栏液态玻璃选中内容色（可见/导出）与前景层级判定"),
     "dynamic/components/ImageSaveLocationPolicy.kt": ("Features/Dynamic/ImageSaveLocationPolicy.swift", "图片保存目标判定（SAF 树 URI/MediaStore）与默认相册相对路径"),
+    "dynamic/model/LiveContentModels.kt": ("Features/Dynamic/LiveContentModels.swift", "动态直播内容 JSON 模型（LiveContentInfo/LivePlayInfo/WatchedShow）"),
+    "video/companion/VideoCompanionSnapshotModels.kt": ("Features/Player/VideoCompanionSnapshotModels.swift", "陪伴播放章节切分（标记/300s 分段）、轨道与播放快照模型"),
+    "tile/QuickSettingsTilePolicy.kt": ("Features/Settings/QuickSettingsTilePolicy.swift", "音频/无痕快捷开关展示状态、副标题与内容描述"),
+    "live/components/DanmakuEmoticonMapper.kt": ("Features/Live/DanmakuEmoticonMapper.swift", "直播弹幕表情映射合并与 [xxx] 文本分段解析"),
+    "video/ui/overlay/VideoProgressBarLayoutPolicy.kt": ("Features/Detail/VideoProgressBarLayoutPolicy.swift", "进度条按窗口宽度分段尺寸与预览区高度"),
+    "video/ui/overlay/LandscapeEndDrawerLayoutPolicy.kt": ("Features/Detail/LandscapeEndDrawerLayoutPolicy.swift", "横屏结束抽屉按窗口宽度尺寸规格与预留宽度"),
+    "video/ui/section/VideoPlayerUiLayoutPolicy.kt": ("Features/Detail/VideoPlayerUiLayoutPolicy.swift", "播放器手势/恢复按钮/长按徽标尺寸与矮窗口收紧"),
+    "plugin/js/BiliPaiJsLayoutPresetStore.kt": ("Features/Plugin/BiliPaiJsLayoutPresetStore.swift", ".bplayout 布局预设解析校验/编码/UserDefaults 存取"),
 }
 
 FEATURE_AREA = {
