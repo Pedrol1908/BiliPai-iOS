@@ -16,6 +16,8 @@ final class ResumableFileDownloader: NSObject, URLSessionDownloadDelegate {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 30
         config.timeoutIntervalForResource = 3600
+        let wifiOnly = UserDefaults.standard.object(forKey: "bilipai.download.wifiOnly") as? Bool ?? false
+        config.allowsCellularAccess = !wifiOnly
         session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
     }
 

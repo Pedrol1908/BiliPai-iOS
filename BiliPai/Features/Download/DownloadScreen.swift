@@ -3,6 +3,7 @@ import AVKit
 
 struct DownloadScreen: View {
     @ObservedObject var manager: DownloadManager
+    @AppStorage("bilipai.download.wifiOnly") private var wifiOnly = false
     @State private var playingRecord: DownloadRecord?
 
     var body: some View {
@@ -29,6 +30,11 @@ struct DownloadScreen: View {
                         Label("全部继续", systemImage: "play.circle")
                     }
                     .disabled(!manager.records.contains { !$0.completed && (manager.status(of: $0) == .paused || manager.status(of: $0) == .failed) })
+                    Button {
+                        wifiOnly.toggle()
+                    } label: {
+                        Label(wifiOnly ? "仅 Wi-Fi 下载：已开启" : "仅 Wi-Fi 下载：已关闭", systemImage: wifiOnly ? "wifi" : "wifi.slash")
+                    }
                     Button(role: .destructive) { manager.clearCompleted() } label: {
                         Label("清除已完成", systemImage: "trash")
                     }
@@ -53,6 +59,9 @@ struct DownloadScreen: View {
             Label("已完成 \(done)", systemImage: "checkmark.circle").foregroundStyle(.green)
             Label("队列中 \(active)", systemImage: "arrow.down.circle").foregroundStyle(BiliPalette.rose)
             Spacer()
+            if wifiOnly {
+                Label("仅 Wi-Fi", systemImage: "wifi").font(.caption2).foregroundStyle(BiliPalette.sky)
+            }
             Text(ByteCountFormatter.string(fromByteCount: manager.totalStorageBytes, countStyle: .file))
                 .foregroundStyle(.secondary)
         }

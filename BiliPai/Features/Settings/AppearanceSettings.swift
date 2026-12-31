@@ -188,6 +188,7 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var tabBar = TabBarSettings.shared
     @ObservedObject var webdavStore = WebDavBackupStore.shared
     @ObservedObject var subtitleDisplay = SubtitleDisplaySettings.shared
+    @AppStorage("bilipai.download.wifiOnly") private var downloadWifiOnly = false
     @State private var ruleText = ""
     @State private var status = ""
     @State private var jsName = ""
@@ -433,6 +434,11 @@ struct AppearanceSettingsSheet: View {
                     } label: {
                         Label("权限管理", systemImage: "lock.shield")
                     }
+                }
+                Section("离线下载") {
+                    Toggle("仅 Wi-Fi 下载", isOn: $downloadWifiOnly)
+                    Text("开启后离线下载只允许通过 Wi-Fi 传输；蜂窝网络下任务会失败，可在连接 Wi-Fi 后继续重试。")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
                 Section("设置备份") {
                     Button {

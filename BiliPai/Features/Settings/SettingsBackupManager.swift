@@ -96,6 +96,7 @@ enum SettingsBackupManager {
         if key.hasPrefix("bilipai.notify.") { return true }
         if key.hasPrefix("bilipai.filter.history.") { return true }
         if key.hasPrefix("bilipai.blockedUp.") { return true }
+        if key.hasPrefix("bilipai.download.") { return true }
         return fixedKeys.contains(key)
     }
 
