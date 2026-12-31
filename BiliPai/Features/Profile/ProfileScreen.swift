@@ -15,6 +15,21 @@ struct ProfileScreen: View {
     @State private var selectedHistoryIDs: Set<String> = []
     @State private var showBatchHistoryConfirm = false
     @State private var folderQuery = ""
+    @State private var historyFilter = 0
+
+    private var filteredHistory: [HistoryEntry] {
+        guard historyFilter != 0 else { return model.history }
+        return model.history.filter { entry in
+            let business = entry.history?.business ?? "archive"
+            switch historyFilter {
+            case 1: return business == "archive"
+            case 2: return business == "pgc"
+            case 3: return business == "live"
+            case 4: return business == "article"
+            default: return true
+            }
+        }
+    }
 
     private var trimmedFolderQuery: String { folderQuery.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -190,10 +205,19 @@ struct ProfileScreen: View {
                 }
                 if model.searchingHistory { ProgressView().scaleEffect(0.7) }
             }
-            if selectingHistory && !model.history.isEmpty {
+            Picker("历史类型", selection: $historyFilter) {
+                Text("全部").tag(0)
+                Text("视频").tag(1)
+                Text("番剧").tag(2)
+                Text("直播").tag(3)
+                Text("专栏").tag(4)
+            }
+            .pickerStyle(.segmented)
+            .onChange(of: historyFilter) { _, _ in selectedHistoryIDs.removeAll() }
+            if selectingHistory && !filteredHistory.isEmpty {
                 HStack(spacing: 12) {
                     Text("已选 \(selectedHistoryIDs.count)").font(.caption.weight(.semibold))
-                    Button("全选") { selectedHistoryIDs = Set(model.history.map { $0.id }) }
+                    Button("全选") { selectedHistoryIDs = Set(filteredHistory.map { $0.id }) }
                     Button("删除选中") { if !selectedHistoryIDs.isEmpty { showBatchHistoryConfirm = true } }
                         .disabled(selectedHistoryIDs.isEmpty)
                 }
@@ -201,8 +225,10 @@ struct ProfileScreen: View {
             }
             if model.history.isEmpty {
                 Text("暂无历史记录").font(.footnote).foregroundStyle(.secondary)
+            } else if filteredHistory.isEmpty {
+                Text("该类型暂无历史记录").font(.footnote).foregroundStyle(.secondary)
             } else {
-                ForEach(model.history) { entry in
+                ForEach(filteredHistory) { entry in
                     if selectingHistory {
                         Button {
                             if selectedHistoryIDs.contains(entry.id) { selectedHistoryIDs.remove(entry.id) } else { selectedHistoryIDs.insert(entry.id) }
