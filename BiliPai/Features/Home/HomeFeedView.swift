@@ -6,6 +6,7 @@ struct HomeFeedView: View {
     @State private var showListen = false
     @State private var showCategory = false
     @State private var showStory = false
+    @State private var showWeekly = false
     @ObservedObject private var appearance = AppearanceSettings.shared
     @ObservedObject private var lastPlayback = LastPlaybackStore.shared
     @ObservedObject private var sleepReminder = SleepReminderSettings.shared
@@ -59,6 +60,9 @@ struct HomeFeedView: View {
                         Button { showStory = true } label: {
                             Image(systemName: "rectangle.portrait.on.rectangle.portrait").foregroundStyle(.primary)
                         }
+                        Button { showWeekly = true } label: {
+                            Image(systemName: "calendar").foregroundStyle(.primary)
+                        }
                     }
                 }
             }
@@ -74,6 +78,11 @@ struct HomeFeedView: View {
             }
             .sheet(isPresented: $showSearch) {
                 SearchScreen(api: api, vault: vault)
+            }
+            .sheet(isPresented: $showWeekly) {
+                NavigationStack {
+                    WeeklySeriesView(api: api, vault: vault)
+                }
             }
             .fullScreenCover(isPresented: $showListen) {
                 ListenVideoMode(api: api, vault: vault, queue: model.items)
