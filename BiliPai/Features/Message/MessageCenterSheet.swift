@@ -229,7 +229,7 @@ struct MessageCenterSheet: View {
         let reply = item.item?.targetReplyContent ?? ""
         let source = item.item?.sourceContent ?? ""
         let title = item.item?.title ?? ""
-        return messageRow(avatar: item.user?.avatar, name: name, action: "回复了我", body: reply.isEmpty ? source : reply, title: title, time: model.timeText(item.replyTime?.value))
+        return messageRow(avatar: item.user?.avatar, name: name, action: "回复了我", body: reply.isEmpty ? source : reply, title: title, time: model.timeText(item.replyTime?.value), bvid: Self.extractBV(item.item?.uri) ?? Self.extractBV(item.item?.nativeUri))
     }
 
     private var atList: some View {
@@ -245,7 +245,7 @@ struct MessageCenterSheet: View {
         let name = item.user?.nickname ?? "用户"
         let content = item.item?.sourceContent ?? ""
         let title = item.item?.title ?? ""
-        return messageRow(avatar: item.user?.avatar, name: name, action: "@了我", body: content, title: title, time: model.timeText(item.atTime?.value))
+        return messageRow(avatar: item.user?.avatar, name: name, action: "@了我", body: content, title: title, time: model.timeText(item.atTime?.value), bvid: Self.extractBV(item.item?.uri) ?? Self.extractBV(item.item?.nativeUri))
     }
 
     private var likeList: some View {
@@ -264,7 +264,7 @@ struct MessageCenterSheet: View {
         let total = item.counts?.value ?? item.users?.count ?? 0
         let action = total > 1 ? "等 \(total) 人赞了" : "赞了"
         let title = item.item?.title ?? ""
-        return messageRow(avatar: first?.avatar, name: name, action: action, body: "", title: title, time: model.timeText(item.likeTime?.value))
+        return messageRow(avatar: first?.avatar, name: name, action: action, body: "", title: title, time: model.timeText(item.likeTime?.value), bvid: Self.extractBV(item.item?.uri) ?? Self.extractBV(item.item?.nativeUri))
     }
 
     private var systemList: some View {
@@ -280,7 +280,26 @@ struct MessageCenterSheet: View {
         }
     }
 
-    private func messageRow(avatar: String?, name: String, action: String, body: String, title: String, time: String) -> some View {
+    static func extractBV(_ text: String?) -> String? {
+        guard let text, let range = text.range(of: "BV[0-9A-Za-z]{10}", options: .regularExpression) else { return nil }
+        return String(text[range])
+    }
+
+    @ViewBuilder
+    private func messageRow(avatar: String?, name: String, action: String, body: String, title: String, time: String, bvid: String? = nil) -> some View {
+        if let bvid, !bvid.isEmpty {
+            NavigationLink {
+                VideoDetailView(bvid: bvid, api: api, vault: api.vault)
+            } label: {
+                messageRowContent(avatar: avatar, name: name, action: action, body: body, title: title, time: time)
+            }
+            .buttonStyle(.plain)
+        } else {
+            messageRowContent(avatar: avatar, name: name, action: action, body: body, title: title, time: time)
+        }
+    }
+
+    private func messageRowContent(avatar: String?, name: String, action: String, body: String, title: String, time: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             AsyncImage(url: URL(string: avatar ?? "")) { phase in
                 if case .success(let img) = phase { img.resizable().scaledToFill() }
