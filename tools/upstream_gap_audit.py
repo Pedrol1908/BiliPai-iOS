@@ -347,6 +347,38 @@ VERIFIED_PORTS = {
         "Features/Download/OfflineVideoRoutingPolicy.swift",
         "无网络时按 bvid/cid 从已完成下载任务选择离线播放任务",
     ),
+    "home/HomeOverlayMotionPolicy.kt": (
+        "Features/Home/HomeOverlayMotionPolicy.swift",
+        "首页刷新提示/撤销按钮/预览浮层/侧边导航动效时长规格",
+    ),
+    "home/components/BottomBarSearchContentLayout.kt": (
+        "Features/Home/BottomBarSearchContentLayout.swift",
+        "底栏搜索图标到输入框前缘随进度连续插值的内边距计算",
+    ),
+    "settings/update/AppUpdateUiPolicy.kt": (
+        "Features/Settings/AppUpdateUiPolicy.swift",
+        "更新弹窗模式、自动检查副标题与入口自动检查条件",
+    ),
+    "login/GeetestConfigPolicy.kt": (
+        "Features/Login/GeetestConfigPolicy.swift",
+        "解析极验配置 JSON、错误原因与补全 gt/challenge/offline/product 等字段",
+    ),
+    "login/LoginCaptchaRetryPolicy.kt": (
+        "Features/Login/LoginCaptchaRetryPolicy.swift",
+        "解析 -105 重试 URL 中 recaptcha_token/gee_gt/gee_challenge 并解码",
+    ),
+    "login/BilibiliLoginQr.kt": (
+        "Features/Login/BilibiliLoginQr.swift",
+        "解析网页/TV 登录二维码链接、校验 32 位 hex key 与生成确认页/来源地址",
+    ),
+    "login/TvQrConfirmationPolicy.kt": (
+        "Features/Login/TvQrConfirmationPolicy.swift",
+        "校验 SESSDATA/CSRF 合法性并构造 TV 扫码确认 Cookie",
+    ),
+    "login/LoginUtils.kt": (
+        "Features/Login/LoginUtils.swift",
+        "Web 登录页布局优化注入 JS 常量",
+    ),
 }
 
 FEATURE_AREA = {

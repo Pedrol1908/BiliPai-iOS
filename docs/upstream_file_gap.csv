@@ -409,7 +409,7 @@ home,home/HomeLiveTabRoutingPolicy.kt,2138,open,,Features/Home,,无直接同名 
 home,home/HomeMemoryRecovery.kt,6210,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeNativePagerDrawerGesture.kt,6111,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeNotInterestedPolicy.kt,9647,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeOverlayMotionPolicy.kt,1104,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeOverlayMotionPolicy.kt,1104,ported_verified,Features/Home/HomeOverlayMotionPolicy.swift,Features/Home,,首页刷新提示/撤销按钮/预览浮层/侧边导航动效时长规格
 home,home/HomePagerCoordinator.kt,3900,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomePagerPageWork.kt,1759,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomePagerSyncEffects.kt,7084,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -470,7 +470,7 @@ home,home/components/BottomBarGlassMaterialPolicy.kt,5922,open,,Features/Home,,�
 home,home/components/BottomBarLiquidSegmentedControl.kt,41465,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarLiveIcons.kt,2970,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarMatchedLiquidChrome.kt,29306,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/BottomBarSearchContentLayout.kt,1091,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/BottomBarSearchContentLayout.kt,1091,ported_verified,Features/Home/BottomBarSearchContentLayout.swift,Features/Home,android_compose_ui,底栏搜索图标到输入框前缘随进度连续插值的内边距计算
 home,home/components/BottomBarSearchLayoutState.kt,8829,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarSuggestionPolicy.kt,3649,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarTypographySpec.kt,3965,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -732,18 +732,18 @@ login,login/BiliPaiTransferCrypto.kt,7901,open,,Features/Login + Features/Profil
 login,login/BiliPaiTransferKeyStore.kt,1438,open,,Features/Login + Features/Profile/QRLoginSheet,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiTransferScanner.kt,22537,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiTransferSession.kt,9317,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/BilibiliLoginQr.kt,2191,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/BilibiliLoginQr.kt,2191,ported_verified,Features/Login/BilibiliLoginQr.swift,Features/Login + Features/Profile/QRLoginSheet,,解析网页/TV 登录二维码链接、校验 32 位 hex key 与生成确认页/来源地址
 login,login/CaptchaManager.kt,18495,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/CaptchaWebActivity.kt,3175,open,,Features/Login + Features/Profile/QRLoginSheet,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/GeetestConfigPolicy.kt,1451,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/GeetestConfigPolicy.kt,1451,ported_verified,Features/Login/GeetestConfigPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析极验配置 JSON、错误原因与补全 gt/challenge/offline/product 等字段
 login,login/LoginAppAuthPolicy.kt,3652,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/LoginCaptchaRetryPolicy.kt,1465,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/LoginCaptchaRetryPolicy.kt,1465,ported_verified,Features/Login/LoginCaptchaRetryPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析 -105 重试 URL 中 recaptcha_token/gee_gt/gee_challenge 并解码
 login,login/LoginComponents.kt,43337,open,,Features/Login + Features/Profile/QRLoginSheet,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginCookieImportPolicy.kt,1432,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginPhonePolicy.kt,6892,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginRiskPolicy.kt,3234,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginScreen.kt,77182,open,,Features/Login + Features/Profile/QRLoginSheet,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/LoginUtils.kt,981,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/LoginUtils.kt,981,ported_verified,Features/Login/LoginUtils.swift,Features/Login + Features/Profile/QRLoginSheet,,Web 登录页布局优化注入 JS 常量
 login,login/LoginViewModel.kt,52574,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/OfficialQrAuthorizationContent.kt,7857,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/OfficialQrAuthorizationService.kt,9282,open,,Features/Login + Features/Profile/QRLoginSheet,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -751,7 +751,7 @@ login,login/OfficialQrAuthorizationViewModel.kt,5283,open,,Features/Login + Feat
 login,login/PiliPlusLoginIdentityPolicy.kt,1914,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/PiliPlusLoginIdentityStore.kt,1323,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/QrTransferModels.kt,6450,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/TvQrConfirmationPolicy.kt,1377,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/TvQrConfirmationPolicy.kt,1377,ported_verified,Features/Login/TvQrConfirmationPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,校验 SESSDATA/CSRF 合法性并构造 TV 扫码确认 Cookie
 matchinfo,matchinfo/MatchInfoScreen.kt,13658,open,,Features/Esports/SeasonDetailSheet,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 matchinfo,matchinfo/MatchInfoViewModel.kt,2822,open,,Features/Esports/SeasonDetailSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/ChatEmotePanel.kt,3945,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1214,7 +1214,7 @@ settings,settings/update/AppUpdateInstaller.kt,1859,open,,Features/Settings,,无
 settings,settings/update/AppUpdateMirrorPolicy.kt,1923,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/AppUpdateMirrorUi.kt,11359,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/AppUpdateReleaseNotesPolicy.kt,1941,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/update/AppUpdateUiPolicy.kt,1025,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/update/AppUpdateUiPolicy.kt,1025,ported_verified,Features/Settings/AppUpdateUiPolicy.swift,Features/Settings,,更新弹窗模式、自动检查副标题与入口自动检查条件
 settings,settings/update/Material3AppUpdateDialog.kt,12577,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/MiuixAppUpdateDialog.kt,12861,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/webdav/WebDavAutoBackupWorker.kt,2623,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销

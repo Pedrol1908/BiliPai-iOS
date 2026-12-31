@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**82**
+- 已核销（ported_verified）：**90**
 - 同名/词干候选（name_match_candidate）：**86**
-- 未核销缺口（open + name_match_candidate）：**1806**
+- 未核销缺口（open + name_match_candidate）：**1798**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -28,11 +28,11 @@
 | `download` | 46 | 13 | 2 | 33 | 9 | Features/Download |
 | `dynamic` | 100 | 5 | 7 | 95 | 28 | Features/Dynamic |
 | `following` | 11 | 0 | 0 | 11 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 10 | 2 | 216 | 47 | Features/Home |
+| `home` | 226 | 12 | 2 | 214 | 47 | Features/Home |
 | `list` | 48 | 2 | 3 | 46 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 7 | 8 | 83 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
-| `login` | 27 | 0 | 0 | 27 | 5 | Features/Login + Features/Profile/QRLoginSheet |
+| `login` | 27 | 5 | 0 | 22 | 5 | Features/Login + Features/Profile/QRLoginSheet |
 | `matchinfo` | 2 | 0 | 0 | 2 | 1 | Features/Esports/SeasonDetailSheet |
 | `message` | 40 | 0 | 3 | 40 | 23 | Features/Message + Features/Share |
 | `nearby` | 20 | 0 | 0 | 20 | 3 | 无（近场互传未迁移） |
@@ -44,7 +44,7 @@
 | `profile` | 34 | 4 | 3 | 30 | 10 | Features/Profile |
 | `screenshot` | 8 | 0 | 0 | 8 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
 | `search` | 32 | 4 | 3 | 28 | 6 | Features/Discover |
-| `settings` | 232 | 14 | 16 | 218 | 63 | Features/Settings |
+| `settings` | 232 | 15 | 16 | 217 | 63 | Features/Settings |
 | `share` | 10 | 0 | 0 | 10 | 4 | Features/Share |
 | `space` | 36 | 0 | 3 | 36 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
@@ -90,10 +90,12 @@
 | `dynamic/DynamicTimelineRequestPolicy.kt` | `Features/Dynamic/DynamicTimelineRequestPolicy.swift` | 动态时间线请求类型与令牌匹配判定（单令牌与按类型令牌表） |
 | `dynamic/components/DynamicTimePolicy.kt` | `Features/Dynamic/DynamicTimePolicy.swift` | 优先使用发布秒级时间戳格式化为刚刚/分钟/小时/天前，缺失时回退原始文本；已接入 DynamicScreen 作者时间显示 |
 | `home/HomeDrawerGesturePolicy.kt` | `Features/Home/HomeDrawerGesturePolicy.swift` | 抽屉打开状态手势启用与首分页右滑打开抽屉条件 |
+| `home/HomeOverlayMotionPolicy.kt` | `Features/Home/HomeOverlayMotionPolicy.swift` | 首页刷新提示/撤销按钮/预览浮层/侧边导航动效时长规格 |
 | `home/HomeTopTabRevealPolicy.kt` | `Features/Home/HomeTopTabRevealPolicy.swift` | 首页隐藏顶部分类时有效高度与统一面板/非统一面板顶栏高度计算 |
 | `home/HomeVisibleItemKeyCache.kt` | `Features/Home/HomeVisibleItemKeyCache.swift` | 可见项 key 集合未变化时复用旧集合 |
 | `home/HomeWaterfallMotionSpec.kt` | `Features/Home/HomeWaterfallMotionSpec.swift` | 瀑布流淡入/展开/淡出与横幅入场时长参数 |
 | `home/TodayWatchMotionPolicy.kt` | `Features/Home/TodayWatchMotionPolicy.swift` | 今日必看瀑布流非线性延迟（基准/指数/上限钳制） |
+| `home/components/BottomBarSearchContentLayout.kt` | `Features/Home/BottomBarSearchContentLayout.swift` | 底栏搜索图标到输入框前缘随进度连续插值的内边距计算 |
 | `home/components/DrawerMotionBudgetPolicy.kt` | `Features/Home/DrawerMotionBudgetPolicy.swift` | 抽屉过渡中降级运动预算、模糊开关与低预算强制关闭 |
 | `home/components/HomeRefreshMotionSpec.kt` | `Features/Home/HomeRefreshMotionSpec.swift` | MD3/iOS 下拉刷新弹簧阻尼与刚度参数 |
 | `home/components/HomeSelectionIndicatorPolicy.kt` | `Features/Home/HomeSelectionIndicatorPolicy.swift` | 首页选中指示器胶囊/下划线样式选择 |
@@ -108,6 +110,11 @@
 | `live/LivePlayerPipPolicy.kt` | `Features/Live/LivePlayerPipPolicy.swift` | 直播画中画按钮显示与后台/画中画暂停判定 |
 | `live/LiveRoomGridCells.kt` | `Features/Live/LiveRoomGridCells.swift` | 直播房间网格按可用宽度计算列数与列宽分配 |
 | `live/LiveSuperChatMenuPausePolicy.kt` | `Features/Live/LiveSuperChatMenuPausePolicy.swift` | SuperChat 多菜单引用计数暂停与关闭后恢复秒数计算 |
+| `login/BilibiliLoginQr.kt` | `Features/Login/BilibiliLoginQr.swift` | 解析网页/TV 登录二维码链接、校验 32 位 hex key 与生成确认页/来源地址 |
+| `login/GeetestConfigPolicy.kt` | `Features/Login/GeetestConfigPolicy.swift` | 解析极验配置 JSON、错误原因与补全 gt/challenge/offline/product 等字段 |
+| `login/LoginCaptchaRetryPolicy.kt` | `Features/Login/LoginCaptchaRetryPolicy.swift` | 解析 -105 重试 URL 中 recaptcha_token/gee_gt/gee_challenge 并解码 |
+| `login/LoginUtils.kt` | `Features/Login/LoginUtils.swift` | Web 登录页布局优化注入 JS 常量 |
+| `login/TvQrConfirmationPolicy.kt` | `Features/Login/TvQrConfirmationPolicy.swift` | 校验 SESSDATA/CSRF 合法性并构造 TV 扫码确认 Cookie |
 | `onboarding/OnboardingMotionPolicy.kt` | `Features/Onboarding/OnboardingMotionPolicy.swift` | 引导页分页/浮动/光晕/卡片动效规格与减少动态效果模式 |
 | `onboarding/UserAgreementPolicy.kt` | `Features/Onboarding/UserAgreementPolicy.swift` | 使用约定条款、频道链接与全部勾选确认条件 |
 | `profile/OfficialWallpaperSelectionPolicy.kt` | `Features/Profile/OfficialWallpaperSelectionPolicy.swift` | 官方壁纸缩略图/详情图 URL 选择与归一化 |
@@ -131,6 +138,7 @@
 | `settings/SettingsVisualSpec.kt` | `Features/Settings/SettingsVisualSpec.swift` | 设置页视觉尺寸规范（水平边距/分组间距/圆角/图标气泡等）与滚动宿主枚举 |
 | `settings/SystemBrightnessPermissionPolicy.kt` | `Features/Settings/SystemBrightnessPermissionPolicy.swift` | 系统亮度开关启用/禁用/请求权限动作与归一化 |
 | `settings/policy/AppearanceSettingsLayoutPolicy.kt` | `Features/Settings/AppearanceSettingsLayoutPolicy.swift` | 外观设置页可展开/紧凑模式底部留白计算 |
+| `settings/update/AppUpdateUiPolicy.kt` | `Features/Settings/AppUpdateUiPolicy.swift` | 更新弹窗模式、自动检查副标题与入口自动检查条件 |
 | `settings/webdav/WebDavBackupAutoSchedulePolicy.kt` | `Features/Settings/WebDavBackupAutoSchedulePolicy.swift` | WebDAV 自动备份 24h 间隔/2h 弹性与配置完整性判断 |
 | `story/StoryFeedPolicy.kt` | `Features/Story/StoryFeedPolicy.swift` | 故事流 aid/bvid/id 身份去重、合并与续页 aid 推导；已通过 storyFeedItems 接入 StoryModel 加载与去重 |
 | `watchlater/WatchLaterLayoutPolicy.kt` | `Features/WatchLater/WatchLaterLayoutPolicy.swift` | 列表最大宽度 480 与自适应列数计算；已接入 WatchLaterScreen 最大宽度约束 |
@@ -266,7 +274,7 @@
 - `following/FollowGroupOrderPolicy.kt`（1576 B）
 - …其余 3 个见 CSV
 
-### `home`（未核销 216 / 共 226）
+### `home`（未核销 214 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -276,7 +284,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 208 个见 CSV
+- …其余 206 个见 CSV
 
 ### `list`（未核销 46 / 共 48）
 
@@ -309,7 +317,7 @@
 - `livesite/LiveSite.kt`（2055 B）
 - `livesite/LiveSiteRegistry.kt`（363 B）
 
-### `login`（未核销 27 / 共 27）
+### `login`（未核销 22 / 共 27）
 
 - `login/LoginScreen.kt`（77182 B） [platform_hint: android_compose_ui]
 - `login/LoginViewModel.kt`（52574 B）
@@ -319,7 +327,7 @@
 - `login/CaptchaManager.kt`（18495 B）
 - `login/BiliPaiTransferSession.kt`（9317 B）
 - `login/OfficialQrAuthorizationService.kt`（9282 B） [platform_hint: android_service]
-- …其余 19 个见 CSV
+- …其余 14 个见 CSV
 
 ### `matchinfo`（未核销 2 / 共 2）
 
@@ -429,7 +437,7 @@
 - `search/SearchTopBar.kt`（24324 B） [platform_hint: android_compose_ui]
 - …其余 20 个见 CSV
 
-### `settings`（未核销 218 / 共 232）
+### `settings`（未核销 217 / 共 232）
 
 - `settings/screen/PlaybackSettingsScreen.kt`（300210 B） [platform_hint: android_compose_ui]
 - `settings/highlights/UpdateHighlightPolicy.kt`（220870 B）
@@ -439,7 +447,7 @@
 - `settings/SettingsAssistantScreen.kt`（135569 B） [platform_hint: android_compose_ui]
 - `settings/SettingsAdditionalDirectory.kt`（125586 B）
 - `settings/SettingsAssistantViewModel.kt`（105763 B）
-- …其余 210 个见 CSV
+- …其余 209 个见 CSV
 
 ### `share`（未核销 10 / 共 10）
 
