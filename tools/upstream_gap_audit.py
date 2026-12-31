@@ -518,6 +518,16 @@ VERIFIED_PORTS = {
     "list/CommonListVideoNavigationPolicy.kt": ("Features/Profile/CommonListVideoNavigationPolicy.swift", "通用列表视频点击 lookupKey/bvid/cid/封面/竖屏导航请求解析"),
     "plugin/googlecast/GoogleCastRoutePolicy.kt": ("Features/Plugin/GoogleCastRoutePolicy.swift", "过滤默认/蓝牙/不支持投屏路由并生成插件路由（空名称回退 Unknown Device）"),
     "download/DownloadListNavigationPolicy.kt": ("Features/Download/DownloadListNavigationPolicy.swift", "下载任务离线/在线点击目标、全部暂停/继续包含条件与离线文件解析"),
+    "video/ui/overlay/VideoOverlayChromeMotion.kt": ("Features/Player/VideoOverlayChromeMotion.swift", "播放器遮罩/控制栏/锁屏按钮共用 200ms 动效规格"),
+    "home/TodayWatchRefreshPolicy.kt": ("Features/Home/TodayWatchRefreshPolicy.swift", "今日推荐单自动重建条件与手动刷新收集已消费 bvid"),
+    "live/LiveShieldRules.kt": ("Features/Live/LiveShieldRules.swift", "直播屏蔽等级/排名/认证规则更新、失败收集、云端回读合并与保存流程"),
+    "live/LiveRoomMetadataPolicy.kt": ("Features/Live/LiveRoomMetadataPolicy.swift", "实时标题/观看数/高能榜与视频方向合并，旧快照不覆盖"),
+    "live/LiveDanmakuInfoPolicy.kt": ("Features/Live/LiveDanmakuInfoPolicy.swift", "直播弹幕完整 JSON 编码与勋章名称/等级/颜色解析"),
+    "audio/player/AudioNowPlayingSession.kt": ("Features/Audio/AudioNowPlayingSession.swift", "听歌会话活跃/音频模式返回/悬浮条可见/沉浸封面主色状态发布"),
+    "search/SearchEntryMotionPolicy.kt": ("Features/Discover/SearchEntryMotionPolicy.swift", "底栏搜索进入/退出动效规格与减少动态效果分支"),
+    "plugin/dlna/DlnaCastRoutePolicy.kt": ("Features/Plugin/DlnaCastRoutePolicy.swift", "DLNA SSDP 设备转路由、路由快照与 ssdp: 选择解析"),
+    "cast/SsdpDevicePresentationPolicy.kt": ("Features/Plugin/SsdpDevicePresentationPolicy.swift", "SSDP 渲染器广告识别/偏好、设备去重与可见设备标题/副标题解析"),
+    "list/PersonalRecapUpSortPolicy.kt": ("Features/Profile/PersonalRecapUpSortPolicy.swift", "年度回顾 UP 主按视频数/估算时长排序与占比"),
 }
 
 FEATURE_AREA = {
