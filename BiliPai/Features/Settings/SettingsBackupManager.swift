@@ -93,6 +93,7 @@ enum SettingsBackupManager {
         if key.hasPrefix("bilipai.live.danmaku.") { return true }
         if key.hasPrefix("bilipai.subtitle.") { return true }
         if key.hasPrefix("bilipai.playback.") { return true }
+        if key.hasPrefix("bilipai.notify.") { return true }
         return fixedKeys.contains(key)
     }
 

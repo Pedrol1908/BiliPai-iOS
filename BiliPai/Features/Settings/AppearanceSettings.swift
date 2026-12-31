@@ -391,6 +391,11 @@ struct AppearanceSettingsSheet: View {
                 }
                 Section("系统") {
                     NavigationLink {
+                        MessageNotificationSettingsView()
+                    } label: {
+                        Label("消息通知", systemImage: "bell.badge")
+                    }
+                    NavigationLink {
                         DiagnosticsView()
                     } label: {
                         Label("诊断信息", systemImage: "stethoscope")
