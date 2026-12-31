@@ -1033,6 +1033,16 @@ VERIFIED_PORTS = {
     "bangumi/BangumiPlayerOverlayPolicy.kt": ("Features/Bangumi/BangumiPlayerOverlayPolicy.swift", "番剧播放浮层：快进 90s、画质标签/选项、选集分页、待播态与控制栏/进度保存门控"),
     "video/player/PlaybackNotificationColorPolicy.kt": ("Features/Player/PlaybackNotificationColorPolicy.swift", "播放通知 colorized 门控、深色判定与通知主色来源选择"),
     "video/subtitle/BiliSubtitlePolicy.kt": ("Features/Detail/BiliSubtitlePolicy.swift", "字幕 URL 规范化/信任校验、轨道键、默认显示模式、文本定位与悬浮层挂载门控"),
+    "dynamic/DynamicInteractionPolicy.kt": ("Features/Dynamic/DynamicInteractionPolicy.swift", "动态评论分页结果应用门控、视频/番剧/专栏 Tab 收录判定与评论主体解析"),
+    "dynamic/DynamicCommentLoadPolicy.kt": ("Features/Dynamic/DynamicCommentLoadPolicy.swift", "动态评论每页 30 条、多候选补拉择优与触底加载更多门控"),
+    "search/SearchUiModels.kt": ("Features/Discover/SearchUiModels.swift", "搜索热词/联想模型、本地历史与远端联想合并、HTML 标记清理与紧凑计数格式化"),
+    "space/SpaceTabChromePolicy.kt": ("Features/Discover/SpaceTabChromePolicy.swift", "空间主 Tab/投稿 Tab/次级切换段控样式、投稿工具栏自适应与拖动滚动增量"),
+    "video/note/VideoNoteEditorStatePolicy.kt": ("Features/Video/VideoNoteEditorStatePolicy.swift", "视频笔记草稿未保存判定、主操作文案、纯函数式追加与可辨认撤销"),
+    "live/LiveRoomPreferences.kt": ("Features/Live/LiveRoomPreferencesPolicy.swift", "SuperChat 样式预览合并与弹幕拖动/待确认提交状态机"),
+    "plugin/SponsorBlockConfigStore.kt": ("Features/Plugin/SponsorBlockConfigPolicy.swift", "播放/Feed 徽标配置启用门控、加载归一化与身份合并决策"),
+    "video/danmaku/WebMaskParser.kt": ("Features/Detail/WebMaskParser.swift", "WebMask 二进制索引（MASK 头/16 字节条目）与 GZIP 分块帧流解析"),
+    "space/SpacePlaybackPolicy.kt": ("Features/Discover/SpacePlaybackPolicy.swift", "空间收藏管理权限、合集是否还有更多、空间视频外部播放列表与观看定位"),
+    "plugin/VideoTagFilter.kt": ("Features/Plugin/VideoTagFilterPolicy.swift", "视频标签关键词归一化/匹配、限流错误判定、缓存 TTL 与失败/限流退避冷却"),
 }
 
 FEATURE_AREA = {

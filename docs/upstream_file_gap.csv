@@ -250,7 +250,7 @@ dynamic,dynamic/DynamicAccountCachePolicy.kt,244,ported_verified,Features/Dynami
 dynamic,dynamic/DynamicAuthorSearchPolicy.kt,1995,ported_verified,Features/Dynamic/DynamicAuthorSearchPolicy.swift,Features/Dynamic,,动态关注 UP 搜索预填、拼音匹配、排序与联想模型
 dynamic,dynamic/DynamicBackToTopPolicy.kt,1060,ported_verified,Features/Dynamic/DynamicBackToTopPolicy.swift,Features/Dynamic,,动态页回到顶部/刷新动作计划与回到顶部按钮显示阈值
 dynamic,dynamic/DynamicBottomBarScrollPolicy.kt,1752,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicCommentLoadPolicy.kt,10249,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicCommentLoadPolicy.kt,10249,ported_verified,Features/Dynamic/DynamicCommentLoadPolicy.swift,Features/Dynamic,,动态评论每页 30 条、多候选补拉择优与触底加载更多门控
 dynamic,dynamic/DynamicCommentReplyPolicy.kt,6175,ported_verified,Features/Dynamic/DynamicCommentReplyPolicy.swift,Features/Dynamic,,动态评论回复目标、删除/替换与点赞/点踩本地状态
 dynamic,dynamic/DynamicContentFilterProjection.kt,2439,ported_verified,Features/Dynamic/DynamicContentFilterProjection.swift,Features/Dynamic,,动态时间线与用户投稿共用屏蔽规则判定（黑名单用户/关键词/过滤范围）
 dynamic,dynamic/DynamicDeferredStartupPolicy.kt,647,ported_verified,Features/Dynamic/DynamicDeferredStartupPolicy.swift,Features/Dynamic,,动态启动占位状态与延迟缓存应用门控
@@ -260,7 +260,7 @@ dynamic,dynamic/DynamicDetailViewModel.kt,5872,open,,Features/Dynamic,,无直接
 dynamic,dynamic/DynamicFeedFilterPolicy.kt,6384,ported_verified,Features/Dynamic/DynamicFeedFilterPolicy.swift,Features/Dynamic,,动态类型过滤状态（转发/抽奖/商品/预约/专栏/直播推荐/充电专属）与作者分组过滤
 dynamic,dynamic/DynamicForwardCountPolicy.kt,812,ported_verified,Features/Dynamic/DynamicForwardCountPolicy.swift,Features/Dynamic,,转发确认后本地动态卡片计数乐观 +1
 dynamic,dynamic/DynamicIncrementalRefreshPolicy.kt,3547,ported_verified,Features/Dynamic/DynamicIncrementalRefreshPolicy.swift,Features/Dynamic,,动态增量刷新重叠检测、边界/分隔索引、关注 TTL 与按 UP 过滤页签判定
-dynamic,dynamic/DynamicInteractionPolicy.kt,7637,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicInteractionPolicy.kt,7637,ported_verified,Features/Dynamic/DynamicInteractionPolicy.swift,Features/Dynamic,,动态评论分页结果应用门控、视频/番剧/专栏 Tab 收录判定与评论主体解析
 dynamic,dynamic/DynamicLayoutPolicy.kt,5797,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,,stem 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicLikeCountPolicy.kt,1482,ported_verified,Features/Dynamic/DynamicLikeCountPolicy.swift,Features/Dynamic,,点赞请求门控、点赞状态解析与本地计数/状态乐观增减
 dynamic,dynamic/DynamicPagingSource.kt,2134,ported_verified,Features/Dynamic/DynamicPagingPolicy.swift,Features/Dynamic,,动态时间线偏移分页防环、刷新保留旧尾与页面交互回填合并
@@ -688,7 +688,7 @@ live,live/LiveRoomLayout.kt,12332,open,,Features/Live,android_compose_ui,无直�
 live,live/LiveRoomLayoutPolicy.kt,13268,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveRoomMetadataPolicy.kt,790,ported_verified,Features/Live/LiveRoomMetadataPolicy.swift,Features/Live,,实时标题/观看数/高能榜与视频方向合并，旧快照不覆盖
 live,live/LiveRoomPanels.kt,3624,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveRoomPreferences.kt,10060,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveRoomPreferences.kt,10060,ported_verified,Features/Live/LiveRoomPreferencesPolicy.swift,Features/Live,,SuperChat 样式预览合并与弹幕拖动/待确认提交状态机
 live,live/LiveRoomTheme.kt,3894,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveRoomUpdates.kt,1362,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveSearchResults.kt,3152,ported_verified,Features/Live/LiveSearchResultsPolicy.swift,Features/Live,,直播搜索结果状态（去重合并、总数/下一页/是否还有更多与错误分流）
@@ -876,7 +876,7 @@ plugin,plugin/QuickContentFilterPolicy.kt,5923,ported_verified,Features/Plugin/Q
 plugin,plugin/SponsorBlockCidReplacement.kt,7789,ported_verified,Features/Plugin/SponsorBlockCidReplacementPolicy.swift,Features/Plugin,,SponsorBlock CID 替换候选（单 P、时长匹配、非互动视频）与配置允许条件
 plugin,plugin/SponsorBlockCommunityPolicy.kt,9521,ported_verified,Features/Plugin/SponsorBlockCommunityPolicy.swift,Features/Plugin,,分类行为/说明/颜色/允许动作、服务器 URL 规范化、用户 ID 校验与数据源模式（配合 SponsorBlockModels.swift）
 plugin,plugin/SponsorBlockCommunityUserDialog.kt,15036,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/SponsorBlockConfigStore.kt,3236,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/SponsorBlockConfigStore.kt,3236,ported_verified,Features/Plugin/SponsorBlockConfigPolicy.swift,Features/Plugin,,播放/Feed 徽标配置启用门控、加载归一化与身份合并决策
 plugin,plugin/SponsorBlockDailySummaryWorker.kt,5127,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockInsightPolicy.kt,13515,ported_verified,Features/Plugin/SponsorBlockInsightPolicy.swift,Features/Plugin,,空降助手跳过记录/统计摘要/时段排行/分享文本/时间与节省时长格式化
 plugin,plugin/SponsorBlockInsightSection.kt,31996,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -889,7 +889,7 @@ plugin,plugin/SubscriptionFeedPlugin.kt,34503,open,,Features/Plugin,,无直接�
 plugin,plugin/TodayWatchControls.kt,561,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/TodayWatchPlugin.kt,37665,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/TodayWatchTasteInsightPolicy.kt,3433,ported_verified,Features/Home/TodayWatchTasteInsightPolicy.swift,Features/Plugin,,今日推荐口味洞察：偏好 UP Top5、负反馈关键词/UP 与最近不感兴趣视频
-plugin,plugin/VideoTagFilter.kt,13620,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/VideoTagFilter.kt,13620,ported_verified,Features/Plugin/VideoTagFilterPolicy.swift,Features/Plugin,,视频标签关键词归一化/匹配、限流错误判定、缓存 TTL 与失败/限流退避冷却
 plugin,plugin/bpx/BpxActionMenus.kt,10480,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxComposerPanelContent.kt,25185,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxDiagnosticsSheet.kt,25184,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -985,7 +985,7 @@ search,search/SearchTabletLayoutPolicy.kt,4018,ported_verified,Features/Discover
 search,search/SearchTopBar.kt,24324,open,,Features/Discover,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchTrendingScreen.kt,10776,name_match_candidate,Features/Discover/SearchTrendingPolicy.swift,Features/Discover,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 search,search/SearchTrendingViewModel.kt,2542,ported_verified,Features/Discover/SearchTrendingPolicy.swift,Features/Discover,,热搜刷新状态（首屏 loading / 已有内容 refreshing、成功写入与失败文案）
-search,search/SearchUiModels.kt,7857,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
+search,search/SearchUiModels.kt,7857,ported_verified,Features/Discover/SearchUiModels.swift,Features/Discover,,搜索热词/联想模型、本地历史与远端联想合并、HTML 标记清理与紧凑计数格式化
 search,search/SearchVideoFilterPolicy.kt,10622,ported_verified,Features/Discover/SearchVideoFilterPolicy.swift,Features/Discover,,搜索视频筛选选项/分区/发布时间范围、时长选择与筛选条/类型标签滚动布局
 search,search/SearchVideoFilterSheet.kt,27201,name_match_candidate,Features/Discover/SearchVideoFilterPolicy.swift,Features/Discover,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 search,search/SearchViewModel.kt,49837,name_match_candidate,Features/Discover/SearchScreen.swift,Features/Discover,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1254,7 +1254,7 @@ space,space/SpaceLoadingSkeleton.kt,8940,open,,Features/Space,android_compose_ui
 space,space/SpaceMainTabsHost.kt,2226,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceMemberGuardViewModel.kt,4786,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceOpusWaterfallCard.kt,12758,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-space,space/SpacePlaybackPolicy.kt,10252,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
+space,space/SpacePlaybackPolicy.kt,10252,ported_verified,Features/Discover/SpacePlaybackPolicy.swift,Features/Space,,空间收藏管理权限、合集是否还有更多、空间视频外部播放列表与观看定位
 space,space/SpaceProfileEnhancementPolicy.kt,18701,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceProfileExtras.kt,14268,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceRealNameDialog.kt,5332,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1264,7 +1264,7 @@ space,space/SpaceSelectionChipColorPolicy.kt,1708,ported_verified,Features/Disco
 space,space/SpaceShopCard.kt,2844,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceSupporterPolicy.kt,1734,ported_verified,Features/Space/SpaceSupporterPolicy.swift,Features/Space,,空间头部充电/大航海支持者分组与前 3 头像展示数据
 space,space/SpaceSupporterScreens.kt,18738,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
-space,space/SpaceTabChromePolicy.kt,9498,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
+space,space/SpaceTabChromePolicy.kt,9498,ported_verified,Features/Discover/SpaceTabChromePolicy.swift,Features/Space,,空间主 Tab/投稿 Tab/次级切换段控样式、投稿工具栏自适应与拖动滚动增量
 space,space/SpaceUpowerRankViewModel.kt,7482,name_match_candidate,Features/Space/SpaceUpowerRankSheet.swift,Features/Space,,stem 文件名/词干匹配；仅作候选，未逐行核验
 space,space/SpaceVideoPagingSource.kt,1475,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceViewModel.kt,145080,name_match_candidate,Features/Space/SpaceScreen.swift,Features/Space,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1332,7 +1332,7 @@ video,video/danmaku/DanmakuTypeFilterPolicy.kt,1805,ported_verified,Features/Det
 video,video/danmaku/DanmakuViewportPolicy.kt,3103,ported_verified,Features/Detail/DanmakuViewportPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕视口有效性校验与竖屏上方留白带计算
 video,video/danmaku/HotDanmakuPolicy.kt,3468,ported_verified,Features/Detail/HotDanmakuPolicy.swift,Features/Detail + Features/Player + Features/Video,,高赞弹幕索引（15s 窗口、点赞>=10）、排序去重与最多 3 条宽度适配
 video,video/danmaku/Probe.kt,10839,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/danmaku/WebMaskParser.kt,13369,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/danmaku/WebMaskParser.kt,13369,ported_verified,Features/Detail/WebMaskParser.swift,Features/Detail + Features/Player + Features/Video,,WebMask 二进制索引（MASK 头/16 字节条目）与 GZIP 分块帧流解析
 video,video/danmaku/WebMaskSvgGeometry.kt,9373,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/handoff/PlaybackHandoff.kt,6743,ported_verified,Features/Player/PlaybackHandoff.swift,Features/Detail + Features/Player + Features/Video,,跨设备播放接力 V1 载荷、扩展字段编解码、回退 URL 与番剧会话登记表
 video,video/haptics/OfficialVibrationTrackParser.kt,15017,open,,Features/Detail + Features/Player + Features/Video,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1341,7 +1341,7 @@ video,video/interaction/InteractiveVideoChoicePolicy.kt,3956,ported_verified,Fea
 video,video/interaction/InteractiveVideoVariablePolicy.kt,11544,ported_verified,Features/Detail/InteractiveVideoVariablePolicy.swift,Features/Detail + Features/Player + Features/Video,,互动视频变量表达式解析、条件求值与原生赋值动作执行
 video,video/note/AiSummaryNoteDraftPolicy.kt,3487,ported_verified,Features/Video/AiSummaryNoteDraftPolicy.swift,Features/Detail + Features/Player + Features/Video,,AI 总结大纲转笔记块、草稿横幅与追加到已有笔记
 video,video/note/VideoNoteContentCodec.kt,6393,ported_verified,Features/Video/VideoNoteContentCodec.swift,Features/Detail + Features/Player + Features/Video,,视频笔记编辑器文档与 Delta JSON 编解码、纯文本/摘要/标签生成
-video,video/note/VideoNoteEditorStatePolicy.kt,8828,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/note/VideoNoteEditorStatePolicy.kt,8828,ported_verified,Features/Video/VideoNoteEditorStatePolicy.swift,Features/Detail + Features/Player + Features/Video,,视频笔记草稿未保存判定、主操作文案、纯函数式追加与可辨认撤销
 video,video/note/VideoNoteEmotionPolicy.kt,2926,ported_verified,Features/Video/VideoNoteEmotionPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频笔记空态/保存反馈/冲突提示文案
 video,video/note/VideoNoteModels.kt,3051,name_match_candidate,Core/Models/VideoNoteModels.swift;Features/Video/VideoNoteModels.swift,Features/Detail + Features/Player + Features/Video,,exact 文件名/词干匹配；仅作候选，未逐行核验
 video,video/note/VideoNoteSharePolicy.kt,993,ported_verified,Features/Video/VideoNoteSharePolicy.swift,Features/Detail + Features/Player + Features/Video,,原有分享文案实现补充 isDraft 草稿头，对齐上游标题/正文/来源视频/链接
