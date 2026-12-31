@@ -766,6 +766,11 @@ VERIFIED_PORTS = {
     "audio/lyrics/BiliSubtitleLyricsPolicy.kt": ("Features/Audio/BiliSubtitleLyricsPolicy.swift", "B站字幕转歌词文档、主副字幕对齐、歌词/字幕取舍与时间轴对齐评分"),
     "bangumi/policy/BangumiUiPolicy.kt": ("Features/Bangumi/BangumiUiPolicy.swift", "番剧字号/播放器内边距/全屏与方向/分集分页窗口与顺序映射"),
     "home/HomeTopCategoryPolicy.kt": ("Features/Home/HomeTopCategoryPolicy.swift", "首页顶栏标签数量上限/默认与自定义排序/订阅入口与键/文案"),
+    "audio/library/ListenVideoLibraryPolicy.kt": ("Features/Audio/ListenVideoLibraryPolicy.swift", "听视频歌单/专辑/歌手映射、播放选择、搜索过滤与分区偏好持久化"),
+    "audio/screen/PodcastListenLayoutPolicy.kt": ("Features/Audio/PodcastListenLayoutPolicy.swift", "播客进度跳转/速度标签/播放模式/封面与卡片尺寸/竖滑同步"),
+    "bangumi/policy/BangumiFollowStatusPolicy.kt": ("Features/Bangumi/BangumiFollowStatusPolicy.swift", "追番状态选项/合并解析/分页预加载与目标集追番状态回查"),
+    "home/HomeUpAvatarCacheStore.kt": ("Features/Home/HomeUpAvatarCacheStore.swift", "首页 UP 主头像 URL 文件缓存（最多 320 条/7 天 TTL）"),
+    "live/LiveMessageEmoteResourcePolicy.kt": ("Features/Live/LiveMessageEmoteResourcePolicy.swift", "直播间表情包转消息表情资源与解析器（聊天/画面弹幕共用）"),
 }
 
 FEATURE_AREA = {

@@ -54,9 +54,9 @@ audio,audio/bgm/BgmDetailPolicy.kt,987,ported_verified,Features/Audio/BgmDetailP
 audio,audio/bgm/BgmDetailScreen.kt,30041,name_match_candidate,Features/Audio/BgmDetailPolicy.swift,Features/Audio,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/bgm/BgmDetailViewModel.kt,3836,name_match_candidate,Features/Audio/BgmDetailPolicy.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/bgm/BgmHeatChart.kt,5301,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/library/ListenVideoLibraryDataSource.kt,13346,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/library/ListenVideoLibraryModels.kt,1528,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/library/ListenVideoLibraryPolicy.kt,9479,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/library/ListenVideoLibraryDataSource.kt,13346,name_match_candidate,Features/Audio/ListenVideoLibraryPolicy.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
+audio,audio/library/ListenVideoLibraryModels.kt,1528,name_match_candidate,Features/Audio/ListenVideoLibraryPolicy.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
+audio,audio/library/ListenVideoLibraryPolicy.kt,9479,ported_verified,Features/Audio/ListenVideoLibraryPolicy.swift,Features/Audio,,听视频歌单/专辑/歌手映射、播放选择、搜索过滤与分区偏好持久化
 audio,audio/local/LocalAudioArtworkCache.kt,10747,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/local/LocalAudioLibraryPage.kt,42165,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/local/LocalAudioPickerSheet.kt,14154,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -124,7 +124,7 @@ audio,audio/screen/MusicTurntableMotionPolicy.kt,1722,ported_verified,Features/A
 audio,audio/screen/MusicWavyProgressPolicy.kt,1476,ported_verified,Features/Audio/MusicWavyProgressPolicy.swift,Features/Audio,,音乐波浪进度条显示条件、常量与进度值/比例互转
 audio,audio/screen/MusicWavySlider.kt,10783,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/PlayHistorySheet.kt,8732,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/screen/PodcastListenLayoutPolicy.kt,7943,open,,Features/Audio,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/screen/PodcastListenLayoutPolicy.kt,7943,ported_verified,Features/Audio/PodcastListenLayoutPolicy.swift,Features/Audio,android_media,播客进度跳转/速度标签/播放模式/封面与卡片尺寸/竖滑同步
 audio,audio/screen/PodcastListenPlayerPage.kt,76232,open,,Features/Audio,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/viewmodel/ListenVideoCollectionViewModel.kt,5113,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/viewmodel/ListenVideoViewModel.kt,25183,name_match_candidate,Features/Audio/ListenVideoLayoutPolicy.swift;Features/Audio/ListenVideoModel.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -151,7 +151,7 @@ bangumi,bangumi/BangumiViewModel.kt,32670,name_match_candidate,Core/Models/Bangu
 bangumi,bangumi/HomeBangumiTabPage.kt,10925,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/MyFollowStats.kt,550,ported_verified,Features/Bangumi/MyFollowStats.swift,Features/Bangumi,,追番/追剧总数模型与类型总数查询；已在 BangumiModel.loadFollowed 中按当前类型更新
 bangumi,bangumi/policy/BangumiEpisodeSkipPolicy.kt,1972,ported_verified,Features/Bangumi/BangumiEpisodeSkipPolicy.swift,Features/Bangumi,,片头/片尾跳过区间解析与已跳过标记动作判定
-bangumi,bangumi/policy/BangumiFollowStatusPolicy.kt,7637,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/policy/BangumiFollowStatusPolicy.kt,7637,ported_verified,Features/Bangumi/BangumiFollowStatusPolicy.swift,Features/Bangumi,,追番状态选项/合并解析/分页预加载与目标集追番状态回查
 bangumi,bangumi/policy/BangumiHubPolicy.kt,11975,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/BangumiPlaybackUrlPolicy.kt,309,ported_verified,Features/Bangumi/BangumiPlaybackUrlPolicy.swift,Features/Bangumi,,收集番剧 Durl 可播放 URL（主 URL 或首个非空备用 URL）
 bangumi,bangumi/policy/BangumiResumePolicy.kt,4189,ported_verified,Features/Bangumi/BangumiResumePolicy.swift,Features/Bangumi,,番剧集选择、续播位置与心跳上报条件
@@ -440,7 +440,7 @@ home,home/HomeTopTabGesturePolicy.kt,1662,ported_verified,Features/Home/HomeTopT
 home,home/HomeTopTabRevealPolicy.kt,1055,ported_verified,Features/Home/HomeTopTabRevealPolicy.swift,Features/Home,,首页隐藏顶部分类时有效高度与统一面板/非统一面板顶栏高度计算
 home,home/HomeUiState.kt,8892,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeUnreadBadgeUpdates.kt,1116,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeUpAvatarCacheStore.kt,6951,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeUpAvatarCacheStore.kt,6951,ported_verified,Features/Home/HomeUpAvatarCacheStore.swift,Features/Home,,首页 UP 主头像 URL 文件缓存（最多 320 条/7 天 TTL）
 home,home/HomeVideoClickRequest.kt,1107,ported_verified,Features/Home/HomeVideoClickRequest.swift,Features/Home,,首页视频点击请求模型、分类路由与竖屏缓存回退
 home,home/HomeVideoPreviewHost.kt,9404,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeVideoReturnEffects.kt,5288,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -670,7 +670,7 @@ live,live/LiveMatchScreen.kt,20449,open,,Features/Live,android_compose_ui,无直
 live,live/LiveMatchSeasonSheet.kt,14995,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveMatchSeasonViewModel.kt,5052,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveMatchViewModel.kt,7198,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveMessageEmoteResourcePolicy.kt,2324,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveMessageEmoteResourcePolicy.kt,2324,ported_verified,Features/Live/LiveMessageEmoteResourcePolicy.swift,Features/Live,,直播间表情包转消息表情资源与解析器（聊天/画面弹幕共用）
 live,live/LivePlaybackPolicy.kt,13508,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LivePlaybackPreferencesPolicy.kt,1972,ported_verified,Features/Live/LivePlaybackPreferencesPolicy.swift,Features/Live,,直播清晰度选项、CDN 主机归一化校验与替换 CDN 主机保留路径鉴权参数
 live,live/LivePlayerGesturePolicy.kt,694,ported_verified,Features/Live/LivePlayerGesturePolicy.swift,Features/Live,,直播手势策略与拖动切换全屏阈值判断
