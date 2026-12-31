@@ -7,6 +7,7 @@ final class CommentModel: ObservableObject {
     @Published private(set) var comments: [CommentReply] = []
     @Published var sort = 2
     @Published var draft = "" { didSet { saveDraft() } }
+    @Published var syncToDynamic = false
     @Published var replyTarget: CommentReply?
     @Published var replyRootID: Int?
     @Published private(set) var loading = false
@@ -117,8 +118,10 @@ final class CommentModel: ObservableObject {
             let target = replyTarget
             let root = replyRootID ?? target?.rpid?.value
             let parent = target?.rpid?.value
-            _ = try await api.addComment(aid: aid, text: text.isEmpty ? " " : text, root: root, reply: parent, type: type, pictures: picturePayload)
+            let sync = syncToDynamic && type == 1 && target == nil && root == nil
+            _ = try await api.addComment(aid: aid, text: text.isEmpty ? " " : text, root: root, reply: parent, type: type, pictures: picturePayload, syncToDynamic: sync)
             draft = ""
+            syncToDynamic = false
             replyTarget = nil
             replyRootID = nil
             await load()
@@ -279,6 +282,16 @@ struct CommentSection: View {
                 if loadingImages { ProgressView().scaleEffect(0.7) }
                 Text("最多 4 张图片").font(.caption2).foregroundStyle(.secondary)
                 Spacer()
+                if type == 1 && model.replyTarget == nil && model.replyRootID == nil {
+                    Button {
+                        model.syncToDynamic.toggle()
+                    } label: {
+                        Label(model.syncToDynamic ? "同步到动态：开" : "同步到动态：关", systemImage: model.syncToDynamic ? "checkmark.circle.fill" : "circle")
+                            .font(.caption2)
+                            .foregroundStyle(model.syncToDynamic ? BiliPalette.rose : .secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
             if !selectedImages.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
