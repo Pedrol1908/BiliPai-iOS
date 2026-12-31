@@ -75,6 +75,14 @@ VERIFIED_PORTS = {
         "Features/Download/DownloadQueuePolicy.swift",
         "活动任务判定、排队任务选择、30 分钟过期地址刷新阈值与限速时间片计算；已接入暂停判定、队列调度与过期播放地址刷新",
     ),
+    "story/StoryFeedPolicy.kt": (
+        "Features/Story/StoryFeedPolicy.swift",
+        "故事流 aid/bvid/id 身份去重、合并与续页 aid 推导；已通过 storyFeedItems 接入 StoryModel 加载与去重",
+    ),
+    "watchlater/WatchLaterLayoutPolicy.kt": (
+        "Features/WatchLater/WatchLaterLayoutPolicy.swift",
+        "列表最大宽度 480 与自适应列数计算；已接入 WatchLaterScreen 最大宽度约束",
+    ),
 }
 
 FEATURE_AREA = {

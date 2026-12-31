@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**14**
-- 同名/词干候选（name_match_candidate）：**85**
-- 未核销缺口（open + name_match_candidate）：**1874**
+- 已核销（ported_verified）：**16**
+- 同名/词干候选（name_match_candidate）：**83**
+- 未核销缺口（open + name_match_candidate）：**1872**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -47,10 +47,10 @@
 | `settings` | 232 | 0 | 17 | 232 | 63 | Features/Settings |
 | `share` | 10 | 0 | 0 | 10 | 4 | Features/Share |
 | `space` | 36 | 0 | 3 | 36 | 7 | Features/Space |
-| `story` | 4 | 0 | 3 | 4 | 1 | Features/Story |
+| `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 0 | 0 | 3 | 3 | 无（Android Quick Settings，iOS 无对应） |
 | `video` | 580 | 0 | 13 | 580 | 112 | Features/Detail + Features/Player + Features/Video |
-| `watchlater` | 3 | 1 | 2 | 2 | 1 | Features/WatchLater |
+| `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 0 | 2 | 20 | 4 | Features/Web + Features/Plugin |
 | `widget` | 5 | 0 | 0 | 5 | 5 | BiliPaiWidget（WidgetKit） |
@@ -72,6 +72,8 @@
 | `download/DownloadRequestHeaders.kt` | `Features/Download/DownloadRequestHeaders.swift` | 按 SESSDATA/bili_jct/buvid3 组装 Cookie 与 UA/Referer 下载请求头；已接入 DownloadManager.run |
 | `download/DownloadRetryPolicy.kt` | `Features/Download/DownloadRetryPolicy.swift` | 30s/60s 两级自动重试退避、可重试网络错误与 408/429/5xx 判定；已接入 DownloadManager 队列等待与失败重试 |
 | `download/DownloadTaskProgressPolicy.kt` | `Features/Download/DownloadProgressPolicy.swift` | 进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新 |
+| `story/StoryFeedPolicy.kt` | `Features/Story/StoryFeedPolicy.swift` | 故事流 aid/bvid/id 身份去重、合并与续页 aid 推导；已通过 storyFeedItems 接入 StoryModel 加载与去重 |
+| `watchlater/WatchLaterLayoutPolicy.kt` | `Features/WatchLater/WatchLaterLayoutPolicy.swift` | 列表最大宽度 480 与自适应列数计算；已接入 WatchLaterScreen 最大宽度约束 |
 | `watchlater/WatchLaterPlaybackPolicy.kt` | `Features/WatchLater/WatchLaterPlaybackPolicy.swift` | 筛选（全部/未看完）、6 种排序、已看完判定、播放目标解析与管理操作文案；已接入 WatchLaterScreen 筛选/排序/清理已看完 |
 
 ## 各 feature 待转写缺口（按文件字节数取前 8 个未核销文件）
@@ -400,11 +402,10 @@
 - `space/SpaceProfileExtras.kt`（14268 B）
 - …其余 28 个见 CSV
 
-### `story`（未核销 4 / 共 4）
+### `story`（未核销 3 / 共 4）
 
 - `story/StoryScreen.kt`（13672 B） [platform_hint: android_compose_ui]
 - `story/StoryFeedSession.kt`（10642 B）
-- `story/StoryFeedPolicy.kt`（10164 B）
 - `story/StoryViewModel.kt`（2070 B）
 
 ### `tile`（未核销 3 / 共 3）
@@ -425,10 +426,9 @@
 - `video/danmaku/DanmakuManager.kt`（161343 B）
 - …其余 572 个见 CSV
 
-### `watchlater`（未核销 2 / 共 3）
+### `watchlater`（未核销 1 / 共 3）
 
 - `watchlater/WatchLaterScreen.kt`（121644 B） [platform_hint: android_compose_ui]
-- `watchlater/WatchLaterLayoutPolicy.kt`（390 B）
 
 ### `wear`（未核销 2 / 共 2）
 

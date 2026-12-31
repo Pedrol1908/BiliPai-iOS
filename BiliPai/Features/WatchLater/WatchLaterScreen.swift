@@ -156,6 +156,8 @@ struct WatchLaterScreen: View {
                 }
             }
             .padding(14)
+            .frame(maxWidth: WatchLaterLayoutPolicy.listMaxWidth)
+            .frame(maxWidth: .infinity)
         }
         .navigationTitle("稍后再看")
         .searchable(text: $query, prompt: "搜索稍后再看")

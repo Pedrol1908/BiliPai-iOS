@@ -6,12 +6,19 @@ final class StoryModel: ObservableObject {
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
     private let api: BiliAPI
+    private var rawItems: [StoryFeedItem] = []
+    private(set) var continuationAid: Int64 = 0
     init(api: BiliAPI) { self.api = api }
 
     func load() async {
         loading = true
         errorMessage = nil
-        do { items = try await api.storyFeed() }
+        do {
+            let fetched = try await api.storyFeedItems()
+            rawItems = StoryFeedPolicy.mergeStoryFeedItems(existingItems: [], newItems: fetched)
+            items = rawItems.map { $0.toFeedItem() }
+            continuationAid = StoryFeedPolicy.resolveNextStoryFeedAid(previousAid: 0, items: rawItems)
+        }
         catch { errorMessage = error.localizedDescription }
         loading = false
     }

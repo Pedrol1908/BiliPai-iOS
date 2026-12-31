@@ -3,10 +3,17 @@ import Foundation
 struct StoryPlayerArgs: Codable {
     let aid: FlexibleInt?
     let cid: FlexibleInt?
+    let bvid: String?
+}
+
+struct StoryDimension: Codable {
+    let width: FlexibleInt?
+    let height: FlexibleInt?
 }
 
 /// 上游 StoryApi.getStoryFeed 返回的竖屏条目（字段与普通 FeedItem 略有不同：cover / player_args / stat.aid）
 struct StoryFeedItem: Codable {
+    let id: FlexibleInt?
     let bvid: String?
     let title: String?
     let desc: String?
@@ -15,6 +22,7 @@ struct StoryFeedItem: Codable {
     let cover: String?
     let owner: Owner?
     let stat: StoryStat?
+    let dimension: StoryDimension?
     let playerArgs: StoryPlayerArgs?
 
     func toFeedItem() -> FeedItem {
