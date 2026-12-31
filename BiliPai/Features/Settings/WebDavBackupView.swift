@@ -69,6 +69,19 @@ enum WebDavBackupManager {
         request.setValue("BiliPai-iOS", forHTTPHeaderField: "User-Agent")
     }
 
+    /// 测试 WebDAV 服务器连通性与认证（OPTIONS 目录请求）
+    static func testConnection(config: WebDavConfig) async throws -> Int {
+        guard let dirURL = directoryURL(config: config) else { throw WebDavBackupError.invalidConfiguration }
+        var req = URLRequest(url: dirURL)
+        req.httpMethod = "OPTIONS"
+        req.timeoutInterval = 15
+        authorize(&req, config: config)
+        let (_, response) = try await URLSession.shared.data(for: req)
+        guard let http = response as? HTTPURLResponse else { throw WebDavBackupError.http(-1) }
+        guard (200..<300).contains(http.statusCode) else { throw WebDavBackupError.http(http.statusCode) }
+        return http.statusCode
+    }
+
     static func upload(data: Data, config: WebDavConfig) async throws {
         guard let dirURL = directoryURL(config: config), let fileURL = targetURL(config: config) else {
             throw WebDavBackupError.invalidConfiguration
@@ -104,6 +117,7 @@ enum WebDavBackupManager {
 struct WebDavBackupView: View {
     @ObservedObject private var store = WebDavBackupStore.shared
     @State private var working = false
+    @State private var testing = false
     @State private var status: String?
 
     var body: some View {
@@ -121,7 +135,21 @@ struct WebDavBackupView: View {
                     .autocorrectionDisabled()
                 Toggle("导出设置时自动上传备份", isOn: $store.enabled)
             }
+            Section("连接测试") {
+                Button {
+                    Task { await testConnection() }
+                } label: {
+                    HStack(spacing: 8) {
+                        if testing { ProgressView().scaleEffect(0.7) }
+                        Label(testing ? "测试中…" : "测试 WebDAV 连接", systemImage: "antenna.radiowaves.left.and.right")
+                    }
+                }
+                .disabled(testing || store.baseUrl.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
             Section("备份操作") {
+                if let status {
+                    Text(status).font(.caption).foregroundStyle(.secondary)
+                }
                 Button {
                     Task { await uploadBackup() }
                 } label: {
@@ -146,6 +174,18 @@ struct WebDavBackupView: View {
         }
         .navigationTitle("WebDAV 备份")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func testConnection() async {
+        testing = true
+        status = "正在测试 WebDAV 连接…"
+        do {
+            let code = try await WebDavBackupManager.testConnection(config: store.config)
+            status = "连接成功（HTTP \(code)）"
+        } catch {
+            status = "连接失败：\(error.localizedDescription)"
+        }
+        testing = false
     }
 
     private func uploadBackup() async {
