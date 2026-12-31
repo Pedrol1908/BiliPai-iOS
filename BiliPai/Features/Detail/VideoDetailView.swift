@@ -50,7 +50,7 @@ struct VideoDetailView: View {
                     if !model.bgmList.isEmpty { bgmSection }
                     if let aid = detail.aid?.value, aid > 0 {
                         if displayPrefs.showVideoNotes {
-                            VideoNotesSection(api: api, aid: aid)
+                            VideoNotesSection(api: api, aid: aid, bvid: detail.bvid ?? bvid, videoTitle: detail.title ?? "")
                         }
                         if displayPrefs.showComments {
                             CommentSection(api: api, vault: vault, aid: aid, contextTitle: detail.title ?? "")

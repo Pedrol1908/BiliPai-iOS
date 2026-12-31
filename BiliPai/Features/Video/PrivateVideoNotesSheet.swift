@@ -59,14 +59,19 @@ final class PrivateVideoNotesModel: ObservableObject {
 struct PrivateVideoNotesSheet: View {
     let api: BiliAPI
     let aid: Int
+    let bvid: String?
+    let videoTitle: String?
     @StateObject private var model: PrivateVideoNotesModel
     @State private var editing: PrivateVideoNoteEntry?
+    @State private var sharingEntry: PrivateVideoNoteEntry?
     @State private var creating = false
     @Environment(\.dismiss) private var dismiss
 
-    init(api: BiliAPI, aid: Int) {
+    init(api: BiliAPI, aid: Int, bvid: String? = nil, videoTitle: String? = nil) {
         self.api = api
         self.aid = aid
+        self.bvid = bvid
+        self.videoTitle = videoTitle
         _model = StateObject(wrappedValue: PrivateVideoNotesModel(api: api, aid: aid))
     }
 
@@ -119,6 +124,9 @@ struct PrivateVideoNotesSheet: View {
                     Task { await model.load() }
                 }
             }
+            .sheet(item: $sharingEntry) { entry in
+                ShareSheet(items: [VideoNoteSharePolicy.buildText(title: entry.title, document: entry.document, bvid: bvid, videoTitle: videoTitle)])
+            }
         }
     }
 
@@ -134,6 +142,10 @@ struct PrivateVideoNotesSheet: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Button { sharingEntry = entry } label: {
+                Image(systemName: "square.and.arrow.up").font(.caption).foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
             Button { Task { await model.delete(entry) } } label: {

@@ -28,13 +28,17 @@ final class VideoNotesModel: ObservableObject {
 struct VideoNotesSection: View {
     let api: BiliAPI
     let aid: Int
+    let bvid: String?
+    let videoTitle: String?
     @StateObject private var model: VideoNotesModel
     @State private var webNote: VideoNote?
     @State private var showPrivateNotes = false
 
-    init(api: BiliAPI, aid: Int) {
+    init(api: BiliAPI, aid: Int, bvid: String? = nil, videoTitle: String? = nil) {
         self.api = api
         self.aid = aid
+        self.bvid = bvid
+        self.videoTitle = videoTitle
         _model = StateObject(wrappedValue: VideoNotesModel(api: api, aid: aid))
     }
 
@@ -91,7 +95,7 @@ struct VideoNotesSection: View {
             }
         }
         .sheet(isPresented: $showPrivateNotes) {
-            PrivateVideoNotesSheet(api: api, aid: aid)
+            PrivateVideoNotesSheet(api: api, aid: aid, bvid: bvid, videoTitle: videoTitle)
         }
     }
 }
