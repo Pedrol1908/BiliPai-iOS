@@ -23,6 +23,19 @@ final class VideoActionsModel: ObservableObject {
 
     private var canInteract: Bool { vault.isLoggedIn }
 
+    /// 加载当前账号对该视频的点赞/投币/收藏状态（上游 getVideoRelation）
+    func loadRelation() async {
+        guard canInteract else { return }
+        do {
+            let relation = try await api.videoRelation(bvid: bvid, aid: aid)
+            if let value = relation.like?.value { liked = value }
+            if let value = relation.coin?.value { coined = value }
+            if let value = relation.favorite?.value { favorited = value }
+        } catch {
+            // 关系查询失败不影响按钮默认状态
+        }
+    }
+
     func toggleLike() async {
         guard canInteract else { feedback = "请先登录"; return }
         do {
@@ -140,6 +153,7 @@ struct VideoActionsBar: View {
                 Text(feedback).font(.caption2).foregroundStyle(BiliPalette.sky)
             }
         }
+        .task(id: bvid) { await model.loadRelation() }
         .sheet(isPresented: $showShareOptions) {
             VideoShareOptionsSheet(api: api, vault: vault, bvid: bvid, aid: aid, title: title, coverURL: coverURL, author: authorName, authorID: authorID) {
                 showShare = true
