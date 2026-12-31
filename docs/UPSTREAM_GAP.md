@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**606**
+- 已核销（ported_verified）：**607**
 - 同名/词干候选（name_match_candidate）：**150**
-- 未核销缺口（open + name_match_candidate）：**1282**
+- 未核销缺口（open + name_match_candidate）：**1281**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -49,7 +49,7 @@
 | `space` | 36 | 7 | 5 | 29 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 184 | 32 | 396 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 185 | 32 | 395 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -553,6 +553,7 @@
 | `video/share/VideoShareFeedbackEvents.kt` | `Features/Share/VideoShareFeedbackEvents.swift` | 视频分享准备完成反馈事件通知 |
 | `video/share/VideoSharePolicy.kt` | `Features/Share/VideoSharePolicy.swift` | 视频分享负载/文案/卡片文件名/元信息行/目标应用/Activity 候选评分与首选好友入口 |
 | `video/share/VideoShareSheetMotion.kt` | `Features/Share/VideoShareSheetMotion.swift` | 横屏宽屏视频分享使用侧边弹层 |
+| `video/state/PlayerErrorRecoveryPolicy.kt` | `Features/Detail/PlayerErrorRecoveryPolicy.swift` | 播放错误恢复动作决策、网络/解码/超时错误识别 |
 | `video/state/PlayerLifecyclePlaybackPolicy.kt` | `Features/Player/PlayerLifecyclePlaybackPolicy.swift` | 生命周期暂停/恢复意图、缓冲中保留恢复意图、播放原因清除与音量恢复判定 |
 | `video/state/VideoPlayerMetadata.kt` | `Features/Detail/VideoPlayerMetadata.swift` | 播放器媒体身份/标题/作者/封面元数据映射 |
 | `video/subtitle/SubtitleFeaturePolicy.kt` | `Features/Subtitle/SubtitleFeaturePolicy.swift` | 字幕功能开关 |
@@ -980,7 +981,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 396 / 共 580）
+### `video`（未核销 395 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -990,7 +991,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 388 个见 CSV
+- …其余 387 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

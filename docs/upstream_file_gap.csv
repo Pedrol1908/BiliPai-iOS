@@ -1504,7 +1504,7 @@ video,video/share/VideoShareSheetMotion.kt,593,ported_verified,Features/Share/Vi
 video,video/share/VideoShareToDynamicDialog.kt,503,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/share/VideoShareToFollowingDialog.kt,510,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/state/PlaybackNetworkDiagnostics.kt,6921,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/state/PlayerErrorRecoveryPolicy.kt,1386,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/state/PlayerErrorRecoveryPolicy.kt,1386,ported_verified,Features/Detail/PlayerErrorRecoveryPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放错误恢复动作决策、网络/解码/超时错误识别
 video,video/state/PlayerLifecyclePlaybackPolicy.kt,2355,ported_verified,Features/Player/PlayerLifecyclePlaybackPolicy.swift,Features/Detail + Features/Player + Features/Video,,生命周期暂停/恢复意图、缓冲中保留恢复意图、播放原因清除与音量恢复判定
 video,video/state/VideoDetailPlayerFactory.kt,5986,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/state/VideoPlayerMetadata.kt,882,ported_verified,Features/Detail/VideoPlayerMetadata.swift,Features/Detail + Features/Player + Features/Video,,播放器媒体身份/标题/作者/封面元数据映射
