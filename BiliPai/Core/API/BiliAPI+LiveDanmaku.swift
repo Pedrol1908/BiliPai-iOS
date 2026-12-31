@@ -18,19 +18,22 @@ enum LiveDanmakuError: LocalizedError {
 
 extension BiliAPI {
     /// 发送直播弹幕（上游 sendLiveDanmaku / https://api.live.bilibili.com/msg/send 表单）
-    func sendLiveDanmaku(roomID: Int, message: String, color: Int = 16777215, fontSize: Int = 25, mode: Int = 1) async throws -> LiveDanmakuSendResult {
+    func sendLiveDanmaku(roomID: Int, message: String, color: Int = 16777215, fontSize: Int = 25, mode: Int = 1, dmType: Int? = nil, emoticonOptions: String? = nil) async throws -> LiveDanmakuSendResult {
         let text = message.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { throw LiveDanmakuError.emptyMessage }
         guard vault.isLoggedIn else { throw LiveDanmakuError.notLoggedIn }
         let csrf = vault.cookies["bili_jct"] ?? ""
         guard !csrf.isEmpty else { throw LiveDanmakuError.missingCSRF }
-        let params: [(String, String)] = [
+        var params: [(String, String)] = [
             ("roomid", "\(roomID)"), ("msg", text), ("color", "\(color)"),
             ("fontsize", "\(fontSize)"), ("mode", "\(mode)"), ("bubble", "0"),
             ("rnd", "\(Int(Date().timeIntervalSince1970))"),
-            ("reply_type", "0"), ("web_location", "444.8"),
+            ("web_location", "444.8"),
             ("csrf", csrf), ("csrf_token", csrf)
         ]
+        if let dmType { params.append(("dm_type", "\(dmType)")) }
+        if let emoticonOptions { params.append(("emoticonOptions", emoticonOptions)) }
+        if dmType == nil { params.append(("reply_type", "0")) }
         let data = try await transport.postFormRaw("https://api.live.bilibili.com/msg/send", params: params, wbi: true)
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw BiliError.decoding("直播弹幕返回格式异常")

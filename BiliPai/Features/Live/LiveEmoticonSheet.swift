@@ -48,11 +48,11 @@ final class LiveEmoticonModel: ObservableObject {
 struct LiveEmoticonSheet: View {
     let roomID: Int
     let api: BiliAPI
-    let onPick: ((LiveDanmakuEmoticon) -> Void)?
+    let onPick: ((LiveDanmakuEmoticon, Int) -> Void)?
     @StateObject private var model: LiveEmoticonModel
     @Environment(\.dismiss) private var dismiss
 
-    init(roomID: Int, api: BiliAPI, onPick: ((LiveDanmakuEmoticon) -> Void)? = nil) {
+    init(roomID: Int, api: BiliAPI, onPick: ((LiveDanmakuEmoticon, Int) -> Void)? = nil) {
         self.roomID = roomID
         self.api = api
         self.onPick = onPick
@@ -94,24 +94,34 @@ struct LiveEmoticonSheet: View {
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 74), spacing: 10)], spacing: 12) {
                 ForEach(pkg.emoticons ?? []) { emoticon in
-                    Button { pick(emoticon) } label: { emoticonCell(emoticon) }
+                    Button { pick(emoticon, pkgType: pkg.pkgType?.value ?? 0) } label: { emoticonCell(emoticon) }
                         .buttonStyle(.plain)
                 }
             }
         }
     }
 
-    private func pick(_ emoticon: LiveDanmakuEmoticon) {
+    private func pick(_ emoticon: LiveDanmakuEmoticon, pkgType: Int) {
         guard let onPick else {
             model.copyEmoji(emoticon)
             return
         }
-        let text = (emoticon.emoji?.isEmpty == false) ? (emoticon.emoji ?? "") : (emoticon.des ?? "")
-        if text.isEmpty {
-            model.copyEmoji(emoticon)
+        if pkgType == 3 {
+            let text = (emoticon.emoji?.isEmpty == false) ? (emoticon.emoji ?? "") : (emoticon.des ?? "")
+            if text.isEmpty {
+                model.copyEmoji(emoticon)
+            } else {
+                onPick(emoticon, pkgType)
+                dismiss()
+            }
         } else {
-            onPick(emoticon)
-            dismiss()
+            let unique = emoticon.emoticonUnique?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if unique.isEmpty {
+                model.copyEmoji(emoticon)
+            } else {
+                onPick(emoticon, pkgType)
+                dismiss()
+            }
         }
     }
 

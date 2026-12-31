@@ -23,7 +23,11 @@ extension BiliAPI {
             ("fnval", "4048"), ("fnver", "0"), ("fourk", "1")
         ])
         let payload: BangumiPlayPayload
-        do { payload = try JSONDecoder().decode(BangumiPlayPayload.self, from: data) }
+        do {
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            payload = try decoder.decode(BangumiPlayPayload.self, from: data)
+        }
         catch { throw BiliError.decoding(error.localizedDescription) }
         if let code = payload.code, code != 0 {
             throw BiliError.api(code: code, message: payload.message ?? "")

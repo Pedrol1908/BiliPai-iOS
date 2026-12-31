@@ -1,11 +1,18 @@
 import Foundation
 
+struct PlayerQualityOption: Identifiable, Equatable {
+    let qn: Int
+    let name: String
+    var id: Int { qn }
+}
+
 @MainActor
 final class PlayerModel: ObservableObject {
     @Published private(set) var loading = true
     @Published private(set) var errorMessage: String?
     @Published private(set) var quality = 80
     @Published private(set) var currentQuality = 0
+    @Published private(set) var availableQualities: [PlayerQualityOption] = []
     @Published private(set) var lanes: [DanmakuLane] = []
     @Published var danmakuVisible = true
     @Published private(set) var subtitleTracks: [SubtitleTrack] = []
@@ -39,6 +46,18 @@ final class PlayerModel: ObservableObject {
     private var lastReportTime: TimeInterval = 0
     private var savedRateBeforeLongPress: Float?
     private var manualQuality = false
+
+    static let defaultQualities: [PlayerQualityOption] = [
+        PlayerQualityOption(qn: 16, name: "360P"), PlayerQualityOption(qn: 32, name: "480P"),
+        PlayerQualityOption(qn: 64, name: "720P"), PlayerQualityOption(qn: 80, name: "1080P"),
+        PlayerQualityOption(qn: 112, name: "1080P+"), PlayerQualityOption(qn: 116, name: "4K"),
+        PlayerQualityOption(qn: 120, name: "4K+"), PlayerQualityOption(qn: 125, name: "HDR"),
+        PlayerQualityOption(qn: 126, name: "杜比视界"), PlayerQualityOption(qn: 127, name: "智能")
+    ]
+
+    static func defaultQualityName(_ qn: Int) -> String {
+        defaultQualities.first { $0.qn == qn }?.name ?? "\(qn)"
+    }
 
     private var progressKey: String { PlaybackProgressStore.key(bvid: epID > 0 ? "ep\(epID)" : bvid, cid: cid) }
 
@@ -96,6 +115,16 @@ final class PlayerModel: ObservableObject {
             }
             let actualQuality = source.quality?.value ?? requestedQuality
             currentQuality = actualQuality
+            let qns = (source.acceptQuality ?? []).compactMap { $0.value }
+            let descriptions = source.acceptDescription ?? []
+            if !qns.isEmpty {
+                availableQualities = qns.enumerated().map { idx, qn in
+                    let desc = idx < descriptions.count ? descriptions[idx].trimmingCharacters(in: .whitespacesAndNewlines) : ""
+                    return PlayerQualityOption(qn: qn, name: desc.isEmpty ? Self.defaultQualityName(qn) : desc)
+                }
+            } else if availableQualities.isEmpty {
+                availableQualities = Self.defaultQualities
+            }
             if vault.autoHighestQuality && !manualQuality { quality = actualQuality }
             guard let (video, audio) = Self.pickStreams(from: source) else {
                 throw BiliError.decoding("没有可用的播放流")

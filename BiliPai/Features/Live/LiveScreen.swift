@@ -431,9 +431,15 @@ struct LiveRoomScreen: View {
             LiveEmoticonSheet(
                 roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
                 api: api
-            ) { emoticon in
-                let text = (emoticon.emoji?.isEmpty == false) ? (emoticon.emoji ?? "") : (emoticon.des ?? "")
-                if !text.isEmpty { danmakuText += text }
+            ) { emoticon, pkgType in
+                if pkgType == 3 {
+                    let text = (emoticon.emoji?.isEmpty == false) ? (emoticon.emoji ?? "") : (emoticon.des ?? "")
+                    if !text.isEmpty { danmakuText += text }
+                } else if let unique = emoticon.emoticonUnique, !unique.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Task { await sendStandaloneEmoticon(unique) }
+                } else {
+                    likeMessage = "该独立表情缺少发送标识，无法发送"
+                }
             }
         }
         .task { await load() }
@@ -441,6 +447,20 @@ struct LiveRoomScreen: View {
             socket.disconnect()
             player?.pause()
             player = nil
+        }
+    }
+
+    /// 发送独立大表情（上游 buildLiveEmoticonSendRequest：msg=emoticon_unique，dm_type=1，emoticonOptions="[object Object]"）
+    private func sendStandaloneEmoticon(_ unique: String) async {
+        let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
+        guard roomID > 0 else { likeMessage = "缺少直播间房间号"; return }
+        do {
+            let result = try await api.sendLiveDanmaku(
+                roomID: roomID, message: unique, dmType: 1, emoticonOptions: "[object Object]"
+            )
+            likeMessage = result.audited ? "表情已发送，等待审核" : "表情已发送"
+        } catch {
+            likeMessage = error.localizedDescription
         }
     }
 

@@ -114,16 +114,9 @@ struct PlayerContent: View {
         _model = StateObject(wrappedValue: PlayerModel(api: api, engine: eng, vault: vault, bvid: bvid, cid: cid, aid: aid, epID: epID))
     }
 
-    private struct QualityOption: Identifiable {
-        let qn: Int
-        let name: String
-        var id: Int { qn }
+    private var qualityOptions: [PlayerQualityOption] {
+        model.availableQualities.isEmpty ? PlayerModel.defaultQualities : model.availableQualities
     }
-    private let qualities: [QualityOption] = [
-        QualityOption(qn: 16, name: "360P"), QualityOption(qn: 32, name: "480P"),
-        QualityOption(qn: 64, name: "720P"), QualityOption(qn: 80, name: "1080P"),
-        QualityOption(qn: 112, name: "1080P+"), QualityOption(qn: 116, name: "4K")
-    ]
 
     var body: some View {
         ZStack {
@@ -426,7 +419,7 @@ struct PlayerContent: View {
             if showingQuality {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(qualities) { option in
+                        ForEach(qualityOptions) { option in
                             Button {
                                 showingQuality = false
                                 Task { await model.switchQuality(option.qn) }
@@ -562,7 +555,7 @@ struct PlayerContent: View {
     }
 
     private func qualityName(_ qn: Int) -> String {
-        qualities.first { $0.qn == qn }?.name ?? "\(qn)"
+        qualityOptions.first { $0.qn == qn }?.name ?? PlayerModel.defaultQualityName(qn)
     }
 
     private func formatTime(_ t: TimeInterval) -> String {
