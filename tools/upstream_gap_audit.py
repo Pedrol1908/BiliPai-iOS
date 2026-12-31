@@ -737,6 +737,14 @@ VERIFIED_PORTS = {
     "audio/lyrics/LyricsDisplayPolicy.kt": ("Features/Audio/LyricsDisplayPolicy.swift", "歌词展示投影、活跃行/稳定行、卡拉OK词尾钳制与伪副行过滤"),
     "search/SearchMotionBudgetPolicy.kt": ("Features/Discover/SearchMotionBudgetPolicy.swift", "搜索动效预算、Haze 源/卡片过渡、返回动作与落地页点击保护"),
     "download/DownloadStoragePolicy.kt": ("Features/Download/DownloadStoragePolicy.swift", "下载/导出文件名清洗、结构化命名、目录与展示路径"),
+    "home/HomeRefreshUiPolicy.kt": ("Features/Home/HomeRefreshUiPolicy.swift", "首页刷新事件/分页翻页/基线新增/旧内容分隔与后台自动刷新门控"),
+    "home/HomePullRefreshUiPolicy.kt": ("Features/Home/HomePullRefreshUiPolicy.swift", "下拉刷新距离/提示/指示器位置/内容偏移与截图样式动效参数"),
+    "home/HomeHeroCarouselPolicy.kt": ("Features/Home/HomeHeroCarouselPolicy.swift", "首页 Hero 轮播数量/宽高比例/布局/卡片变换与预览透明度"),
+    "video/danmaku/DanmakuCloudRuleSyncPolicy.kt": ("Features/Detail/DanmakuCloudRuleSyncPolicy.swift", "云端弹幕屏蔽规则类型/CRC32/本地规则互转与新增/删除计算"),
+    "onboarding/OnboardingSettingsGuidePolicy.kt": ("Features/Onboarding/OnboardingSettingsGuidePolicy.swift", "首次引导三套设置预设与摘要"),
+    "personal/CompletionKeepsakeStore.kt": ("Features/Profile/CompletionKeepsakeStore.swift", "本地完结纪念短评存储（按账号 mid 隔离，最多 120 条）"),
+    "audio/screen/MusicPlayerVisualPolicy.kt": ("Features/Audio/MusicPlayerVisualPolicy.swift", "音乐播放器分页/播放模式图标/歌词聚焦/液态玻璃与封面流变换"),
+    "bangumi/BangumiHubBlurPolicy.kt": ("Features/Bangumi/BangumiHubBlurPolicy.swift", "追番 Hub 顶栏/底栏磨砂捕获时机（骨架屏分支不捕获）"),
 }
 
 FEATURE_AREA = {

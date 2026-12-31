@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 CompletionKeepsakePolicy.kt 的 Swift 对照：完结纪念提示生成、筛选与按月份分组。
-enum CompletionKeepsakeKind: String, CaseIterable, Equatable {
+enum CompletionKeepsakeKind: String, CaseIterable, Codable, Equatable {
     case bangumi, collection, multiPart
     var badgeLabel: String {
         switch self { case .bangumi: return "追番完结"; case .collection: return "合集完结"; case .multiPart: return "全集看完" }
@@ -18,7 +18,7 @@ struct CompletionKeepsakePrompt: Equatable {
     var seasonId: Int64 = 0
 }
 
-struct CompletionKeepsakeRecord: Equatable {
+struct CompletionKeepsakeRecord: Codable, Equatable {
     let id: String
     let kind: CompletionKeepsakeKind
     let title: String
