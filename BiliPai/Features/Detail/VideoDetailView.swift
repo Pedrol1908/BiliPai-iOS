@@ -38,6 +38,9 @@ struct VideoDetailView: View {
                     }
                     if let hint = actionHint { Text(hint).font(.caption).foregroundStyle(BiliPalette.sky) }
                     if let pages = detail.pages, pages.count > 1 { partSelector(pages) }
+                    if let season = detail.ugc_season, !(season.sections ?? []).isEmpty {
+                        seasonSection(season)
+                    }
                     if let desc = detail.desc, !desc.isEmpty { description(desc) }
                     if !model.tags.isEmpty { tagsSection }
                     if !model.bgmList.isEmpty { bgmSection }
@@ -163,6 +166,82 @@ struct VideoDetailView: View {
                 }
             }
         }
+    }
+
+    private func seasonSection(_ season: UgcSeason) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                Image(systemName: "rectangle.stack.fill").foregroundStyle(BiliPalette.rose)
+                Text("合集").font(.subheadline.weight(.bold))
+                Text(season.title ?? "").font(.subheadline.weight(.semibold)).lineLimit(1)
+                Spacer()
+                if let count = season.epCount?.value, count > 0 {
+                    Text("\(count) 集").font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            if !season.displayIntro.isEmpty {
+                Text(season.displayIntro).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+            }
+            ForEach(season.sections ?? []) { section in
+                if let title = section.title, !title.isEmpty, (season.sections?.count ?? 0) > 1 {
+                    Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                }
+                VStack(spacing: 8) {
+                    ForEach(section.episodes ?? []) { ep in
+                        if let epBvid = ep.bvid, !epBvid.isEmpty {
+                            NavigationLink {
+                                VideoDetailView(bvid: epBvid, api: api, vault: vault)
+                            } label: {
+                                seasonEpisodeRow(ep, season: season)
+                            }
+                            .buttonStyle(.plain)
+                        } else {
+                            seasonEpisodeRow(ep, season: season)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .glassSurface(radius: 16)
+    }
+
+    private func seasonEpisodeRow(_ ep: UgcEpisode, season: UgcSeason) -> some View {
+        let active = (ep.bvid ?? "") == bvid
+        return HStack(spacing: 10) {
+            PosterImage(url: ep.displayCover ?? season.cover, ratio: 16.0 / 9.0, cornerRadius: 8)
+                .frame(width: 92)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(ep.displayTitle)
+                    .font(.caption.weight(active ? .bold : .medium))
+                    .foregroundStyle(active ? BiliPalette.rose : .primary)
+                    .lineLimit(2)
+                HStack(spacing: 6) {
+                    if let badge = ep.badge, !badge.isEmpty {
+                        Text(badge).font(.caption2).foregroundStyle(BiliPalette.rose)
+                    }
+                    if let count = ep.pages?.count, count > 1 {
+                        Text("\(count)P").font(.caption2).foregroundStyle(.secondary)
+                    }
+                    if let seconds = ep.durationSeconds, seconds > 0 {
+                        Text(durationText(seconds)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+            if active {
+                Image(systemName: "play.circle.fill").foregroundStyle(BiliPalette.rose)
+            }
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(active ? BiliPalette.rose.opacity(0.1) : Color.clear, in: RoundedRectangle(cornerRadius: 10))
+    }
+
+    private func durationText(_ seconds: Int) -> String {
+        let total = max(0, seconds)
+        if total >= 3600 { return String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60) }
+        return String(format: "%d:%02d", total / 60, total % 60)
     }
 
     private func actionBar(_ detail: VideoDetail) -> some View {

@@ -5,6 +5,7 @@ final class WatchLaterModel: ObservableObject {
     @Published private(set) var items: [FeedItem] = []
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
+    @Published private(set) var actionHint: String?
     private let api: BiliAPI
     private let vault: CredentialVault
     init(api: BiliAPI, vault: CredentialVault) { self.api = api; self.vault = vault }
@@ -23,12 +24,30 @@ final class WatchLaterModel: ObservableObject {
             items.removeAll { $0.bvid == bvid }
         } catch { errorMessage = error.localizedDescription }
     }
+
+    /// 批量缓存稍后再看（复用 DownloadManager.batchEnqueue）
+    func batchCache() async {
+        guard let manager = DownloadManager.shared else { return }
+        let count = await manager.batchEnqueue(items, quality: 64, limit: 20)
+        actionHint = count > 0 ? "已加入离线队列 \(count) 个" : "没有可缓存的视频"
+    }
+
+    /// 清空稍后再看（上游 clearWatchLater）
+    func clearAll() async {
+        do {
+            _ = try await api.watchLaterClear()
+            items = []
+            actionHint = "已清空稍后再看"
+        } catch { errorMessage = error.localizedDescription }
+    }
 }
 
 struct WatchLaterScreen: View {
     let api: BiliAPI
     let vault: CredentialVault
     @StateObject private var model: WatchLaterModel
+    @State private var showClearConfirm = false
+    @State private var showListen = false
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -76,6 +95,44 @@ struct WatchLaterScreen: View {
         .task { await model.load() }
         .navigationDestination(for: String.self) { bvid in
             VideoDetailView(bvid: bvid, api: api, vault: vault)
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button { showListen = true } label: {
+                        Label("听视频播放全部", systemImage: "headphones")
+                    }
+                    .disabled(model.items.isEmpty)
+                    Button { Task { await model.batchCache() } } label: {
+                        Label("批量缓存", systemImage: "arrow.down.to.line")
+                    }
+                    .disabled(model.items.isEmpty)
+                    Button(role: .destructive) { showClearConfirm = true } label: {
+                        Label("清空稍后再看", systemImage: "trash")
+                    }
+                    .disabled(model.items.isEmpty)
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+            }
+        }
+        .alert("清空稍后再看？", isPresented: $showClearConfirm) {
+            Button("清空", role: .destructive) { Task { await model.clearAll() } }
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text("将移除全部稍后再看视频。")
+        }
+        .fullScreenCover(isPresented: $showListen) {
+            ListenVideoMode(api: api, vault: vault, queue: model.items)
+        }
+        .overlay(alignment: .bottom) {
+            if let hint = model.actionHint {
+                Text(hint)
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .padding(.bottom, 16)
+            }
         }
     }
 }

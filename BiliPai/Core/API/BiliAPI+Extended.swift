@@ -199,6 +199,14 @@ extension BiliAPI {
         ])
     }
 
+    /// 清空稍后再看（上游 clearWatchLater / x/v2/history/toview/clear）
+    @discardableResult
+    func watchLaterClear() async throws -> EmptyPayload {
+        try await transport.postForm("/x/v2/history/toview/clear", params: [
+            ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
     // MARK: - 空间 / 用户
     func spaceCard(mid: Int) async throws -> SpaceCardPayload {
         try await transport.request("/x/web-interface/card", params: [("mid", "\(mid)")])

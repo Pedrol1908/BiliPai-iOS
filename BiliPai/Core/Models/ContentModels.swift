@@ -68,6 +68,78 @@ struct VideoDetail: Codable {
     let stat: VideoStat?
     let pages: [VideoPage]?
     let dynamic: String?
+    let ugc_season: UgcSeason?
+}
+
+// MARK: - 视频合集（适配上游 UgcSeason / UgcSection / UgcEpisode）
+struct UgcEpisodeArc: Codable {
+    let aid: FlexibleInt?
+    let pic: String?
+    let title: String?
+    let duration: FlexibleInt?
+    let stat: VideoStat?
+}
+
+struct UgcEpisode: Codable, Identifiable {
+    let episodeId: FlexibleInt?
+    let aid: FlexibleInt?
+    let bvid: String?
+    let cid: FlexibleInt?
+    let title: String?
+    let arc: UgcEpisodeArc?
+    let pages: [VideoPage]?
+    let badge: String?
+
+    enum CodingKeys: String, CodingKey {
+        case episodeId = "id"
+        case aid, bvid, cid, title, arc, pages, badge
+    }
+
+    var id: Int { episodeId?.value ?? aid?.value ?? 0 }
+    var displayTitle: String {
+        if let t = title, !t.isEmpty { return t }
+        return "第\(id)集"
+    }
+    var displayCover: String? { arc?.pic }
+    var durationSeconds: Int? { arc?.duration?.value ?? pages?.first?.duration?.value }
+}
+
+struct UgcSection: Codable, Identifiable {
+    let seasonId: FlexibleInt?
+    let sectionId: FlexibleInt?
+    let title: String?
+    let episodes: [UgcEpisode]?
+
+    enum CodingKeys: String, CodingKey {
+        case seasonId = "season_id"
+        case sectionId = "id"
+        case title, episodes
+    }
+
+    var id: Int { sectionId?.value ?? seasonId?.value ?? 0 }
+}
+
+struct UgcSeason: Codable, Identifiable {
+    let seasonId: FlexibleInt?
+    let title: String?
+    let cover: String?
+    let mid: FlexibleInt?
+    let epCount: FlexibleInt?
+    let intro: String?
+    let desc: String?
+    let sections: [UgcSection]?
+
+    enum CodingKeys: String, CodingKey {
+        case seasonId = "id"
+        case title, cover, mid, intro, desc, sections
+        case epCount = "ep_count"
+    }
+
+    var id: Int { seasonId?.value ?? 0 }
+    var displayIntro: String {
+        if let i = intro, !i.isEmpty { return i }
+        return desc ?? ""
+    }
 }
 
 struct DASHStream: Codable {
