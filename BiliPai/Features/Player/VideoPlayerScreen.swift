@@ -137,7 +137,7 @@ struct PlayerContent: View {
                             opacity: vault.danmakuOpacity
                         )
                     }
-                    if let cue = model.currentSubtitleText(at: engine.currentTime) {
+                    if let cue = model.currentSubtitleText(at: engine.currentTime - subtitleDisplay.delaySeconds) {
                         Text(cue)
                             .font(.system(size: 15 * subtitleDisplay.fontScale, weight: .medium))
                             .foregroundStyle(.white)

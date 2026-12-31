@@ -270,6 +270,10 @@ struct AppearanceSettingsSheet: View {
                         Text("字幕背景不透明度 \(Int(subtitleDisplay.backgroundOpacity * 100))%").font(.caption).foregroundStyle(.secondary)
                         Slider(value: $subtitleDisplay.backgroundOpacity, in: 0.2...0.9, step: 0.05)
                     }
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("字幕延迟 \(String(format: "%.1f", subtitleDisplay.delaySeconds)) 秒").font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $subtitleDisplay.delaySeconds, in: -2.0...2.0, step: 0.1)
+                    }
                 }
                 Section("外观") {
                     Picker("主题模式", selection: $settings.themeMode) {
