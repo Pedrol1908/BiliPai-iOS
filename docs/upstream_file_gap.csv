@@ -918,9 +918,9 @@ plugin,plugin/js/ExternalMediaDanmaku.kt,1853,open,,Features/Plugin,,无直接�
 plugin,plugin/js/ExternalMediaPlayerScreen.kt,18502,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 privacy,privacy/PrivacyAuthenticationPolicy.kt,2261,open,,Features/Settings/PrivacyLockManager,,无直接同名 Swift 文件，需按功能缺口逐项核销
 privacy,privacy/PrivacyAuthenticationPrompt.kt,4722,open,,Features/Settings/PrivacyLockManager,,无直接同名 Swift 文件，需按功能缺口逐项核销
-profile,profile/AccountLedgerPolicy.kt,1672,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
-profile,profile/AccountLedgerScreen.kt,9723,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-profile,profile/AccountLedgerViewModel.kt,2703,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+profile,profile/AccountLedgerPolicy.kt,1672,ported_verified,Features/Profile/AccountLedgerPolicy.swift,Features/Profile,,硬币/经验明细类型标题与增减量 Decimal 格式化
+profile,profile/AccountLedgerScreen.kt,9723,name_match_candidate,Features/Profile/AccountLedgerPolicy.swift,Features/Profile,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+profile,profile/AccountLedgerViewModel.kt,2703,name_match_candidate,Features/Profile/AccountLedgerPolicy.swift,Features/Profile,,stem 文件名/词干匹配；仅作候选，未逐行核验
 profile,profile/AccountPurposeGlassDialog.kt,7385,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/HomeWallpaperAdjustmentSheet.kt,12814,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/OfficialWallpaperSelectionPolicy.kt,420,ported_verified,Features/Profile/OfficialWallpaperSelectionPolicy.swift,Features/Profile,,官方壁纸缩略图/详情图 URL 选择与归一化
@@ -964,7 +964,7 @@ search,search/BottomBarSearchPanel.kt,11210,open,,Features/Discover,,无直接�
 search,search/SearchActivity.kt,752,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchArticleNavigationPolicy.kt,2878,ported_verified,Features/Discover/SearchArticleNavigationPolicy.swift,Features/Discover,,专栏网页 URL 构建、opus 重定向解析、原生专栏/动态目标判定与异步 HEAD 解析
 search,search/SearchContentFilterProjection.kt,7341,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
-search,search/SearchContentStatePolicy.kt,3314,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
+search,search/SearchContentStatePolicy.kt,3314,ported_verified,Features/Discover/SearchContentStatePolicy.swift,Features/Discover,,搜索结果正文/页脚/落地分区状态、加载更多条件与隐私模式下不记录搜索历史
 search,search/SearchEmptyStatePolicy.kt,3171,ported_verified,Features/Discover/SearchEmptyStatePolicy.swift,Features/Discover,,搜索空结果原因/文案/主操作与站外视频搜索 URL
 search,search/SearchEntryMotionPolicy.kt,1587,ported_verified,Features/Discover/SearchEntryMotionPolicy.swift,Features/Discover,,底栏搜索进入/退出动效规格与减少动态效果分支
 search,search/SearchHistoryTransfer.kt,11024,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1827,7 +1827,7 @@ video,video/viewmodel/CommentMention.kt,2494,open,,Features/Detail + Features/Pl
 video,video/viewmodel/CommentPaginationPolicy.kt,934,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/CommentScrollMemory.kt,850,ported_verified,Features/Detail/CommentScrollMemory.swift,Features/Detail + Features/Player + Features/Video,,当前评论主体与排序会话位置保存/清空
 video,video/viewmodel/CommentSearchLoader.kt,3826,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/CommentSearchWorkGate.kt,1004,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/CommentSearchWorkGate.kt,1004,ported_verified,Features/Detail/CommentSearchWorkGate.swift,Features/Detail + Features/Player + Features/Video,,评论搜索消费者许可集合与隐藏时跳过补拉请求
 video,video/viewmodel/FavoriteSaveUiPolicy.kt,906,ported_verified,Features/Player/FavoriteSaveUiPolicy.swift,Features/Detail + Features/Player + Features/Video,,收藏夹选择变化后的收藏状态、计数增减与成员变更
 video,video/viewmodel/PlaybackCompletionPolicy.kt,2661,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/PlaybackResumeNoticePolicy.kt,2816,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1848,10 +1848,10 @@ video,video/viewmodel/VideoCommentViewModel.kt,83962,open,,Features/Detail + Fea
 video,video/viewmodel/VideoComposerDraftState.kt,3592,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoComposerViewModel.kt,1894,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoDetailUiState.kt,3122,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/VideoDomainBinding.kt,215,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/VideoDomainBinding.kt,215,ported_verified,Features/Detail/VideoDomainBinding.swift,Features/Detail + Features/Player + Features/Video,,视频主体代次变化时重新绑定领域状态
 video,video/viewmodel/VideoEngagementViewModel.kt,52248,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoInteractionStatusRetry.kt,1193,ported_verified,Features/Detail/VideoInteractionStatusRetry.swift,Features/Detail + Features/Player + Features/Video,,互动状态查询重试 3 次、递增延迟与 8 秒超时
-video,video/viewmodel/VideoLoadTimeline.kt,1280,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/VideoLoadTimeline.kt,1280,ported_verified,Features/Detail/VideoLoadTimeline.swift,Features/Detail + Features/Player + Features/Video,,视频加载 11 阶段时间线记录、首帧需先请求播放器准备与请求令牌校验
 video,video/viewmodel/VideoPlaybackPolicies.kt,47909,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoPlaybackUiState.kt,6334,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoPlaybackViewModel.kt,583839,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1880,7 +1880,7 @@ web,web/WebCookiePolicy.kt,2715,ported_verified,Features/Web/WebCookiePolicy.swi
 web,web/WebCookieSync.kt,3271,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/WebHostBridgeProvider.kt,6555,name_match_candidate,Features/Web/WebScreen.swift,Features/Web + Features/Plugin,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
 web,web/WebViewNavigationPolicy.kt,7961,ported_verified,Features/Web/WebViewNavigationPolicy.swift,Features/Web + Features/Plugin,,外链打开、站内放行、创作者周报/音乐详情/空间子页白名单、bilibili 深链转网页 URL；已接入 WebScreen WKWebView 导航决策
-web,web/WebViewProcessTimerBudget.kt,1260,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+web,web/WebViewProcessTimerBudget.kt,1260,ported_verified,Features/Web/WebViewProcessTimerBudget.swift,Features/Web + Features/Plugin,,按活跃持有者集合管理 Web 计时器预算暂停状态
 web,web/WebViewScreen.kt,14226,name_match_candidate,Features/Web/WebScreen.swift,Features/Web + Features/Plugin,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 widget,widget/KeepsakeMoodWidgetPolicy.kt,3586,open,,BiliPaiWidget（WidgetKit）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 widget,widget/KeepsakeMoodWidgetProvider.kt,7066,open,,BiliPaiWidget（WidgetKit）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销

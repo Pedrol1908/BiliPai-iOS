@@ -537,6 +537,12 @@ VERIFIED_PORTS = {
     "home/components/HomeTopTabMotionSpec.kt": ("Features/Home/HomeTopTabMotionSpec.swift", "首页顶部分类胶囊 260ms/原生 MD3 240ms 动效与玻璃弹簧参数"),
     "list/CommonListSearchPolicy.kt": ("Features/Home/CommonListSearchPolicy.swift", "列表视频按标题/UP 主过滤与空结果继续加载条件"),
     "home/HomeFeedNavigationCallbacks.kt": ("Features/Home/HomeFeedNavigationCallbacks.swift", "首页视频/UP 主/直播点击回调容器"),
+    "video/viewmodel/VideoLoadTimeline.kt": ("Features/Detail/VideoLoadTimeline.swift", "视频加载 11 阶段时间线记录、首帧需先请求播放器准备与请求令牌校验"),
+    "video/viewmodel/VideoDomainBinding.kt": ("Features/Detail/VideoDomainBinding.swift", "视频主体代次变化时重新绑定领域状态"),
+    "search/SearchContentStatePolicy.kt": ("Features/Discover/SearchContentStatePolicy.swift", "搜索结果正文/页脚/落地分区状态、加载更多条件与隐私模式下不记录搜索历史"),
+    "profile/AccountLedgerPolicy.kt": ("Features/Profile/AccountLedgerPolicy.swift", "硬币/经验明细类型标题与增减量 Decimal 格式化"),
+    "web/WebViewProcessTimerBudget.kt": ("Features/Web/WebViewProcessTimerBudget.swift", "按活跃持有者集合管理 Web 计时器预算暂停状态"),
+    "video/viewmodel/CommentSearchWorkGate.kt": ("Features/Detail/CommentSearchWorkGate.swift", "评论搜索消费者许可集合与隐藏时跳过补拉请求"),
 }
 
 FEATURE_AREA = {
