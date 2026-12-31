@@ -382,6 +382,13 @@ struct AppearanceSettingsSheet: View {
                         Label("AI 模型设置", systemImage: "gearshape.2")
                     }
                 }
+                Section("播放与网络") {
+                    NavigationLink {
+                        PlaybackNetworkSettingsView()
+                    } label: {
+                        Label("弱网与缓冲", systemImage: "wifi.exclamationmark")
+                    }
+                }
                 Section("系统") {
                     NavigationLink {
                         DiagnosticsView()

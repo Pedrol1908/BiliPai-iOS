@@ -9,6 +9,7 @@ final class DualStreamEngine: ObservableObject {
     @Published private(set) var currentTime: TimeInterval = 0
     @Published private(set) var duration: TimeInterval = 0
     @Published private(set) var isLoading = true
+    @Published private(set) var isWeakNetwork = false
     @Published var volume: Float = 1.0 { didSet { audioPlayer?.volume = volume } }
     var videoGravity: AVLayerVideoGravity = .resizeAspect {
         didSet { playerLayer.videoGravity = videoGravity }
@@ -19,6 +20,7 @@ final class DualStreamEngine: ObservableObject {
     private var audioPlayer: AVPlayer?
     private var timeObserver: Any?
     private var endObserver: NSObjectProtocol?
+    private var stallObserver: NSObjectProtocol?
 
     init() {
         playerLayer.videoGravity = .resizeAspect
@@ -31,12 +33,17 @@ final class DualStreamEngine: ObservableObject {
         isLoading = true
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback, options: mixWithOthers ? [.mixWithOthers] : [])
         try? AVAudioSession.sharedInstance().setActive(true)
+        let resilient = UserDefaults.standard.object(forKey: "bilipai.playback.resilientBuffer") as? Bool ?? true
         let v = AVPlayer(url: vURL)
         v.isMuted = true
+        v.automaticallyWaitsToMinimizeStalling = true
+        if resilient { v.currentItem?.preferredForwardBufferDuration = 5 }
         let a: AVPlayer?
         if let audioURL, let aURL = URL(string: audioURL) {
             let player = AVPlayer(url: aURL)
             player.volume = volume
+            player.automaticallyWaitsToMinimizeStalling = true
+            if resilient { player.currentItem?.preferredForwardBufferDuration = 5 }
             a = player
         } else {
             a = nil
@@ -92,6 +99,7 @@ final class DualStreamEngine: ObservableObject {
                 guard let self, self.videoPlayer === v else { return }
                 self.currentTime = time.seconds
                 if let d = v.currentItem?.duration.seconds, d.isFinite, d > 0 { self.duration = d }
+                if self.isWeakNetwork, v.rate > 0 { self.isWeakNetwork = false }
                 if let a, v.rate > 0 {
                     let drift = abs(a.currentTime().seconds - time.seconds)
                     if drift > 0.3 { a.seek(to: time, toleranceBefore: .zero, toleranceAfter: .zero) }
@@ -106,14 +114,26 @@ final class DualStreamEngine: ObservableObject {
             ) { [weak self] _ in
                 Task { @MainActor in self?.isPlaying = false }
             }
+            stallObserver = NotificationCenter.default.addObserver(
+                forName: .AVPlayerItemPlaybackStalled,
+                object: item,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor in self?.isWeakNetwork = true }
+            }
         }
     }
+
+    func dismissWeakNetworkHint() { isWeakNetwork = false }
 
     private func cleanup() {
         if let timeObserver, let v = videoPlayer { v.removeTimeObserver(timeObserver) }
         timeObserver = nil
         if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
         endObserver = nil
+        if let stallObserver { NotificationCenter.default.removeObserver(stallObserver) }
+        stallObserver = nil
+        isWeakNetwork = false
         videoPlayer?.pause()
         audioPlayer?.pause()
         videoPlayer = nil

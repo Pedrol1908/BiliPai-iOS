@@ -82,6 +82,7 @@ struct PlayerContent: View {
     @ObservedObject private var speedOptions = SpeedOptionsStore.shared
     @ObservedObject private var subtitleDisplay = SubtitleDisplaySettings.shared
     @AppStorage("bilipai.player.fillMode") private var videoFillMode = false
+    @AppStorage("bilipai.playback.weakPrompt") private var weakNetworkPrompt = true
     @StateObject private var pip = PiPHolder()
     @State private var controlsVisible = true
     @State private var showingQuality = false
@@ -199,6 +200,22 @@ struct PlayerContent: View {
                     Button("重试") { Task { await model.load() } }.buttonStyle(.borderedProminent)
                 }
                 .padding(24)
+            }
+            if weakNetworkPrompt, engine.isWeakNetwork {
+                VStack {
+                    HStack(spacing: 6) {
+                        Image(systemName: "wifi.exclamationmark")
+                        Text("网络波动，正在缓冲…")
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12).padding(.vertical, 7)
+                    .background(.black.opacity(0.65), in: Capsule())
+                    .padding(.top, 60)
+                    Spacer()
+                }
+                .allowsHitTesting(false)
+                .transition(.opacity)
             }
 
             if controlsVisible {
