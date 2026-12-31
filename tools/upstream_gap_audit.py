@@ -251,6 +251,38 @@ VERIFIED_PORTS = {
         "Features/Live/LiveBrowseRequestPolicy.swift",
         "直播列表刷新/加载更多请求所有权、成功失败与失效处理",
     ),
+    "settings/AppLanguageLocalePolicy.kt": (
+        "Features/Settings/AppLanguageLocalePolicy.swift",
+        "应用语言 locale 标签应用与启动时应用已存储语言",
+    ),
+    "settings/AppearanceUiPresetDescriptionPolicy.kt": (
+        "Features/Settings/AppearanceUiPresetDescriptionPolicy.swift",
+        "Material3/Miuix 界面风格标题与简介选择",
+    ),
+    "settings/SettingsEditState.kt": (
+        "Features/Settings/SettingsEditState.swift",
+        "未编辑时跟随存储、首次编辑后由本地草稿持有的通用编辑状态",
+    ),
+    "dynamic/DynamicReturnAutoRefreshPolicy.kt": (
+        "Features/Dynamic/DynamicReturnAutoRefreshPolicy.swift",
+        "返回动态页自动刷新阈值、更新检测条件与自动回顶刷新条件",
+    ),
+    "search/SearchEmptyStatePolicy.kt": (
+        "Features/Discover/SearchEmptyStatePolicy.swift",
+        "搜索空结果原因/文案/主操作与站外视频搜索 URL",
+    ),
+    "profile/ProfileDashboardPolicy.kt": (
+        "Features/Profile/ProfileDashboardPolicy.swift",
+        "等级经验进度计算与默认快捷入口列表",
+    ),
+    "home/components/HomeSelectionIndicatorPolicy.kt": (
+        "Features/Home/HomeSelectionIndicatorPolicy.swift",
+        "首页选中指示器胶囊/下划线样式选择",
+    ),
+    "settings/CardTransitionMethodLabels.kt": (
+        "Features/Settings/CardTransitionMethodLabels.swift",
+        "卡片转场方式枚举、设置 ID 与标签",
+    ),
 }
 
 FEATURE_AREA = {

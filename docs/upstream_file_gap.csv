@@ -264,7 +264,7 @@ dynamic,dynamic/DynamicInteractionPolicy.kt,7637,open,,Features/Dynamic,,无直�
 dynamic,dynamic/DynamicLayoutPolicy.kt,5797,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,,stem 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicLikeCountPolicy.kt,1482,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicPagingSource.kt,2134,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicReturnAutoRefreshPolicy.kt,1703,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicReturnAutoRefreshPolicy.kt,1703,ported_verified,Features/Dynamic/DynamicReturnAutoRefreshPolicy.swift,Features/Dynamic,,返回动态页自动刷新阈值、更新检测条件与自动回顶刷新条件
 dynamic,dynamic/DynamicScreen.kt,137794,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicScreenStatePolicy.kt,35950,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,,stem 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicSidebarAvatarPrefetch.kt,798,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -491,7 +491,7 @@ home,home/components/HomeNotInterestedReasonSheet.kt,7744,open,,Features/Home,an
 home,home/components/HomeOverlayPillButton.kt,3418,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/HomeRefreshIndicator.kt,11179,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/HomeRefreshMotionSpec.kt,727,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/HomeSelectionIndicatorPolicy.kt,651,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/HomeSelectionIndicatorPolicy.kt,651,ported_verified,Features/Home/HomeSelectionIndicatorPolicy.swift,Features/Home,,首页选中指示器胶囊/下划线样式选择
 home,home/components/HomeTopControls.kt,6022,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/HomeTopReadabilityProtection.kt,4815,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/HomeTopTabChrome.kt,17144,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -932,7 +932,7 @@ profile,profile/ProfileAvatarEntrance.kt,3895,open,,Features/Profile,,无直接�
 profile,profile/ProfileAvatarExpansion.kt,15820,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileBackgroundMotion.kt,2401,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileChromePolicy.kt,4471,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
-profile,profile/ProfileDashboardPolicy.kt,1031,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+profile,profile/ProfileDashboardPolicy.kt,1031,ported_verified,Features/Profile/ProfileDashboardPolicy.swift,Features/Profile,,等级经验进度计算与默认快捷入口列表
 profile,profile/ProfileExpandedAvatar.kt,12374,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileFavoriteFolderShortcutPolicy.kt,1426,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileFusionImageRequest.kt,668,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -965,7 +965,7 @@ search,search/SearchActivity.kt,752,open,,Features/Discover,,无直接同名 Swi
 search,search/SearchArticleNavigationPolicy.kt,2878,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchContentFilterProjection.kt,7341,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchContentStatePolicy.kt,3314,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
-search,search/SearchEmptyStatePolicy.kt,3171,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
+search,search/SearchEmptyStatePolicy.kt,3171,ported_verified,Features/Discover/SearchEmptyStatePolicy.swift,Features/Discover,,搜索空结果原因/文案/主操作与站外视频搜索 URL
 search,search/SearchEntryMotionPolicy.kt,1587,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchHistoryTransfer.kt,11024,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchLandingUi.kt,61263,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1003,14 +1003,14 @@ settings,settings/AiProviderSwitchboardComponents.kt,25391,open,,Features/Settin
 settings,settings/AiSkillSettingsComponents.kt,15196,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AnimationSettingsPolicy.kt,1901,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppLanguage.kt,1380,ported_verified,Features/Settings/AppLanguage.swift,Features/Settings,,应用语言枚举、locale 标签、重启提示与启动应用条件
-settings,settings/AppLanguageLocalePolicy.kt,805,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/AppLanguageLocalePolicy.kt,805,ported_verified,Features/Settings/AppLanguageLocalePolicy.swift,Features/Settings,,应用语言 locale 标签应用与启动时应用已存储语言
 settings,settings/AppSegmentedControl.kt,4845,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppThemeMode.kt,610,ported_verified,Features/Settings/AppThemeMode.swift,Features/Settings,,跟随系统/浅色/深色枚举、存储值互转与 fromValue
 settings,settings/AppUpdateAutoCheckGate.kt,334,ported_verified,Features/Settings/AppUpdateAutoCheckGate.swift,Features/Settings,,同进程内自动更新检查单次门控；已提供 AppUpdateModel.autoCheckIfNeeded 接入
 settings,settings/AppearanceRecipeDialog.kt,6380,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppearanceRecipeStore.kt,4466,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AppearanceThemeSegmentPolicy.kt,16169,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/AppearanceUiPresetDescriptionPolicy.kt,737,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/AppearanceUiPresetDescriptionPolicy.kt,737,ported_verified,Features/Settings/AppearanceUiPresetDescriptionPolicy.swift,Features/Settings,,Material3/Miuix 界面风格标题与简介选择
 settings,settings/AppearanceUiPresetSegmentPolicy.kt,456,ported_verified,Features/Settings/AppearanceUiPresetSegmentPolicy.swift,Features/Settings,,Material3/Miuix 界面风格分段选项
 settings,settings/AssistantDynamicDigest.kt,5893,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/AssistantIntelligentUi.kt,44990,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1025,7 +1025,7 @@ settings,settings/AssistantVideoTools.kt,14185,open,,Features/Settings,,无直�
 settings,settings/BiliPaiIconLiveColorEditor.kt,32432,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/CacheClearUiPolicy.kt,17195,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/CardMotionEditor.kt,4119,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/CardTransitionMethodLabels.kt,1008,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/CardTransitionMethodLabels.kt,1008,ported_verified,Features/Settings/CardTransitionMethodLabels.swift,Features/Settings,,卡片转场方式枚举、设置 ID 与标签
 settings,settings/CardTransitionMotionDialog.kt,79059,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/CommentBlockPreference.kt,11265,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ContentDisplayPreferences.kt,25421,name_match_candidate,Features/Settings/ContentDisplayPreferences.swift,Features/Settings,,exact 文件名/词干匹配；仅作候选，未逐行核验
@@ -1080,7 +1080,7 @@ settings,settings/SettingsDestinationCopy.kt,11744,open,,Features/Settings,,无�
 settings,settings/SettingsDetailNavigation.kt,10509,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsDiscoveryPolicy.kt,14356,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsDynamicDescriptionIndex.kt,8154,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/SettingsEditState.kt,1465,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsEditState.kt,1465,ported_verified,Features/Settings/SettingsEditState.swift,Features/Settings,,未编辑时跟随存储、首次编辑后由本地草稿持有的通用编辑状态
 settings,settings/SettingsEntranceMotionPolicy.kt,592,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsEntryVisualPolicy.kt,6431,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsFeaturePreview.kt,19006,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
