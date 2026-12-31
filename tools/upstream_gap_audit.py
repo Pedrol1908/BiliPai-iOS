@@ -91,6 +91,14 @@ VERIFIED_PORTS = {
         "Features/Web/WebViewNavigationPolicy.swift",
         "外链打开、站内放行、创作者周报/音乐详情/空间子页白名单、bilibili 深链转网页 URL；已接入 WebScreen WKWebView 导航决策",
     ),
+    "comment/CommentLikeFeedback.kt": (
+        "Features/Comment/CommentLikeFeedbackPolicy.swift",
+        "失败始终提示、成功按提示条开关显示；已接入 CommentModel.toggleLike、评论页提示与评论屏蔽设置开关",
+    ),
+    "dynamic/components/DynamicTimePolicy.kt": (
+        "Features/Dynamic/DynamicTimePolicy.swift",
+        "优先使用发布秒级时间戳格式化为刚刚/分钟/小时/天前，缺失时回退原始文本；已接入 DynamicScreen 作者时间显示",
+    ),
 }
 
 FEATURE_AREA = {

@@ -189,7 +189,7 @@ cast,cast/SsdpLocalNetworkPolicy.kt,3647,open,,系统 AirPlay/ShareSheet（无�
 category,category/CategoryScreen.kt,23058,name_match_candidate,Features/Category/CategoryScreen.swift,Features/Category,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 comment,comment/CommentDetailScreen.kt,14654,open,,Features/Comment + BiliAPI+CommentTranslate,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/CommentDetailViewModel.kt,41218,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
-comment,comment/CommentLikeFeedback.kt,2114,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
+comment,comment/CommentLikeFeedback.kt,2114,ported_verified,Features/Comment/CommentLikeFeedbackPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,失败始终提示、成功按提示条开关显示；已接入 CommentModel.toggleLike、评论页提示与评论屏蔽设置开关
 comment,comment/CommentPagingSession.kt,3207,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/SentCommentReplyStore.kt,6491,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/SubReplyPagingSource.kt,2473,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -312,7 +312,7 @@ dynamic,dynamic/components/DynamicSaveImage.kt,2029,open,,Features/Dynamic,,无�
 dynamic,dynamic/components/DynamicShareToMessageDialog.kt,5171,name_match_candidate,Features/Dynamic/DynamicShareToMessageSheet.swift,Features/Dynamic,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/components/DynamicSidebar.kt,34582,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicSubReplyPreviewHost.kt,4517,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/components/DynamicTimePolicy.kt,497,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/DynamicTimePolicy.kt,497,ported_verified,Features/Dynamic/DynamicTimePolicy.swift,Features/Dynamic,,优先使用发布秒级时间戳格式化为刚刚/分钟/小时/天前，缺失时回退原始文本；已接入 DynamicScreen 作者时间显示
 dynamic,dynamic/components/DynamicTopBar.kt,19853,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicTranslationPolicy.kt,1519,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicUpUpdateWindowSheet.kt,29162,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销

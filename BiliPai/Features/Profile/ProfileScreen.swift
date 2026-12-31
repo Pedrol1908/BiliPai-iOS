@@ -567,7 +567,7 @@ struct ProfileScreen: View {
                 }
                 Section("评论屏蔽") {
                     NavigationLink {
-                        CommentBlockSettingsView()
+                        CommentBlockSettingsView(vault: vault)
                     } label: {
                         Label("评论本地屏蔽规则", systemImage: "hand.raised")
                     }

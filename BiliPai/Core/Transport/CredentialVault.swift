@@ -44,6 +44,7 @@ final class CredentialVault: ObservableObject {
     @Published var danmakuMassiveMode: Bool = false { didSet { saveSettings() } }
     @Published var doubleTapSeekEnabled: Bool = true { didSet { saveSettings() } }
     @Published var verticalGestureEnabled: Bool = true { didSet { saveSettings() } }
+    @Published var likeFeedbackBannerEnabled: Bool = false { didSet { saveSettings() } }
 
     var isLoggedIn: Bool { cookies["SESSDATA"] != nil }
     var cookieHeader: String { cookies.map { "\($0.key)=\($0.value)" }.joined(separator: "; ") }
@@ -87,6 +88,7 @@ final class CredentialVault: ObservableObject {
         danmakuMassiveMode = UserDefaults.standard.object(forKey: settingsKey + ".dmMassive") as? Bool ?? false
         doubleTapSeekEnabled = UserDefaults.standard.object(forKey: settingsKey + ".doubleTapSeek") as? Bool ?? true
         verticalGestureEnabled = UserDefaults.standard.object(forKey: settingsKey + ".verticalGesture") as? Bool ?? true
+        likeFeedbackBannerEnabled = UserDefaults.standard.object(forKey: settingsKey + ".likeFeedbackBanner") as? Bool ?? false
         if let data = UserDefaults.standard.data(forKey: profileKey),
            let p = try? JSONDecoder().decode(AccountProfile.self, from: data) { profile = p }
         _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
@@ -131,6 +133,7 @@ final class CredentialVault: ObservableObject {
         danmakuMassiveMode = d.object(forKey: k + ".dmMassive") as? Bool ?? false
         doubleTapSeekEnabled = d.object(forKey: k + ".doubleTapSeek") as? Bool ?? true
         verticalGestureEnabled = d.object(forKey: k + ".verticalGesture") as? Bool ?? true
+        likeFeedbackBannerEnabled = d.object(forKey: k + ".likeFeedbackBanner") as? Bool ?? false
     }
 
     func setCookie(_ name: String, _ value: String) {
@@ -231,5 +234,6 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(danmakuMassiveMode, forKey: settingsKey + ".dmMassive")
         UserDefaults.standard.set(doubleTapSeekEnabled, forKey: settingsKey + ".doubleTapSeek")
         UserDefaults.standard.set(verticalGestureEnabled, forKey: settingsKey + ".verticalGesture")
+        UserDefaults.standard.set(likeFeedbackBannerEnabled, forKey: settingsKey + ".likeFeedbackBanner")
     }
 }

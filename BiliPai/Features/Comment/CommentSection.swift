@@ -21,6 +21,7 @@ final class CommentModel: ObservableObject {
     @Published var replyRootID: Int?
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
+    @Published var likeFeedback: String?
     @Published private(set) var likedIDs: Set<Int> = []
     @Published private(set) var expandedReplies: [Int: [CommentReply]] = [:]
     @Published private(set) var loadingReplies: Set<Int> = []
@@ -228,7 +229,16 @@ final class CommentModel: ObservableObject {
         do {
             _ = try await api.likeComment(aid: aid, rpid: rpid, liked: !liked, type: type)
             if liked { likedIDs.remove(rpid) } else { likedIDs.insert(rpid) }
+            if CommentLikeFeedbackPolicy.shouldShowLikeFeedbackMessage(success: true, bannerEnabled: vault.likeFeedbackBannerEnabled) {
+                let message = CommentLikeFeedbackPolicy.feedbackMessage(liked: !liked)
+                likeFeedback = message
+                Task { [weak self] in
+                    try? await Task.sleep(nanoseconds: 1_800_000_000)
+                    if self?.likeFeedback == message { self?.likeFeedback = nil }
+                }
+            }
         } catch {
+            likeFeedback = error.localizedDescription
             errorMessage = error.localizedDescription
         }
     }
@@ -292,6 +302,13 @@ struct CommentSection: View {
             .background(.ultraThinMaterial, in: Capsule())
             if let error = model.errorMessage {
                 Text(error).font(.caption).foregroundStyle(.orange)
+            }
+            if let feedback = model.likeFeedback {
+                Text(feedback)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(BiliPalette.rose)
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(.ultraThinMaterial, in: Capsule())
             }
             if let target = model.replyTarget {
                 HStack(spacing: 6) {

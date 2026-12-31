@@ -206,7 +206,8 @@ struct DynamicScreen: View {
                     .font(.subheadline.weight(.semibold))
                 Spacer()
                 if let ts = entry.displayTimestamp?.value {
-                    Text(Self.relativeTime(ts)).font(.caption2).foregroundStyle(.secondary)
+                    let timeText = DynamicTimePolicy.resolveDynamicAuthorTimeText(pubTime: "刚刚", pubTs: ts)
+                    Text(timeText).font(.caption2).foregroundStyle(.secondary)
                 }
             }
             if !parsed.text.isEmpty {
