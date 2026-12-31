@@ -117,6 +117,7 @@ struct MessageScreen: View {
     @State private var showCenter = false
     @State private var pickerItem: PhotosPickerItem?
     @State private var query = ""
+    @State private var previewImage: DynamicImagePreviewItem?
 
     private var filteredSessions: [IMSession] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -213,15 +214,20 @@ struct MessageScreen: View {
                         HStack {
                             if mine { Spacer() }
                             if let url = Self.imageURL(from: msg) {
-                                AsyncImage(url: URL(string: url)) { phase in
-                                    if case .success(let img) = phase {
-                                        img.resizable().scaledToFit()
-                                    } else {
-                                        ProgressView()
+                                Button {
+                                    previewImage = DynamicImagePreviewItem(url: url)
+                                } label: {
+                                    AsyncImage(url: URL(string: url)) { phase in
+                                        if case .success(let img) = phase {
+                                            img.resizable().scaledToFit()
+                                        } else {
+                                            ProgressView()
+                                        }
                                     }
+                                    .frame(maxWidth: 180, maxHeight: 220)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
                                 }
-                                .frame(maxWidth: 180, maxHeight: 220)
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                .buttonStyle(.plain)
                             } else {
                                 Text(msg.content ?? "")
                                     .font(.footnote)
@@ -268,6 +274,9 @@ struct MessageScreen: View {
         }
         .navigationTitle(session.accountInfo?.name ?? "私信")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $previewImage) { item in
+            DynamicImagePreviewSheet(url: item.url)
+        }
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
             Task {
