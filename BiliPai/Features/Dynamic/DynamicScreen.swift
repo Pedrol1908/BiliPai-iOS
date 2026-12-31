@@ -63,6 +63,7 @@ struct DynamicScreen: View {
     @State private var likeHint: String?
     @State private var activeSheet: DynamicSheet?
     @State private var deleteEntry: DynamicEntry?
+    @State private var showComposer = false
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -89,6 +90,11 @@ struct DynamicScreen: View {
                     .pickerStyle(.segmented)
                     .frame(width: 150)
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showComposer = true } label: {
+                        Image(systemName: "square.and.pencil")
+                    }
+                }
             }
             .alert("要删除这条动态吗？", isPresented: Binding(
                 get: { deleteEntry != nil },
@@ -100,6 +106,11 @@ struct DynamicScreen: View {
                 Button("取消", role: .cancel) { deleteEntry = nil }
             } message: {
                 Text("动态删除后将无法恢复，请谨慎操作")
+            }
+            .sheet(isPresented: $showComposer) {
+                DynamicComposerSheet(api: api, vault: vault) {
+                    Task { await model.load() }
+                }
             }
             .sheet(item: $activeSheet) { sheet in
                 switch sheet {

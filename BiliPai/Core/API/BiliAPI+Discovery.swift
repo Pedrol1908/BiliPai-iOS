@@ -126,6 +126,18 @@ extension BiliAPI {
         ], body: body)
     }
 
+    /// 发布纯文本动态（上游 createDynamic：dynamic_svr/v1/dynamic_svr/create，multipart，type=4 纯文本）
+    @discardableResult
+    func createDynamic(content: String) async throws -> EmptyPayload {
+        guard vault.isLoggedIn else { throw BiliError.api(code: -101, message: "请先登录后再发布动态") }
+        let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { throw BiliError.api(code: -400, message: "动态内容不能为空") }
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postMultipart("https://api.vc.bilibili.com/dynamic_svr/v1/dynamic_svr/create", fields: [
+            ("dynamic_id", "0"), ("type", "4"), ("rid", "0"), ("content", text), ("csrf", csrf)
+        ])
+    }
+
     /// 删除自己的动态（上游 DynamicDeletePolicy / x/dynamic/feed/operate/remove）
     func deleteDynamic(dynamicID: String, dynType: Int? = nil, ridStr: String? = nil) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""

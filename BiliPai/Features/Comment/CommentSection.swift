@@ -156,6 +156,18 @@ struct CommentSection: View {
             if let error = model.errorMessage {
                 Text(error).font(.caption).foregroundStyle(.orange)
             }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(["😂", "👍", "❤️", "666", "233", "🎉", "支持", "好耶"], id: \.self) { emoji in
+                        Button { model.draft += emoji } label: {
+                            Text(emoji).font(.callout)
+                                .padding(.horizontal, 8).padding(.vertical, 4)
+                                .background(.ultraThinMaterial, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
             HStack(spacing: 8) {
                 TextField("发一条友善的评论…", text: $model.draft)
                     .textFieldStyle(.roundedBorder)
