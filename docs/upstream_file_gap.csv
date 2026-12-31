@@ -9,10 +9,10 @@ aicu,aicu/AicuScreen.kt,29223,open,,Features/Aicu,android_compose_ui,无直接�
 aicu,aicu/AicuViewModel.kt,12281,open,,Features/Aicu,,无直接同名 Swift 文件，需按功能缺口逐项核销
 anime4k,anime4k/Anime4KConfig.kt,6647,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 anime4k,anime4k/Anime4KFirstFrameFallbackPolicy.kt,780,ported_verified,Features/Player/Anime4KFirstFrameFallbackPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,3 秒未显示首帧回退直出条件
-anime4k,anime4k/Anime4KOutputPolicy.kt,1905,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
+anime4k,anime4k/Anime4KOutputPolicy.kt,1905,ported_verified,Features/Player/Anime4KOutputPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,Anime4K 管线旁路原因、HDR/Dolby Vision 判定与 GLES3 版本检查
 anime4k,anime4k/VideoEnhancementConfigLoadGuard.kt,567,ported_verified,Features/Player/VideoEnhancementConfigLoadGuard.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,本地修改后拒绝旧配置覆盖
 anime4k,anime4k/VideoEnhancementSessionPolicy.kt,1424,ported_verified,Features/Player/VideoEnhancementSessionPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,画质增强跨视频记忆初始值/切换/开关确认策略
-anime4k,anime4k/gl/Anime4KDisplayPolicy.kt,2138,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
+anime4k,anime4k/gl/Anime4KDisplayPolicy.kt,2138,ported_verified,Features/Player/Anime4KDisplayPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,Anime4K FIT/CROP/STRETCH 显示缩放变换与非法尺寸回退
 anime4k,anime4k/gl/Anime4KGLSurfaceView.kt,2945,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 anime4k,anime4k/gl/Anime4KInputSurface.kt,895,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 anime4k,anime4k/gl/Anime4KPipelineRenderer.kt,40863,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -43,10 +43,10 @@ article,article/ArticleMediaCardPolicy.kt,4630,open,,Features/Article + Core/API
 article,article/ArticleMoreMenu.kt,3074,open,,Features/Article + Core/API/BiliAPI+Article,,无直接同名 Swift 文件，需按功能缺口逐项核销
 article,article/ArticleOutlineDialog.kt,3722,name_match_candidate,Features/Article/ArticleOutlinePolicy.swift,Features/Article + Core/API/BiliAPI+Article,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 article,article/ArticleOutlinePolicy.kt,1085,ported_verified,Features/Article/ArticleOutlinePolicy.swift,Features/Article + Core/API/BiliAPI+Article,,专栏标题大纲构建、当前块定位与列表索引计算
-article,article/ArticleReadingPolicy.kt,1849,open,,Features/Article + Core/API/BiliAPI+Article,,无直接同名 Swift 文件，需按功能缺口逐项核销
+article,article/ArticleReadingPolicy.kt,1849,ported_verified,Features/Article/ArticleReadingPolicy.swift,Features/Article + Core/API/BiliAPI+Article,,专栏字号/行距预设归一化与阅读位置列表下标换算
 article,article/ArticleReadingPositionEffect.kt,2921,open,,Features/Article + Core/API/BiliAPI+Article,,无直接同名 Swift 文件，需按功能缺口逐项核销
 article,article/ArticleReadingSettingsDialog.kt,3084,open,,Features/Article + Core/API/BiliAPI+Article,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-article,article/ArticleReadingStore.kt,4066,open,,Features/Article + Core/API/BiliAPI+Article,,无直接同名 Swift 文件，需按功能缺口逐项核销
+article,article/ArticleReadingStore.kt,4066,name_match_candidate,Features/Article/ArticleReadingPolicy.swift,Features/Article + Core/API/BiliAPI+Article,,stem 文件名/词干匹配；仅作候选，未逐行核验
 article,article/ArticleRichTextRenderer.kt,2940,open,,Features/Article + Core/API/BiliAPI+Article,,无直接同名 Swift 文件，需按功能缺口逐项核销
 article,article/ArticleSharedTransitionPolicy.kt,1205,ported_verified,Features/Article/ArticleSharedTransitionPolicy.swift,Features/Article + Core/API/BiliAPI+Article,,专栏共享元素槽位/键、封面 16:10 比例与共享返回条件
 article,article/ArticleUnavailableContentDialog.kt,3515,open,,Features/Article + Core/API/BiliAPI+Article,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -75,7 +75,7 @@ audio,audio/lyrics/LyricsModels.kt,1579,name_match_candidate,Features/Audio/Lyri
 audio,audio/lyrics/LyricsNetworkProviders.kt,11463,open,,Features/Audio,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/LyricsParser.kt,6878,name_match_candidate,Features/Audio/LyricsParser.swift,Features/Audio,,exact 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/lyrics/LyricsRepository.kt,11676,name_match_candidate,Features/Audio/LyricsParser.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
-audio,audio/lyrics/LyricsTimelinePolicy.kt,2894,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/LyricsTimelinePolicy.kt,2894,ported_verified,Features/Audio/LyricsTimelinePolicy.swift,Features/Audio,,歌词时间线归并、辅助歌词 650ms 对齐、当前行二分与聚焦滚动偏移
 audio,audio/lyrics/LyricsWordAlignmentPolicy.kt,8225,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/AppleCoverFlowBackground.kt,17226,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/AppleMusicInterludes.kt,8903,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -101,8 +101,8 @@ audio,audio/player/PlayerVolumeFadeController.kt,5023,open,,Features/Audio,,无�
 audio,audio/player/SleepTimerFadePolicy.kt,4090,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/SystemMediaPreferences.kt,10498,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/AudioNowPlayingBar.kt,53309,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/screen/AudioNowPlayingBarMotionPolicy.kt,3321,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/screen/AudioNowPlayingBarPresenceMotionPolicy.kt,3407,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/screen/AudioNowPlayingBarMotionPolicy.kt,3321,ported_verified,Features/Audio/AudioNowPlayingBarMotionPolicy.swift,Features/Audio,,听视频 NowPlaying 条封面尺寸/高度/透明度进度与行布局像素计算
+audio,audio/screen/AudioNowPlayingBarPresenceMotionPolicy.kt,3407,ported_verified,Features/Audio/AudioNowPlayingBarPresenceMotionPolicy.swift,Features/Audio,,presence 出入场时长、减少动态时长、透明度窗口与几何因子
 audio,audio/screen/AudioNowPlayingVisibilityPolicy.kt,1736,ported_verified,Features/Audio/AudioNowPlayingVisibilityPolicy.swift,Features/Audio,,听视频播放器/底部栏冲突路由判定与悬浮条可见性条件
 audio,audio/screen/AudioNowPlayingWindowSnapshot.kt,4044,open,,Features/Audio,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/ExternalPlaylistImportDialog.kt,51475,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -155,12 +155,12 @@ bangumi,bangumi/policy/BangumiFollowStatusPolicy.kt,7637,open,,Features/Bangumi,
 bangumi,bangumi/policy/BangumiHubPolicy.kt,11975,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/BangumiPlaybackUrlPolicy.kt,309,ported_verified,Features/Bangumi/BangumiPlaybackUrlPolicy.swift,Features/Bangumi,,收集番剧 Durl 可播放 URL（主 URL 或首个非空备用 URL）
 bangumi,bangumi/policy/BangumiResumePolicy.kt,4189,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/policy/BangumiSeasonActionPolicy.kt,3281,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/policy/BangumiSeasonActionPolicy.kt,3281,ported_verified,Features/Bangumi/BangumiSeasonActionPolicy.swift,Features/Bangumi,,番剧动作 seasonId、元信息 chips、限制标签、评论/弹幕权限与扩展内容标题
 bangumi,bangumi/policy/BangumiUiPolicy.kt,6071,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/policy/CourseNavigationPolicy.kt,816,ported_verified,Features/Bangumi/CourseNavigationPolicy.swift,Features/Bangumi,,从课程链接解析 seasonId/epId（ss/season/season_id 与 ep/ep_id）
-bangumi,bangumi/policy/MyFollowPolicy.kt,3322,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/policy/MyFollowPolicy.kt,3322,ported_verified,Features/Bangumi/MyFollowPolicy.swift,Features/Bangumi,,我的追番类型/请求类型、各列表项稳定业务 key 与 Kotlin hashCode 对齐的懒加载 key
 bangumi,bangumi/policy/MyFollowStatsDetailPolicy.kt,1133,ported_verified,Features/Bangumi/MyFollowStatsDetailPolicy.swift,Features/Bangumi,,当前类型总数、已加载数量/进度与追番/追剧占比计算；已接入我的追番页加载进度显示
-bangumi,bangumi/policy/MyFollowWatchInsightPolicy.kt,3594,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/policy/MyFollowWatchInsightPolicy.kt,3594,ported_verified,Features/Bangumi/MyFollowWatchInsightPolicy.swift,Features/Bangumi,,追番观看进度解析、在追/看完/未看/更新/会员计数与平均进度估算
 bangumi,bangumi/ui/detail/BangumiDetailComponents.kt,17048,name_match_candidate,Features/Bangumi/BangumiDetailScreen.swift,Features/Bangumi,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/ui/detail/BangumiDetailEpisodePanels.kt,17836,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/ui/list/BangumiListComponents.kt,15316,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -253,23 +253,23 @@ dynamic,dynamic/DynamicBottomBarScrollPolicy.kt,1752,open,,Features/Dynamic,,无
 dynamic,dynamic/DynamicCommentLoadPolicy.kt,10249,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicCommentReplyPolicy.kt,6175,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicContentFilterProjection.kt,2439,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicDeferredStartupPolicy.kt,647,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicDeletePolicy.kt,1657,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicDeferredStartupPolicy.kt,647,ported_verified,Features/Dynamic/DynamicDeferredStartupPolicy.swift,Features/Dynamic,,动态启动占位状态与延迟缓存应用门控
+dynamic,dynamic/DynamicDeletePolicy.kt,1657,ported_verified,Features/Dynamic/DynamicDeletePolicy.swift,Features/Dynamic,,三点菜单删除动作解析、参数回退与删除弹窗默认文案
 dynamic,dynamic/DynamicDetailScreen.kt,55196,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicDetailViewModel.kt,5872,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicFeedFilterPolicy.kt,6384,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicForwardCountPolicy.kt,812,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicIncrementalRefreshPolicy.kt,3547,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicForwardCountPolicy.kt,812,ported_verified,Features/Dynamic/DynamicForwardCountPolicy.swift,Features/Dynamic,,转发确认后本地动态卡片计数乐观 +1
+dynamic,dynamic/DynamicIncrementalRefreshPolicy.kt,3547,ported_verified,Features/Dynamic/DynamicIncrementalRefreshPolicy.swift,Features/Dynamic,,动态增量刷新重叠检测、边界/分隔索引、关注 TTL 与按 UP 过滤页签判定
 dynamic,dynamic/DynamicInteractionPolicy.kt,7637,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicLayoutPolicy.kt,5797,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,,stem 文件名/词干匹配；仅作候选，未逐行核验
-dynamic,dynamic/DynamicLikeCountPolicy.kt,1482,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicLikeCountPolicy.kt,1482,ported_verified,Features/Dynamic/DynamicLikeCountPolicy.swift,Features/Dynamic,,点赞请求门控、点赞状态解析与本地计数/状态乐观增减
 dynamic,dynamic/DynamicPagingSource.kt,2134,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicReturnAutoRefreshPolicy.kt,1703,ported_verified,Features/Dynamic/DynamicReturnAutoRefreshPolicy.swift,Features/Dynamic,,返回动态页自动刷新阈值、更新检测条件与自动回顶刷新条件
 dynamic,dynamic/DynamicScreen.kt,137794,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicScreenStatePolicy.kt,35950,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,,stem 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicSidebarAvatarPrefetch.kt,798,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicStatusPalette.kt,735,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicTabPolicy.kt,4173,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicTabPolicy.kt,4173,ported_verified,Features/Dynamic/DynamicTabPolicy.swift,Features/Dynamic,,动态页签规格、可见性/排序、切换保护、分页 key 与指示器位置
 dynamic,dynamic/DynamicTimelineRequestPolicy.kt,514,ported_verified,Features/Dynamic/DynamicTimelineRequestPolicy.swift,Features/Dynamic,,动态时间线请求类型与令牌匹配判定（单令牌与按类型令牌表）
 dynamic,dynamic/DynamicUpUpdateWindowPolicy.kt,14795,open,,Features/Dynamic,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/DynamicUserRequestPolicy.kt,2159,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -284,8 +284,8 @@ dynamic,dynamic/components/DynamicAuthorDecoration.kt,2205,open,,Features/Dynami
 dynamic,dynamic/components/DynamicAuthorSearchDialog.kt,5434,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicCard.kt,173148,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicCardClickPolicy.kt,25488,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/components/DynamicCardFoldPolicy.kt,3446,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/components/DynamicCommentActionPolicy.kt,1035,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/DynamicCardFoldPolicy.kt,3446,ported_verified,Features/Dynamic/DynamicCardFoldPolicy.swift,Features/Dynamic,,动态置顶标/折叠条/风险提示条与相关动态精确展开、缺失重试合并
+dynamic,dynamic/components/DynamicCommentActionPolicy.kt,1035,ported_verified,Features/Dynamic/DynamicCommentActionPolicy.swift,Features/Dynamic,,动态评论删除/举报/置顶能力与当前置顶状态解析
 dynamic,dynamic/components/DynamicCommentEntryBar.kt,17424,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicCommentInputHost.kt,3738,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/DynamicCommentPreviewPolicy.kt,4766,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -328,7 +328,7 @@ dynamic,dynamic/components/ImagePreviewPlaceholder.kt,2367,open,,Features/Dynami
 dynamic,dynamic/components/ImagePreviewSourceAnchor.kt,2888,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ImagePreviewThumbnailScrubber.kt,15493,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ImagePreviewTransitionPolicy.kt,24037,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/components/ImageRegionPolicy.kt,1903,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/ImageRegionPolicy.kt,1903,ported_verified,Features/Dynamic/ImageRegionPolicy.swift,Features/Dynamic,,图片预览按视口区域解码、网格合并与单块最长边 2048 限制
 dynamic,dynamic/components/ImageSaveLocationPolicy.kt,3144,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/LiveCard.kt,10515,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/LivePhotoPlayback.kt,7078,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -339,7 +339,7 @@ dynamic,dynamic/components/UltraHdrPreviewPolicy.kt,998,open,,Features/Dynamic,,
 dynamic,dynamic/components/VideoCards.kt,30929,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ZoomableImage.kt,41421,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ZoomableImageGesturePolicy.kt,1006,ported_verified,Features/Dynamic/ZoomableImageGesturePolicy.swift,Features/Dynamic,,图片预览单指手势按轴锁定水平分页/垂直退出/图片交互
-dynamic,dynamic/components/ZoomableImageMotionPolicy.kt,1732,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/ZoomableImageMotionPolicy.kt,1732,ported_verified,Features/Dynamic/ZoomableImageMotionPolicy.swift,Features/Dynamic,,缩放图片平移边界、位置钳制与边缘甩动速度阈值/上限
 dynamic,dynamic/components/ZoomableImageScalePolicy.kt,2737,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/model/LiveContentModels.kt,1004,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/notification/LiveReserveReminderScheduler.kt,3669,open,,Features/Dynamic,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -352,7 +352,7 @@ following,following/FansListViewModel.kt,7716,open,,Features/Following + Feature
 following,following/FollowGroupOrderDialog.kt,13567,name_match_candidate,Features/Following/FollowGroupOrderPolicy.swift,Features/Following + Features/Space/FollowListView,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 following,following/FollowGroupOrderPolicy.kt,1576,ported_verified,Features/Following/FollowGroupOrderPolicy.swift,Features/Following + Features/Space/FollowListView,,自定义关注分组移动、按顺序重排与保存替换
 following,following/FollowGroupOrderViewModel.kt,3900,name_match_candidate,Features/Following/FollowGroupOrderPolicy.swift,Features/Following + Features/Space/FollowListView,,stem 文件名/词干匹配；仅作候选，未逐行核验
-following,following/FollowingGroupPolicy.kt,1843,open,,Features/Following + Features/Space/FollowListView,,无直接同名 Swift 文件，需按功能缺口逐项核销
+following,following/FollowingGroupPolicy.kt,1843,ported_verified,Features/Following/FollowingGroupPolicy.swift,Features/Following + Features/Space/FollowListView,,关注列表去重合并、分页继续条件、批次发布与缓存页复用校验
 following,following/FollowingLayoutPolicy.kt,251,ported_verified,Features/Following/FollowingLayoutPolicy.swift,Features/Following + Features/Space/FollowListView,,关注列表最大宽度 720 与批量分组弹窗最大高度 320
 following,following/FollowingListScreen.kt,83425,open,,Features/Following + Features/Space/FollowListView,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 following,following/FollowingUserPresentationPolicy.kt,1363,open,,Features/Following + Features/Space/FollowListView,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -426,7 +426,7 @@ home,home/HomeReturnAnimationPolicy.kt,1121,ported_verified,Features/Home/HomeRe
 home,home/HomeReturnState.kt,2474,ported_verified,Features/Home/HomeReturnState.swift,Features/Home,,首页锚点冻结/消费、视频导航代次、可见性变化与返回保护窗
 home,home/HomeScreen.kt,235436,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeScrollOffsetPolicy.kt,1471,ported_verified,Features/Home/HomeScrollOffsetPolicy.swift,Features/Home,,累计首页全局滚动偏移并忽略小于 0.5px 增量
-home,home/HomeScrollRequestPolicy.kt,600,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeScrollRequestPolicy.kt,600,ported_verified,Features/Home/HomeScrollRequestPolicy.swift,Features/Home,,回顶请求归属当前顶栏页/热门子分类/导航代次且非滚动中才生效
 home,home/HomeSleepReminderMotion.kt,6721,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeSleepReminderOverlay.kt,27511,name_match_candidate,Features/Home/HomeSleepReminderPolicy.swift,Features/Home,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 home,home/HomeSleepReminderPolicy.kt,2393,ported_verified,Features/Home/HomeSleepReminderPolicy.swift,Features/Home,,睡眠提醒窗口/夜次、剩余比例、预设时间与格式化
