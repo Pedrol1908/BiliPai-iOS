@@ -147,6 +147,7 @@ struct SpaceScreen: View {
     @StateObject private var model: SpaceModel
     @State private var mode = 0
     @State private var showUpowerRank = false
+    @State private var showGuard = false
 
     private var tabs: [SpaceTabItem] {
         [
@@ -231,6 +232,9 @@ struct SpaceScreen: View {
         }
         .sheet(isPresented: $showUpowerRank) {
             SpaceUpowerRankSheet(upMid: mid, upName: model.card?.name ?? "UP主", api: api)
+        }
+        .sheet(isPresented: $showGuard) {
+            SpaceGuardSheet(ruid: mid, upName: model.card?.name ?? "UP主", api: api)
         }
     }
 
@@ -426,27 +430,33 @@ struct SpaceScreen: View {
     }
 
     private var followRow: some View {
-        HStack(spacing: 12) {
-            NavigationLink {
-                FollowListView(api: api, vault: vault, mid: mid, mode: 0)
-            } label: {
-                Text("关注 \(compactCount(model.card?.attention?.value ?? 0))").font(.caption.weight(.semibold))
-                    .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 12) {
+                NavigationLink {
+                    FollowListView(api: api, vault: vault, mid: mid, mode: 0)
+                } label: {
+                    Text("关注 \(compactCount(model.card?.attention?.value ?? 0))").font(.caption.weight(.semibold))
+                        .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
+                }
+                .buttonStyle(.plain)
+                NavigationLink {
+                    FollowListView(api: api, vault: vault, mid: mid, mode: 1)
+                } label: {
+                    Text("粉丝 \(compactCount(model.card?.fans?.value ?? 0))").font(.caption.weight(.semibold))
+                        .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
+                }
+                .buttonStyle(.plain)
+                Button { showUpowerRank = true } label: {
+                    Text("充电排行").font(.caption.weight(.semibold))
+                        .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
+                }
+                .buttonStyle(.plain)
+                Button { showGuard = true } label: {
+                    Text("舰队").font(.caption.weight(.semibold))
+                        .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
-            NavigationLink {
-                FollowListView(api: api, vault: vault, mid: mid, mode: 1)
-            } label: {
-                Text("粉丝 \(compactCount(model.card?.fans?.value ?? 0))").font(.caption.weight(.semibold))
-                    .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
-            }
-            .buttonStyle(.plain)
-            Button { showUpowerRank = true } label: {
-                Text("充电排行").font(.caption.weight(.semibold))
-                    .padding(.horizontal, 14).padding(.vertical, 8).glassSurface(radius: 12)
-            }
-            .buttonStyle(.plain)
-            Spacer()
         }
     }
 

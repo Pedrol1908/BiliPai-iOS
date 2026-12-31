@@ -7,6 +7,7 @@ final class ProfileModel: ObservableObject {
     @Published var historyKeyword = ""
     @Published private(set) var searchingHistory = false
     @Published private(set) var loading = false
+    @Published var folderError: String?
     private let api: BiliAPI
     private let vault: CredentialVault
     init(api: BiliAPI, vault: CredentialVault) {
@@ -21,6 +22,18 @@ final class ProfileModel: ObservableObject {
             folders = (try? await api.favorites(uid: mid)) ?? []
         }
         loading = false
+    }
+
+    /// 删除收藏夹（上游 deleteFavFolders）
+    func deleteFolder(_ folder: FavoriteFolder) async {
+        guard let fid = folder.fid?.value else { return }
+        folderError = nil
+        do {
+            _ = try await api.deleteFavoriteFolders(mediaIDs: [fid])
+            folders.removeAll { $0.id == folder.id }
+        } catch {
+            folderError = error.localizedDescription
+        }
     }
 
     func removeHistory(_ entry: HistoryEntry) async {

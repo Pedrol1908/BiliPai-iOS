@@ -43,4 +43,48 @@ extension BiliAPI {
         ])
         return ((payload.medias ?? []).map { $0.toFeedItem() }, (payload.has_more?.value ?? 0) != 0)
     }
+
+    /// 创建收藏夹（上游 createFavFolder / x/v3/fav/folder/add）
+    @discardableResult
+    func createFavoriteFolder(title: String, intro: String = "", privacy: Int = 0) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/folder/add", params: [
+            ("title", title), ("intro", intro), ("privacy", "\(privacy)"), ("cover", ""),
+            ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 编辑收藏夹（上游 editFavFolder / x/v3/fav/folder/edit）
+    @discardableResult
+    func editFavoriteFolder(mediaID: Int, title: String, intro: String = "", privacy: Int = 0) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/folder/edit", params: [
+            ("media_id", "\(mediaID)"), ("title", title), ("intro", intro), ("privacy", "\(privacy)"), ("cover", ""),
+            ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 删除收藏夹（上游 deleteFavFolders / x/v3/fav/folder/del）
+    @discardableResult
+    func deleteFavoriteFolders(mediaIDs: [Int]) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/folder/del", params: [
+            ("media_ids", mediaIDs.map(String.init).joined(separator: ",")), ("platform", "web"),
+            ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 批量取消收藏资源（上游 batchDelFavResource / x/v3/fav/resource/batch-del）
+    @discardableResult
+    func removeFavoriteResources(folderID: Int, aid: Int) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/resource/batch-del", params: [
+            ("media_id", "\(folderID)"), ("resources", "\(aid):2"),
+            ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
+    /// 清理失效收藏（上游 cleanInvalidFavResource / x/v3/fav/resource/clean）
+    @discardableResult
+    func cleanInvalidFavoriteResources(folderID: Int) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/resource/clean", params: [
+            ("media_id", "\(folderID)"), ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
 }

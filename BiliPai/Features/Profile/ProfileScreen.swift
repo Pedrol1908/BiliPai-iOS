@@ -9,6 +9,8 @@ struct ProfileScreen: View {
     @State private var showCookieImport = false
     @State private var showAppearance = false
     @State private var showAbout = false
+    @State private var editingFolder: FavoriteFolder?
+    @State private var showFolderEditor = false
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -44,6 +46,11 @@ struct ProfileScreen: View {
             }
             .sheet(isPresented: $showAppearance) { AppearanceSettingsSheet() }
             .sheet(isPresented: $showAbout) { AboutView() }
+            .sheet(isPresented: $showFolderEditor) {
+                FavoriteFolderEditorSheet(api: api, folder: editingFolder) {
+                    Task { await model.load() }
+                }
+            }
             .navigationDestination(for: String.self) { bvid in
                 VideoDetailView(bvid: bvid, api: api, vault: vault)
             }
@@ -172,22 +179,56 @@ struct ProfileScreen: View {
 
     private var favoriteSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("我的收藏夹").font(.headline)
-            ForEach(model.folders) { folder in
-                NavigationLink {
-                    FavFolderScreen(folder: folder, api: api, vault: vault)
+            HStack {
+                Text("我的收藏夹").font(.headline)
+                Spacer()
+                Button {
+                    editingFolder = nil
+                    showFolderEditor = true
                 } label: {
-                    HStack {
-                        Image(systemName: "folder.fill").foregroundStyle(BiliPalette.rose)
-                        Text(folder.title ?? "").font(.subheadline)
-                        Spacer()
-                        Text("\(folder.mediaCount?.value ?? 0)").font(.caption).foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
-                    }
-                    .padding(12)
-                    .glassSurface(radius: 12)
+                    Label("新建", systemImage: "plus").font(.caption.weight(.semibold))
                 }
                 .buttonStyle(.plain)
+                .foregroundStyle(BiliPalette.rose)
+            }
+            if let folderError = model.folderError {
+                Text(folderError).font(.caption).foregroundStyle(.orange)
+            }
+            ForEach(model.folders) { folder in
+                HStack(spacing: 6) {
+                    NavigationLink {
+                        FavFolderScreen(folder: folder, api: api, vault: vault)
+                    } label: {
+                        HStack {
+                            Image(systemName: "folder.fill").foregroundStyle(BiliPalette.rose)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(folder.title ?? "").font(.subheadline)
+                                if let intro = folder.intro, !intro.isEmpty {
+                                    Text(intro).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                }
+                            }
+                            Spacer()
+                            Text("\(folder.mediaCount?.value ?? 0)").font(.caption).foregroundStyle(.secondary)
+                            Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    Menu {
+                        Button {
+                            editingFolder = folder
+                            showFolderEditor = true
+                        } label: { Label("编辑", systemImage: "pencil") }
+                        Button(role: .destructive) {
+                            Task { await model.deleteFolder(folder) }
+                        } label: { Label("删除", systemImage: "trash") }
+                    } label: {
+                        Image(systemName: "ellipsis").font(.caption).foregroundStyle(.secondary)
+                            .frame(width: 28, height: 28)
+                    }
+                }
+                .padding(12)
+                .glassSurface(radius: 12)
             }
         }
     }

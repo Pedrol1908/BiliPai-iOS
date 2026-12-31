@@ -36,6 +36,27 @@ final class FavFolderModel: ObservableObject {
         } catch { errorMessage = error.localizedDescription }
         loading = false
     }
+
+    /// 取消收藏单个视频（上游 batchDelFavResource）
+    func removeItem(_ item: FeedItem) async {
+        guard let aid = item.aid?.value else { return }
+        do {
+            _ = try await api.removeFavoriteResources(folderID: folderID, aid: aid)
+            items.removeAll { $0.id == item.id }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    /// 清理失效收藏（上游 cleanInvalidFavResource）
+    func cleanInvalid() async {
+        do {
+            _ = try await api.cleanInvalidFavoriteResources(folderID: folderID)
+            await reload()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
 }
 
 struct FavFolderScreen: View {
@@ -65,6 +86,13 @@ struct FavFolderScreen: View {
                             NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
                                 .buttonStyle(.plain)
                                 .task { if item.bvid == model.items.last?.bvid { await model.loadMore() } }
+                                .contextMenu {
+                                    Button(role: .destructive) {
+                                        Task { await model.removeItem(item) }
+                                    } label: {
+                                        Label("取消收藏", systemImage: "heart.slash")
+                                    }
+                                }
                         }
                     }
                 }
@@ -81,14 +109,26 @@ struct FavFolderScreen: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    Task {
-                        guard let manager = DownloadManager.shared else { return }
-                        let count = await manager.batchEnqueue(model.items, quality: 64, limit: 20)
-                        batchHint = count > 0 ? "已加入离线队列 \(count) 个" : "没有可缓存的视频"
+                Menu {
+                    Button {
+                        Task {
+                            await model.cleanInvalid()
+                            batchHint = "已清理失效收藏"
+                        }
+                    } label: {
+                        Label("清理失效收藏", systemImage: "trash.slash")
+                    }
+                    Button {
+                        Task {
+                            guard let manager = DownloadManager.shared else { return }
+                            let count = await manager.batchEnqueue(model.items, quality: 64, limit: 20)
+                            batchHint = count > 0 ? "已加入离线队列 \(count) 个" : "没有可缓存的视频"
+                        }
+                    } label: {
+                        Label("批量缓存", systemImage: "arrow.down.to.line")
                     }
                 } label: {
-                    Label("批量缓存", systemImage: "arrow.down.to.line")
+                    Image(systemName: "ellipsis.circle")
                 }
                 .disabled(model.items.isEmpty)
             }

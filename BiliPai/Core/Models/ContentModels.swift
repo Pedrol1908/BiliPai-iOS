@@ -212,6 +212,8 @@ struct FavoriteFolder: Codable, Identifiable {
     let title: String?
     let mediaCount: FlexibleInt?
     let cover: String?
+    let intro: String?
+    let attr: FlexibleInt?
 }
 
 struct FavoritePayload: Codable {
