@@ -170,6 +170,7 @@ struct CommentSection: View {
     @State private var loadingImages = false
     @State private var sending = false
     @State private var shareComment: CommentReply?
+    @State private var reportComment: CommentReply?
 
     init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1, contextTitle: String = "") {
         self.api = api
@@ -274,6 +275,9 @@ struct CommentSection: View {
         .task { await model.load() }
         .sheet(item: $shareComment) { comment in
             CommentShareImageSheet(comment: comment, contextTitle: contextTitle)
+        }
+        .sheet(item: $reportComment) { comment in
+            CommentReportSheet(comment: comment, aid: aid, type: type, api: api)
         }
         .onChange(of: selectedItems) { _, items in
             guard !items.isEmpty else { return }
@@ -403,6 +407,11 @@ struct CommentSection: View {
                 shareComment = comment
             } label: {
                 Label("生成分享图片", systemImage: "photo") 
+            }
+            Button(role: .destructive) {
+                reportComment = comment
+            } label: {
+                Label("举报评论", systemImage: "exclamationmark.bubble")
             }
             if let mid = comment.mid?.value, mid > 0 {
                 Button(role: .destructive) {

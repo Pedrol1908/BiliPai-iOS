@@ -27,6 +27,17 @@ final class MessageModel: ObservableObject {
         loading = false
     }
 
+    /// 移除会话（上游 removeSession）
+    func removeSession(_ session: IMSession) async {
+        guard let talker = session.talkerId?.value else { return }
+        errorMessage = nil
+        do {
+            _ = try await api.imRemoveSession(talkerID: talker)
+            sessions.removeAll { $0.id == session.id }
+            if activeSession?.id == session.id { activeSession = nil }
+        } catch { errorMessage = error.localizedDescription }
+    }
+
     /// 置顶/取消置顶会话（上游 setTop）
     func toggleTop(_ session: IMSession) async {
         guard let talker = session.talkerId?.value else { return }
@@ -150,6 +161,11 @@ struct MessageScreen: View {
                                 Task { await model.toggleTop(session) }
                             } label: {
                                 Label(session.isTop?.value == 1 ? "取消置顶" : "置顶会话", systemImage: session.isTop?.value == 1 ? "pin.slash" : "pin")
+                            }
+                            Button(role: .destructive) {
+                                Task { await model.removeSession(session) }
+                            } label: {
+                                Label("移除会话", systemImage: "trash")
                             }
                         }
                     }

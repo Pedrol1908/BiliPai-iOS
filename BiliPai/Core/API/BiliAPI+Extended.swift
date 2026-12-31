@@ -21,6 +21,16 @@ extension BiliAPI {
         ])
     }
 
+    /// 举报评论（上游 reportReply / x/v2/reply/report）
+    @discardableResult
+    func reportComment(aid: Int, rpid: Int, reason: Int, content: String = "", type: Int = 1) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm("/x/v2/reply/report", params: [
+            ("oid", "\(aid)"), ("type", "\(type)"), ("rpid", "\(rpid)"),
+            ("reason", "\(reason)"), ("content", content), ("csrf", csrf)
+        ])
+    }
+
     func likeComment(aid: Int, rpid: Int, liked: Bool, type: Int = 1) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""
         return try await transport.postForm("/x/v2/reply/action", params: [
@@ -194,6 +204,16 @@ extension BiliAPI {
             throw BiliError.decoding("图片上传未返回地址")
         }
         return uploaded
+    }
+
+    /// 移除私信会话（上游 removeSession / session_svr/v1/session_svr/remove_session）
+    @discardableResult
+    func imRemoveSession(talkerID: Int) async throws -> EmptyPayload {
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        return try await transport.postForm("https://api.vc.bilibili.com/session_svr/v1/session_svr/remove_session", params: [
+            ("talker_id", "\(talkerID)"), ("session_type", "1"),
+            ("csrf", csrf), ("csrf_token", csrf)
+        ])
     }
 
     /// 置顶/取消置顶私信会话（上游 setTop / session_svr/v1/session_svr/set_top，op_type 0=置顶 1=取消）
