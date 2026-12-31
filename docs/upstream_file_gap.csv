@@ -520,7 +520,7 @@ home,home/components/OfficialProgressiveTopBlur.kt,11388,open,,Features/Home,,�
 home,home/components/ProgressiveTopChrome.kt,15086,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/ScrollCompactNavigation.kt,12275,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/SideBar.kt,33801,name_match_candidate,Features/Home/SideBarRendererPolicy.swift,Features/Home,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
-home,home/components/SideBarMotionSpec.kt,3429,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/SideBarMotionSpec.kt,3429,ported_verified,Features/Home/SideBarMotionSpec.swift,Features/Home,,导航图标跨选缩放/抬升/摇摆与弹簧参数
 home,home/components/SideBarRendererPolicy.kt,4893,ported_verified,Features/Home/SideBarRendererPolicy.swift,Features/Home,,首页侧边栏渲染器决策、液态玻璃几何、选中进度与点击动作
 home,home/components/TopBar.kt,171840,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/TopChromeColorPolicy.kt,2067,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -758,7 +758,7 @@ message,message/ChatEmotePanel.kt,3945,open,,Features/Message + Features/Share,,
 message,message/ChatMessageMutationPolicy.kt,488,ported_verified,Features/Message/ChatMessageMutationPolicy.swift,Features/Message + Features/Share,,按 msg_key 本地标记私信撤回状态
 message,message/ChatScreen.kt,96790,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/ChatSettingsScreen.kt,6208,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-message,message/ChatStructuredMessages.kt,5613,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/ChatStructuredMessages.kt,5613,ported_verified,Features/Message/ChatStructuredMessages.swift,Features/Message + Features/Share,,私信通知/推荐卡片/提示消息 JSON 解析
 message,message/ChatTimelinePolicy.kt,1665,ported_verified,Features/Message/ChatTimelinePolicy.swift,Features/Message + Features/Share,,私信消息 key、已读序号推进与历史/重叠消息合并排序
 message,message/ChatViewModel.kt,30876,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/ForegroundMessageRefreshRequests.kt,1210,ported_verified,Features/Message/ForegroundMessageRefreshRequests.swift,Features/Message + Features/Share,android_service,前台消息刷新目标绑定/解绑、在途状态与身份匹配请求转交
@@ -1182,11 +1182,11 @@ settings,settings/screen/ThemeSkinScreen.kt,39239,open,,Features/Settings,androi
 settings,settings/screen/ThemeTimeWheelPicker.kt,10505,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/TipsSettingsScreen.kt,17917,name_match_candidate,Features/Settings/TipsSettingsView.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/share/MaterialSettingsTransferActions.kt,1795,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/share/SettingsShareModels.kt,3288,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/share/SettingsSharePolicy.kt,9390,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/share/SettingsShareScreen.kt,22185,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/share/SettingsShareService.kt,22789,open,,Features/Settings,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/share/SettingsShareViewModel.kt,12120,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/share/SettingsShareModels.kt,3288,ported_verified,Features/Settings/SettingsShareModels.swift,Features/Settings,,设置分享/导入导出配置模型与预览/结果/会话结构
+settings,settings/share/SettingsSharePolicy.kt,9390,name_match_candidate,Features/Settings/SettingsShareModels.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
+settings,settings/share/SettingsShareScreen.kt,22185,name_match_candidate,Features/Settings/SettingsShareModels.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+settings,settings/share/SettingsShareService.kt,22789,name_match_candidate,Features/Settings/SettingsShareModels.swift,Features/Settings,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
+settings,settings/share/SettingsShareViewModel.kt,12120,name_match_candidate,Features/Settings/SettingsShareModels.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/ui/AboutBackgroundEditor.kt,10873,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ui/AboutCardShapeEditor.kt,9160,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ui/AboutDevelopersHoneycomb.kt,79193,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销

@@ -788,6 +788,9 @@ VERIFIED_PORTS = {
     "settings/SettingsScreenPolicy.kt": ("Features/Settings/SettingsScreenPolicy.swift", "设置页底栏滚动显隐、返回目标优先级与底栏预留高度"),
     "home/HomeFeedVideoSource.kt": ("Features/Home/HomeFeedVideoSource.swift", "推荐刷新索引、首页分类信息流类型、flush 场景与分页大小"),
     "audio/player/PlayerVolumeFadeController.kt": ("Features/Audio/PlayerVolumeFadeController.swift", "定时关闭渐弱淡出与静音淡入（始终恢复/落到目标音量）"),
+    "message/ChatStructuredMessages.kt": ("Features/Message/ChatStructuredMessages.swift", "私信通知/推荐卡片/提示消息 JSON 解析"),
+    "home/components/SideBarMotionSpec.kt": ("Features/Home/SideBarMotionSpec.swift", "导航图标跨选缩放/抬升/摇摆与弹簧参数"),
+    "settings/share/SettingsShareModels.kt": ("Features/Settings/SettingsShareModels.swift", "设置分享/导入导出配置模型与预览/结果/会话结构"),
 }
 
 FEATURE_AREA = {
