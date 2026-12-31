@@ -33,6 +33,11 @@ final class ListenHistoryStore: ObservableObject {
         save()
     }
 
+    func remove(_ entry: ListenHistoryEntry) {
+        entries.removeAll { $0.id == entry.id }
+        save()
+    }
+
     func clear() {
         entries = []
         save()

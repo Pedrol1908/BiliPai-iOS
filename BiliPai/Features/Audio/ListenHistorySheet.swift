@@ -4,7 +4,16 @@ import SwiftUI
 struct ListenHistorySheet: View {
     let onSelect: (ListenHistoryEntry) -> Void
     @ObservedObject private var store = ListenHistoryStore.shared
+    @State private var query = ""
     @Environment(\.dismiss) private var dismiss
+
+    private var filteredEntries: [ListenHistoryEntry] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return store.entries }
+        return store.entries.filter { entry in
+            entry.title.localizedCaseInsensitiveContains(q) || entry.artist.localizedCaseInsensitiveContains(q)
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -12,15 +21,23 @@ struct ListenHistorySheet: View {
                 LazyVStack(spacing: 8) {
                     if store.entries.isEmpty {
                         FeedStateView(message: "暂无播放历史", retry: nil)
+                    } else if filteredEntries.isEmpty {
+                        FeedStateView(message: "没有匹配的播放记录", retry: nil)
                     } else {
-                        ForEach(store.entries) { entry in
-                            Button {
-                                dismiss()
-                                onSelect(entry)
-                            } label: {
-                                historyRow(entry)
+                        ForEach(filteredEntries) { entry in
+                            HStack(spacing: 8) {
+                                Button {
+                                    dismiss()
+                                    onSelect(entry)
+                                } label: {
+                                    historyRow(entry)
+                                }
+                                .buttonStyle(.plain)
+                                Button { store.remove(entry) } label: {
+                                    Image(systemName: "trash").font(.caption).foregroundStyle(.secondary)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -28,6 +45,7 @@ struct ListenHistorySheet: View {
             }
             .navigationTitle("播放历史")
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $query, prompt: "搜索播放历史")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if !store.entries.isEmpty { Button("清空", role: .destructive) { store.clear() } }
