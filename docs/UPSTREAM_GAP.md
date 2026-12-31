@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**595**
+- 已核销（ported_verified）：**597**
 - 同名/词干候选（name_match_candidate）：**150**
-- 未核销缺口（open + name_match_candidate）：**1293**
+- 未核销缺口（open + name_match_candidate）：**1291**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -49,7 +49,7 @@
 | `space` | 36 | 7 | 5 | 29 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 176 | 32 | 404 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 178 | 32 | 402 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -512,8 +512,10 @@
 | `video/playback/session/PlaybackFirstFrameTracker.kt` | `Features/Player/PlaybackFirstFrameListener.swift` | 首帧渲染/已播放状态、启动 seek 重置与换集/空闲状态清理 |
 | `video/playback/session/PlaybackHistorySession.kt` | `Features/Player/PlaybackHistorySession.swift` | 绑定媒体真正播放后才允许写历史、进度捕获与结束位置 |
 | `video/playback/session/PlaybackLifecycleCoordinator.kt` | `Features/Player/PlaybackLifecycleCoordinator.swift` | 多窗口生命周期事件转发、暂停/恢复决策与页面级返回播放状态 |
+| `video/playback/session/PlaybackReleaseScheduler.kt` | `Features/Player/PlaybackReleaseScheduler.swift` | 播放器释放前静默窗口/交互忙碌上限与下次检查延迟计算 |
 | `video/playback/session/PlaybackSeekController.kt` | `Features/Player/PlaybackSeekController.swift` | 拖动中/待落位 seek 会话状态、进度锁定超时、过期交互取消与恢复尝试判定 |
 | `video/playback/session/PlaybackSessionStore.kt` | `Features/Player/PlaybackSessionStore.swift` | 播放会话当前媒体/请求令牌/屏蔽编码/续播建议/完成动作状态存储 |
+| `video/playback/session/PlaybackUserActionTracker.kt` | `Features/Player/PlaybackUserActionTracker.swift` | 播放/暂停用户动作是否已生效与是否收到响应判定 |
 | `video/playback/session/PlayerHistorySessions.kt` | `Features/Player/PlayerHistorySessions.swift` | 跟随播放器对象共享同一 PlaybackHistorySession |
 | `video/player/AudioBarReturnPolicy.kt` | `Features/Player/AudioBarReturnPolicy.swift` | 退出视频时音频条激活条件 |
 | `video/player/PlaybackPageOwnership.kt` | `Features/Player/PlaybackPageOwnership.swift` | 播放器身份引用计数与页面回收判定 |
@@ -969,7 +971,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 404 / 共 580）
+### `video`（未核销 402 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -979,7 +981,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 396 个见 CSV
+- …其余 394 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

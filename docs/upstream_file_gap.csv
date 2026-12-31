@@ -1377,10 +1377,10 @@ video,video/playback/resolver/NextPlaybackResolver.kt,4005,ported_verified,Featu
 video,video/playback/session/PlaybackFirstFrameTracker.kt,2765,ported_verified,Features/Player/PlaybackFirstFrameListener.swift,Features/Detail + Features/Player + Features/Video,,首帧渲染/已播放状态、启动 seek 重置与换集/空闲状态清理
 video,video/playback/session/PlaybackHistorySession.kt,1621,ported_verified,Features/Player/PlaybackHistorySession.swift,Features/Detail + Features/Player + Features/Video,,绑定媒体真正播放后才允许写历史、进度捕获与结束位置
 video,video/playback/session/PlaybackLifecycleCoordinator.kt,6709,ported_verified,Features/Player/PlaybackLifecycleCoordinator.swift,Features/Detail + Features/Player + Features/Video,,多窗口生命周期事件转发、暂停/恢复决策与页面级返回播放状态
-video,video/playback/session/PlaybackReleaseScheduler.kt,4208,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/session/PlaybackReleaseScheduler.kt,4208,ported_verified,Features/Player/PlaybackReleaseScheduler.swift,Features/Detail + Features/Player + Features/Video,,播放器释放前静默窗口/交互忙碌上限与下次检查延迟计算
 video,video/playback/session/PlaybackSeekController.kt,11181,ported_verified,Features/Player/PlaybackSeekController.swift,Features/Detail + Features/Player + Features/Video,,拖动中/待落位 seek 会话状态、进度锁定超时、过期交互取消与恢复尝试判定
 video,video/playback/session/PlaybackSessionStore.kt,4137,ported_verified,Features/Player/PlaybackSessionStore.swift,Features/Detail + Features/Player + Features/Video,,播放会话当前媒体/请求令牌/屏蔽编码/续播建议/完成动作状态存储
-video,video/playback/session/PlaybackUserActionTracker.kt,4485,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/session/PlaybackUserActionTracker.kt,4485,ported_verified,Features/Player/PlaybackUserActionTracker.swift,Features/Detail + Features/Player + Features/Video,,播放/暂停用户动作是否已生效与是否收到响应判定
 video,video/playback/session/PlayerHistorySessions.kt,728,ported_verified,Features/Player/PlayerHistorySessions.swift,Features/Detail + Features/Player + Features/Video,,跟随播放器对象共享同一 PlaybackHistorySession
 video,video/player/AudioBarReturnPolicy.kt,572,ported_verified,Features/Player/AudioBarReturnPolicy.swift,Features/Detail + Features/Player + Features/Video,,退出视频时音频条激活条件
 video,video/player/AudioModePlaybackDiagnostics.kt,3291,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销

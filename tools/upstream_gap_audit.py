@@ -893,6 +893,8 @@ VERIFIED_PORTS = {
     "video/ui/overlay/FineScrubbingGuide.kt": ("Features/Detail/FineScrubbingGuide.swift", "精细拖动首次引导进程内只展示一次（不持久化用户偏好）"),
     "video/subtitle/SubtitlePositionTimeline.kt": ("Features/Detail/SubtitlePositionTimeline.swift", "字幕正偏移延后显示与句尾空窗保留位置时间线"),
     "video/playback/session/PlayerHistorySessions.kt": ("Features/Player/PlayerHistorySessions.swift", "跟随播放器对象共享同一 PlaybackHistorySession"),
+    "video/playback/session/PlaybackReleaseScheduler.kt": ("Features/Player/PlaybackReleaseScheduler.swift", "播放器释放前静默窗口/交互忙碌上限与下次检查延迟计算"),
+    "video/playback/session/PlaybackUserActionTracker.kt": ("Features/Player/PlaybackUserActionTracker.swift", "播放/暂停用户动作是否已生效与是否收到响应判定"),
 }
 
 FEATURE_AREA = {
