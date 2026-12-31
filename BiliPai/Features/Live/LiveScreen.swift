@@ -262,7 +262,7 @@ struct LiveScreen: View {
 }
 
 struct LiveRoomScreen: View {
-    let room: LiveRoom
+    @State private var room: LiveRoom
     let api: BiliAPI
     let vault: CredentialVault
     @State private var player: AVPlayer?
@@ -285,7 +285,14 @@ struct LiveRoomScreen: View {
     @State private var showDanmakuSettings = false
     @ObservedObject private var danmakuDisplay = LiveDanmakuDisplaySettings.shared
     @StateObject private var socket = LiveDanmakuSocket()
+    @State private var showMoreRooms = false
     @Environment(\.dismiss) private var dismiss
+
+    init(room: LiveRoom, api: BiliAPI, vault: CredentialVault) {
+        self.api = api
+        self.vault = vault
+        _room = State(initialValue: room)
+    }
 
     var body: some View {
         ZStack {
@@ -435,6 +442,9 @@ struct LiveRoomScreen: View {
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { Button("关闭") { dismiss() } }
             ToolbarItemGroup(placement: .topBarTrailing) {
+                Button { showMoreRooms = true } label: {
+                    Image(systemName: "rectangle.stack")
+                }
                 Menu {
                     ForEach([(10000, "原画"), (400, "蓝光"), (250, "超清"), (150, "高清"), (80, "流畅")], id: \.0) { item in
                         Button {
@@ -479,6 +489,22 @@ struct LiveRoomScreen: View {
         }
         .sheet(isPresented: $showDanmakuSettings) {
             LiveDanmakuSettingsSheet()
+        }
+        .sheet(isPresented: $showMoreRooms) {
+            LiveMoreRoomsSheet(api: api) { newRoom in
+                socket.disconnect()
+                player?.pause()
+                player = nil
+                detail = nil
+                danmaku.removeAll()
+                superChats.removeAll()
+                liked = false
+                likeMessage = nil
+                errorMessage = nil
+                followingAnchor = false
+                room = newRoom
+                Task { await load() }
+            }
         }
         .sheet(isPresented: $showLiveMessageShare) {
             let roomID = detail?.roomInfo?.roomId?.value ?? room.roomid?.value ?? 0
