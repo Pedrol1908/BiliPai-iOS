@@ -48,6 +48,16 @@ struct WatchLaterScreen: View {
     @StateObject private var model: WatchLaterModel
     @State private var showClearConfirm = false
     @State private var showListen = false
+    @State private var query = ""
+
+    private var filteredItems: [FeedItem] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return model.items }
+        return model.items.filter { item in
+            (item.title ?? "").localizedCaseInsensitiveContains(q)
+                || (item.owner?.name ?? "").localizedCaseInsensitiveContains(q)
+        }
+    }
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -63,7 +73,7 @@ struct WatchLaterScreen: View {
                 } else if let error = model.errorMessage, model.items.isEmpty {
                     FeedStateView(message: error) { Task { await model.load() } }
                 } else {
-                    ForEach(model.items) { item in
+                    ForEach(filteredItems) { item in
                         HStack(spacing: 10) {
                             NavigationLink(value: item.bvid ?? "") {
                                 PosterImage(url: item.pic, ratio: 16 / 9, cornerRadius: 8).frame(width: 110)
@@ -91,6 +101,7 @@ struct WatchLaterScreen: View {
             .padding(14)
         }
         .navigationTitle("稍后再看")
+        .searchable(text: $query, prompt: "搜索稍后再看")
         .refreshable { await model.load() }
         .task { await model.load() }
         .navigationDestination(for: String.self) { bvid in

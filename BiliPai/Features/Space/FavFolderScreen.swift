@@ -103,6 +103,16 @@ struct FavFolderScreen: View {
     @State private var moveItem: FeedItem?
     @State private var moveIsCopy = false
     @State private var targetFolders: [FavoriteFolder] = []
+    @State private var query = ""
+
+    private var filteredItems: [FeedItem] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return model.items }
+        return model.items.filter { item in
+            (item.title ?? "").localizedCaseInsensitiveContains(q)
+                || (item.owner?.name ?? "").localizedCaseInsensitiveContains(q)
+        }
+    }
 
     init(folder: FavoriteFolder, api: BiliAPI, vault: CredentialVault) {
         self.folder = folder
@@ -120,7 +130,7 @@ struct FavFolderScreen: View {
                     FeedStateView(message: "收藏夹是空的", retry: nil)
                 } else {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
-                        ForEach(model.items) { item in
+                        ForEach(filteredItems) { item in
                             NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
                                 .buttonStyle(.plain)
                                 .task { if item.bvid == model.items.last?.bvid { await model.loadMore() } }
@@ -151,6 +161,7 @@ struct FavFolderScreen: View {
         }
         .navigationTitle(folder.title ?? "收藏夹")
         .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $query, prompt: "搜索收藏夹内容")
         .refreshable { await model.reload() }
         .task { if model.items.isEmpty { await model.reload() } }
         .overlay { if model.loading && model.items.isEmpty { ProgressView().tint(BiliPalette.rose) } }
