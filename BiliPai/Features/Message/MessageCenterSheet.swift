@@ -151,7 +151,41 @@ final class MessageCenterModel: ObservableObject {
 struct MessageCenterSheet: View {
     let api: BiliAPI
     @StateObject private var model: MessageCenterModel
+    @State private var query = ""
     @Environment(\.dismiss) private var dismiss
+
+    private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private func matchesQuery(_ values: [String?]) -> Bool {
+        let q = trimmedQuery
+        guard !q.isEmpty else { return true }
+        return values.contains { ($0 ?? "").localizedCaseInsensitiveContains(q) }
+    }
+
+    private var filteredReplies: [MessageFeedReplyItem] {
+        model.replyItems.filter { matchesQuery([$0.user?.nickname, $0.item?.targetReplyContent, $0.item?.sourceContent, $0.item?.title]) }
+    }
+
+    private var filteredAts: [MessageFeedAtItem] {
+        model.atItems.filter { matchesQuery([$0.user?.nickname, $0.item?.sourceContent, $0.item?.title]) }
+    }
+
+    private var filteredLikes: [MessageFeedLikeItem] {
+        model.likeItems.filter { matchesQuery(($0.users ?? []).map { $0.nickname } + [$0.item?.title]) }
+    }
+
+    private var filteredSystems: [SystemNoticeItem] {
+        model.systemItems.filter { matchesQuery([$0.title, $0.content, $0.timeAt]) }
+    }
+
+    private var filteredHasContent: Bool {
+        switch model.tab {
+        case .reply: return !filteredReplies.isEmpty
+        case .at: return !filteredAts.isEmpty
+        case .like: return !filteredLikes.isEmpty
+        case .system: return !filteredSystems.isEmpty
+        }
+    }
 
     init(api: BiliAPI) {
         self.api = api
@@ -189,6 +223,7 @@ struct MessageCenterSheet: View {
             }
             .navigationTitle("消息中心")
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $query, prompt: "搜索消息")
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } } }
             .task {
                 await model.loadUnread()
@@ -205,6 +240,8 @@ struct MessageCenterSheet: View {
             FeedStateView(message: error) { Task { await model.load(reset: true) } }
         } else if !model.hasContent {
             FeedStateView(message: "暂无消息", retry: nil)
+        } else if !trimmedQuery.isEmpty && !filteredHasContent {
+            FeedStateView(message: "没有匹配的消息", retry: nil)
         } else {
             switch model.tab {
             case .reply: replyList
@@ -216,7 +253,7 @@ struct MessageCenterSheet: View {
     }
 
     private var replyList: some View {
-        ForEach(model.replyItems) { item in
+        ForEach(filteredReplies) { item in
             replyRow(item)
                 .contextMenu {
                     Button(role: .destructive) { Task { await model.deleteReply(item) } } label: { Label("删除", systemImage: "trash") }
@@ -233,7 +270,7 @@ struct MessageCenterSheet: View {
     }
 
     private var atList: some View {
-        ForEach(model.atItems) { item in
+        ForEach(filteredAts) { item in
             atRow(item)
                 .contextMenu {
                     Button(role: .destructive) { Task { await model.deleteAt(item) } } label: { Label("删除", systemImage: "trash") }
@@ -249,7 +286,7 @@ struct MessageCenterSheet: View {
     }
 
     private var likeList: some View {
-        ForEach(model.likeItems) { item in
+        ForEach(filteredLikes) { item in
             likeRow(item)
                 .contextMenu {
                     Button { Task { await model.toggleLikeNotice(item) } } label: { Label((item.noticeState?.value ?? 0) == 0 ? "接收该动态消息" : "不再接收该动态消息", systemImage: "bell") }
@@ -268,7 +305,7 @@ struct MessageCenterSheet: View {
     }
 
     private var systemList: some View {
-        ForEach(model.systemItems) { item in
+        ForEach(filteredSystems) { item in
             VStack(alignment: .leading, spacing: 6) {
                 Text(item.title ?? "系统通知").font(.subheadline.weight(.semibold))
                 Text(item.content).font(.footnote).foregroundStyle(.secondary).lineLimit(4)
