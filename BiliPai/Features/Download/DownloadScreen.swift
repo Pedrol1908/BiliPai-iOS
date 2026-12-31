@@ -5,6 +5,9 @@ struct DownloadScreen: View {
     @ObservedObject var manager: DownloadManager
     @AppStorage("bilipai.download.wifiOnly") private var wifiOnly = false
     @State private var playingRecord: DownloadRecord?
+    @State private var selecting = false
+    @State private var selectedIDs: Set<String> = []
+    @State private var showBatchDeleteConfirm = false
 
     var body: some View {
         ScrollView {
@@ -20,8 +23,19 @@ struct DownloadScreen: View {
         }
         .navigationTitle("离线缓存")
         .toolbar {
+            if selecting {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("完成") { selecting = false; selectedIDs.removeAll() }
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
+                    Button {
+                        selecting.toggle()
+                        selectedIDs.removeAll()
+                    } label: {
+                        Label(selecting ? "退出多选" : "多选管理", systemImage: selecting ? "checkmark.circle" : "checklist")
+                    }
                     Button { manager.pauseAll() } label: {
                         Label("全部暂停", systemImage: "pause.circle")
                     }
@@ -46,6 +60,31 @@ struct DownloadScreen: View {
         }
         .sheet(item: $playingRecord) { record in
             OfflinePlayerSheet(videoURL: manager.localPlaybackURL(for: record), audioURL: manager.localAudioURL(for: record), title: record.title)
+        }
+        .alert("删除选中的 \(selectedIDs.count) 个离线任务？", isPresented: $showBatchDeleteConfirm) {
+            Button("删除", role: .destructive) {
+                let targets = manager.records.filter { selectedIDs.contains($0.id) }
+                for record in targets { manager.delete(record) }
+                selectedIDs.removeAll()
+                selecting = false
+            }
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text("将同时删除对应本地缓存文件与续传数据。")
+        }
+        .overlay(alignment: .bottom) {
+            if selecting && !manager.records.isEmpty {
+                HStack(spacing: 12) {
+                    Text("已选 \(selectedIDs.count)").font(.caption.weight(.semibold))
+                    Button("全选") { selectedIDs = Set(manager.records.map { $0.id }) }
+                    Button("删除选中") { if !selectedIDs.isEmpty { showBatchDeleteConfirm = true } }
+                        .disabled(selectedIDs.isEmpty)
+                }
+                .font(.caption.weight(.semibold))
+                .padding(.horizontal, 14).padding(.vertical, 9)
+                .background(.ultraThinMaterial, in: Capsule())
+                .padding(.bottom, 16)
+            }
         }
     }
 
@@ -72,6 +111,10 @@ struct DownloadScreen: View {
     private func recordRow(_ record: DownloadRecord) -> some View {
         let status = manager.status(of: record)
         return HStack(spacing: 10) {
+            if selecting {
+                Image(systemName: selectedIDs.contains(record.id) ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(selectedIDs.contains(record.id) ? BiliPalette.rose : .secondary)
+            }
             VStack(alignment: .leading, spacing: 5) {
                 Text(record.title).font(.subheadline.weight(.medium)).lineLimit(2)
                 Text(statusText(status, record: record))
@@ -82,27 +125,34 @@ struct DownloadScreen: View {
                 }
             }
             Spacer()
-            if status == .downloading {
-                Button { manager.pause(record) } label: {
-                    Image(systemName: "pause.circle.fill").font(.title2).foregroundStyle(BiliPalette.sky)
+            if !selecting {
+                if status == .downloading {
+                    Button { manager.pause(record) } label: {
+                        Image(systemName: "pause.circle.fill").font(.title2).foregroundStyle(BiliPalette.sky)
+                    }
+                    .buttonStyle(.plain)
+                } else if status == .paused || status == .failed {
+                    Button { manager.resume(record) } label: {
+                        Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(BiliPalette.rose)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
-            } else if status == .paused || status == .failed {
-                Button { manager.resume(record) } label: {
-                    Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(BiliPalette.rose)
+                if status == .completed, manager.localPlaybackURL(for: record) != nil {
+                    Button { playingRecord = record } label: {
+                        Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(BiliPalette.rose)
+                    }
+                    .buttonStyle(.plain)
+                }
+                Button { manager.delete(record) } label: {
+                    Image(systemName: "trash").foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
             }
-            if status == .completed, manager.localPlaybackURL(for: record) != nil {
-                Button { playingRecord = record } label: {
-                    Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(BiliPalette.rose)
-                }
-                .buttonStyle(.plain)
-            }
-            Button { manager.delete(record) } label: {
-                Image(systemName: "trash").foregroundStyle(.secondary)
-            }
-            .buttonStyle(.plain)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            guard selecting else { return }
+            if selectedIDs.contains(record.id) { selectedIDs.remove(record.id) } else { selectedIDs.insert(record.id) }
         }
         .padding(12)
         .glassSurface(radius: 14)
