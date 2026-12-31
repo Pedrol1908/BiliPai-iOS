@@ -9,6 +9,28 @@ extension BiliAPI {
         return detail
     }
 
+    /// 番剧索引筛选条件（上游 getBangumiIndexCondition / pgc/season/index/condition）
+    func bangumiIndexCondition(seasonType: Int = 1) async throws -> BangumiIndexConditionData {
+        try await transport.request("/pgc/season/index/condition", params: [
+            ("season_type", "\(seasonType)"), ("type", "0")
+        ])
+    }
+
+    /// 番剧索引筛选结果（上游 getBangumiIndex：st 必填与 season_type 同值，支持动态筛选字段与排序）
+    func bangumiIndex(page: Int = 1, seasonType: Int = 1, order: Int = 3, filters: [String: String] = [:]) async throws -> BangumiIndexData {
+        var query: [String: String] = [
+            "season_type": "\(seasonType)", "st": "\(seasonType)", "page": "\(page)", "pagesize": "20",
+            "order": "\(order)", "sort": "0", "type": "1",
+            "season_version": "-1", "spoken_language_type": "-1", "area": "-1", "is_finish": "-1",
+            "copyright": "-1", "season_status": "-1", "season_month": "-1", "year": "-1",
+            "release_date": "-1", "style_id": "-1", "producer_id": "-1"
+        ]
+        for (key, value) in filters where !key.isEmpty && !value.isEmpty {
+            query[key] = value
+        }
+        return try await transport.request("/pgc/season/index/result", params: query.map { ($0.key, $0.value) })
+    }
+
     func bangumiTimeline() async throws -> [TimelineDay] {
         let payload: TimelinePayload = try await transport.request("/pgc/web/timeline", params: [
             ("types", "1"), ("before", "6"), ("after", "6")
