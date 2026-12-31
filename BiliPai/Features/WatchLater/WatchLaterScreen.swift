@@ -65,41 +65,6 @@ final class WatchLaterModel: ObservableObject {
         } catch { errorMessage = error.localizedDescription }
     }
 
-    private func itemRow(_ item: FeedItem) -> some View {
-        HStack(spacing: 10) {
-            if selecting {
-                Image(systemName: selectedIDs.contains(item.id) ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(selectedIDs.contains(item.id) ? BiliPalette.rose : .secondary)
-            } else {
-                NavigationLink(value: item.bvid ?? "") {
-                    PosterImage(url: item.pic, ratio: 16 / 9, cornerRadius: 8).frame(width: 110)
-                }
-                .buttonStyle(.plain)
-            }
-            VStack(alignment: .leading, spacing: 5) {
-                if selecting {
-                    Text(item.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
-                } else {
-                    NavigationLink(value: item.bvid ?? "") {
-                        Text(item.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
-                    }
-                }
-                Text(item.owner?.name ?? "UP主").font(.caption).foregroundStyle(.secondary)
-            }
-            Spacer()
-            if !selecting {
-                Button {
-                    if let bvid = item.bvid { Task { await model.remove(bvid) } }
-                } label: {
-                    Image(systemName: "trash").foregroundStyle(.secondary)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(10)
-        .glassSurface(radius: 14)
-    }
 }
 
 struct WatchLaterScreen: View {
@@ -232,5 +197,41 @@ struct WatchLaterScreen: View {
             }
             .padding(.bottom, 16)
         }
+    }
+
+    private func itemRow(_ item: FeedItem) -> some View {
+        HStack(spacing: 10) {
+            if selecting {
+                Image(systemName: selectedIDs.contains(item.id) ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(selectedIDs.contains(item.id) ? BiliPalette.rose : .secondary)
+            } else {
+                NavigationLink(value: item.bvid ?? "") {
+                    PosterImage(url: item.pic, ratio: 16 / 9, cornerRadius: 8).frame(width: 110)
+                }
+                .buttonStyle(.plain)
+            }
+            VStack(alignment: .leading, spacing: 5) {
+                if selecting {
+                    Text(item.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
+                } else {
+                    NavigationLink(value: item.bvid ?? "") {
+                        Text(item.title ?? "").font(.subheadline.weight(.medium)).lineLimit(2)
+                    }
+                }
+                Text(item.owner?.name ?? "UP主").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if !selecting {
+                Button {
+                    if let bvid = item.bvid { Task { await model.remove(bvid) } }
+                } label: {
+                    Image(systemName: "trash").foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(10)
+        .glassSurface(radius: 14)
     }
 }

@@ -243,7 +243,7 @@ struct BangumiDetailScreen: View {
             ShareSheet(items: [shareContent])
         }
         .sheet(isPresented: $showShareToMessage) {
-            TextShareToMessageSheet(api: api, vault: vault, content: shareContent)
+            TextShareToMessageSheet(api: api, vault: vault, title: "分享番剧", content: shareContent)
         }
         .sheet(isPresented: $showComposer) {
             if let mediaID = model.detail?.mediaId?.value, mediaID > 0 {

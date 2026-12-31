@@ -513,7 +513,7 @@ struct SpaceScreen: View {
                     Button { Task { await toggleSpaceFollow() } } label: {
                         Label(followingSpace ? "已关注" : "关注", systemImage: followingSpace ? "checkmark.circle.fill" : "person.badge.plus")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(followingSpace ? .primary : .white)
+                            .foregroundStyle(followingSpace ? Color.primary : Color.white)
                             .padding(.horizontal, 14).padding(.vertical, 8)
                             .background {
                                 if followingSpace { Capsule().fill(.ultraThinMaterial) }
