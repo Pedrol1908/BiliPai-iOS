@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**545**
+- 已核销（ported_verified）：**549**
 - 同名/词干候选（name_match_candidate）：**146**
-- 未核销缺口（open + name_match_candidate）：**1343**
+- 未核销缺口（open + name_match_candidate）：**1339**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -26,9 +26,9 @@
 | `comment` | 11 | 1 | 0 | 10 | 3 | Features/Comment + BiliAPI+CommentTranslate |
 | `common` | 2 | 2 | 0 | 0 | 0 | Core/Models + Core/Transport（分散） |
 | `download` | 46 | 25 | 2 | 21 | 9 | Features/Download |
-| `dynamic` | 100 | 28 | 9 | 72 | 28 | Features/Dynamic |
+| `dynamic` | 100 | 29 | 9 | 71 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 93 | 10 | 133 | 47 | Features/Home |
+| `home` | 226 | 96 | 10 | 130 | 47 | Features/Home |
 | `list` | 48 | 22 | 4 | 26 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 25 | 7 | 65 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
@@ -161,6 +161,7 @@
 | `dynamic/DynamicIncrementalRefreshPolicy.kt` | `Features/Dynamic/DynamicIncrementalRefreshPolicy.swift` | 动态增量刷新重叠检测、边界/分隔索引、关注 TTL 与按 UP 过滤页签判定 |
 | `dynamic/DynamicLikeCountPolicy.kt` | `Features/Dynamic/DynamicLikeCountPolicy.swift` | 点赞请求门控、点赞状态解析与本地计数/状态乐观增减 |
 | `dynamic/DynamicReturnAutoRefreshPolicy.kt` | `Features/Dynamic/DynamicReturnAutoRefreshPolicy.swift` | 返回动态页自动刷新阈值、更新检测条件与自动回顶刷新条件 |
+| `dynamic/DynamicStatusPalette.kt` | `Features/Dynamic/DynamicStatusPalette.swift` | 动态点赞状态颜色（Miuix 主色/其余 tertiary） |
 | `dynamic/DynamicTabPolicy.kt` | `Features/Dynamic/DynamicTabPolicy.swift` | 动态页签规格、可见性/排序、切换保护、分页 key 与指示器位置 |
 | `dynamic/DynamicTimelineRequestPolicy.kt` | `Features/Dynamic/DynamicTimelineRequestPolicy.swift` | 动态时间线请求类型与令牌匹配判定（单令牌与按类型令牌表） |
 | `dynamic/DynamicUserRequestPolicy.kt` | `Features/Dynamic/DynamicUserRequestPolicy.swift` | 按 UP 过滤动态/结果归属/可见项合并与自动加载判定 |
@@ -228,6 +229,7 @@
 | `home/HomeUpAvatarCacheStore.kt` | `Features/Home/HomeUpAvatarCacheStore.swift` | 首页 UP 主头像 URL 文件缓存（最多 320 条/7 天 TTL） |
 | `home/HomeVideoClickRequest.kt` | `Features/Home/HomeVideoClickRequest.swift` | 首页视频点击请求模型、分类路由与竖屏缓存回退 |
 | `home/HomeVisibleItemKeyCache.kt` | `Features/Home/HomeVisibleItemKeyCache.swift` | 可见项 key 集合未变化时复用旧集合 |
+| `home/HomeVisualPalette.kt` | `Features/Home/HomeVisualPalette.swift` | 首页玻璃光谱/竖屏强调色/深浅色底栏与搜索框配色 |
 | `home/HomeWatchLaterPolicy.kt` | `Features/Home/HomeWatchLaterPolicy.swift` | 稍后再看 aid 有效则用 aid 否则回退 id |
 | `home/HomeWaterfallMotionSpec.kt` | `Features/Home/HomeWaterfallMotionSpec.swift` | 瀑布流淡入/展开/淡出与横幅入场时长参数 |
 | `home/PopularFeedPolicy.kt` | `Features/Home/PopularFeedPolicy.swift` | 热门综合分区支持加载更多与每周必看取最大期数 |
@@ -266,8 +268,10 @@
 | `home/components/cards/VideoCardDurationBadgeVisualPolicy.kt` | `Features/Home/VideoCardDurationBadgeVisualPolicy.swift` | 时长角标背景透明度/紧凑与加宽最小宽度按文本长度选择 |
 | `home/components/cards/VideoCardHistoryProgressPolicy.kt` | `Features/Home/VideoCardHistoryProgressPolicy.swift` | 首页卡片历史进度状态/进度条显示与比例 |
 | `home/components/cards/VideoCardMenuState.kt` | `Features/Home/VideoCardMenuState.swift` | 卡片菜单与 AI 总结弹层状态 |
+| `home/components/cards/VideoCardOnlineCountStore.kt` | `Features/Home/VideoCardOnlineCountStore.swift` | 卡片在线人数缓存键/展示文本、60 秒 TTL、并发去重与容量清理 |
 | `home/components/cards/VideoCardVisibilityState.kt` | `Features/Home/VideoCardVisibilityState.swift` | 卡片窗口可见性与图片加载权限合并 |
 | `home/components/cards/VideoPremiumBadgePolicy.kt` | `Features/Home/VideoPremiumBadgePolicy.swift` | 视频充电专属/付费角标判定 |
+| `home/components/miuix/InteractiveHighlightPalette.kt` | `Features/Home/InteractiveHighlightPalette.swift` | 按压高亮前景色 |
 | `home/policy/HomeBottomBarModePolicy.kt` | `Features/Home/HomeBottomBarModePolicy.swift` | 侧边导航/滚动隐藏/常显/常隐的底栏基础可见性 |
 | `home/policy/HomeBottomBarScrollPolicy.kt` | `Features/Home/HomeBottomBarScrollPolicy.swift` | 首页底栏滚动显隐意图、采样门槛与 chrome 偏移 |
 | `home/policy/HomeFeedScrollRestorePolicy.kt` | `Features/Home/HomeFeedScrollRestorePolicy.swift` | 首页滚动锚点捕获/返回目标校准/恢复计划与底栏占位 |
@@ -700,7 +704,7 @@
 - `download/DownloadWorker.kt`（13145 B）
 - …其余 13 个见 CSV
 
-### `dynamic`（未核销 72 / 共 100）
+### `dynamic`（未核销 71 / 共 100）
 
 - `dynamic/DynamicViewModel.kt`（195287 B）
 - `dynamic/components/ImagePreviewDialog.kt`（185959 B） [platform_hint: android_compose_ui]
@@ -710,7 +714,7 @@
 - `dynamic/components/DynamicPublishComposer.kt`（53134 B）
 - `dynamic/components/DynamicCommentSheet.kt`（50845 B） [platform_hint: android_compose_ui]
 - `dynamic/components/DynamicRichTextPolicy.kt`（49401 B）
-- …其余 64 个见 CSV
+- …其余 63 个见 CSV
 
 ### `following`（未核销 7 / 共 11）
 
@@ -722,7 +726,7 @@
 - `following/FanManagementViewModel.kt`（3201 B）
 - `following/RemoveFanConfirmDialog.kt`（1140 B） [platform_hint: android_compose_ui]
 
-### `home`（未核销 133 / 共 226）
+### `home`（未核销 130 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -732,7 +736,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 125 个见 CSV
+- …其余 122 个见 CSV
 
 ### `list`（未核销 26 / 共 48）
 

@@ -843,6 +843,10 @@ VERIFIED_PORTS = {
     "video/viewmodel/SponsorContributionDraftMemory.kt": ("Features/Detail/SponsorContributionDraftMemory.swift", "显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆"),
     "live/LiveBiliPaiVisualPolicy.kt": ("Features/Live/LiveBiliPaiVisualPolicy.swift", "直播间首页/聊天输入/面板/播放器控件/徽章等视觉规格与颜色回退"),
     "message/MessageUserInfoLoader.kt": ("Features/Message/MessageUserInfoLoader.swift", "收件箱/分享会话选择器共享用户资料补全、账号隔离 LRU 缓存与并发请求合并"),
+    "home/components/miuix/InteractiveHighlightPalette.kt": ("Features/Home/InteractiveHighlightPalette.swift", "按压高亮前景色"),
+    "home/HomeVisualPalette.kt": ("Features/Home/HomeVisualPalette.swift", "首页玻璃光谱/竖屏强调色/深浅色底栏与搜索框配色"),
+    "dynamic/DynamicStatusPalette.kt": ("Features/Dynamic/DynamicStatusPalette.swift", "动态点赞状态颜色（Miuix 主色/其余 tertiary）"),
+    "home/components/cards/VideoCardOnlineCountStore.kt": ("Features/Home/VideoCardOnlineCountStore.swift", "卡片在线人数缓存键/展示文本、60 秒 TTL、并发去重与容量清理"),
 }
 
 FEATURE_AREA = {

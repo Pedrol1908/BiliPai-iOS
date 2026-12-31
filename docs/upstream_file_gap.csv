@@ -268,7 +268,7 @@ dynamic,dynamic/DynamicReturnAutoRefreshPolicy.kt,1703,ported_verified,Features/
 dynamic,dynamic/DynamicScreen.kt,137794,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicScreenStatePolicy.kt,35950,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,,stem 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicSidebarAvatarPrefetch.kt,798,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicStatusPalette.kt,735,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicStatusPalette.kt,735,ported_verified,Features/Dynamic/DynamicStatusPalette.swift,Features/Dynamic,android_compose_ui,动态点赞状态颜色（Miuix 主色/其余 tertiary）
 dynamic,dynamic/DynamicTabPolicy.kt,4173,ported_verified,Features/Dynamic/DynamicTabPolicy.swift,Features/Dynamic,,动态页签规格、可见性/排序、切换保护、分页 key 与指示器位置
 dynamic,dynamic/DynamicTimelineRequestPolicy.kt,514,ported_verified,Features/Dynamic/DynamicTimelineRequestPolicy.swift,Features/Dynamic,,动态时间线请求类型与令牌匹配判定（单令牌与按类型令牌表）
 dynamic,dynamic/DynamicUpUpdateWindowPolicy.kt,14795,open,,Features/Dynamic,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -446,7 +446,7 @@ home,home/HomeVideoPreviewHost.kt,9404,open,,Features/Home,,无直接同名 Swif
 home,home/HomeVideoReturnEffects.kt,5288,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeViewModel.kt,140197,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeVisibleItemKeyCache.kt,918,ported_verified,Features/Home/HomeVisibleItemKeyCache.swift,Features/Home,,可见项 key 集合未变化时复用旧集合
-home,home/HomeVisualPalette.kt,668,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeVisualPalette.kt,668,ported_verified,Features/Home/HomeVisualPalette.swift,Features/Home,android_compose_ui,首页玻璃光谱/竖屏强调色/深浅色底栏与搜索框配色
 home,home/HomeWallpaperBackdrop.kt,12925,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeWatchLaterPolicy.kt,224,ported_verified,Features/Home/HomeWatchLaterPolicy.swift,Features/Home,,稍后再看 aid 有效则用 aid 否则回退 id
 home,home/HomeWaterfallMotionSpec.kt,844,ported_verified,Features/Home/HomeWaterfallMotionSpec.swift,Features/Home,,瀑布流淡入/展开/淡出与横幅入场时长参数
@@ -551,7 +551,7 @@ home,home/components/cards/VideoCardCoverStatsLayoutPolicy.kt,4506,ported_verifi
 home,home/components/cards/VideoCardDurationBadgeVisualPolicy.kt,779,ported_verified,Features/Home/VideoCardDurationBadgeVisualPolicy.swift,Features/Home,,时长角标背景透明度/紧凑与加宽最小宽度按文本长度选择
 home,home/components/cards/VideoCardHistoryProgressPolicy.kt,1372,ported_verified,Features/Home/VideoCardHistoryProgressPolicy.swift,Features/Home,,首页卡片历史进度状态/进度条显示与比例
 home,home/components/cards/VideoCardMenuState.kt,854,ported_verified,Features/Home/VideoCardMenuState.swift,Features/Home,,卡片菜单与 AI 总结弹层状态
-home,home/components/cards/VideoCardOnlineCountStore.kt,9348,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/cards/VideoCardOnlineCountStore.kt,9348,ported_verified,Features/Home/VideoCardOnlineCountStore.swift,Features/Home,,卡片在线人数缓存键/展示文本、60 秒 TTL、并发去重与容量清理
 home,home/components/cards/VideoCardPublishTimeState.kt,3979,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardScrollLiteVisualPolicy.kt,15396,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardShellReturnChrome.kt,6741,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -571,7 +571,7 @@ home,home/components/miuix/DampedDragAnimation.kt,22498,open,,Features/Home,andr
 home,home/components/miuix/DragGestureInspector.kt,3409,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/miuix/InteractiveHighlight.kt,5324,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/miuix/InteractiveHighlightMotionSpec.kt,515,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/miuix/InteractiveHighlightPalette.kt,185,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/miuix/InteractiveHighlightPalette.kt,185,ported_verified,Features/Home/InteractiveHighlightPalette.swift,Features/Home,android_compose_ui,按压高亮前景色
 home,home/policy/HomeBottomBarModePolicy.kt,542,ported_verified,Features/Home/HomeBottomBarModePolicy.swift,Features/Home,,侧边导航/滚动隐藏/常显/常隐的底栏基础可见性
 home,home/policy/HomeBottomBarScrollPolicy.kt,2782,ported_verified,Features/Home/HomeBottomBarScrollPolicy.swift,Features/Home,,首页底栏滚动显隐意图、采样门槛与 chrome 偏移
 home,home/policy/HomeFeedScrollRestorePolicy.kt,6878,ported_verified,Features/Home/HomeFeedScrollRestorePolicy.swift,Features/Home,,首页滚动锚点捕获/返回目标校准/恢复计划与底栏占位
