@@ -1435,7 +1435,7 @@ video,video/screen/VideoCommentHeaderScroll.kt,3482,open,,Features/Detail + Feat
 video,video/screen/VideoCommentPerformancePolicy.kt,792,ported_verified,Features/Detail/VideoCommentPerformancePolicy.swift,Features/Detail + Features/Player + Features/Video,,评论预加载阈值与播放/滚动时轻量渲染
 video,video/screen/VideoCommentRefreshContainer.kt,6505,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoCommentScrollPositionEffects.kt,2132,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/VideoCompanionPaneContext.kt,1564,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoCompanionPaneContext.kt,1564,ported_verified,Features/Detail/VideoCompanionPaneContext.swift,Features/Detail + Features/Player + Features/Video,,大屏伴随分栏当前播放卡片高亮与连续切普通视频时复用详情宿主判定
 video,video/screen/VideoContentDeferredLayout.kt,5327,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoContentSection.kt,130562,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailBackPolicy.kt,2090,ported_verified,Features/Detail/VideoDetailBackPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏/横屏全屏/剧场/横屏评论/连续播放阶段下详情本地返回目标决策
@@ -1630,7 +1630,7 @@ video,video/ui/components/SeekPreviewBubble.kt,28569,open,,Features/Detail + Fea
 video,video/ui/components/SeekPreviewFilmstrip.kt,28654,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/SkeletonComponents.kt,18159,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/SleepTimerWindDownComponents.kt,13742,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/SpeedSelectionPanel.kt,2473,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/SpeedSelectionPanel.kt,2473,ported_verified,Features/Detail/SpeedSelectionPanel.swift,Features/Detail + Features/Player + Features/Video,,播放倍速按钮文案格式化（1.0 显示倍速/正常，其余显示倍速值）
 video,video/ui/components/SponsorSkipUI.kt,25738,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/SubReplyDetailComponents.kt,72550,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/SubReplySheet.kt,9902,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销

@@ -874,6 +874,8 @@ VERIFIED_PORTS = {
     "home/HomeCoverPreloadScheduler.kt": ("Features/Home/HomeCoverPreloadScheduler.swift", "近/远车道独立推进、窗口变化不取消在途请求与按方向排序的预取索引"),
     "home/HomeUnreadBadgeUpdates.kt": ("Features/Home/HomeUnreadBadgeUpdates.swift", "首页消息未读角标显示模式（隐藏/圆点/数字）与显示值解析"),
     "video/viewmodel/RelatedVideoPublicationGate.kt": ("Features/Player/RelatedVideoPublicationGate.swift", "相关推荐等待主加载/发布许可并校验请求仍为当前代次"),
+    "video/screen/VideoCompanionPaneContext.kt": ("Features/Detail/VideoCompanionPaneContext.swift", "大屏伴随分栏当前播放卡片高亮与连续切普通视频时复用详情宿主判定"),
+    "video/ui/components/SpeedSelectionPanel.kt": ("Features/Detail/SpeedSelectionPanel.swift", "播放倍速按钮文案格式化（1.0 显示倍速/正常，其余显示倍速值）"),
 }
 
 FEATURE_AREA = {
