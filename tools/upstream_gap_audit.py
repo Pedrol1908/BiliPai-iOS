@@ -751,6 +751,12 @@ VERIFIED_PORTS = {
     "dynamic/DynamicCommentReplyPolicy.kt": ("Features/Dynamic/DynamicCommentReplyPolicy.swift", "动态评论回复目标、删除/替换与点赞/点踩本地状态"),
     "cast/SsdpLocalNetworkPolicy.kt": ("Features/Settings/SsdpLocalNetworkPolicy.swift", "SSDP/DLNA 本地网络评分、候选绑定选择与发现消息判定"),
     "home/HomeCategoryContentState.kt": ("Features/Home/HomeCategoryContentState.swift", "首页分类/热门子分类内容缓存、镜像同步与当前内容投影"),
+    "live/LiveRichDraftPolicy.kt": ("Features/Live/LiveRichDraftPolicy.swift", "直播富文本草稿编辑投影、回复前缀剥离与残缺表情标记清理"),
+    "download/OfflineEpisodeQueuePolicy.kt": ("Features/Download/OfflineEpisodeQueuePolicy.swift", "离线剧集队列去重排序、集数解析、显示标题与播完后续播"),
+    "home/components/LinkedDockPolicy.kt": ("Features/Home/LinkedDockPolicy.swift", "联动底栏玻璃/搜索显隐、相位状态机与几何布局"),
+    "list/CommonListAppearancePolicy.kt": ("Features/Profile/CommonListAppearancePolicy.swift", "通用列表卡片外观/顶栏折叠位移/收藏头部布局"),
+    "list/HistoryNavigationPolicy.kt": ("Features/Profile/HistoryNavigationPolicy.swift", "历史卡业务类型/展示/整卡跳转目标与续播位置解析"),
+    "download/OfflineVideoPlaybackPolicy.kt": ("Features/Download/OfflineVideoPlaybackPolicy.swift", "离线播放横竖屏方向、seek 后恢复播放、进度持久化与弹幕控制可见性"),
 }
 
 FEATURE_AREA = {

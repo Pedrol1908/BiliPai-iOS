@@ -238,11 +238,11 @@ download,download/DownloadTrackIntegrity.kt,3430,open,,Features/Download,,无直
 download,download/DownloadTrackMuxer.kt,10529,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadWorker.kt,13145,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/FeedBatchDownload.kt,45320,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/OfflineEpisodeQueuePolicy.kt,4394,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/OfflineEpisodeQueuePolicy.kt,4394,ported_verified,Features/Download/OfflineEpisodeQueuePolicy.swift,Features/Download,,离线剧集队列去重排序、集数解析、显示标题与播完后续播
 download,download/OfflinePlaybackErrorPolicy.kt,1713,ported_verified,Features/Download/OfflinePlaybackErrorPolicy.swift,Features/Download,,离线播放文件丢失/无权限/损坏/解码失败/通用错误提示与可重试标记
 download,download/OfflinePlaybackSessionPolicy.kt,1440,ported_verified,Features/Download/OfflinePlaybackSessionPolicy.swift,Features/Download,,离线播放会话注册条件、元数据与迷你播放器负载
 download,download/OfflineSponsorPlayback.kt,6088,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/OfflineVideoPlaybackPolicy.kt,5047,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/OfflineVideoPlaybackPolicy.kt,5047,ported_verified,Features/Download/OfflineVideoPlaybackPolicy.swift,Features/Download,,离线播放横竖屏方向、seek 后恢复播放、进度持久化与弹幕控制可见性
 download,download/OfflineVideoPlayerScreen.kt,169305,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/OfflineVideoRoutingPolicy.kt,593,ported_verified,Features/Download/OfflineVideoRoutingPolicy.swift,Features/Download,,无网络时按 bvid/cid 从已完成下载任务选择离线播放任务
 download,download/ResumableAssetDownloader.kt,17357,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -500,7 +500,7 @@ home,home/components/HomeTopTabMotionSpec.kt,953,ported_verified,Features/Home/H
 home,home/components/LastPositionPill.kt,9967,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/LinkedBottomDock.kt,61141,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/LinkedDockBehavior.kt,3721,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/LinkedDockPolicy.kt,8483,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/LinkedDockPolicy.kt,8483,ported_verified,Features/Home/LinkedDockPolicy.swift,Features/Home,,联动底栏玻璃/搜索显隐、相位状态机与几何布局
 home,home/components/LiquidDockHapticPolicy.kt,1977,ported_verified,Features/Home/LiquidDockHapticPolicy.swift,Features/Home,android_runtime,Dock 拖动槽位切换触感：起点阈值、0.58 槽位滞回、50ms 冷却与跳槽不补发
 home,home/components/LiquidGlassAdaptiveReadability.kt,13632,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/LiquidGlassReadabilitySampling.kt,1911,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -584,7 +584,7 @@ home,home/subscription/SubscriptionBottomTabScreen.kt,11469,open,,Features/Home,
 home,home/subscription/SubscriptionFeedFilterPolicy.kt,4523,ported_verified,Features/Home/SubscriptionFeedFilterPolicy.swift,Features/Home,,订阅分组摘要/分类 chip/同步后选中分组/未读计数与筛选
 home,home/subscription/SubscriptionFeedPage.kt,171412,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/CommonListAlignedRows.kt,1006,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
-list,list/CommonListAppearancePolicy.kt,9281,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/CommonListAppearancePolicy.kt,9281,ported_verified,Features/Profile/CommonListAppearancePolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表卡片外观/顶栏折叠位移/收藏头部布局
 list,list/CommonListBackToTopPolicy.kt,318,ported_verified,Features/Common/CommonListBackToTopPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表回到顶部按钮显示阈值
 list,list/CommonListHeaderLayoutPolicy.kt,566,ported_verified,Features/Common/CommonListHeaderLayoutPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史页/折叠顶栏/采样内容时列表滚动到顶栏下方
 list,list/CommonListMotionSpec.kt,271,ported_verified,Features/Common/CommonListMotionSpec.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表共享元素弹簧阻尼 0.82/刚度 260
@@ -611,7 +611,7 @@ list,list/HistoryFilterPolicy.kt,2923,ported_verified,Features/Profile/HistoryFi
 list,list/HistoryFilterTabChromePolicy.kt,3034,ported_verified,Features/Profile/HistoryFilterTabChromePolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史筛选液态 Dock/原生 chip 规格与 5/4 项宽度档位
 list,list/HistoryMemoryCard.kt,7671,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/HistoryMemoryPolicy.kt,5126,ported_verified,Features/Profile/HistoryMemoryPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,那年今日/久违重温拾遗记录选择与封面归一化
-list,list/HistoryNavigationPolicy.kt,3645,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/HistoryNavigationPolicy.kt,3645,ported_verified,Features/Profile/HistoryNavigationPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史卡业务类型/展示/整卡跳转目标与续播位置解析
 list,list/HistoryPaginationPolicy.kt,478,ported_verified,Features/Profile/HistoryPaginationPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史分页按 render key 去重后追加
 list,list/HistoryPagingSource.kt,2702,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/HistoryPersonalCard.kt,23800,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -678,7 +678,7 @@ live,live/LivePlayerPipPolicy.kt,506,ported_verified,Features/Live/LivePlayerPip
 live,live/LivePlayerScreen.kt,175844,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LivePlayerViewModel.kt,103426,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveRealtimeMessagePolicy.kt,22437,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveRichDraftPolicy.kt,3759,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveRichDraftPolicy.kt,3759,ported_verified,Features/Live/LiveRichDraftPolicy.swift,Features/Live,,直播富文本草稿编辑投影、回复前缀剥离与残缺表情标记清理
 live,live/LiveRoomCard.kt,13671,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveRoomChat.kt,6813,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveRoomChromeDecorations.kt,17409,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
