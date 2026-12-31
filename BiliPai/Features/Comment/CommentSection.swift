@@ -222,6 +222,7 @@ struct CommentSection: View {
     @State private var reportComment: CommentReply?
     @State private var shareToMessageComment: CommentReply?
     @State private var previewCommentImage: DynamicImagePreviewItem?
+    @State private var showMentionPicker = false
 
     init(api: BiliAPI, vault: CredentialVault, aid: Int, type: Int = 1, contextTitle: String = "") {
         self.api = api
@@ -280,6 +281,12 @@ struct CommentSection: View {
                 PhotosPicker(selection: $selectedItems, maxSelectionCount: 4, matching: .images) {
                     Image(systemName: "photo.on.rectangle").foregroundStyle(BiliPalette.sky)
                 }
+                Button {
+                    showMentionPicker = true
+                } label: {
+                    Image(systemName: "at").foregroundStyle(BiliPalette.sky)
+                }
+                .buttonStyle(.plain)
                 if loadingImages { ProgressView().scaleEffect(0.7) }
                 Text("最多 4 张图片").font(.caption2).foregroundStyle(.secondary)
                 Spacer()
@@ -348,6 +355,11 @@ struct CommentSection: View {
                 api: api, vault: api.vault, title: "分享评论",
                 content: "\(comment.member?.uname ?? "用户")：\(comment.content?.message ?? "")\n\(contextTitle)"
             )
+        }
+        .sheet(isPresented: $showMentionPicker) {
+            MentionPickerSheet(api: api) { name in
+                model.draft += "@\(name) "
+            }
         }
         .sheet(item: $previewCommentImage) { item in
             DynamicImagePreviewSheet(url: item.url)
