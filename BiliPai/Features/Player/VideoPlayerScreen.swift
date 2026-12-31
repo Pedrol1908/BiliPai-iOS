@@ -310,7 +310,7 @@ struct PlayerContent: View {
         .onDisappear {
             if longPressActive { model.endLongPressSpeed() }
             model.saveProgress()
-            if engine.currentTime > 5 {
+            if engine.currentTime > 5, !IncognitoSettings.shared.enabled {
                 LastPlaybackStore.shared.save(bvid: bvid, cid: cid, aid: aid, title: title, time: engine.currentTime)
             }
             engine.unload()

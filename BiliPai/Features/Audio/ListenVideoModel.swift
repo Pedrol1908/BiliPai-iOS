@@ -110,7 +110,9 @@ final class ListenModeModel: ObservableObject {
                 }
             }
             startTicker(title: item.title ?? "", artist: item.owner?.name ?? "")
-            ListenHistoryStore.shared.record(bvid: bvid, title: item.title ?? "", artist: item.owner?.name ?? "", cover: item.pic)
+            if !IncognitoSettings.shared.enabled {
+                ListenHistoryStore.shared.record(bvid: bvid, title: item.title ?? "", artist: item.owner?.name ?? "", cover: item.pic)
+            }
             // 在线歌词源：优先使用视频 CC 字幕轨（B 站音乐类视频的歌词通常以字幕形式提供）
             lyrics = []
             if let tracks = try? await api.subtitleTracks(bvid: bvid, cid: playCID),
@@ -195,6 +197,7 @@ final class ListenModeModel: ObservableObject {
     }
 
     private func saveCurrentProgress() {
+        guard !IncognitoSettings.shared.enabled else { return }
         guard let p = player, let key = progressKey else { return }
         let t = p.currentTime().seconds
         guard t.isFinite, t > 5 else { return }

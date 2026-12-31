@@ -41,8 +41,10 @@ final class SearchModel: ObservableObject {
         errorMessage = nil
         page = 1
         hasMore = true
-        history = ([q] + history.filter { $0 != q }).prefix(8).map { $0 }
-        UserDefaults.standard.set(history, forKey: historyKey)
+        if !IncognitoSettings.shared.enabled {
+            history = ([q] + history.filter { $0 != q }).prefix(8).map { $0 }
+            UserDefaults.standard.set(history, forKey: historyKey)
+        }
         do {
             switch category {
             case 1:

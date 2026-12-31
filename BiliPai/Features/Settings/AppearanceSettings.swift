@@ -184,6 +184,7 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var displayPrefs = ContentDisplayPreferences.shared
     @ObservedObject var dismissStore = FeedDismissStore.shared
     @ObservedObject var haptics = HapticSettings.shared
+    @ObservedObject var incognito = IncognitoSettings.shared
     @ObservedObject var tabBar = TabBarSettings.shared
     @ObservedObject var webdavStore = WebDavBackupStore.shared
     @ObservedObject var subtitleDisplay = SubtitleDisplaySettings.shared
@@ -219,6 +220,11 @@ struct AppearanceSettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section("隐私") {
+                    Toggle("无痕模式", isOn: $incognito.enabled)
+                    Text("开启后不保存播放进度、不上报观看历史、不记录上次播放与搜索历史。")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
                 Section("外观配方") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 10) {

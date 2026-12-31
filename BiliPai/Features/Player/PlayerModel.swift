@@ -272,6 +272,7 @@ final class PlayerModel: ObservableObject {
     }
 
     func saveProgress() {
+        guard !IncognitoSettings.shared.enabled else { return }
         let time = engine.currentTime
         PlaybackProgressStore.shared.save(time, for: progressKey)
         guard vault.isLoggedIn, aid > 0, time > 5, abs(time - lastReportTime) >= 15 else { return }
