@@ -603,6 +603,15 @@ VERIFIED_PORTS = {
     "video/viewmodel/PlaybackCompletionPolicy.kt": ("Features/Player/PlaybackCompletionPolicy.swift", "播放完成行为到结束动作映射、自动续播优先级、重复模式与评论交互抑制"),
     "live/LiveHomeCategoryIndicatorPolicy.kt": ("Features/Live/LiveHomeCategoryIndicatorPolicy.swift", "直播分区选中索引、分段控件规格与跟随滚动目标"),
     "live/LiveSuperChatExpiryPolicy.kt": ("Features/Live/LiveSuperChatExpiryPolicy.swift", "SuperChat 默认/短时限、结束时间、倒计时、去重与浮层显示"),
+    "list/CommonListPaginationPolicy.kt": ("Features/Profile/CommonListPaginationPolicy.swift", "通用列表加载更多归属、分页快照与渲染 key 去重"),
+    "video/ui/feedback/VideoActionFeedbackPolicy.kt": ("Features/Detail/VideoActionFeedbackPolicy.swift", "视频反馈锚点/位置、关注与三连提交可用条件"),
+    "video/annotation/VideoFrameAnnotationPolicy.kt": ("Features/Detail/VideoFrameAnnotationPolicy.swift", "画面批注调色板、指针悬停预览条件与笔压线宽 0.65–1.55x"),
+    "video/clip/VideoClipStudioPolicy.kt": ("Features/Video/VideoClipStudioPolicy.swift", "截取时长 1–60s、初始 15s 范围、范围归一化、导出格式与安全文件名/时间标签"),
+    "live/LiveDanmakuSettingsPolicy.kt": ("Features/Live/LiveDanmakuSettingsPolicy.swift", "直播弹幕横竖屏/全屏样式选择、拖动预览覆盖与已保存样式值查询"),
+    "video/ui/overlay/TopControlBarLayoutPolicy.kt": ("Features/Player/TopControlBarLayoutPolicy.swift", "播放器顶栏操作显示策略、时钟/电量轮询条件与横屏抽屉标签解析"),
+    "video/playback/policy/VideoHdrPresentationPolicy.kt": ("Features/Player/VideoHdrPresentationPolicy.swift", "HDR 传输函数识别与高光裕度/弹幕亮度系数状态"),
+    "list/HistoryFilterPolicy.kt": ("Features/Profile/HistoryFilterPolicy.swift", "历史内容筛选、分页加载更多、静止页筛选回写与 Pager 同步判定"),
+    "video/ui/overlay/PortraitProgressBarLayoutPolicy.kt": ("Features/Detail/PortraitProgressBarLayoutPolicy.swift", "竖屏进度条/气泡按 1600/840/600/默认 4 档宽度布局"),
 }
 
 FEATURE_AREA = {
