@@ -8,6 +8,9 @@ struct HomeFeedView: View {
     @State private var showCategory = false
     @State private var showStory = false
     @State private var showWeekly = false
+    @State private var selectingHome = false
+    @State private var selectedHomeIDs: Set<String> = []
+    @State private var batchHint: String?
     @ObservedObject private var appearance = AppearanceSettings.shared
     @ObservedObject private var lastPlayback = LastPlaybackStore.shared
     @ObservedObject private var wallpaper = HomeWallpaperStore.shared
@@ -117,6 +120,40 @@ struct HomeFeedView: View {
                     Color.orange.opacity(appearance.eyeWarmth).ignoresSafeArea().allowsHitTesting(false)
                 }
             }
+            .overlay(alignment: .bottom) {
+                VStack(spacing: 8) {
+                    if selectingHome && !model.items.isEmpty {
+                        HStack(spacing: 12) {
+                            Text("已选 \(selectedHomeIDs.count)").font(.caption.weight(.semibold))
+                            Button("全选") { selectedHomeIDs = Set(model.items.map { $0.id }) }
+                            Button("批量缓存") { batchCacheSelected() }.disabled(selectedHomeIDs.isEmpty)
+                        }
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 14).padding(.vertical, 9)
+                        .background(.ultraThinMaterial, in: Capsule())
+                    }
+                    if let batchHint {
+                        Text(batchHint)
+                            .font(.caption.weight(.semibold))
+                            .padding(.horizontal, 14).padding(.vertical, 8)
+                            .background(.ultraThinMaterial, in: Capsule())
+                    }
+                }
+                .padding(.bottom, 16)
+            }
+        }
+    }
+
+    private func batchCacheSelected() {
+        let targets = model.items.filter { selectedHomeIDs.contains($0.id) }
+        guard !targets.isEmpty, let manager = DownloadManager.shared else { return }
+        Task {
+            let count = await manager.batchEnqueue(targets, quality: 64, limit: 20)
+            batchHint = count > 0 ? "已加入离线队列 \(count) 个" : "没有可缓存的视频"
+            if count > 0 {
+                selectedHomeIDs.removeAll()
+                selectingHome = false
+            }
         }
     }
 
@@ -203,6 +240,13 @@ struct HomeFeedView: View {
                 }
                 .buttonStyle(.plain)
             }
+            Button(selectingHome ? "完成" : "多选") {
+                selectingHome.toggle()
+                selectedHomeIDs.removeAll()
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(BiliPalette.rose)
+            .buttonStyle(.plain)
             if model.channel == .recommend {
                 Spacer()
                 Button {
@@ -247,19 +291,38 @@ struct HomeFeedView: View {
     private var videoGrid: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 14)], spacing: 18) {
             ForEach(model.items) { item in
-                NavigationLink(value: item.bvid ?? "") {
-                    VideoCard(item: item)
-                }
-                .buttonStyle(.plain)
-                .contextMenu {
-                    Button(role: .destructive) {
-                        withAnimation { model.dismiss(item) }
+                if selectingHome {
+                    Button {
+                        if selectedHomeIDs.contains(item.id) { selectedHomeIDs.remove(item.id) } else { selectedHomeIDs.insert(item.id) }
                     } label: {
-                        Label("不感兴趣", systemImage: "hand.thumbsdown")
+                        VideoCard(item: item)
+                            .overlay(alignment: .topTrailing) {
+                                Image(systemName: selectedHomeIDs.contains(item.id) ? "checkmark.circle.fill" : "circle")
+                                    .font(.title3)
+                                    .foregroundStyle(selectedHomeIDs.contains(item.id) ? BiliPalette.rose : .white)
+                                    .padding(6)
+                            }
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .stroke(selectedHomeIDs.contains(item.id) ? BiliPalette.rose : Color.clear, lineWidth: 2)
+                            }
                     }
-                }
-                .task {
-                    if item == model.items.last { await model.loadMore() }
+                    .buttonStyle(.plain)
+                } else {
+                    NavigationLink(value: item.bvid ?? "") {
+                        VideoCard(item: item)
+                    }
+                    .buttonStyle(.plain)
+                    .contextMenu {
+                        Button(role: .destructive) {
+                            withAnimation { model.dismiss(item) }
+                        } label: {
+                            Label("不感兴趣", systemImage: "hand.thumbsdown")
+                        }
+                    }
+                    .task {
+                        if item == model.items.last { await model.loadMore() }
+                    }
                 }
             }
         }
