@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**527**
+- 已核销（ported_verified）：**530**
 - 同名/词干候选（name_match_candidate）：**145**
-- 未核销缺口（open + name_match_candidate）：**1361**
+- 未核销缺口（open + name_match_candidate）：**1358**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -28,7 +28,7 @@
 | `download` | 46 | 25 | 2 | 21 | 9 | Features/Download |
 | `dynamic` | 100 | 27 | 9 | 73 | 28 | Features/Dynamic |
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
-| `home` | 226 | 90 | 10 | 136 | 47 | Features/Home |
+| `home` | 226 | 91 | 10 | 135 | 47 | Features/Home |
 | `list` | 48 | 22 | 4 | 26 | 13 | Features/Space/FavFolderScreen + Features/Profile |
 | `live` | 90 | 24 | 7 | 66 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
@@ -49,7 +49,7 @@
 | `space` | 36 | 5 | 5 | 31 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 150 | 29 | 430 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 152 | 29 | 428 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 7 | 4 | 13 | 4 | Features/Web + Features/Plugin |
@@ -264,6 +264,7 @@
 | `home/components/cards/VideoCardDurationBadgeVisualPolicy.kt` | `Features/Home/VideoCardDurationBadgeVisualPolicy.swift` | 时长角标背景透明度/紧凑与加宽最小宽度按文本长度选择 |
 | `home/components/cards/VideoCardHistoryProgressPolicy.kt` | `Features/Home/VideoCardHistoryProgressPolicy.swift` | 首页卡片历史进度状态/进度条显示与比例 |
 | `home/components/cards/VideoCardMenuState.kt` | `Features/Home/VideoCardMenuState.swift` | 卡片菜单与 AI 总结弹层状态 |
+| `home/components/cards/VideoCardVisibilityState.kt` | `Features/Home/VideoCardVisibilityState.swift` | 卡片窗口可见性与图片加载权限合并 |
 | `home/components/cards/VideoPremiumBadgePolicy.kt` | `Features/Home/VideoPremiumBadgePolicy.swift` | 视频充电专属/付费角标判定 |
 | `home/policy/HomeBottomBarModePolicy.kt` | `Features/Home/HomeBottomBarModePolicy.swift` | 侧边导航/滚动隐藏/常显/常隐的底栏基础可见性 |
 | `home/policy/HomeBottomBarScrollPolicy.kt` | `Features/Home/HomeBottomBarScrollPolicy.swift` | 首页底栏滚动显隐意图、采样门槛与 chrome 偏移 |
@@ -490,6 +491,7 @@
 | `video/screen/VideoDetailBackPolicy.kt` | `Features/Detail/VideoDetailBackPolicy.swift` | 竖屏/横屏全屏/剧场/横屏评论/连续播放阶段下详情本地返回目标决策 |
 | `video/screen/VideoDetailCoverContentScale.kt` | `Features/Detail/VideoDetailCoverContentScale.swift` | 详情封面填充视口 ContentMode.fill |
 | `video/screen/VideoDetailEntryLoadPolicy.kt` | `Features/Detail/VideoDetailEntryLoadPolicy.swift` | 详情入场过渡完成/播放就绪/超时 buffer 80ms 与播放器宿主挂载门控 |
+| `video/screen/VideoDetailPresentationState.kt` | `Features/Detail/VideoDetailPresentationState.swift` | 详情页返回相位、内容初始页解析与视频/分P/页签/全屏/PiP/导航标志状态 |
 | `video/screen/VideoDetailTopBarActionPolicy.kt` | `Features/Detail/VideoDetailTopBarActionPolicy.swift` | 详情顶栏返回/主页动作选择 |
 | `video/screen/VideoFavoriteActionPolicy.kt` | `Features/Detail/VideoFavoriteActionPolicy.swift` | 长按/听视频始终开收藏夹选择，其余按快捷收藏设置分流 |
 | `video/screen/VideoInitialPagePolicy.kt` | `Features/Detail/VideoInitialPagePolicy.swift` | 按请求 cid 查找初始分P索引 |
@@ -525,6 +527,7 @@
 | `video/ui/feedback/VideoActionCountText.kt` | `Features/Detail/VideoActionCountText.swift` | 本地显式点赞/投币/收藏请求计数与计数动画门控 |
 | `video/ui/feedback/VideoActionFeedbackMessagePolicy.kt` | `Features/Detail/VideoActionFeedbackMessagePolicy.swift` | 三连全部成功/部分成功/失败文案 |
 | `video/ui/feedback/VideoActionFeedbackPolicy.kt` | `Features/Detail/VideoActionFeedbackPolicy.swift` | 视频反馈锚点/位置、关注与三连提交可用条件 |
+| `video/ui/feedback/VideoTriplePressState.kt` | `Features/Detail/VideoTriplePressState.swift` | 长按三连蓄力进度与按压状态机 |
 | `video/ui/gesture/GlassGestureLevelHapticPolicy.kt` | `Features/Detail/GlassGestureLevelHapticPolicy.swift` | 液态玻璃手势 21 格/4 格大刻度触感、44/64ms 间隔与边界锁存 |
 | `video/ui/gesture/Md3GestureLevelHapticPolicy.kt` | `Features/Detail/Md3GestureLevelHapticPolicy.swift` | 手势百分比 5% 档位与 0/100 边界触感、70ms 冷却与边界锁存 |
 | `video/ui/gesture/TwoFingerSpeedGesturePolicy.kt` | `Features/Detail/TwoFingerSpeedGesturePolicy.swift` | 双指速度手势开关互斥、轴向锁定与按拖距计算倍速档位 |
@@ -704,7 +707,7 @@
 - `following/FanManagementViewModel.kt`（3201 B）
 - `following/RemoveFanConfirmDialog.kt`（1140 B） [platform_hint: android_compose_ui]
 
-### `home`（未核销 136 / 共 226）
+### `home`（未核销 135 / 共 226）
 
 - `home/components/BottomBar.kt`（287712 B） [platform_hint: android_compose_ui]
 - `home/HomeScreen.kt`（235436 B） [platform_hint: android_compose_ui]
@@ -714,7 +717,7 @@
 - `home/components/cards/VideoCard.kt`（167067 B） [platform_hint: android_compose_ui]
 - `home/HomeViewModel.kt`（140197 B）
 - `home/components/FloatingBottomBar.kt`（130780 B） [platform_hint: android_compose_ui]
-- …其余 128 个见 CSV
+- …其余 127 个见 CSV
 
 ### `list`（未核销 26 / 共 48）
 
@@ -903,7 +906,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 430 / 共 580）
+### `video`（未核销 428 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -913,7 +916,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 422 个见 CSV
+- …其余 420 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

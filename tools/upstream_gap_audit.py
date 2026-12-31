@@ -825,6 +825,9 @@ VERIFIED_PORTS = {
     "video/ambient/AmbientFramePolicy.kt": ("Features/Player/AmbientFramePolicy.swift", "环境光设置/采样尺寸与间隔、像素黑边分析、模糊核与静态帧判定"),
     "video/ui/pager/PortraitCommentPresentationPolicy.kt": ("Features/Detail/PortraitCommentPresentationPolicy.swift", "竖屏评论半屏可见性、播放器缩放/位移变换、下拉关闭与子评论 sheet 高度比例"),
     "video/ui/components/UpPreviewSheetPolicy.kt": ("Features/Detail/UpPreviewSheetPolicy.swift", "UP 半屏表面色/统计文本/视频点击/拖动关闭/可见进度与联合扩张"),
+    "video/ui/feedback/VideoTriplePressState.kt": ("Features/Detail/VideoTriplePressState.swift", "长按三连蓄力进度与按压状态机"),
+    "video/screen/VideoDetailPresentationState.kt": ("Features/Detail/VideoDetailPresentationState.swift", "详情页返回相位、内容初始页解析与视频/分P/页签/全屏/PiP/导航标志状态"),
+    "home/components/cards/VideoCardVisibilityState.kt": ("Features/Home/VideoCardVisibilityState.swift", "卡片窗口可见性与图片加载权限合并"),
 }
 
 FEATURE_AREA = {

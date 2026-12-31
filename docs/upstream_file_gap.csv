@@ -556,7 +556,7 @@ home,home/components/cards/VideoCardPublishTimeState.kt,3979,open,,Features/Home
 home,home/components/cards/VideoCardScrollLiteVisualPolicy.kt,15396,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardShellReturnChrome.kt,6741,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardSourceInteraction.kt,2639,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/cards/VideoCardVisibilityState.kt,1842,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/cards/VideoCardVisibilityState.kt,1842,ported_verified,Features/Home/VideoCardVisibilityState.swift,Features/Home,,卡片窗口可见性与图片加载权限合并
 home,home/components/cards/VideoPremiumBadgePolicy.kt,1210,ported_verified,Features/Home/VideoPremiumBadgePolicy.swift,Features/Home,,视频充电专属/付费角标判定
 home,home/components/cards/VideoRecommendationBadge.kt,5525,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/WallpaperCardBlur.kt,6711,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1468,7 +1468,7 @@ video,video/screen/VideoDetailPlaybackSessionEffects.kt,4803,open,,Features/Deta
 video,video/screen/VideoDetailPlayerSettingsOverlayAdapter.kt,5049,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailPlayerTransitionHost.kt,24586,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailPortraitOverlayAdapter.kt,10045,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/VideoDetailPresentationState.kt,4578,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailPresentationState.kt,4578,ported_verified,Features/Detail/VideoDetailPresentationState.swift,Features/Detail + Features/Player + Features/Video,,详情页返回相位、内容初始页解析与视频/分P/页签/全屏/PiP/导航标志状态
 video,video/screen/VideoDetailRenderContracts.kt,6355,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailReturnCoverImage.kt,14549,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailReturnLoadBudgetPolicy.kt,13227,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1663,7 +1663,7 @@ video,video/ui/feedback/TriplePressHapticPolicy.kt,4003,open,,Features/Detail + 
 video,video/ui/feedback/VideoActionCountText.kt,3561,ported_verified,Features/Detail/VideoActionCountText.swift,Features/Detail + Features/Player + Features/Video,,本地显式点赞/投币/收藏请求计数与计数动画门控
 video,video/ui/feedback/VideoActionFeedbackMessagePolicy.kt,983,ported_verified,Features/Detail/VideoActionFeedbackMessagePolicy.swift,Features/Detail + Features/Player + Features/Video,,三连全部成功/部分成功/失败文案
 video,video/ui/feedback/VideoActionFeedbackPolicy.kt,3013,ported_verified,Features/Detail/VideoActionFeedbackPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频反馈锚点/位置、关注与三连提交可用条件
-video,video/ui/feedback/VideoTriplePressState.kt,4235,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/feedback/VideoTriplePressState.kt,4235,ported_verified,Features/Detail/VideoTriplePressState.swift,Features/Detail + Features/Player + Features/Video,,长按三连蓄力进度与按压状态机
 video,video/ui/gesture/GestureLevelOverlay.kt,73927,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/gesture/GestureLevelOverlayPolicy.kt,9191,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/gesture/GlassGestureLevelHapticPolicy.kt,2592,ported_verified,Features/Detail/GlassGestureLevelHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,gl_renderer,液态玻璃手势 21 格/4 格大刻度触感、44/64ms 间隔与边界锁存
