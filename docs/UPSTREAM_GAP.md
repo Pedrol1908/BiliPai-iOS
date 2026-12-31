@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**512**
-- 同名/词干候选（name_match_candidate）：**138**
-- 未核销缺口（open + name_match_candidate）：**1376**
+- 已核销（ported_verified）：**518**
+- 同名/词干候选（name_match_candidate）：**140**
+- 未核销缺口（open + name_match_candidate）：**1370**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -41,7 +41,7 @@
 | `personal` | 10 | 4 | 2 | 6 | 5 | Features/Profile/PersonalRecapView |
 | `plugin` | 81 | 9 | 2 | 72 | 22 | Features/Plugin |
 | `privacy` | 2 | 1 | 1 | 1 | 0 | Features/Settings/PrivacyLockManager |
-| `profile` | 34 | 6 | 5 | 28 | 10 | Features/Profile |
+| `profile` | 34 | 7 | 5 | 27 | 10 | Features/Profile |
 | `screenshot` | 8 | 3 | 1 | 5 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
 | `search` | 32 | 9 | 3 | 23 | 6 | Features/Discover |
 | `settings` | 232 | 40 | 25 | 192 | 63 | Features/Settings |
@@ -49,7 +49,7 @@
 | `space` | 36 | 5 | 5 | 31 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 137 | 22 | 443 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 142 | 24 | 438 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 7 | 4 | 13 | 4 | Features/Web + Features/Plugin |
@@ -359,6 +359,7 @@
 | `privacy/PrivacyAuthenticationPolicy.kt` | `Features/Settings/PrivacyAuthenticationPolicy.swift` | 隐私认证原因/请求结果与受保护导航路由集合判定 |
 | `profile/AccountLedgerPolicy.kt` | `Features/Profile/AccountLedgerPolicy.swift` | 硬币/经验明细类型标题与增减量 Decimal 格式化 |
 | `profile/OfficialWallpaperSelectionPolicy.kt` | `Features/Profile/OfficialWallpaperSelectionPolicy.swift` | 官方壁纸缩略图/详情图 URL 选择与归一化 |
+| `profile/ProfileChromePolicy.kt` | `Features/Profile/ProfileChromePolicy.swift` | 个人中心头图/内容区配色、不透明表面与头图顶栏图标颜色判定 |
 | `profile/ProfileDashboardPolicy.kt` | `Features/Profile/ProfileDashboardPolicy.swift` | 等级经验进度计算与默认快捷入口列表 |
 | `profile/ProfileFavoriteFolderShortcutPolicy.kt` | `Features/Profile/ProfileFavoriteFolderShortcutPolicy.swift` | 个人空间收藏夹快捷入口筛选/去重/上限 |
 | `profile/SplashWallpaperPreviewPolicy.kt` | `Features/Profile/SplashWallpaperPreviewPolicy.swift` | 开屏壁纸预览按设备/窗口匹配或默认平板 16:10、手机 9:18 比例 |
@@ -470,10 +471,12 @@
 | `video/policy/FavoriteFolderIdPolicy.kt` | `Features/Profile/FavoriteFolderIdPolicy.swift` | 收藏夹 media_id 优先 id 再回退 fid |
 | `video/policy/ResumePlaybackPolicy.kt` | `Features/Player/ResumePlaybackPolicy.swift` | 分P/合集/季候选续播建议选择与提示去重键 |
 | `video/policy/VideoDetailScrollCoordinator.kt` | `Features/Detail/VideoDetailScrollCoordinator.swift` | 详情页上滑折叠/下滑展开、进度、松手吸附与点击/滚动门控 |
+| `video/postcard/VideoPostcardModels.kt` | `Features/Video/VideoPostcardModels.swift` | 台词明信片模板/草稿/渲染配置、文案清洗、邻近弹幕选择与笔记区块 |
 | `video/progress/PbpProgressPolicy.kt` | `Features/Detail/PbpProgressPolicy.swift` | pbp 进度 JSON 解析、归一化、热度密度分档、本地弹幕密度与山脊采样 |
 | `video/screen/AudioModeCoverLayoutPolicy.kt` | `Features/Detail/AudioModeCoverLayoutPolicy.swift` | 音频模式封面样式/居中尺寸/页面翻转变换 |
 | `video/screen/AudioModeRenderPolicy.kt` | `Features/Player/AudioModeRenderPolicy.swift` | 音频模式/画中画控制项显示策略 |
 | `video/screen/AudioModeSourcePolicy.kt` | `Features/Detail/AudioModeSourcePolicy.swift` | 听视频入口首屏 bvid/cid 匹配、Loading 后放行与在途切歌时跳过入口加载 |
+| `video/screen/ContinuousPlayerTransitionPolicy.kt` | `Features/Detail/ContinuousPlayerTransitionPolicy.swift` | 连续全屏过渡相位/方向请求状态机 |
 | `video/screen/DetailRelatedVisibility.kt` | `Features/Detail/DetailRelatedVisibility.swift` | 详情相关推荐等待偏好/隐藏/可见状态解析 |
 | `video/screen/LargeScreenVideoReturnPolicy.kt` | `Features/Detail/LargeScreenVideoReturnPolicy.swift` | 大屏侧栏揭示宽度、返回媒体进度与返回后隐藏条件 |
 | `video/screen/PlayerCollapseAutoPausePolicy.kt` | `Features/Detail/PlayerCollapseAutoPausePolicy.swift` | 下滑折叠自动暂停/展开恢复与布局折叠判定 |
@@ -496,6 +499,7 @@
 | `video/ui/components/CommentMentionInsertPolicy.kt` | `Features/Comment/CommentMentionInsertPolicy.swift` | 识别光标前 @ 查询并替换/插入单个或多个 @提及 |
 | `video/ui/components/CommentTranslationPolicy.kt` | `Features/Comment/CommentTranslationPolicy.swift` | 评论翻译入口语言构成判定（去 URL/@/表情/回复前缀，统计中/拉丁/非拉丁字符） |
 | `video/ui/components/ControlCenterMotionSpec.kt` | `Features/Player/ControlCenterMotionSpec.swift` | 控制中心面板拖拽进度/关闭判定/释放速度钳制与液态玻璃弹簧规格 |
+| `video/ui/components/DanmakuComposerPolicy.kt` | `Features/Detail/DanmakuComposerPolicy.swift` | 弹幕发送颜色/选项/占位文案/输入栏与更多菜单展示判定 |
 | `video/ui/components/EpisodeSheetLayoutPolicy.kt` | `Features/Detail/EpisodeSheetLayoutPolicy.swift` | 选集弹层按横竖屏 0.85/0.6 比例与 480/560 上限计算高度 |
 | `video/ui/components/InputOverlayLayoutPolicy.kt` | `Features/Detail/InputOverlayLayoutPolicy.swift` | 宽窗口底部输入弹层最大宽度 640dp |
 | `video/ui/components/NagramChatAvatarPlacement.kt` | `Features/Detail/NagramChatAvatarPlacement.swift` | 评论头像受视口底部/分组顶部/单元格底部约束的垂直定位 |
@@ -536,6 +540,7 @@
 | `video/ui/overlay/SubtitleControlModel.kt` | `Features/Detail/SubtitleControlModel.swift` | 字幕控制 UI 状态与回调模型 |
 | `video/ui/overlay/TopControlBarLayoutPolicy.kt` | `Features/Player/TopControlBarLayoutPolicy.swift` | 播放器顶栏操作显示策略、时钟/电量轮询条件与横屏抽屉标签解析 |
 | `video/ui/overlay/VideoOverlayChromeMotion.kt` | `Features/Player/VideoOverlayChromeMotion.swift` | 播放器遮罩/控制栏/锁屏按钮共用 200ms 动效规格 |
+| `video/ui/overlay/VideoPlayerOverlayProgressState.kt` | `Features/Player/VideoPlayerOverlayProgressState.swift` | 播放器进度快照解析（结束态补齐时长） |
 | `video/ui/overlay/VideoProgressBarLayoutPolicy.kt` | `Features/Detail/VideoProgressBarLayoutPolicy.swift` | 进度条按窗口宽度分段尺寸与预览区高度 |
 | `video/ui/pager/PortraitDetailVideoListPolicy.kt` | `Features/Detail/PortraitDetailVideoListPolicy.swift` | 竖屏详情相关视频列表优先稍后再看，否则推荐并过滤当前稿件 |
 | `video/ui/pager/PortraitPlaybackAdvancePolicy.kt` | `Features/Player/PortraitPlaybackAdvancePolicy.swift` | 竖屏播放结束后按停止/重播/自动连播/循环选择下一页 |
@@ -548,6 +553,7 @@
 | `video/ui/section/VideoPlayerTopBarPolicy.kt` | `Features/Player/VideoPlayerTopBarPolicy.swift` | 全屏 Home 按钮回调缺失时回退返回 |
 | `video/ui/section/VideoPlayerUiLayoutPolicy.kt` | `Features/Detail/VideoPlayerUiLayoutPolicy.swift` | 播放器手势/恢复按钮/长按徽标尺寸与矮窗口收紧 |
 | `video/viewmodel/AiSummaryRetryPolicy.kt` | `Features/Detail/AiSummaryRetryPolicy.swift` | AI 总结重试延迟序列、后台至少 15s 与可重试失败上限 2 次 |
+| `video/viewmodel/AiSummaryUiPolicy.kt` | `Features/Detail/AiSummaryUiPolicy.swift` | AI 总结加载中/排队/登录/无语音/失败等提示状态与文案 |
 | `video/viewmodel/CommentScrollMemory.kt` | `Features/Detail/CommentScrollMemory.swift` | 当前评论主体与排序会话位置保存/清空 |
 | `video/viewmodel/CommentSearchWorkGate.kt` | `Features/Detail/CommentSearchWorkGate.swift` | 评论搜索消费者许可集合与隐藏时跳过补拉请求 |
 | `video/viewmodel/FavoriteSaveUiPolicy.kt` | `Features/Player/FavoriteSaveUiPolicy.swift` | 收藏夹选择变化后的收藏状态、计数增减与成员变更 |
@@ -810,7 +816,7 @@
 
 - `privacy/PrivacyAuthenticationPrompt.kt`（4722 B）
 
-### `profile`（未核销 28 / 共 34）
+### `profile`（未核销 27 / 共 34）
 
 - `profile/ProfileScreen.kt`（342465 B） [platform_hint: android_compose_ui]
 - `profile/ProfileViewModel.kt`（69196 B）
@@ -820,7 +826,7 @@
 - `profile/OfficialWallpaperSheet.kt`（22106 B） [platform_hint: android_compose_ui]
 - `profile/ProfileAvatarExpansion.kt`（15820 B）
 - `profile/ProfileIdentityHeader.kt`（12917 B）
-- …其余 20 个见 CSV
+- …其余 19 个见 CSV
 
 ### `screenshot`（未核销 5 / 共 8）
 
@@ -888,7 +894,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 443 / 共 580）
+### `video`（未核销 438 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -898,7 +904,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 435 个见 CSV
+- …其余 430 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

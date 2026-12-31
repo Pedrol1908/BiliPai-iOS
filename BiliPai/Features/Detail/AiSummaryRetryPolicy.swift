@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 AiSummaryRetryPolicy.kt 的 Swift 对照：AI 总结自动重试延迟与次数限制。
-enum AiSummaryFetchStatus: Equatable { case queued, retryableFailure, other }
+enum AiSummaryFetchStatus: Equatable { case available, queued, unauthorized, noSpeech, noSummary, unsupported, retryableFailure, apiError, failure, other }
 
 enum AiSummaryRetryPolicy {
     static let autoRetryDelaysMs: [Int64] = [3000, 8000, 15000, 30000, 60000, 120000]

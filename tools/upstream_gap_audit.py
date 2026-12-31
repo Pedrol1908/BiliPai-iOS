@@ -810,6 +810,12 @@ VERIFIED_PORTS = {
     "video/ui/overlay/LandscapeEndDrawerLayoutPolicy.kt": ("Features/Detail/LandscapeEndDrawerLayoutPolicy.swift", "横屏结束抽屉按窗口宽度尺寸规格与预留宽度"),
     "video/ui/section/VideoPlayerUiLayoutPolicy.kt": ("Features/Detail/VideoPlayerUiLayoutPolicy.swift", "播放器手势/恢复按钮/长按徽标尺寸与矮窗口收紧"),
     "plugin/js/BiliPaiJsLayoutPresetStore.kt": ("Features/Plugin/BiliPaiJsLayoutPresetStore.swift", ".bplayout 布局预设解析校验/编码/UserDefaults 存取"),
+    "profile/ProfileChromePolicy.kt": ("Features/Profile/ProfileChromePolicy.swift", "个人中心头图/内容区配色、不透明表面与头图顶栏图标颜色判定"),
+    "video/ui/components/DanmakuComposerPolicy.kt": ("Features/Detail/DanmakuComposerPolicy.swift", "弹幕发送颜色/选项/占位文案/输入栏与更多菜单展示判定"),
+    "video/screen/ContinuousPlayerTransitionPolicy.kt": ("Features/Detail/ContinuousPlayerTransitionPolicy.swift", "连续全屏过渡相位/方向请求状态机"),
+    "video/postcard/VideoPostcardModels.kt": ("Features/Video/VideoPostcardModels.swift", "台词明信片模板/草稿/渲染配置、文案清洗、邻近弹幕选择与笔记区块"),
+    "video/viewmodel/AiSummaryUiPolicy.kt": ("Features/Detail/AiSummaryUiPolicy.swift", "AI 总结加载中/排队/登录/无语音/失败等提示状态与文案"),
+    "video/ui/overlay/VideoPlayerOverlayProgressState.kt": ("Features/Player/VideoPlayerOverlayProgressState.swift", "播放器进度快照解析（结束态补齐时长）"),
 }
 
 FEATURE_AREA = {
