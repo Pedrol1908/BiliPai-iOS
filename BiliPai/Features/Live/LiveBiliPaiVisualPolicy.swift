@@ -14,14 +14,18 @@ extension ProfileChromeColor {
 }
 
 enum LiveStatusPalette {
-    static let medalFallback = ProfileChromeColor(argb: 0xFFF4A100)
-    static let superChatFallback = ProfileChromeColor(argb: 0xFFFE4477)
-    static let levelHigh = ProfileChromeColor(argb: 0xFFE5484D)
-    static let levelMedium = ProfileChromeColor(argb: 0xFFF5A524)
-    static let levelLow = ProfileChromeColor(argb: 0xFF3B82F6)
     static let mediaContent = ProfileChromeColor(argb: 0xFFFFFFFF)
     static let mediaScrim = ProfileChromeColor(argb: 0xFF000000)
-    static let inputContent = ProfileChromeColor(argb: 0xFFFFFFFF)
+    static let medalFallback = ProfileChromeColor(argb: 0xFFFF6699)
+    static let adminName = ProfileChromeColor(argb: 0xFFFF7B92)
+    static let reply = ProfileChromeColor(argb: 0xFF8FD5FF)
+    static let guardGold = ProfileChromeColor(argb: 0xFFE6A23C)
+    static let superChatFallback = ProfileChromeColor(argb: 0xFFDD5B6A)
+    static let levelHigh = ProfileChromeColor(argb: 0xFFFF3333)
+    static let levelMedium = ProfileChromeColor(argb: 0xFFFFAA33)
+    static let levelLow = ProfileChromeColor(argb: 0xFF66CCFF)
+    static let overlayNeutral = ProfileChromeColor(argb: 0xFFE0E0E0)
+    static let inputContent = ProfileChromeColor(argb: 0xFFEEEEEE)
 }
 
 struct LiveBiliPaiHomeMetrics: Equatable {

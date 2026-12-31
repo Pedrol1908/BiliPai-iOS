@@ -89,7 +89,7 @@ audio,audio/lyrics/halcyon/PlayerBlurBackground.kt,22948,open,,Features/Audio,,�
 audio,audio/lyrics/halcyon/PlayerFlowBackground.kt,3562,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/PlayerLyricPerspective.kt,11359,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/lyrics/halcyon/PlayerMiniLyrics.kt,7639,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/lyrics/halcyon/PlayerPalette.kt,7644,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/halcyon/PlayerPalette.kt,7644,ported_verified,Features/Audio/PlayerPalette.swift,Features/Audio,android_compose_ui,封面/歌词背景共享调色板、种子色生成深浅色方案与颜色明暗/饱和度调整
 audio,audio/player/AudioLibraryPolicy.kt,2074,ported_verified,Features/Audio/AudioLibraryPolicy.swift,Features/Audio,,音频库 mediaId 定位、请求索引回退与快照选择
 audio,audio/player/AudioMediaLibrary.kt,4815,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/player/AudioNowPlayingSession.kt,1126,ported_verified,Features/Audio/AudioNowPlayingSession.swift,Features/Audio,,听歌会话活跃/音频模式返回/悬浮条可见/沉浸封面主色状态发布
@@ -640,7 +640,7 @@ live,live/LiveBlockEditor.kt,7280,open,,Features/Live,,无直接同名 Swift 文
 live,live/LiveBrowseRequestPolicy.kt,1178,ported_verified,Features/Live/LiveBrowseRequestPolicy.swift,Features/Live,,直播列表刷新/加载更多请求所有权、成功失败与失效处理
 live,live/LiveCardContainerTransition.kt,6055,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveCdnHealthStore.kt,17539,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveChromePalette.kt,4920,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveChromePalette.kt,4920,ported_verified,Features/Live/LiveChromePalette.swift,Features/Live,android_compose_ui,直播间浅/深色界面调色板（强调色/背景/表面/气泡/边框/文字）
 live,live/LiveContentFilterProjection.kt,5022,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveCoverSaveDialog.kt,1620,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveDanmakuAdvancedSettings.kt,7028,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1378,7 +1378,7 @@ video,video/playback/session/PlaybackFirstFrameTracker.kt,2765,ported_verified,F
 video,video/playback/session/PlaybackHistorySession.kt,1621,ported_verified,Features/Player/PlaybackHistorySession.swift,Features/Detail + Features/Player + Features/Video,,绑定媒体真正播放后才允许写历史、进度捕获与结束位置
 video,video/playback/session/PlaybackLifecycleCoordinator.kt,6709,ported_verified,Features/Player/PlaybackLifecycleCoordinator.swift,Features/Detail + Features/Player + Features/Video,,多窗口生命周期事件转发、暂停/恢复决策与页面级返回播放状态
 video,video/playback/session/PlaybackReleaseScheduler.kt,4208,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/playback/session/PlaybackSeekController.kt,11181,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/session/PlaybackSeekController.kt,11181,ported_verified,Features/Player/PlaybackSeekController.swift,Features/Detail + Features/Player + Features/Video,,拖动中/待落位 seek 会话状态、进度锁定超时、过期交互取消与恢复尝试判定
 video,video/playback/session/PlaybackSessionStore.kt,4137,ported_verified,Features/Player/PlaybackSessionStore.swift,Features/Detail + Features/Player + Features/Video,,播放会话当前媒体/请求令牌/屏蔽编码/续播建议/完成动作状态存储
 video,video/playback/session/PlaybackUserActionTracker.kt,4485,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/session/PlayerHistorySessions.kt,728,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1498,8 +1498,8 @@ video,video/share/VideoShareCardService.kt,9817,open,,Features/Detail + Features
 video,video/share/VideoShareCoverService.kt,3345,open,,Features/Detail + Features/Player + Features/Video,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/share/VideoShareFeedbackEvents.kt,606,ported_verified,Features/Share/VideoShareFeedbackEvents.swift,Features/Detail + Features/Player + Features/Video,,视频分享准备完成反馈事件通知
 video,video/share/VideoShareMoreTargetsSheet.kt,8537,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/share/VideoSharePolicy.kt,8593,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/share/VideoShareSheet.kt,47223,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/share/VideoSharePolicy.kt,8593,ported_verified,Features/Share/VideoSharePolicy.swift,Features/Detail + Features/Player + Features/Video,,视频分享负载/文案/卡片文件名/元信息行/目标应用/Activity 候选评分与首选好友入口
+video,video/share/VideoShareSheet.kt,47223,name_match_candidate,Features/Share/VideoSharePolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/share/VideoShareSheetMotion.kt,593,ported_verified,Features/Share/VideoShareSheetMotion.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,横屏宽屏视频分享使用侧边弹层
 video,video/share/VideoShareToDynamicDialog.kt,503,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/share/VideoShareToFollowingDialog.kt,510,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销

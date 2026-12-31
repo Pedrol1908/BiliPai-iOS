@@ -861,6 +861,10 @@ VERIFIED_PORTS = {
     "video/danmaku/DanmakuPlaybackSyncPolicy.kt": ("Features/Detail/DanmakuPlaybackSyncPolicy.swift", "弹幕时间偏移/倍速换算、漂移同步节奏、播放状态/seek/前台恢复动作与显式重同步顺序"),
     "search/SearchVideoFilterPolicy.kt": ("Features/Discover/SearchVideoFilterPolicy.swift", "搜索视频筛选选项/分区/发布时间范围、时长选择与筛选条/类型标签滚动布局"),
     "settings/SettingsNavHierarchyPolicy.kt": ("Features/Settings/SettingsNavHierarchyPolicy.swift", "设置路由子树/层级深度/父路由/分类归属与 iOS push-pop 过渡判定"),
+    "live/LiveChromePalette.kt": ("Features/Live/LiveChromePalette.swift", "直播间浅/深色界面调色板（强调色/背景/表面/气泡/边框/文字）"),
+    "audio/lyrics/halcyon/PlayerPalette.kt": ("Features/Audio/PlayerPalette.swift", "封面/歌词背景共享调色板、种子色生成深浅色方案与颜色明暗/饱和度调整"),
+    "video/playback/session/PlaybackSeekController.kt": ("Features/Player/PlaybackSeekController.swift", "拖动中/待落位 seek 会话状态、进度锁定超时、过期交互取消与恢复尝试判定"),
+    "video/share/VideoSharePolicy.kt": ("Features/Share/VideoSharePolicy.swift", "视频分享负载/文案/卡片文件名/元信息行/目标应用/Activity 候选评分与首选好友入口"),
 }
 
 FEATURE_AREA = {
