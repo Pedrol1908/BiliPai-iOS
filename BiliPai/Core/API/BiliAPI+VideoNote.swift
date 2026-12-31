@@ -26,22 +26,21 @@ extension BiliAPI {
     func privateVideoNoteIds(aid: Int) async throws -> [String] {
         var params: [(String, String)] = [("oid", "\(aid)"), ("oid_type", "0")]
         if let csrf = vault.cookies["bili_jct"], !csrf.isEmpty { params.append(("csrf", csrf)) }
-        let response: VideoNoteArchiveListResponse = try await transport.request("/x/note/list/archive", params: params)
-        return response.data?.ids ?? []
+        let data: VideoNoteArchiveListData = try await transport.request("/x/note/list/archive", params: params)
+        return data.ids
     }
 
     /// 私有笔记详情（上游 getPrivateVideoNoteInfo / x/note/info）
     func privateVideoNoteInfo(aid: Int, noteId: String) async throws -> VideoNoteInfoData? {
-        let response: VideoNoteInfoResponse = try await transport.request("/x/note/info", params: [
+        try await transport.request("/x/note/info", params: [
             ("oid", "\(aid)"), ("oid_type", "0"), ("note_id", noteId)
         ])
-        return response.data
     }
 
     /// 视频笔记入口是否被禁止（上游 getVideoNoteForbidState / x/note/is_forbid）
     func videoNoteForbid(aid: Int) async throws -> Bool {
-        let response: VideoNoteForbidResponse = try await transport.request("/x/note/is_forbid", params: [("aid", "\(aid)")])
-        return response.data?.forbidNoteEntrance ?? false
+        let data: VideoNoteForbidData = try await transport.request("/x/note/is_forbid", params: [("aid", "\(aid)")])
+        return data.forbidNoteEntrance ?? false
     }
 
     /// 保存/更新私有视频笔记（上游 savePrivateNote：字段 oid/oid_type/title/summary/content/tags/cls/from/cont_len/platform/publish/csrf）
