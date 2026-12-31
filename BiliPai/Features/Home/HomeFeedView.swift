@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct HomeFeedView: View {
     @StateObject private var model: HomeFeedModel
@@ -9,6 +10,7 @@ struct HomeFeedView: View {
     @State private var showWeekly = false
     @ObservedObject private var appearance = AppearanceSettings.shared
     @ObservedObject private var lastPlayback = LastPlaybackStore.shared
+    @ObservedObject private var wallpaper = HomeWallpaperStore.shared
     @ObservedObject private var sleepReminder = SleepReminderSettings.shared
     @State private var sleepClock = Date()
     @State private var resumeEntry: LastPlaybackEntry?
@@ -43,6 +45,20 @@ struct HomeFeedView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.bottom, 24)
+            }
+            .background {
+                if wallpaper.enabled, let image = wallpaper.image {
+                    GeometryReader { geo in
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .blur(radius: wallpaper.blurRadius)
+                            .overlay(Color.black.opacity(wallpaper.dimAmount))
+                            .clipped()
+                    }
+                    .ignoresSafeArea()
+                }
             }
             .navigationTitle("BiliPai")
             .toolbar {

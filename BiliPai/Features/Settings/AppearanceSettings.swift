@@ -1,6 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 import Foundation
+import PhotosUI
+import UIKit
 
 struct AppearanceRecipe: Identifiable, Equatable {
     let id: String
@@ -187,6 +189,8 @@ struct AppearanceSettingsSheet: View {
     @ObservedObject var incognito = IncognitoSettings.shared
     @ObservedObject var privacyLock = PrivacyLockManager.shared
     @ObservedObject var sleepReminder = SleepReminderSettings.shared
+    @ObservedObject var wallpaper = HomeWallpaperStore.shared
+    @State private var wallpaperItem: PhotosPickerItem?
     @ObservedObject var tabBar = TabBarSettings.shared
     @ObservedObject var webdavStore = WebDavBackupStore.shared
     @ObservedObject var subtitleDisplay = SubtitleDisplaySettings.shared
@@ -313,6 +317,45 @@ struct AppearanceSettingsSheet: View {
                         Slider(value: $settings.eyeWarmth, in: 0.05...0.6)
                         Text("暖色强度 \(Int(settings.eyeWarmth * 100))%").font(.caption).foregroundStyle(.secondary)
                     }
+                }
+                Section("首页壁纸") {
+                    if let image = wallpaper.image {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(height: 120)
+                            .frame(maxWidth: .infinity)
+                            .clipped()
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+                    PhotosPicker(selection: $wallpaperItem, matching: .images) {
+                        Label("选择壁纸图片", systemImage: "photo.on.rectangle")
+                    }
+                    .onChange(of: wallpaperItem) { _, item in
+                        guard let item else { return }
+                        Task { @MainActor in
+                            if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
+                                wallpaper.setImage(image)
+                                wallpaper.enabled = true
+                            }
+                            wallpaperItem = nil
+                        }
+                    }
+                    Toggle("启用首页壁纸", isOn: $wallpaper.enabled)
+                        .disabled(!wallpaper.hasImage)
+                    if wallpaper.hasImage {
+                        Slider(value: $wallpaper.blurRadius, in: 0...20)
+                        Text("模糊强度 \(Int(wallpaper.blurRadius))").font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $wallpaper.dimAmount, in: 0...0.75)
+                        Text("压暗程度 \(Int(wallpaper.dimAmount * 100))%").font(.caption).foregroundStyle(.secondary)
+                        Button(role: .destructive) {
+                            wallpaper.removeImage()
+                        } label: {
+                            Label("移除壁纸", systemImage: "trash")
+                        }
+                    }
+                    Text("壁纸图片仅保存在本机 Documents，模糊/压暗等设置随设置备份恢复，图片文件不随设置备份导出。")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
                 Section("信息流过滤规则（.bp / JSON）") {
                     ForEach(filterStore.rules) { rule in

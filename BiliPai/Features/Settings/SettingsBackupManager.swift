@@ -99,6 +99,7 @@ enum SettingsBackupManager {
         if key.hasPrefix("bilipai.download.") { return true }
         if key.hasPrefix("bilipai.privacy.") { return true }
         if key.hasPrefix("bilipai.sleep.") { return true }
+        if key.hasPrefix("bilipai.wallpaper.") { return true }
         return fixedKeys.contains(key)
     }
 
