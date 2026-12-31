@@ -12,6 +12,8 @@ struct VideoDetailView: View {
     @State private var showSummary = false
     @State private var selectedBgm: BgmInfo?
     @ObservedObject private var displayPrefs = ContentDisplayPreferences.shared
+    @State private var ownerFollowing = false
+    @State private var ownerFollowLoading = false
 
     init(bvid: String, api: BiliAPI, vault: CredentialVault) {
         self.bvid = bvid
@@ -55,7 +57,12 @@ struct VideoDetailView: View {
         }
         .navigationTitle("视频详情")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await model.load(bvid: bvid) }
+        .task {
+            await model.load(bvid: bvid)
+            if vault.isLoggedIn, let mid = model.detail?.owner?.mid?.value, mid > 0 {
+                ownerFollowing = (try? await api.relationFollowing(mid: mid)) ?? false
+            }
+        }
         .fullScreenCover(isPresented: $showPlayer) {
             VideoPlayerScreen(
                 bvid: bvid,
@@ -92,6 +99,20 @@ struct VideoDetailView: View {
                 vault: vault
             )
         }
+    }
+
+    private func toggleOwnerFollow(_ mid: Int) async {
+        guard vault.isLoggedIn else { actionHint = "请先登录后关注 UP 主"; return }
+        guard !ownerFollowLoading else { return }
+        ownerFollowLoading = true
+        do {
+            _ = try await api.modifyRelation(fid: mid, follow: !ownerFollowing)
+            ownerFollowing.toggle()
+            actionHint = ownerFollowing ? "已关注 UP 主" : "已取消关注"
+        } catch {
+            actionHint = error.localizedDescription
+        }
+        ownerFollowLoading = false
     }
 
     private var tagsSection: some View {
@@ -235,6 +256,17 @@ struct VideoDetailView: View {
                     }
                 }
                 Spacer()
+                if let mid = detail.owner?.mid?.value, mid > 0 {
+                    Button {
+                        Task { await toggleOwnerFollow(mid) }
+                    } label: {
+                        Text(ownerFollowing ? "已关注" : "关注")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(ownerFollowing ? .secondary : BiliPalette.rose)
+                    .disabled(ownerFollowLoading)
+                }
                 PillTag(text: "BiliPai 原生播放", tint: BiliPalette.sky)
             }
         }

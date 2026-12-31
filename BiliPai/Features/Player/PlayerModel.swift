@@ -14,6 +14,8 @@ final class PlayerModel: ObservableObject {
     @Published private(set) var subtitleEntries: [SubtitleEntry] = []
     @Published private(set) var localCues: [LocalSubtitleCue] = []
     @Published var danmakuDraft = ""
+    @Published var danmakuColor: UInt32 = 0xFFFFFF
+    @Published var danmakuMode: Int = 1
     @Published var danmakuToast: String?
     @Published var resumeNotice: String?
     @Published private(set) var onlineCount: Int?
@@ -252,12 +254,14 @@ final class PlayerModel: ObservableObject {
     func sendDanmaku() async {
         let text = danmakuDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
+        let color = danmakuColor
+        let mode = danmakuMode
         do {
-            _ = try await api.sendDanmaku(cid: cid, aid: aid, text: text)
+            _ = try await api.sendDanmaku(cid: cid, aid: aid, text: text, color: color, mode: mode)
             danmakuDraft = ""
             danmakuToast = "弹幕已发送"
             let item = DanmakuItem(id: Int64(Date().timeIntervalSince1970 * 1000), progress: Int(engine.currentTime * 1000),
-                                   mode: 1, fontSize: 25, color: 0xFFFFFF, content: text)
+                                   mode: mode, fontSize: 25, color: color, content: text)
             rawDanmaku.append(item)
             rawDanmaku.sort { $0.progress < $1.progress }
             rebuildLanes()

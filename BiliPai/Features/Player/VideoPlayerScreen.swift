@@ -511,6 +511,26 @@ struct PlayerContent: View {
                     }
                 }
                 HStack(spacing: 8) {
+                    Menu {
+                        Section("颜色") {
+                            ForEach(0..<Self.danmakuColors.count, id: \.self) { idx in
+                                let item = Self.danmakuColors[idx]
+                                Button {
+                                    model.danmakuColor = item.value
+                                } label: {
+                                    Label(item.name, systemImage: model.danmakuColor == item.value ? "checkmark.circle.fill" : "circle")
+                                }
+                            }
+                        }
+                        Section("位置") {
+                            Button("滚动") { model.danmakuMode = 1 }
+                            Button("顶部") { model.danmakuMode = 5 }
+                            Button("底部") { model.danmakuMode = 4 }
+                        }
+                    } label: {
+                        Image(systemName: "circle.fill")
+                            .foregroundStyle(danmakuColor(model.danmakuColor))
+                    }
                     TextField("发条弹幕…", text: $model.danmakuDraft)
                         .textFieldStyle(.roundedBorder)
                     Button { Task { await model.sendDanmaku() } } label: {
@@ -526,6 +546,19 @@ struct PlayerContent: View {
             .padding(.bottom, 16)
             .background(LinearGradient(colors: [.clear, .black.opacity(0.78)], startPoint: .top, endPoint: .bottom))
         }
+    }
+
+    private static let danmakuColors: [(name: String, value: UInt32)] = [
+        ("白色", 0xFFFFFF), ("红色", 0xFF5252), ("橙色", 0xFF9800), ("黄色", 0xFFEB3B),
+        ("绿色", 0x4CAF50), ("蓝色", 0x2196F3), ("紫色", 0x9C27B0), ("粉色", 0xE91E63)
+    ]
+
+    private func danmakuColor(_ value: UInt32) -> Color {
+        Color(
+            red: Double((value >> 16) & 0xFF) / 255.0,
+            green: Double((value >> 8) & 0xFF) / 255.0,
+            blue: Double(value & 0xFF) / 255.0
+        )
     }
 
     private func qualityName(_ qn: Int) -> String {
