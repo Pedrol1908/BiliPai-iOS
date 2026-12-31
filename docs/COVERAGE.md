@@ -2,7 +2,7 @@
 
 上游 `jay3-yy/BiliPai` 共 8171 个条目、5477 个 Kotlin 文件、18 个 Gradle 模块、40 个 feature 包。本文件仅记录**功能归并覆盖**，不能作为“全量迁移完成”的证明。文件级逐项核销请以 `docs/UPSTREAM_GAP.md` 与 `docs/upstream_file_gap.csv` 为准。
 
-最近一次完整构建验证：2026-12-31，提交 `3a0be62`，GitHub Actions run `52905599651`（job `163790531476`）——Swift 全量编译（当时 201 个 Swift 文件约 28095 行）、模拟器 smoke test 与未签名 IPA 打包流程全部通过。此后新增的协议门禁等改动尚未重新跑完整构建验证。
+最近一次完整构建验证：2026-12-31，提交 `e847f44`，GitHub Actions run `52912412930`（job `163812814296`）——Swift 全量编译（211 个 Swift 文件约 28679 行，含 agreement/download/common 新增策略）、模拟器 smoke test 与未签名 IPA 打包流程全部通过。
 
 ## 核心模块
 
