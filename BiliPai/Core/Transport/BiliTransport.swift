@@ -217,6 +217,37 @@ final class BiliTransport {
         return value
     }
 
+    /// multipart 文件上传，返回原始 Data（动态/评论图片上传等）
+    func postMultipartFileRaw(_ path: String, fields: [(String, String)], fileField: String, fileName: String, mimeType: String, fileData: Data) async throws -> Data {
+        let boundary = "----BiliPaiBoundary\(UUID().uuidString)"
+        var body = Data()
+        for (name, value) in fields {
+            body.append(Data("--\(boundary)\r\n".utf8))
+            body.append(Data("Content-Disposition: form-data; name=\"\(name)\"\r\n\r\n".utf8))
+            body.append(Data("\(value)\r\n".utf8))
+        }
+        body.append(Data("--\(boundary)\r\n".utf8))
+        body.append(Data("Content-Disposition: form-data; name=\"\(fileField)\"; filename=\"\(fileName)\"\r\n".utf8))
+        body.append(Data("Content-Type: \(mimeType)\r\n\r\n".utf8))
+        body.append(fileData)
+        body.append(Data("\r\n--\(boundary)--\r\n".utf8))
+        let url = path.hasPrefix("http") ? buildAbsoluteURL(path, params: []) : buildURL(path: path, params: [])
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        req.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", forHTTPHeaderField: "User-Agent")
+        req.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
+        let cookie = vault.cookieHeader
+        if !cookie.isEmpty { req.setValue(cookie, forHTTPHeaderField: "Cookie") }
+        req.httpBody = body
+        let (data, response) = try await session.data(for: req)
+        if let http = response as? HTTPURLResponse {
+            vault.absorbSetCookie(from: http)
+            guard (200..<300).contains(http.statusCode) else { throw BiliError.transport("HTTP \(http.statusCode)") }
+        }
+        return data
+    }
+
     /// multipart/form-data POST（纯文本动态发布等接口）
     func postMultipart(_ path: String, fields: [(String, String)]) async throws -> EmptyPayload {
         let boundary = "----BiliPaiBoundary\(UUID().uuidString)"

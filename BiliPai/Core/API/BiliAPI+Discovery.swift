@@ -138,6 +138,60 @@ extension BiliAPI {
         ])
     }
 
+    /// 上传动态图片（上游 uploadCommentImage / x/dynamic/feed/draw/upload_bfs，biz=new_dyn，category=daily）
+    func uploadDynamicImage(data: Data, fileName: String = "dynamic.jpg", mimeType: String = "image/jpeg") async throws -> DynamicUploadImageData {
+        guard vault.isLoggedIn else { throw BiliError.api(code: -101, message: "请先登录后再上传图片") }
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        guard !csrf.isEmpty else { throw BiliError.api(code: -101, message: "登录态缺少 CSRF") }
+        let raw = try await transport.postMultipartFileRaw(
+            "/x/dynamic/feed/draw/upload_bfs",
+            fields: [("category", "daily"), ("biz", "new_dyn"), ("csrf", csrf)],
+            fileField: "file_up", fileName: fileName, mimeType: mimeType, fileData: data
+        )
+        let envelope = try transport.decode(APIEnvelope<DynamicUploadImageData>.self, from: raw)
+        if envelope.code != 0 { throw BiliError.api(code: envelope.code, message: envelope.message ?? "图片上传失败") }
+        guard let uploaded = envelope.data, let url = uploaded.imageUrl, !url.isEmpty else {
+            throw BiliError.decoding("图片上传未返回地址")
+        }
+        return uploaded
+    }
+
+    /// 发布带图动态（上游 DynamicCreateRepository.publish / createFeedDynamic：JSON dyn_req 协议，scene 2 图文 / 1 纯文本）
+    @discardableResult
+    func createDynamicWithImages(content: String, images: [DynamicUploadImageData]) async throws -> EmptyPayload {
+        guard vault.isLoggedIn else { throw BiliError.api(code: -101, message: "请先登录后再发布动态") }
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty || !images.isEmpty else { throw BiliError.api(code: -400, message: "动态内容不能为空") }
+        let contents: [[String: Any]] = text.isEmpty
+            ? [["raw_text": " ", "type": 1, "biz_id": ""]]
+            : [["raw_text": text, "type": 1, "biz_id": ""]]
+        var dynReq: [String: Any] = [
+            "content": ["contents": contents],
+            "scene": images.isEmpty ? 1 : 2,
+            "attach_card": NSNull(),
+            "upload_id": "\(vault.profile?.mid ?? 0)_\(Int(Date().timeIntervalSince1970))_\(Int.random(in: 1000...9999))",
+            "meta": ["app_meta": ["from": "create.dynamic.web", "mobi_app": "web"]]
+        ]
+        if !images.isEmpty {
+            dynReq["pics"] = images.map { img in
+                [
+                    "img_src": img.imageUrl ?? "",
+                    "img_width": img.imageWidth ?? 0,
+                    "img_height": img.imageHeight ?? 0,
+                    "img_size": img.imgSize ?? 0
+                ]
+            }
+        }
+        let body: [String: Any] = ["dyn_req": dynReq, "web_repost_src": NSNull()]
+        return try await transport.postJSON("/x/dynamic/feed/create/dyn", query: [
+            ("csrf", csrf),
+            ("platform", "web"),
+            ("x-bili-device-req-json", "{\"platform\":\"web\",\"device\":\"pc\"}"),
+            ("x-bili-web-req-json", "{\"spm_id\":\"333.999\"}")
+        ], body: body)
+    }
+
     /// 删除自己的动态（上游 DynamicDeletePolicy / x/dynamic/feed/operate/remove）
     func deleteDynamic(dynamicID: String, dynType: Int? = nil, ridStr: String? = nil) async throws -> EmptyPayload {
         let csrf = vault.cookies["bili_jct"] ?? ""
