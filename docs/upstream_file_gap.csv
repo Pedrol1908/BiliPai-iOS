@@ -726,7 +726,7 @@ livesite,livesite/LiveSiteRegistry.kt,363,open,,无（仅 B 站直播；外部�
 livesite,livesite/huya/HuyaAnticode.kt,3116,open,,无（仅 B 站直播；外部直播站未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 livesite,livesite/huya/HuyaLiveSite.kt,15090,open,,无（仅 B 站直播；外部直播站未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiQrDecoder.kt,4929,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/BiliPaiTransferChunks.kt,3043,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/BiliPaiTransferChunks.kt,3043,ported_verified,Features/Login/BiliPaiTransferChunks.swift,Features/Login + Features/Profile/QRLoginSheet,,设备传输二维码分块 Base64URL 编码拆分、解析与校验合并
 login,login/BiliPaiTransferContent.kt,21175,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiTransferCrypto.kt,7901,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiTransferKeyStore.kt,1438,open,,Features/Login + Features/Profile/QRLoginSheet,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -739,8 +739,8 @@ login,login/GeetestConfigPolicy.kt,1451,ported_verified,Features/Login/GeetestCo
 login,login/LoginAppAuthPolicy.kt,3652,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginCaptchaRetryPolicy.kt,1465,ported_verified,Features/Login/LoginCaptchaRetryPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析 -105 重试 URL 中 recaptcha_token/gee_gt/gee_challenge 并解码
 login,login/LoginComponents.kt,43337,open,,Features/Login + Features/Profile/QRLoginSheet,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/LoginCookieImportPolicy.kt,1432,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/LoginPhonePolicy.kt,6892,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/LoginCookieImportPolicy.kt,1432,ported_verified,Features/Login/LoginCookieImportPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析 Cookie/Set-Cookie 头、去除引号、提取 SESSDATA/bili_jct/buvid3/DedeUserID；已接入 CredentialVault.absorbCookieHeader
+login,login/LoginPhonePolicy.kt,6892,ported_verified,Features/Login/LoginPhonePolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,国际地区兜底列表、号码位数范围校验、地区过滤/默认地区、短信 cid 与验证码弹窗布局
 login,login/LoginRiskPolicy.kt,3234,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginScreen.kt,77182,open,,Features/Login + Features/Profile/QRLoginSheet,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/LoginUtils.kt,981,ported_verified,Features/Login/LoginUtils.swift,Features/Login + Features/Profile/QRLoginSheet,,Web 登录页布局优化注入 JS 常量

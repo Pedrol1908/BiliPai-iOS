@@ -379,6 +379,18 @@ VERIFIED_PORTS = {
         "Features/Login/LoginUtils.swift",
         "Web 登录页布局优化注入 JS 常量",
     ),
+    "login/LoginCookieImportPolicy.kt": (
+        "Features/Login/LoginCookieImportPolicy.swift",
+        "解析 Cookie/Set-Cookie 头、去除引号、提取 SESSDATA/bili_jct/buvid3/DedeUserID；已接入 CredentialVault.absorbCookieHeader",
+    ),
+    "login/LoginPhonePolicy.kt": (
+        "Features/Login/LoginPhonePolicy.swift",
+        "国际地区兜底列表、号码位数范围校验、地区过滤/默认地区、短信 cid 与验证码弹窗布局",
+    ),
+    "login/BiliPaiTransferChunks.kt": (
+        "Features/Login/BiliPaiTransferChunks.swift",
+        "设备传输二维码分块 Base64URL 编码拆分、解析与校验合并",
+    ),
 }
 
 FEATURE_AREA = {
