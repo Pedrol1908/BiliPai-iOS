@@ -908,6 +908,14 @@ VERIFIED_PORTS = {
     "video/ui/components/PlayerPanelViewport.kt": ("Features/Detail/PlayerPanelViewport.swift", "横屏侧面板可见末端内缩量、多面板最小左边界与占用登记表"),
     "video/screen/VideoCommentHeaderScroll.kt": ("Features/Detail/VideoCommentHeaderScroll.swift", "评论浮动标题可见高度与标题淡出滚动进度计算"),
     "video/viewmodel/ReplyPreviewReactionViewModel.kt": ("Features/Detail/ReplyPreviewReactionViewModel.swift", "预览/详情共用点赞点踩缓存（512 条 LRU、乐观更新、失败回滚与 pending 去重）"),
+    "wear/WearRemoteProtocol.kt": ("Features/Player/WearRemoteProtocol.swift", "手表远控命令线值、播放状态快照 JSON 编解码与倍速循环"),
+    "download/DownloadSplitArchive.kt": ("Features/Download/DownloadSplitArchive.swift", "分离视频/音频轨写入不压缩 ZIP（video.mp4、audio.m4a）并逐块检查取消"),
+    "download/DownloadTelemetry.kt": ("Features/Download/DownloadTelemetry.swift", "下载阶段/结果/失败原因分类与采集代际记录"),
+    "widget/WatchLaterBangumiWidgetPolicy.kt": ("Features/WatchLater/WatchLaterBangumiWidgetPolicy.swift", "稍后再看/番剧微件标签、时间线映射、空态文案与并发发布决策"),
+    "video/viewmodel/CommentPaginationPolicy.kt": ("Features/Detail/CommentPaginationPolicy.swift", "评论分页/楼中楼计数与排序模式纯判定（含 core-data 共享实现）"),
+    "video/subtitle/SubtitleToolsStore.kt": ("Features/Subtitle/SubtitleToolsStore.swift", "字幕工具外观归一化与偏好读写"),
+    "video/screen/VideoDetailInlineScrollRecovery.kt": ("Features/Detail/VideoDetailInlineScrollRecovery.swift", "全屏退出停止残留滚动与空闲半页错位修正"),
+    "video/ui/section/VideoOutputRouter.kt": ("Features/Player/VideoOutputRouter.swift", "播放器唯一视频输出路由（直出 PlayerView / Anime4K surface）状态机"),
 }
 
 FEATURE_AREA = {

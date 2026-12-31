@@ -226,14 +226,14 @@ download,download/DownloadQueuePolicy.kt,3345,ported_verified,Features/Download/
 download,download/DownloadRequestHeaders.kt,1116,ported_verified,Features/Download/DownloadRequestHeaders.swift,Features/Download,,按 SESSDATA/bili_jct/buvid3 组装 Cookie 与 UA/Referer 下载请求头；已接入 DownloadManager.run
 download,download/DownloadResumePolicy.kt,1418,ported_verified,Features/Download/DownloadResumePolicy.swift,Features/Download,,按已存在字节/总字节/Range 支持解析断点续传计划
 download,download/DownloadRetryPolicy.kt,1516,ported_verified,Features/Download/DownloadRetryPolicy.swift,Features/Download,,30s/60s 两级自动重试退避、可重试网络错误与 408/429/5xx 判定；已接入 DownloadManager 队列等待与失败重试
-download,download/DownloadSplitArchive.kt,972,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadSplitArchive.kt,972,ported_verified,Features/Download/DownloadSplitArchive.swift,Features/Download,,分离视频/音频轨写入不压缩 ZIP（video.mp4、audio.m4a）并逐块检查取消
 download,download/DownloadSponsorSnapshot.kt,1718,ported_verified,Features/Download/DownloadSponsorSnapshot.swift,Features/Download,,空降片段缓存快照模型与本地来源/已同源快照时跳过下载判定
 download,download/DownloadStoragePolicy.kt,5633,ported_verified,Features/Download/DownloadStoragePolicy.swift,Features/Download,,下载/导出文件名清洗、结构化命名、目录与展示路径
 download,download/DownloadSubtitleAssetService.kt,9916,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTask.kt,4899,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadTaskPresentationPolicy.kt,366,ported_verified,Features/Download/DownloadTaskPresentationPolicy.swift,Features/Download,,剧集标签为空或与标题重复时返回 nil 的次级文案解析
 download,download/DownloadTaskProgressPolicy.kt,1172,ported_verified,Features/Download/DownloadProgressPolicy.swift,Features/Download,,进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新
-download,download/DownloadTelemetry.kt,2971,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadTelemetry.kt,2971,ported_verified,Features/Download/DownloadTelemetry.swift,Features/Download,,下载阶段/结果/失败原因分类与采集代际记录
 download,download/DownloadTrackIntegrity.kt,3430,ported_verified,Features/Download/DownloadTrackIntegrity.swift,Features/Download,,下载轨道大小/SHA-256 校验（媒体轨可读性由 AVFoundation 侧校验）
 download,download/DownloadTrackMuxer.kt,10529,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadWorker.kt,13145,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1455,7 +1455,7 @@ video,video/screen/VideoDetailFavoriteFolderOverlayAdapter.kt,1280,open,,Feature
 video,video/screen/VideoDetailFeedbackOverlayAdapter.kt,16634,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailInlineCollapseMotion.kt,6894,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailInlineCollapseState.kt,25636,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/VideoDetailInlineScrollRecovery.kt,1940,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailInlineScrollRecovery.kt,1940,ported_verified,Features/Detail/VideoDetailInlineScrollRecovery.swift,Features/Detail + Features/Player + Features/Video,,全屏退出停止残留滚动与空闲半页错位修正
 video,video/screen/VideoDetailInputOverlayAdapter.kt,15453,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailOverlayHost.kt,51082,name_match_candidate,Features/Detail/VideoDetailModel.swift;Features/Detail/VideoDetailView.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/screen/VideoDetailParentUiSnapshot.kt,7363,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1516,7 +1516,7 @@ video,video/subtitle/SubtitleDocumentCodec.kt,4937,open,,Features/Detail + Featu
 video,video/subtitle/SubtitleFeaturePolicy.kt,182,ported_verified,Features/Subtitle/SubtitleFeaturePolicy.swift,Features/Detail + Features/Player + Features/Video,,字幕功能开关
 video,video/subtitle/SubtitleFontFile.kt,2665,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/subtitle/SubtitlePositionTimeline.kt,627,ported_verified,Features/Detail/SubtitlePositionTimeline.swift,Features/Detail + Features/Player + Features/Video,,字幕正偏移延后显示与句尾空窗保留位置时间线
-video,video/subtitle/SubtitleToolsStore.kt,3497,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/subtitle/SubtitleToolsStore.kt,3497,ported_verified,Features/Subtitle/SubtitleToolsStore.swift,Features/Detail + Features/Player + Features/Video,,字幕工具外观归一化与偏好读写
 video,video/ui/VideoDetailShapes.kt,2011,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/VideoFollowVisualPolicy.kt,1528,ported_verified,Features/Detail/VideoFollowVisualPolicy.swift,Features/Detail + Features/Player + Features/Video,,关注/未关注与深浅色主题下按钮/文字/角标色调
 video,video/ui/components/AnimatedGesturePercentText.kt,6179,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1793,7 +1793,7 @@ video,video/ui/section/VideoDetailSecondaryButton.kt,1327,open,,Features/Detail 
 video,video/ui/section/VideoInfoDisplayPolicy.kt,10575,ported_verified,Features/Detail/VideoInfoDisplayPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频信息区入口显隐、紧凑布局、UP 统计文案、发布时间强调与荣誉徽标
 video,video/ui/section/VideoInfoSection.kt,92196,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/section/VideoNoteSection.kt,57766,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/section/VideoOutputRouter.kt,2873,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/section/VideoOutputRouter.kt,2873,ported_verified,Features/Player/VideoOutputRouter.swift,Features/Detail + Features/Player + Features/Video,,播放器唯一视频输出路由（直出 PlayerView / Anime4K surface）状态机
 video,video/ui/section/VideoOwnerLiveBadge.kt,4894,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/section/VideoPlayerDanmakuLoadPolicy.kt,2417,ported_verified,Features/Detail/VideoPlayerDanmakuLoadPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕加载时长等待、引擎同步动作与宿主效果门控
 video,video/ui/section/VideoPlayerDanmakuSettingsCallbacks.kt,8204,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1824,7 +1824,7 @@ video,video/viewmodel/AiSummaryUiPolicy.kt,4542,ported_verified,Features/Detail/
 video,video/viewmodel/BpxPlayerTrackMergePolicy.kt,4270,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/CommentContentProjection.kt,4345,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/CommentMention.kt,2494,ported_verified,Features/Comment/CommentMention.swift,Features/Detail + Features/Player + Features/Video,,@ 提及位置/文本匹配与编辑后提及列表重算（UTF-16 偏移）
-video,video/viewmodel/CommentPaginationPolicy.kt,934,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/CommentPaginationPolicy.kt,934,ported_verified,Features/Detail/CommentPaginationPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论分页/楼中楼计数与排序模式纯判定（含 core-data 共享实现）
 video,video/viewmodel/CommentScrollMemory.kt,850,ported_verified,Features/Detail/CommentScrollMemory.swift,Features/Detail + Features/Player + Features/Video,,当前评论主体与排序会话位置保存/清空
 video,video/viewmodel/CommentSearchLoader.kt,3826,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/CommentSearchWorkGate.kt,1004,ported_verified,Features/Detail/CommentSearchWorkGate.swift,Features/Detail + Features/Player + Features/Video,,评论搜索消费者许可集合与隐藏时跳过补拉请求
@@ -1861,7 +1861,7 @@ watchlater,watchlater/WatchLaterLayoutPolicy.kt,390,ported_verified,Features/Wat
 watchlater,watchlater/WatchLaterPlaybackPolicy.kt,6099,ported_verified,Features/WatchLater/WatchLaterPlaybackPolicy.swift,Features/WatchLater,,筛选（全部/未看完）、6 种排序、已看完判定、播放目标解析与管理操作文案；已接入 WatchLaterScreen 筛选/排序/清理已看完
 watchlater,watchlater/WatchLaterScreen.kt,121644,name_match_candidate,Features/WatchLater/WatchLaterScreen.swift,Features/WatchLater,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 wear,wear/BiliPaiWearableListenerService.kt,7606,open,,无（Wear OS，iOS 无对应）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-wear,wear/WearRemoteProtocol.kt,2897,open,,无（Wear OS，iOS 无对应）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+wear,wear/WearRemoteProtocol.kt,2897,ported_verified,Features/Player/WearRemoteProtocol.swift,无（Wear OS，iOS 无对应）,android_service,手表远控命令线值、播放状态快照 JSON 编解码与倍速循环
 web,web/AnnualReportChild.kt,2290,open,,Features/Web + Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 web,web/AnnualReportPolicy.kt,2209,ported_verified,Features/Web/AnnualReportPolicy.swift,Features/Web + Features/Plugin,,年度报告活动期判断、URL 白名单、会话匹配与内嵌文档；已在活动期于 ProfileScreen 展示入口并打开官方页面
 web,web/AnnualReportWindow.kt,13929,open,,Features/Web + Features/Plugin,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1885,5 +1885,5 @@ web,web/WebViewScreen.kt,14226,name_match_candidate,Features/Web/WebScreen.swift
 widget,widget/KeepsakeMoodWidgetPolicy.kt,3586,ported_verified,Features/Profile/KeepsakeMoodWidgetPolicy.swift,BiliPaiWidget（WidgetKit）,android_service,纪念册小组件展示模型、问候语、每日一句与深链解析
 widget,widget/KeepsakeMoodWidgetProvider.kt,7066,name_match_candidate,Features/Profile/KeepsakeMoodWidgetPolicy.swift,BiliPaiWidget（WidgetKit）,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
 widget,widget/PlaybackWidgetProvider.kt,11869,open,,BiliPaiWidget（WidgetKit）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-widget,widget/WatchLaterBangumiWidgetPolicy.kt,3707,open,,BiliPaiWidget（WidgetKit）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-widget,widget/WatchLaterBangumiWidgetProvider.kt,20079,open,,BiliPaiWidget（WidgetKit）,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+widget,widget/WatchLaterBangumiWidgetPolicy.kt,3707,ported_verified,Features/WatchLater/WatchLaterBangumiWidgetPolicy.swift,BiliPaiWidget（WidgetKit）,android_service,稍后再看/番剧微件标签、时间线映射、空态文案与并发发布决策
+widget,widget/WatchLaterBangumiWidgetProvider.kt,20079,name_match_candidate,Features/WatchLater/WatchLaterBangumiWidgetPolicy.swift,BiliPaiWidget（WidgetKit）,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
