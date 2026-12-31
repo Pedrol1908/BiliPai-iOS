@@ -16,6 +16,7 @@ struct DynamicComposerSheet: View {
     @State private var selectedItems: [PhotosPickerItem] = []
     @State private var selectedImages: [UIImage] = []
     @State private var loadingImages = false
+    @State private var showMentionPicker = false
     @Environment(\.dismiss) private var dismiss
 
     init(api: BiliAPI, vault: CredentialVault, editingID: String? = nil, initialText: String = "", onPosted: @escaping () -> Void) {
@@ -44,6 +45,14 @@ struct DynamicComposerSheet: View {
                                 }
                                 .buttonStyle(.plain)
                             }
+                            Button {
+                                showMentionPicker = true
+                            } label: {
+                                Image(systemName: "at").font(.callout)
+                                    .padding(.horizontal, 8).padding(.vertical, 4)
+                                    .background(.ultraThinMaterial, in: Capsule())
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                     TextEditor(text: $content)
@@ -125,6 +134,11 @@ struct DynamicComposerSheet: View {
             .onChange(of: selectedItems) { _, items in
                 guard !items.isEmpty else { return }
                 Task { await loadSelectedImages(items) }
+            }
+            .sheet(isPresented: $showMentionPicker) {
+                MentionPickerSheet(api: api) { name in
+                    content += "@\(name) "
+                }
             }
             .onChange(of: content) { _, newValue in
                 if editingID == nil {
