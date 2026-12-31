@@ -60,6 +60,28 @@ final class FilterHistoryStore: ObservableObject {
         save()
     }
 
+    /// 对视频列表统一应用信息流规则与 UP 主黑名单，并把被隐藏的视频写入过滤记录
+    func applyVideoFilters(_ items: [FeedItem]) -> [FeedItem] {
+        let filtered = AppearanceSettings.shared.filterStore.apply(to: items).filter { !BlockedUpStore.shared.isBlocked($0.owner?.mid?.value) }
+        let keptIDs = Set(filtered.map { $0.id })
+        for item in items where !keptIDs.contains(item.id) {
+            let title = item.title ?? ""
+            let desc = item.desc ?? ""
+            var reason = "信息流过滤规则"
+            var keyword: String? = nil
+            if let rule = AppearanceSettings.shared.filterStore.rules.first(where: { $0.enabled && $0.matches(item) }) {
+                reason = "规则：\(rule.name)"
+                keyword = rule.keywords.first { !$0.isEmpty && (title.localizedCaseInsensitiveContains($0) || desc.localizedCaseInsensitiveContains($0)) }
+            } else if BlockedUpStore.shared.isBlocked(item.owner?.mid?.value) {
+                reason = "UP 主黑名单"
+            } else if JSPluginRuntime.shared.shouldHide(item) {
+                reason = "JS 过滤器"
+            }
+            record(kind: "视频", reason: reason, text: title, author: item.owner?.name ?? "", authorMid: item.owner?.mid?.value, keyword: keyword)
+        }
+        return filtered
+    }
+
     func clear(kind: String? = nil) {
         if let kind { records.removeAll { $0.kind == kind } } else { records.removeAll() }
         save()
@@ -82,7 +104,7 @@ final class FilterHistoryStore: ObservableObject {
 struct FilterHistoryView: View {
     @ObservedObject private var store = FilterHistoryStore.shared
     @State private var kind = "全部"
-    private let kinds = ["全部", "视频", "评论", "弹幕"]
+    private let kinds = ["全部", "视频", "评论", "弹幕", "动态"]
 
     private var filtered: [FilterHistoryRecord] {
         kind == "全部" ? store.records : store.records.filter { $0.kind == kind }

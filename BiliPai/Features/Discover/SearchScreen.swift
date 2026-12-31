@@ -60,7 +60,7 @@ final class SearchModel: ObservableObject {
                 hasMore = live.hasMore
             default:
                 let raw = try await api.search(keyword: q, order: order, duration: duration, pubBegin: pubBegin, pubEnd: pubEnd)
-                results = AppearanceSettings.shared.filterStore.apply(to: raw)
+                results = FilterHistoryStore.shared.applyVideoFilters(raw)
                 hasMore = results.count >= 20
             }
         } catch {
@@ -101,7 +101,7 @@ final class SearchModel: ObservableObject {
                 if live.rooms.isEmpty || fresh.isEmpty { hasMore = false } else { hasMore = live.hasMore }
             default:
                 let more = try await api.search(keyword: keyword, page: page, order: order, duration: duration, pubBegin: pubBegin, pubEnd: pubEnd)
-                let filtered = AppearanceSettings.shared.filterStore.apply(to: more)
+                let filtered = FilterHistoryStore.shared.applyVideoFilters(more)
                 let existing = Set(results.compactMap { $0.bvid })
                 let fresh = filtered.filter { !existing.contains($0.bvid ?? "") }
                 results.append(contentsOf: fresh)

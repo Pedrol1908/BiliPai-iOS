@@ -32,7 +32,19 @@ final class DynamicModel: ObservableObject {
             let raw = try await api.dynamics()
             items = raw.filter { entry in
                 let parsed = DynamicModel.parseCard(entry.card)
-                return !AppearanceSettings.shared.filterStore.blocksText(parsed.text, author: entry.displayUser?.uname)
+                let author = entry.displayUser?.uname
+                let blocked = AppearanceSettings.shared.filterStore.blocksText(parsed.text, author: author)
+                if blocked {
+                    let rule = AppearanceSettings.shared.filterStore.rules.first { rule in
+                        guard rule.enabled else { return false }
+                        let hitKeyword = rule.keywords.contains { !$0.isEmpty && parsed.text.localizedCaseInsensitiveContains($0) }
+                        let hitAuthor = author.map { name in rule.blockedAuthors.contains { !$0.isEmpty && name.localizedCaseInsensitiveContains($0) } } ?? false
+                        return hitKeyword || hitAuthor
+                    }
+                    let keyword = rule?.keywords.first { !$0.isEmpty && parsed.text.localizedCaseInsensitiveContains($0) }
+                    FilterHistoryStore.shared.record(kind: "动态", reason: rule.map { "规则：\($0.name)" } ?? "信息流过滤规则", text: parsed.text, author: author ?? "", authorMid: entry.displayUser?.uid?.value, keyword: keyword)
+                }
+                return !blocked
             }
         }
         catch { errorMessage = error.localizedDescription }
