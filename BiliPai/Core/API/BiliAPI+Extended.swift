@@ -151,7 +151,7 @@ extension BiliAPI {
             "https://api.vc.bilibili.com/session_svr/v1/session_svr/get_sessions",
             params: [("recent_count", "20"), ("session_type", "1")]
         )
-        return payload.session_list ?? []
+        return payload.sessionList ?? []
     }
 
     func imMessages(talkerID: Int, size: Int = 20) async throws -> [IMMessage] {
@@ -171,6 +171,49 @@ extension BiliAPI {
             ("msg[receiver_id]", "\(talkerID)"),
             ("msg[receiver_type]", "1"),
             ("msg[msg_type]", "1"),
+            ("msg[content]", contentJSON),
+            ("msg[dev_id]", UUID().uuidString),
+            ("msg[timestamp]", "\(now)"),
+            ("csrf", vault.cookies["bili_jct"] ?? ""),
+        ])
+    }
+
+    /// 上传私信图片（上游 uploadPrivateImage：upload_bfs，biz=im）
+    func imUploadImage(data: Data, fileName: String = "message_image.jpg", mimeType: String = "image/jpeg") async throws -> DynamicUploadImageData {
+        guard vault.isLoggedIn else { throw BiliError.api(code: -101, message: "请先登录后再发送图片") }
+        let csrf = vault.cookies["bili_jct"] ?? ""
+        guard !csrf.isEmpty else { throw BiliError.api(code: -101, message: "登录态缺少 CSRF") }
+        let raw = try await transport.postMultipartFileRaw(
+            "/x/dynamic/feed/draw/upload_bfs",
+            fields: [("biz", "im"), ("csrf", csrf)],
+            fileField: "file_up", fileName: fileName, mimeType: mimeType, fileData: data
+        )
+        let envelope = try transport.decode(APIEnvelope<DynamicUploadImageData>.self, from: raw)
+        if envelope.code != 0 { throw BiliError.api(code: envelope.code, message: envelope.message ?? "图片上传失败") }
+        guard let uploaded = envelope.data, let url = uploaded.imageUrl, !url.isEmpty else {
+            throw BiliError.decoding("图片上传未返回地址")
+        }
+        return uploaded
+    }
+
+    /// 发送私信图片消息（上游 sendImageMessage：msg_type=2，content={url,height,width,imageType,original,size}）
+    func imSendImage(talkerID: Int, image: DynamicUploadImageData, imageType: String = "jpeg") async throws -> EmptyPayload {
+        let payload: [String: Any] = [
+            "url": image.imageUrl ?? "",
+            "height": image.imageHeight ?? 0,
+            "width": image.imageWidth ?? 0,
+            "imageType": imageType,
+            "original": 1,
+            "size": image.imgSize ?? 0
+        ]
+        let contentJSON = (try? JSONSerialization.data(withJSONObject: payload)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+        let sender = vault.profile?.mid ?? 0
+        let now = Int(Date().timeIntervalSince1970)
+        return try await transport.postForm("https://api.vc.bilibili.com/web_im/v1/web_im/send_msg", params: [
+            ("msg[sender_uid]", "\(sender)"),
+            ("msg[receiver_id]", "\(talkerID)"),
+            ("msg[receiver_type]", "1"),
+            ("msg[msg_type]", "2"),
             ("msg[content]", contentJSON),
             ("msg[dev_id]", UUID().uuidString),
             ("msg[timestamp]", "\(now)"),

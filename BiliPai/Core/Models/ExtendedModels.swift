@@ -144,14 +144,14 @@ struct LivePlayURLRoot: Codable {
     let stream: [LiveStream]?
 }
 
-// MARK: - 私信
+// MARK: - 私信（属性使用 camelCase 以匹配 BiliTransport 的 convertFromSnakeCase 解码策略）
 struct IMSession: Codable, Identifiable, Hashable {
-    var id: Int { talker_id?.value ?? 0 }
-    let talker_id: FlexibleInt?
-    let session_type: FlexibleInt?
-    let account_info: IMAccount?
-    let last_msg: IMLastMsg?
-    let unread_count: FlexibleInt?
+    var id: Int { talkerId?.value ?? 0 }
+    let talkerId: FlexibleInt?
+    let sessionType: FlexibleInt?
+    let accountInfo: IMAccount?
+    let lastMsg: IMLastMsg?
+    let unreadCount: FlexibleInt?
 }
 
 struct IMAccount: Codable, Hashable {
@@ -166,15 +166,16 @@ struct IMLastMsg: Codable, Hashable {
 }
 
 struct IMSessionPayload: Codable {
-    let session_list: [IMSession]?
+    let sessionList: [IMSession]?
 }
 
 struct IMMessage: Codable, Identifiable {
-    var id: String { msg_seqno.map { String($0.value) } ?? UUID().uuidString }
-    let msg_seqno: FlexibleInt?
-    let sender_uid: FlexibleInt?
+    var id: String { msgSeqno.map { String($0.value) } ?? UUID().uuidString }
+    let msgSeqno: FlexibleInt?
+    let senderUid: FlexibleInt?
     let timestamp: FlexibleInt?
     let content: String?
+    let msgType: FlexibleInt?
 }
 
 struct IMMessagePayload: Codable {

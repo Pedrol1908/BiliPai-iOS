@@ -1,4 +1,6 @@
 import SwiftUI
+import PhotosUI
+import UIKit
 
 @MainActor
 final class MessageModel: ObservableObject {
@@ -8,6 +10,7 @@ final class MessageModel: ObservableObject {
     @Published var draft = ""
     @Published private(set) var loading = false
     @Published private(set) var errorMessage: String?
+    @Published private(set) var sendingImage = false
     private let api: BiliAPI
     private let vault: CredentialVault
 
@@ -26,17 +29,39 @@ final class MessageModel: ObservableObject {
 
     func open(_ session: IMSession) async {
         activeSession = session
-        guard let talker = session.talker_id?.value else { return }
+        guard let talker = session.talkerId?.value else { return }
         do { messages = try await api.imMessages(talkerID: talker) }
         catch { errorMessage = error.localizedDescription }
     }
 
     func send() async {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, let talker = activeSession?.talker_id?.value else { return }
+        guard !text.isEmpty, let talker = activeSession?.talkerId?.value else { return }
+        errorMessage = nil
         do {
             _ = try await api.imSend(talkerID: talker, text: text)
             draft = ""
+            messages = try await api.imMessages(talkerID: talker)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    /// 发送图片私信（上传 upload_bfs biz=im 后以 msg_type=2 发送）
+    func sendImage(_ image: UIImage) async {
+        guard let talker = activeSession?.talkerId?.value else { return }
+        guard vault.isLoggedIn else { errorMessage = "请先登录后再发送图片"; return }
+        guard !sendingImage else { return }
+        sendingImage = true
+        errorMessage = nil
+        defer { sendingImage = false }
+        do {
+            guard let data = image.jpegData(compressionQuality: 0.85) else {
+                errorMessage = "图片编码失败"
+                return
+            }
+            let uploaded = try await api.imUploadImage(data: data, fileName: "message_\(Int(Date().timeIntervalSince1970)).jpg", mimeType: "image/jpeg")
+            _ = try await api.imSendImage(talkerID: talker, image: uploaded, imageType: "jpeg")
             messages = try await api.imMessages(talkerID: talker)
         } catch {
             errorMessage = error.localizedDescription
@@ -49,6 +74,7 @@ struct MessageScreen: View {
     let vault: CredentialVault
     @StateObject private var model: MessageModel
     @State private var showCenter = false
+    @State private var pickerItem: PhotosPickerItem?
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -69,18 +95,18 @@ struct MessageScreen: View {
                             Task { await model.open(session) }
                         } label: {
                             HStack(spacing: 10) {
-                                AsyncImage(url: URL(string: session.account_info?.face ?? "")) { phase in
+                                AsyncImage(url: URL(string: session.accountInfo?.face ?? "")) { phase in
                                     if case .success(let img) = phase { img.resizable().scaledToFill() }
                                     else { Circle().fill(BiliPalette.brandGradient) }
                                 }
                                 .frame(width: 44, height: 44)
                                 .clipShape(Circle())
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(session.account_info?.name ?? "会话").font(.subheadline.weight(.semibold))
-                                    Text(session.last_msg?.content ?? "").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                    Text(session.accountInfo?.name ?? "会话").font(.subheadline.weight(.semibold))
+                                    Text(session.lastMsg?.content ?? "").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                                 }
                                 Spacer()
-                                if let unread = session.unread_count?.value, unread > 0 {
+                                if let unread = session.unreadCount?.value, unread > 0 {
                                     PillTag(text: "\(unread)", tint: BiliPalette.rose)
                                 }
                             }
@@ -116,29 +142,69 @@ struct MessageScreen: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 10) {
                     ForEach(model.messages) { msg in
-                        let mine = msg.sender_uid?.value == vault.profile?.mid
+                        let mine = msg.senderUid?.value == vault.profile?.mid
                         HStack {
                             if mine { Spacer() }
-                            Text(msg.content ?? "")
-                                .font(.footnote)
-                                .padding(10)
-                                .background(mine ? BiliPalette.rose.opacity(0.18) : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12))
+                            if let url = Self.imageURL(from: msg) {
+                                AsyncImage(url: URL(string: url)) { phase in
+                                    if case .success(let img) = phase {
+                                        img.resizable().scaledToFit()
+                                    } else {
+                                        ProgressView()
+                                    }
+                                }
+                                .frame(maxWidth: 180, maxHeight: 220)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                            } else {
+                                Text(msg.content ?? "")
+                                    .font(.footnote)
+                                    .padding(10)
+                                    .background(mine ? BiliPalette.rose.opacity(0.18) : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12))
+                            }
                             if !mine { Spacer() }
                         }
                     }
                 }
                 .padding(14)
             }
+            if let error = model.errorMessage {
+                Text(error).font(.caption).foregroundStyle(.orange).padding(.horizontal, 12)
+            }
             HStack(spacing: 8) {
+                PhotosPicker(selection: $pickerItem, matching: .images) {
+                    Image(systemName: "photo.on.rectangle").foregroundStyle(BiliPalette.sky)
+                }
+                .disabled(model.sendingImage)
                 TextField("发送消息…", text: $model.draft)
                     .textFieldStyle(.roundedBorder)
-                Button { Task { await model.send() } } label: {
-                    Image(systemName: "paperplane.fill").foregroundStyle(BiliPalette.rose)
+                if model.sendingImage {
+                    ProgressView().scaleEffect(0.7)
+                } else {
+                    Button { Task { await model.send() } } label: {
+                        Image(systemName: "paperplane.fill").foregroundStyle(BiliPalette.rose)
+                    }
                 }
             }
             .padding(12)
         }
-        .navigationTitle(session.account_info?.name ?? "私信")
+        .navigationTitle(session.accountInfo?.name ?? "私信")
         .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: pickerItem) { _, item in
+            guard let item else { return }
+            Task {
+                if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
+                    await model.sendImage(image)
+                }
+                pickerItem = nil
+            }
+        }
+    }
+
+    /// 解析私信图片消息 content JSON 中的 url
+    private static func imageURL(from msg: IMMessage) -> String? {
+        guard let content = msg.content, let data = content.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let url = obj["url"] as? String, url.hasPrefix("http") else { return nil }
+        return url
     }
 }
