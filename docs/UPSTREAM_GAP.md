@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**569**
+- 已核销（ported_verified）：**571**
 - 同名/词干候选（name_match_candidate）：**150**
-- 未核销缺口（open + name_match_candidate）：**1319**
+- 未核销缺口（open + name_match_candidate）：**1317**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -39,7 +39,7 @@
 | `onboarding` | 10 | 5 | 2 | 5 | 3 | Features/Onboarding + Features/Settings |
 | `partition` | 1 | 0 | 0 | 1 | 1 | Features/Category |
 | `personal` | 10 | 4 | 2 | 6 | 5 | Features/Profile/PersonalRecapView |
-| `plugin` | 81 | 11 | 2 | 70 | 22 | Features/Plugin |
+| `plugin` | 81 | 12 | 2 | 69 | 22 | Features/Plugin |
 | `privacy` | 2 | 1 | 1 | 1 | 0 | Features/Settings/PrivacyLockManager |
 | `profile` | 34 | 7 | 5 | 27 | 10 | Features/Profile |
 | `screenshot` | 8 | 3 | 1 | 5 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
@@ -49,7 +49,7 @@
 | `space` | 36 | 7 | 5 | 29 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 1 | 0 | 2 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 168 | 32 | 412 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 169 | 32 | 411 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 0 | 0 | 2 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 8 | 4 | 12 | 4 | Features/Web + Features/Plugin |
@@ -370,6 +370,7 @@
 | `plugin/CdnHostSpeedMemory.kt` | `Features/Plugin/CdnHostSpeedMemory.swift` | CDN 节点测速半衰期衰减、匿名网络指纹与持久化快照模型 |
 | `plugin/CdnTransferPolicy.kt` | `Features/Plugin/CdnTransferPolicy.swift` | CDN 区间解析/分段/自适应切片/对冲判定与健康度衰减 |
 | `plugin/QuickContentFilterPolicy.kt` | `Features/Plugin/QuickContentFilterPolicy.swift` | 快捷内容过滤目标/动态类型快捷项与候选关键词提取 |
+| `plugin/SponsorBlockInsightPolicy.kt` | `Features/Plugin/SponsorBlockInsightPolicy.swift` | 空降助手跳过记录/统计摘要/时段排行/分享文本/时间与节省时长格式化 |
 | `plugin/TodayWatchTasteInsightPolicy.kt` | `Features/Home/TodayWatchTasteInsightPolicy.swift` | 今日推荐口味洞察：偏好 UP Top5、负反馈关键词/UP 与最近不感兴趣视频 |
 | `plugin/dlna/DlnaCastRoutePolicy.kt` | `Features/Plugin/DlnaCastRoutePolicy.swift` | DLNA SSDP 设备转路由、路由快照与 ssdp: 选择解析 |
 | `plugin/googlecast/GoogleCastRoutePolicy.kt` | `Features/Plugin/GoogleCastRoutePolicy.swift` | 过滤默认/蓝牙/不支持投屏路由并生成插件路由（空名称回退 Unknown Device） |
@@ -553,6 +554,7 @@
 | `video/ui/components/VideoSettingsPanelActionPolicy.kt` | `Features/Player/VideoSettingsPanelActionPolicy.swift` | 按宽度档位返回设置面板按钮高度/最小宽度/内边距/图标尺寸 |
 | `video/ui/feedback/TripleActionMotionSpec.kt` | `Features/Detail/TripleActionMotionSpec.swift` | 三连庆祝动效时长规格与减少动态效果模式 |
 | `video/ui/feedback/TripleActionVisualStatePolicy.kt` | `Features/Detail/TripleActionVisualStatePolicy.swift` | 三连本地点赞/投币数/收藏状态与已投满/最多投失败视为已投 |
+| `video/ui/feedback/TriplePressHapticPolicy.kt` | `Features/Detail/TriplePressHapticPolicy.swift` | 三连蓄力进度节点、单调触感节奏追踪、强度倍率与富触感回调分发 |
 | `video/ui/feedback/VideoActionCountText.kt` | `Features/Detail/VideoActionCountText.swift` | 本地显式点赞/投币/收藏请求计数与计数动画门控 |
 | `video/ui/feedback/VideoActionFeedbackMessagePolicy.kt` | `Features/Detail/VideoActionFeedbackMessagePolicy.swift` | 三连全部成功/部分成功/失败文案 |
 | `video/ui/feedback/VideoActionFeedbackPolicy.kt` | `Features/Detail/VideoActionFeedbackPolicy.swift` | 视频反馈锚点/位置、关注与三连提交可用条件 |
@@ -851,7 +853,7 @@
 - `personal/CompletionKeepsakeSheet.kt`（7373 B） [platform_hint: android_compose_ui]
 - `personal/PersonalCardVideoTransition.kt`（5980 B） [platform_hint: android_compose_ui]
 
-### `plugin`（未核销 70 / 共 81）
+### `plugin`（未核销 69 / 共 81）
 
 - `plugin/SponsorBlockPlugin.kt`（91607 B）
 - `plugin/AdFilterPlugin.kt`（60646 B）
@@ -861,7 +863,7 @@
 - `plugin/bpx/BpxVideoDetailSlots.kt`（45505 B）
 - `plugin/js/BiliPaiJsPluginContentScreen.kt`（43656 B） [platform_hint: android_compose_ui]
 - `plugin/LocalSponsorDetector.kt`（43536 B）
-- …其余 62 个见 CSV
+- …其余 61 个见 CSV
 
 ### `privacy`（未核销 1 / 共 2）
 
@@ -945,7 +947,7 @@
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 - `tile/IncognitoModeTileService.kt`（3473 B） [platform_hint: android_service]
 
-### `video`（未核销 412 / 共 580）
+### `video`（未核销 411 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -955,7 +957,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 404 个见 CSV
+- …其余 403 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

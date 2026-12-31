@@ -878,7 +878,7 @@ plugin,plugin/SponsorBlockCommunityPolicy.kt,9521,open,,Features/Plugin,,无直�
 plugin,plugin/SponsorBlockCommunityUserDialog.kt,15036,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockConfigStore.kt,3236,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockDailySummaryWorker.kt,5127,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/SponsorBlockInsightPolicy.kt,13515,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/SponsorBlockInsightPolicy.kt,13515,ported_verified,Features/Plugin/SponsorBlockInsightPolicy.swift,Features/Plugin,,空降助手跳过记录/统计摘要/时段排行/分享文本/时间与节省时长格式化
 plugin,plugin/SponsorBlockInsightSection.kt,31996,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockPlaybackSession.kt,28320,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockPlugin.kt,91607,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1659,7 +1659,7 @@ video,video/ui/components/VideoSettingsPanelActionPolicy.kt,1132,ported_verified
 video,video/ui/feedback/LikeBurstAnchor.kt,4365,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/feedback/TripleActionMotionSpec.kt,1179,ported_verified,Features/Detail/TripleActionMotionSpec.swift,Features/Detail + Features/Player + Features/Video,,三连庆祝动效时长规格与减少动态效果模式
 video,video/ui/feedback/TripleActionVisualStatePolicy.kt,1433,ported_verified,Features/Detail/TripleActionVisualStatePolicy.swift,Features/Detail + Features/Player + Features/Video,,三连本地点赞/投币数/收藏状态与已投满/最多投失败视为已投
-video,video/ui/feedback/TriplePressHapticPolicy.kt,4003,open,,Features/Detail + Features/Player + Features/Video,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/feedback/TriplePressHapticPolicy.kt,4003,ported_verified,Features/Detail/TriplePressHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,android_runtime,三连蓄力进度节点、单调触感节奏追踪、强度倍率与富触感回调分发
 video,video/ui/feedback/VideoActionCountText.kt,3561,ported_verified,Features/Detail/VideoActionCountText.swift,Features/Detail + Features/Player + Features/Video,,本地显式点赞/投币/收藏请求计数与计数动画门控
 video,video/ui/feedback/VideoActionFeedbackMessagePolicy.kt,983,ported_verified,Features/Detail/VideoActionFeedbackMessagePolicy.swift,Features/Detail + Features/Player + Features/Video,,三连全部成功/部分成功/失败文案
 video,video/ui/feedback/VideoActionFeedbackPolicy.kt,3013,ported_verified,Features/Detail/VideoActionFeedbackPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频反馈锚点/位置、关注与三连提交可用条件

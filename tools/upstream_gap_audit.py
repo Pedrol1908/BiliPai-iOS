@@ -867,6 +867,8 @@ VERIFIED_PORTS = {
     "video/share/VideoSharePolicy.kt": ("Features/Share/VideoSharePolicy.swift", "视频分享负载/文案/卡片文件名/元信息行/目标应用/Activity 候选评分与首选好友入口"),
     "space/SpaceHeaderPresentationPolicy.kt": ("Features/Space/SpaceHeaderPresentationPolicy.swift", "空间头部关注按钮文案、置顶栏渐隐、Banner 缩放/模糊与触感档位"),
     "video/player/PlayerBackgroundPlaybackSession.kt": ("Features/Player/PlayerBackgroundPlaybackSession.swift", "按播放器/内容隔离的后台播放选择会话与注册表"),
+    "plugin/SponsorBlockInsightPolicy.kt": ("Features/Plugin/SponsorBlockInsightPolicy.swift", "空降助手跳过记录/统计摘要/时段排行/分享文本/时间与节省时长格式化"),
+    "video/ui/feedback/TriplePressHapticPolicy.kt": ("Features/Detail/TriplePressHapticPolicy.swift", "三连蓄力进度节点、单调触感节奏追踪、强度倍率与富触感回调分发"),
 }
 
 FEATURE_AREA = {
