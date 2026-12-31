@@ -774,7 +774,7 @@ message,message/MessageCenterPolicy.kt,3771,name_match_candidate,Features/Messag
 message,message/MessageCenterScreen.kt,10158,name_match_candidate,Features/Message/MessageCenterSheet.swift,Features/Message + Features/Share,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 message,message/MessageGlassSurface.kt,4310,name_match_candidate,Features/Message/MessageGlassSurfacePolicy.swift,Features/Message + Features/Share,,stem 文件名/词干匹配；仅作候选，未逐行核验
 message,message/MessageGlassSurfacePolicy.kt,2386,ported_verified,Features/Message/MessageGlassSurfacePolicy.swift,Features/Message + Features/Share,,消息气泡/分享卡片最大宽度、玻璃 Y 比例与回退颜色
-message,message/MessagePreviewParser.kt,8973,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/MessagePreviewParser.kt,8973,ported_verified,Features/Message/MessagePreviewParser.swift,Features/Message + Features/Share,,私信会话预览/分享卡/视频卡/专栏卡 JSON 解析与 BV 规范化（配合 BiliIdUtils av2bv/bv2av）
 message,message/MessageUserInfoLoader.kt,5892,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/feed/AtMeScreen.kt,18892,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/feed/LikeDetailScreen.kt,7254,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销

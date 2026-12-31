@@ -794,6 +794,7 @@ VERIFIED_PORTS = {
     "home/HomeMemoryRecovery.kt": ("Features/Home/HomeMemoryRecovery.swift", "首页内存恢复快照模型、支持分类、锚点索引与版式变化后的偏移恢复"),
     "home/HomeFollowFeedProcessor.kt": ("Features/Home/HomeFollowFeedProcessor.swift", "关注动态转视频卡、时长/统计文本解析与增量刷新合并"),
     "audio/player/BackgroundAudioProtocol.kt": ("Features/Audio/BackgroundAudioProtocol.swift", "后台音频快照模型、持久化清理、可转移判定、分P展开与下一曲索引"),
+    "message/MessagePreviewParser.kt": ("Features/Message/MessagePreviewParser.swift", "私信会话预览/分享卡/视频卡/专栏卡 JSON 解析与 BV 规范化（配合 BiliIdUtils av2bv/bv2av）"),
 }
 
 FEATURE_AREA = {
