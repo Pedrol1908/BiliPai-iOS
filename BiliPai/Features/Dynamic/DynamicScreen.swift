@@ -80,6 +80,16 @@ struct DynamicScreen: View {
     @State private var shareImageEntry: DynamicEntry?
     @State private var editingID: String?
     @State private var editingText = ""
+    @State private var query = ""
+
+    private var filteredItems: [DynamicEntry] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return model.items }
+        return model.items.filter { entry in
+            let parsed = DynamicModel.parseCard(entry.card)
+            return parsed.text.localizedCaseInsensitiveContains(q) || (entry.displayUser?.uname ?? "").localizedCaseInsensitiveContains(q)
+        }
+    }
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -155,8 +165,11 @@ struct DynamicScreen: View {
                 if let error = model.errorMessage {
                     FeedStateView(message: error) { Task { await model.load() } }
                     .listRowSeparator(.hidden)
+                } else if filteredItems.isEmpty && !model.items.isEmpty {
+                    Text("没有匹配的动态").font(.footnote).foregroundStyle(.secondary)
+                        .listRowSeparator(.hidden)
                 } else {
-                    ForEach(model.items) { entry in
+                    ForEach(filteredItems) { entry in
                         dynamicRow(entry)
                             .listRowSeparator(.hidden)
                             .listRowInsets(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
@@ -164,6 +177,7 @@ struct DynamicScreen: View {
                 }
             }
             .listStyle(.plain)
+            .searchable(text: $query, prompt: "搜索动态内容或作者")
             .refreshable { await model.load() }
             .task { if model.items.isEmpty { await model.load() } }
             .overlay { if model.loading { ProgressView().tint(BiliPalette.rose) } }
