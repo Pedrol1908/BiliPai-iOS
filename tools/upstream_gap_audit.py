@@ -757,6 +757,12 @@ VERIFIED_PORTS = {
     "list/CommonListAppearancePolicy.kt": ("Features/Profile/CommonListAppearancePolicy.swift", "通用列表卡片外观/顶栏折叠位移/收藏头部布局"),
     "list/HistoryNavigationPolicy.kt": ("Features/Profile/HistoryNavigationPolicy.swift", "历史卡业务类型/展示/整卡跳转目标与续播位置解析"),
     "download/OfflineVideoPlaybackPolicy.kt": ("Features/Download/OfflineVideoPlaybackPolicy.swift", "离线播放横竖屏方向、seek 后恢复播放、进度持久化与弹幕控制可见性"),
+    "home/components/BottomBarGlassMaterialPolicy.kt": ("Features/Home/BottomBarGlassMaterialPolicy.swift", "底栏玻璃材质规格/容器透明度/滚动时长与液态玻璃着色器 uniform"),
+    "home/components/VideoPreviewPeekPolicy.kt": ("Features/Home/VideoPreviewPeekPolicy.swift", "长按预览菜单命中/松手结果/吸起变换与会话指针状态"),
+    "live/LiveDanmakuDraftPolicy.kt": ("Features/Live/LiveDanmakuDraftPolicy.swift", "直播弹幕草稿选中文本替换为表情标记并重置光标/组合区"),
+    "home/HomeNotInterestedPolicy.kt": ("Features/Home/HomeNotInterestedPolicy.swift", "不感兴趣动作/撤销恢复/反馈关键词提取与本地过滤"),
+    "video/playback/coordinator/PlaybackCoordinator.kt": ("Features/Player/PlaybackCoordinator.swift", "播完动作决策/执行、续播建议刷新与消费"),
+    "video/viewmodel/VideoComposerViewModel.kt": ("Features/Detail/VideoComposerViewModel.swift", "视频评论/弹幕草稿状态、主体绑定与发送事件"),
 }
 
 FEATURE_AREA = {

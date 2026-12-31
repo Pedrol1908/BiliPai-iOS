@@ -408,7 +408,7 @@ home,home/HomeImageWorkBudget.kt,3127,open,,Features/Home,,无直接同名 Swift
 home,home/HomeLiveTabRoutingPolicy.kt,2138,ported_verified,Features/Home/HomeLiveTabRoutingPolicy.swift,Features/Home,,首页顶栏直播/追番嵌入页、返回目标页与滚动目标解析
 home,home/HomeMemoryRecovery.kt,6210,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeNativePagerDrawerGesture.kt,6111,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeNotInterestedPolicy.kt,9647,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeNotInterestedPolicy.kt,9647,ported_verified,Features/Home/HomeNotInterestedPolicy.swift,Features/Home,,不感兴趣动作/撤销恢复/反馈关键词提取与本地过滤
 home,home/HomeOverlayMotionPolicy.kt,1104,ported_verified,Features/Home/HomeOverlayMotionPolicy.swift,Features/Home,,首页刷新提示/撤销按钮/预览浮层/侧边导航动效时长规格
 home,home/HomePagerCoordinator.kt,3900,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomePagerPageWork.kt,1759,ported_verified,Features/Home/HomePagerPageWork.swift,Features/Home,,首页 Pager 页面可见/收集更新/附加工作权限判定
@@ -466,7 +466,7 @@ home,home/WeeklySeriesViewModel.kt,3773,name_match_candidate,Features/Home/Weekl
 home,home/components/BottomBar.kt,287712,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarChromeMotionSpec.kt,1402,ported_verified,Features/Home/BottomBarChromeMotionSpec.swift,Features/Home,,底栏形变/内容/点击脉冲/搜索保持动效时长与弹簧参数
 home,home/components/BottomBarFloatingSegmentedControl.kt,27619,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/BottomBarGlassMaterialPolicy.kt,5922,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/BottomBarGlassMaterialPolicy.kt,5922,ported_verified,Features/Home/BottomBarGlassMaterialPolicy.swift,Features/Home,,底栏玻璃材质规格/容器透明度/滚动时长与液态玻璃着色器 uniform
 home,home/components/BottomBarLiquidSegmentedControl.kt,41465,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarLiveIcons.kt,2970,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/BottomBarMatchedLiquidChrome.kt,29306,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -528,7 +528,7 @@ home,home/components/TopTabMaterialIconPolicy.kt,1759,ported_verified,Features/H
 home,home/components/TopTabStylePolicy.kt,28372,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/VerticalPhoneDock.kt,78372,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/VideoPreviewDialog.kt,44030,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/VideoPreviewPeekPolicy.kt,8782,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/VideoPreviewPeekPolicy.kt,8782,ported_verified,Features/Home/VideoPreviewPeekPolicy.swift,Features/Home,,长按预览菜单命中/松手结果/吸起变换与会话指针状态
 home,home/components/cards/CoverCardBlur.kt,3075,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/HomeCardTintTimingPolicy.kt,2532,ported_verified,Features/Home/HomeCardTintTimingPolicy.swift,Features/Home,,首页卡片跟随取色的渐入时长决策
 home,home/components/cards/HomeCardTintWarm.kt,2644,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -644,7 +644,7 @@ live,live/LiveChromePalette.kt,4920,open,,Features/Live,android_compose_ui,无�
 live,live/LiveContentFilterProjection.kt,5022,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveCoverSaveDialog.kt,1620,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveDanmakuAdvancedSettings.kt,7028,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveDanmakuDraftPolicy.kt,957,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveDanmakuDraftPolicy.kt,957,ported_verified,Features/Live/LiveDanmakuDraftPolicy.swift,Features/Live,,直播弹幕草稿选中文本替换为表情标记并重置光标/组合区
 live,live/LiveDanmakuFilterPolicy.kt,2989,ported_verified,Features/Live/LiveDanmakuFilterPolicy.swift,Features/Live,,直播弹幕屏蔽规则匹配、纯表情弹幕判定与命中原因
 live,live/LiveDanmakuInfoPolicy.kt,822,ported_verified,Features/Live/LiveDanmakuInfoPolicy.swift,Features/Live,,直播弹幕完整 JSON 编码与勋章名称/等级/颜色解析
 live,live/LiveDanmakuInteractionPolicy.kt,409,ported_verified,Features/Live/LiveDanmakuInteractionPolicy.swift,Features/Live,,直播弹幕互动归属房间解析
@@ -1353,7 +1353,7 @@ video,video/ocr/VideoFrameOcrSheet.kt,11564,name_match_candidate,Features/Video/
 video,video/playback/audio/AudioStreamModels.kt,1568,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/audio/AudioStreamSelectionPolicy.kt,9458,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/audio/PremiumAudioPlaybackFailurePolicy.kt,909,ported_verified,Features/Player/PremiumAudioPlaybackFailurePolicy.swift,Features/Detail + Features/Player + Features/Video,,Hi-Res 音质音频渲染器解码类失败判定
-video,video/playback/coordinator/PlaybackCoordinator.kt,3751,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/playback/coordinator/PlaybackCoordinator.kt,3751,ported_verified,Features/Player/PlaybackCoordinator.swift,Features/Detail + Features/Player + Features/Video,,播完动作决策/执行、续播建议刷新与消费
 video,video/playback/dash/InMemoryDashManifest.kt,843,ported_verified,Features/Player/InMemoryDashManifest.swift,Features/Detail + Features/Player + Features/Video,,内存 DASH 清单 URI 标识与可重复 open/read 的独立数据源
 video,video/playback/loader/PlaybackLoadPreferences.kt,3290,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/playback/loader/PlaybackLoadResult.kt,1498,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1846,7 +1846,7 @@ video,video/viewmodel/VideoCommentLoadPolicy.kt,4980,open,,Features/Detail + Fea
 video,video/viewmodel/VideoCommentPagePreparation.kt,2259,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoCommentViewModel.kt,83962,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoComposerDraftState.kt,3592,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/viewmodel/VideoComposerViewModel.kt,1894,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/VideoComposerViewModel.kt,1894,ported_verified,Features/Detail/VideoComposerViewModel.swift,Features/Detail + Features/Player + Features/Video,,视频评论/弹幕草稿状态、主体绑定与发送事件
 video,video/viewmodel/VideoDetailUiState.kt,3122,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/VideoDomainBinding.kt,215,ported_verified,Features/Detail/VideoDomainBinding.swift,Features/Detail + Features/Player + Features/Video,,视频主体代次变化时重新绑定领域状态
 video,video/viewmodel/VideoEngagementViewModel.kt,52248,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
