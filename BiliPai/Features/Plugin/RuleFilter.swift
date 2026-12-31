@@ -96,6 +96,22 @@ final class FeedFilterStore: ObservableObject {
         save()
     }
 
+    /// 从所有规则中移除指定关键词（过滤记录「放行关键词」使用）
+    @discardableResult
+    func removeKeyword(_ keyword: String) -> Bool {
+        var changed = false
+        rules = rules.map { rule in
+            let filtered = rule.keywords.filter { $0.caseInsensitiveCompare(keyword) != .orderedSame }
+            if filtered.count != rule.keywords.count {
+                changed = true
+                return FeedFilterRule(id: rule.id, name: rule.name, enabled: rule.enabled, keywords: filtered, blockedAuthors: rule.blockedAuthors, minDuration: rule.minDuration, maxDuration: rule.maxDuration)
+            }
+            return rule
+        }
+        if changed { save() }
+        return changed
+    }
+
     private func save() {
         if let data = try? JSONEncoder().encode(rules) {
             UserDefaults.standard.set(data, forKey: key)

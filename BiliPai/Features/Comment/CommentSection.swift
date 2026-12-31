@@ -37,12 +37,14 @@ final class CommentModel: ObservableObject {
             var list = payload.topReplies ?? []
             list.append(contentsOf: payload.replies ?? [])
             for comment in list {
+                let message = comment.content?.message ?? ""
                 let blocked = CommentBlockStore.shared.blocks(comment)
-                let jsBlocked = JSPluginRuntime.shared.shouldHideComment(comment.content?.message ?? "")
+                let jsBlocked = JSPluginRuntime.shared.shouldHideComment(message)
                 let blockedUp = BlockedUpStore.shared.isBlocked(comment.mid?.value)
                 if blocked || jsBlocked || blockedUp {
                     let reason = blockedUp ? "UP 主黑名单" : (blocked ? "评论屏蔽规则" : "JS 过滤器")
-                    FilterHistoryStore.shared.record(kind: "评论", reason: reason, text: comment.content?.message ?? "", author: comment.member?.uname ?? "")
+                    let keyword: String? = blocked ? CommentBlockStore.shared.keywords.first { !$0.isEmpty && message.localizedCaseInsensitiveContains($0) } : nil
+                    FilterHistoryStore.shared.record(kind: "评论", reason: reason, text: message, author: comment.member?.uname ?? "", authorMid: comment.mid?.value, keyword: keyword)
                 }
             }
             comments = list.filter { comment in
@@ -120,12 +122,14 @@ final class CommentModel: ObservableObject {
             let payload = try await api.subComments(aid: aid, root: root, page: nextPage, type: type)
             let rawReplies = payload.replies ?? []
             for sub in rawReplies {
+                let message = sub.content?.message ?? ""
                 let blocked = CommentBlockStore.shared.blocks(sub)
-                let jsBlocked = JSPluginRuntime.shared.shouldHideComment(sub.content?.message ?? "")
+                let jsBlocked = JSPluginRuntime.shared.shouldHideComment(message)
                 let blockedUp = BlockedUpStore.shared.isBlocked(sub.mid?.value)
                 if blocked || jsBlocked || blockedUp {
                     let reason = blockedUp ? "UP 主黑名单" : (blocked ? "评论屏蔽规则" : "JS 过滤器")
-                    FilterHistoryStore.shared.record(kind: "评论", reason: reason, text: sub.content?.message ?? "", author: sub.member?.uname ?? "")
+                    let keyword: String? = blocked ? CommentBlockStore.shared.keywords.first { !$0.isEmpty && message.localizedCaseInsensitiveContains($0) } : nil
+                    FilterHistoryStore.shared.record(kind: "评论", reason: reason, text: message, author: sub.member?.uname ?? "", authorMid: sub.mid?.value, keyword: keyword)
                 }
             }
             let incoming = rawReplies.filter { sub in

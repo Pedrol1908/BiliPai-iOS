@@ -150,7 +150,9 @@ final class PlayerModel: ObservableObject {
                 let blocked = DanmakuFilterStore.shared.blocks(item.content)
                 let jsBlocked = JSPluginRuntime.shared.shouldHideDanmaku(item.content)
                 if blocked || jsBlocked {
-                    FilterHistoryStore.shared.record(kind: "弹幕", reason: blocked ? "弹幕关键词屏蔽" : "JS 过滤器", text: item.content)
+                    let lowered = item.content.lowercased()
+                    let keyword = blocked ? DanmakuFilterStore.shared.keywords.first { !$0.isEmpty && lowered.contains($0) } : nil
+                    FilterHistoryStore.shared.record(kind: "弹幕", reason: blocked ? "弹幕关键词屏蔽" : "JS 过滤器", text: item.content, keyword: keyword)
                 }
             }
             rawDanmaku = fetchedDanmaku.filter {

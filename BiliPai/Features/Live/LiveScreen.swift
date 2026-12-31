@@ -677,8 +677,10 @@ struct LiveRoomScreen: View {
                 let blocked = DanmakuFilterStore.shared.blocks(text)
                 let jsBlocked = JSPluginRuntime.shared.shouldHideLiveDanmaku(text)
                 if blocked || jsBlocked {
+                    let lowered = text.lowercased()
+                    let keyword = blocked ? DanmakuFilterStore.shared.keywords.first { !$0.isEmpty && lowered.contains($0) } : nil
                     Task { @MainActor in
-                        FilterHistoryStore.shared.record(kind: "弹幕", reason: blocked ? "直播弹幕关键词屏蔽" : "JS 过滤器", text: text)
+                        FilterHistoryStore.shared.record(kind: "弹幕", reason: blocked ? "直播弹幕关键词屏蔽" : "JS 过滤器", text: text, keyword: keyword)
                     }
                     return
                 }

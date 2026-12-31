@@ -85,16 +85,20 @@ final class HomeFeedModel: ObservableObject {
         let keptIDs = Set(kept.map { $0.id })
         for item in items where !keptIDs.contains(item.id) {
             let reason: String
+            var matchedKeyword: String? = nil
             if FeedDismissStore.shared.isHidden(item.bvid) {
                 reason = "不感兴趣"
             } else if BlockedUpStore.shared.isBlocked(item.owner?.mid?.value) {
                 reason = "UP 主黑名单"
             } else if let rule = AppearanceSettings.shared.filterStore.rules.first(where: { $0.enabled && $0.matches(item) }) {
                 reason = "规则：\(rule.name)"
+                let title = item.title ?? ""
+                let desc = item.desc ?? ""
+                matchedKeyword = rule.keywords.first { !$0.isEmpty && (title.localizedCaseInsensitiveContains($0) || desc.localizedCaseInsensitiveContains($0)) }
             } else {
                 reason = "JS 过滤器"
             }
-            FilterHistoryStore.shared.record(kind: "视频", reason: reason, text: item.title ?? "", author: item.owner?.name ?? "")
+            FilterHistoryStore.shared.record(kind: "视频", reason: reason, text: item.title ?? "", author: item.owner?.name ?? "", authorMid: item.owner?.mid?.value, keyword: matchedKeyword)
         }
         return kept
     }

@@ -6,6 +6,8 @@ struct FilterHistoryRecord: Codable, Identifiable {
     let reason: String
     let text: String
     let author: String
+    let authorMid: Int?
+    let keyword: String?
     let date: Date
 }
 
@@ -24,12 +26,37 @@ final class FilterHistoryStore: ObservableObject {
         }
     }
 
-    func record(kind: String, reason: String, text: String, author: String = "") {
+    func record(kind: String, reason: String, text: String, author: String = "", authorMid: Int? = nil, keyword: String? = nil) {
         let trimmedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedText.isEmpty || !author.isEmpty else { return }
-        if records.prefix(30).contains(where: { $0.kind == kind && $0.text == trimmedText && $0.reason == reason && $0.author == author }) { return }
-        records.insert(FilterHistoryRecord(id: UUID(), kind: kind, reason: reason, text: trimmedText, author: author, date: Date()), at: 0)
+        if records.prefix(30).contains(where: { $0.kind == kind && $0.text == trimmedText && $0.reason == reason && $0.author == author && $0.authorMid == authorMid && $0.keyword == keyword }) { return }
+        records.insert(FilterHistoryRecord(id: UUID(), kind: kind, reason: reason, text: trimmedText, author: author, authorMid: authorMid, keyword: keyword, date: Date()), at: 0)
         if records.count > limit { records.removeLast(records.count - limit) }
+        save()
+    }
+
+    /// 放行命中关键词：从信息流规则、弹幕屏蔽词与评论屏蔽词中移除该关键词
+    func allowKeyword(_ raw: String) {
+        let keyword = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !keyword.isEmpty else { return }
+        AppearanceSettings.shared.filterStore.removeKeyword(keyword)
+        DanmakuFilterStore.shared.remove(keyword.lowercased())
+        CommentBlockStore.shared.keywords.removeAll { $0.caseInsensitiveCompare(keyword) == .orderedSame }
+        records.removeAll { $0.keyword?.caseInsensitiveCompare(keyword) == .orderedSame }
+        save()
+    }
+
+    /// 解除拉黑：从 UP 主黑名单与评论作者屏蔽中移除该 UID
+    func unblockAuthor(mid: Int) {
+        guard mid > 0 else { return }
+        BlockedUpStore.shared.remove(mid: mid)
+        CommentBlockStore.shared.authors.removeAll { $0 == String(mid) }
+        records.removeAll { $0.authorMid == mid }
+        save()
+    }
+
+    func remove(id: UUID) {
+        records.removeAll { $0.id == id }
         save()
     }
 
@@ -85,6 +112,26 @@ struct FilterHistoryView: View {
                         }
                         if !record.text.isEmpty { Text(record.text).font(.subheadline).lineLimit(3) }
                         if !record.author.isEmpty { Text("作者：\(record.author)").font(.caption).foregroundStyle(.secondary) }
+                        if let keyword = record.keyword, !keyword.isEmpty {
+                            Text("命中关键词：\(keyword)").font(.caption2).foregroundStyle(.secondary)
+                        }
+                        if record.keyword != nil || record.authorMid != nil {
+                            HStack(spacing: 14) {
+                                if let keyword = record.keyword, !keyword.isEmpty {
+                                    Button("放行关键词") { store.allowKeyword(keyword) }
+                                        .foregroundStyle(BiliPalette.sky)
+                                }
+                                if let mid = record.authorMid, mid > 0 {
+                                    Button("解除拉黑") { store.unblockAuthor(mid: mid) }
+                                        .foregroundStyle(BiliPalette.rose)
+                                }
+                                Spacer()
+                                Button("忽略") { store.remove(id: record.id) }
+                                    .foregroundStyle(.secondary)
+                            }
+                            .font(.caption.weight(.semibold))
+                            .buttonStyle(.borderless)
+                        }
                     }
                     .padding(.vertical, 2)
                 }
