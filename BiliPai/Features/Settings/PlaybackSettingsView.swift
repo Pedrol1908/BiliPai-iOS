@@ -35,6 +35,8 @@ struct PlaybackSettingsView: View {
                 Toggle("自动连播下一P", isOn: $vault.autoPlayNext)
                 Toggle("后台播放", isOn: $vault.backgroundPlayback)
                 Toggle("长按画面 2 倍速", isOn: $vault.longPressSpeed)
+                Toggle("双击左右快进 / 快退 10 秒", isOn: $vault.doubleTapSeekEnabled)
+                Toggle("上下滑动调亮度 / 音量", isOn: $vault.verticalGestureEnabled)
                 Toggle("首页显示继续播放卡片", isOn: $vault.startupAutoPlay)
                 Toggle("详情页显示相关推荐", isOn: $vault.showDetailRelatedVideos)
             }

@@ -357,6 +357,7 @@ struct PlayerContent: View {
 
     /// 视频区域上下拖动调节亮度/音量（左半区亮度、右半区音量；适配上游播放器垂直滑动手势）
     private func handleVerticalDrag(_ value: DragGesture.Value) {
+        guard vault.verticalGestureEnabled else { return }
         guard abs(value.translation.height) > abs(value.translation.width) else { return }
         if dragStartValue == nil {
             let leftSide = value.startLocation.x < playerSize.width / 2
@@ -377,6 +378,7 @@ struct PlayerContent: View {
 
     /// 双击画面左右半区快退/快进 10 秒（适配上游双击快进快退手势）
     private func handleDoubleTap(at location: CGPoint) {
+        guard vault.doubleTapSeekEnabled else { return }
         let forward = location.x >= playerSize.width / 2
         let delta: TimeInterval = 10
         let target: TimeInterval

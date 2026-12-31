@@ -42,6 +42,8 @@ final class CredentialVault: ObservableObject {
     @Published var danmakuStaticDuration: Double = 4.0 { didSet { saveSettings() } }
     @Published var danmakuStaticToScroll: Bool = false { didSet { saveSettings() } }
     @Published var danmakuMassiveMode: Bool = false { didSet { saveSettings() } }
+    @Published var doubleTapSeekEnabled: Bool = true { didSet { saveSettings() } }
+    @Published var verticalGestureEnabled: Bool = true { didSet { saveSettings() } }
 
     var isLoggedIn: Bool { cookies["SESSDATA"] != nil }
     var cookieHeader: String { cookies.map { "\($0.key)=\($0.value)" }.joined(separator: "; ") }
@@ -83,6 +85,8 @@ final class CredentialVault: ObservableObject {
         danmakuStaticDuration = UserDefaults.standard.object(forKey: settingsKey + ".dmStatic") as? Double ?? 4.0
         danmakuStaticToScroll = UserDefaults.standard.object(forKey: settingsKey + ".dmStaticToScroll") as? Bool ?? false
         danmakuMassiveMode = UserDefaults.standard.object(forKey: settingsKey + ".dmMassive") as? Bool ?? false
+        doubleTapSeekEnabled = UserDefaults.standard.object(forKey: settingsKey + ".doubleTapSeek") as? Bool ?? true
+        verticalGestureEnabled = UserDefaults.standard.object(forKey: settingsKey + ".verticalGesture") as? Bool ?? true
         if let data = UserDefaults.standard.data(forKey: profileKey),
            let p = try? JSONDecoder().decode(AccountProfile.self, from: data) { profile = p }
         _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
@@ -125,6 +129,8 @@ final class CredentialVault: ObservableObject {
         danmakuStaticDuration = d.object(forKey: k + ".dmStatic") as? Double ?? 4.0
         danmakuStaticToScroll = d.object(forKey: k + ".dmStaticToScroll") as? Bool ?? false
         danmakuMassiveMode = d.object(forKey: k + ".dmMassive") as? Bool ?? false
+        doubleTapSeekEnabled = d.object(forKey: k + ".doubleTapSeek") as? Bool ?? true
+        verticalGestureEnabled = d.object(forKey: k + ".verticalGesture") as? Bool ?? true
     }
 
     func setCookie(_ name: String, _ value: String) {
@@ -223,5 +229,7 @@ final class CredentialVault: ObservableObject {
         UserDefaults.standard.set(danmakuStaticDuration, forKey: settingsKey + ".dmStatic")
         UserDefaults.standard.set(danmakuStaticToScroll, forKey: settingsKey + ".dmStaticToScroll")
         UserDefaults.standard.set(danmakuMassiveMode, forKey: settingsKey + ".dmMassive")
+        UserDefaults.standard.set(doubleTapSeekEnabled, forKey: settingsKey + ".doubleTapSeek")
+        UserDefaults.standard.set(verticalGestureEnabled, forKey: settingsKey + ".verticalGesture")
     }
 }
