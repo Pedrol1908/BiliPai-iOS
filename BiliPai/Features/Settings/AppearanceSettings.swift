@@ -177,6 +177,8 @@ final class AppearanceSettings: ObservableObject {
 }
 
 struct AppearanceSettingsSheet: View {
+    let api: BiliAPI
+    let vault: CredentialVault
     @ObservedObject var settings = AppearanceSettings.shared
     @ObservedObject var filterStore = AppearanceSettings.shared.filterStore
     @ObservedObject var displayPrefs = ContentDisplayPreferences.shared
@@ -404,6 +406,11 @@ struct AppearanceSettingsSheet: View {
                         BlockedListView()
                     } label: {
                         Label("UP 主黑名单", systemImage: "person.crop.circle.badge.xmark")
+                    }
+                    NavigationLink {
+                        SpacePrivacySettingsView(api: api, vault: vault)
+                    } label: {
+                        Label("空间隐私设置", systemImage: "eye.slash")
                     }
                     NavigationLink {
                         DiagnosticsView()

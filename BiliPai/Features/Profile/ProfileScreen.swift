@@ -46,7 +46,7 @@ struct ProfileScreen: View {
             .sheet(isPresented: $showCookieImport) {
                 CredentialImportSheet(vault: vault) { showCookieImport = false }
             }
-            .sheet(isPresented: $showAppearance) { AppearanceSettingsSheet() }
+            .sheet(isPresented: $showAppearance) { AppearanceSettingsSheet(api: api, vault: vault) }
             .sheet(isPresented: $showAbout) { AboutView() }
             .sheet(isPresented: $showFolderEditor) {
                 FavoriteFolderEditorSheet(api: api, folder: editingFolder) {
