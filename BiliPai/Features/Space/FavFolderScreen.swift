@@ -84,6 +84,53 @@ final class FavFolderModel: ObservableObject {
         }
     }
 
+    private func batchResources(_ targets: [FeedItem]) -> String {
+        targets.compactMap { $0.aid?.value }.map { "\($0):2" }.joined(separator: ",")
+    }
+
+    /// 批量取消收藏，返回成功移除数量
+    func removeItems(_ targets: [FeedItem]) async -> Int {
+        let resources = batchResources(targets)
+        guard !resources.isEmpty else { return 0 }
+        do {
+            _ = try await api.removeFavoriteResources(folderID: folderID, resources: resources)
+            let ids = Set(targets.map { $0.id })
+            items.removeAll { ids.contains($0.id) }
+            return ids.count
+        } catch {
+            errorMessage = error.localizedDescription
+            return 0
+        }
+    }
+
+    /// 批量移动到其他收藏夹，返回成功数量
+    func moveItems(_ targets: [FeedItem], to targetFolderID: Int, mid: Int) async -> Int {
+        let resources = batchResources(targets)
+        guard !resources.isEmpty else { return 0 }
+        do {
+            _ = try await api.moveFavoriteResources(sourceMediaID: folderID, targetMediaID: targetFolderID, mid: mid, resources: resources)
+            let ids = Set(targets.map { $0.id })
+            items.removeAll { ids.contains($0.id) }
+            return ids.count
+        } catch {
+            errorMessage = error.localizedDescription
+            return 0
+        }
+    }
+
+    /// 批量复制到其他收藏夹，返回成功数量
+    func copyItems(_ targets: [FeedItem], to targetFolderID: Int, mid: Int) async -> Int {
+        let resources = batchResources(targets)
+        guard !resources.isEmpty else { return 0 }
+        do {
+            _ = try await api.copyFavoriteResources(sourceMediaID: folderID, targetMediaID: targetFolderID, mid: mid, resources: resources)
+            return targets.count
+        } catch {
+            errorMessage = error.localizedDescription
+            return 0
+        }
+    }
+
     func cleanInvalid() async {
         do {
             _ = try await api.cleanInvalidFavoriteResources(folderID: folderID)
@@ -104,6 +151,13 @@ struct FavFolderScreen: View {
     @State private var moveIsCopy = false
     @State private var targetFolders: [FavoriteFolder] = []
     @State private var query = ""
+    @State private var selecting = false
+    @State private var selectedIDs: Set<String> = []
+    @State private var showBatchTarget = false
+    @State private var batchMoveIsCopy = false
+    @State private var showBatchRemoveConfirm = false
+
+    private var selectedItems: [FeedItem] { filteredItems.filter { selectedIDs.contains($0.id) } }
 
     private var filteredItems: [FeedItem] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -131,28 +185,47 @@ struct FavFolderScreen: View {
                 } else {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 16) {
                         ForEach(filteredItems) { item in
-                            NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
-                                .buttonStyle(.plain)
-                                .task { if item.bvid == model.items.last?.bvid { await model.loadMore() } }
-                                .contextMenu {
-                                    Button {
-                                        moveItem = item
-                                        moveIsCopy = false
-                                    } label: {
-                                        Label("移动到其他收藏夹", systemImage: "folder")
-                                    }
-                                    Button {
-                                        moveItem = item
-                                        moveIsCopy = true
-                                    } label: {
-                                        Label("复制到其他收藏夹", systemImage: "doc.on.doc")
-                                    }
-                                    Button(role: .destructive) {
-                                        Task { await model.removeItem(item) }
-                                    } label: {
-                                        Label("取消收藏", systemImage: "heart.slash")
-                                    }
+                            if selecting {
+                                Button {
+                                    if selectedIDs.contains(item.id) { selectedIDs.remove(item.id) } else { selectedIDs.insert(item.id) }
+                                } label: {
+                                    VideoCard(item: item)
+                                        .overlay(alignment: .topTrailing) {
+                                            Image(systemName: selectedIDs.contains(item.id) ? "checkmark.circle.fill" : "circle")
+                                                .font(.title3)
+                                                .foregroundStyle(selectedIDs.contains(item.id) ? BiliPalette.rose : .white)
+                                                .padding(6)
+                                        }
+                                        .overlay {
+                                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                                .stroke(selectedIDs.contains(item.id) ? BiliPalette.rose : Color.clear, lineWidth: 2)
+                                        }
                                 }
+                                .buttonStyle(.plain)
+                            } else {
+                                NavigationLink(value: item.bvid ?? "") { VideoCard(item: item) }
+                                    .buttonStyle(.plain)
+                                    .task { if item.bvid == model.items.last?.bvid { await model.loadMore() } }
+                                    .contextMenu {
+                                        Button {
+                                            moveItem = item
+                                            moveIsCopy = false
+                                        } label: {
+                                            Label("移动到其他收藏夹", systemImage: "folder")
+                                        }
+                                        Button {
+                                            moveItem = item
+                                            moveIsCopy = true
+                                        } label: {
+                                            Label("复制到其他收藏夹", systemImage: "doc.on.doc")
+                                        }
+                                        Button(role: .destructive) {
+                                            Task { await model.removeItem(item) }
+                                        } label: {
+                                            Label("取消收藏", systemImage: "heart.slash")
+                                        }
+                                    }
+                            }
                         }
                     }
                 }
@@ -169,8 +242,19 @@ struct FavFolderScreen: View {
             VideoDetailView(bvid: bvid, api: api, vault: vault)
         }
         .toolbar {
+            if selecting {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("完成") { selecting = false; selectedIDs.removeAll() }
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
+                    Button {
+                        selecting.toggle()
+                        selectedIDs.removeAll()
+                    } label: {
+                        Label(selecting ? "退出多选" : "多选管理", systemImage: selecting ? "checkmark.circle" : "checklist")
+                    }
                     Section("排序") {
                         Button { Task { await model.selectOrder("mtime") } } label: { Label("最近收藏", systemImage: model.order == "mtime" ? "checkmark" : "clock") }
                         Button { Task { await model.selectOrder("view") } } label: { Label("最多播放", systemImage: model.order == "view" ? "checkmark" : "play.circle") }
@@ -198,6 +282,58 @@ struct FavFolderScreen: View {
                 }
                 .disabled(model.items.isEmpty)
             }
+        }
+        .sheet(isPresented: $showBatchTarget) {
+            NavigationStack {
+                List(targetFolders) { folder in
+                    Button {
+                        guard let mid = vault.profile?.mid else { return }
+                        let targets = selectedItems
+                        guard !targets.isEmpty else { return }
+                        Task {
+                            let count = batchMoveIsCopy
+                                ? await model.copyItems(targets, to: folder.id, mid: mid)
+                                : await model.moveItems(targets, to: folder.id, mid: mid)
+                            if count > 0 {
+                                batchHint = batchMoveIsCopy ? "已复制 \(count) 个到「\(folder.title ?? "收藏夹")」" : "已移动 \(count) 个到「\(folder.title ?? "收藏夹")」"
+                                selectedIDs.removeAll()
+                                selecting = false
+                            }
+                            showBatchTarget = false
+                        }
+                    } label: {
+                        HStack {
+                            Image(systemName: "folder.fill").foregroundStyle(BiliPalette.rose)
+                            Text(folder.title ?? "收藏夹")
+                            Spacer()
+                            Text("\(folder.mediaCount?.value ?? 0)").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+                .overlay { if targetFolders.isEmpty { Text("暂无其他收藏夹").font(.footnote).foregroundStyle(.secondary) } }
+                .navigationTitle(batchMoveIsCopy ? "批量复制到收藏夹" : "批量移动到收藏夹")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("取消") { showBatchTarget = false } } }
+                .task {
+                    if targetFolders.isEmpty, let mid = vault.profile?.mid {
+                        targetFolders = await model.loadFolders(uid: mid)
+                    }
+                }
+            }
+        }
+        .alert("取消收藏 \(selectedIDs.count) 个视频？", isPresented: $showBatchRemoveConfirm) {
+            Button("取消收藏", role: .destructive) {
+                let targets = selectedItems
+                Task {
+                    let count = await model.removeItems(targets)
+                    if count > 0 {
+                        batchHint = "已取消收藏 \(count) 个视频"
+                        selectedIDs.removeAll()
+                    }
+                }
+            }
+            Button("取消", role: .cancel) {}
         }
         .sheet(item: $moveItem) { item in
             NavigationStack {
@@ -233,13 +369,27 @@ struct FavFolderScreen: View {
             }
         }
         .overlay(alignment: .bottom) {
-            if let batchHint {
-                Text(batchHint)
+            VStack(spacing: 8) {
+                if selecting && !filteredItems.isEmpty {
+                    HStack(spacing: 12) {
+                        Text("已选 \(selectedIDs.count)").font(.caption.weight(.semibold))
+                        Button("全选") { selectedIDs = Set(filteredItems.map { $0.id }) }
+                        Button("取消收藏") { if !selectedIDs.isEmpty { showBatchRemoveConfirm = true } }.disabled(selectedIDs.isEmpty)
+                        Button("移动") { batchMoveIsCopy = false; showBatchTarget = true }.disabled(selectedIDs.isEmpty)
+                        Button("复制") { batchMoveIsCopy = true; showBatchTarget = true }.disabled(selectedIDs.isEmpty)
+                    }
                     .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .padding(.horizontal, 14).padding(.vertical, 9)
                     .background(.ultraThinMaterial, in: Capsule())
-                    .padding(.bottom, 16)
+                }
+                if let batchHint {
+                    Text(batchHint)
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(.ultraThinMaterial, in: Capsule())
+                }
             }
+            .padding(.bottom, 16)
         }
     }
 }

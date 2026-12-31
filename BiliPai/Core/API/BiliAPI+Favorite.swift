@@ -85,6 +85,15 @@ extension BiliAPI {
         ])
     }
 
+    /// 批量取消收藏资源，resources 为逗号分隔的 aid:2 列表
+    @discardableResult
+    func removeFavoriteResources(folderID: Int, resources: String) async throws -> EmptyPayload {
+        try await transport.postForm("/x/v3/fav/resource/batch-del", params: [
+            ("media_id", "\(folderID)"), ("resources", resources),
+            ("csrf", vault.cookies["bili_jct"] ?? "")
+        ])
+    }
+
     /// 收藏的收藏夹列表（上游 getCollectedFavFolders / x/v3/fav/folder/collected/list）
     func collectedFavoriteFolders(uid: Int, page: Int = 1) async throws -> [FavoriteFolder] {
         let payload: FavFolderListPayload = try await transport.request("/x/v3/fav/folder/collected/list", params: [
