@@ -7,6 +7,9 @@ final class AppearanceSettings: ObservableObject {
     @Published var eyeProtection: Bool { didSet { UserDefaults.standard.set(eyeProtection, forKey: "bilipai.eye") } }
     @Published var eyeWarmth: Double { didSet { UserDefaults.standard.set(eyeWarmth, forKey: "bilipai.eye.warmth") } }
     @Published var themeMode: String { didSet { UserDefaults.standard.set(themeMode, forKey: "bilipai.theme.mode") } }
+    @Published var darkScheduleEnabled: Bool { didSet { UserDefaults.standard.set(darkScheduleEnabled, forKey: "bilipai.theme.schedule.enabled") } }
+    @Published var darkScheduleStartMinute: Int { didSet { UserDefaults.standard.set(darkScheduleStartMinute, forKey: "bilipai.theme.schedule.start") } }
+    @Published var darkScheduleEndMinute: Int { didSet { UserDefaults.standard.set(darkScheduleEndMinute, forKey: "bilipai.theme.schedule.end") } }
     @Published var filterStore = FeedFilterStore()
 
     init() {
@@ -16,10 +19,26 @@ final class AppearanceSettings: ObservableObject {
         eyeProtection = u.object(forKey: "bilipai.eye") as? Bool ?? false
         eyeWarmth = u.object(forKey: "bilipai.eye.warmth") as? Double ?? 0.25
         themeMode = u.string(forKey: "bilipai.theme.mode") ?? "system"
+        darkScheduleEnabled = u.object(forKey: "bilipai.theme.schedule.enabled") as? Bool ?? false
+        darkScheduleStartMinute = u.object(forKey: "bilipai.theme.schedule.start") as? Int ?? 22 * 60
+        darkScheduleEndMinute = u.object(forKey: "bilipai.theme.schedule.end") as? Int ?? 7 * 60
     }
 
-    /// 主题模式（对齐上游 AppThemeMode：跟随系统 / 浅色 / 深色）
-    var preferredColorScheme: ColorScheme? {
+    /// 定时深色主题判定（对齐上游 DarkThemeSchedule.isScheduledDarkTheme：支持跨午夜区间）
+    func isScheduledDark(at date: Date = Date()) -> Bool {
+        guard darkScheduleEnabled else { return false }
+        let start = min(max(darkScheduleStartMinute, 0), 1439)
+        let end = min(max(darkScheduleEndMinute, 0), 1439)
+        if start == end { return false }
+        let comps = Calendar.current.dateComponents([.hour, .minute], from: date)
+        let now = (comps.hour ?? 0) * 60 + (comps.minute ?? 0)
+        if start < end { return now >= start && now < end }
+        return now >= start || now < end
+    }
+
+    /// 主题模式（对齐上游 AppThemeMode：跟随系统 / 浅色 / 深色）；定时深色生效时覆盖普通模式
+    func preferredColorScheme(at date: Date = Date()) -> ColorScheme? {
+        if isScheduledDark(at: date) { return .dark }
         switch themeMode {
         case "light": return .light
         case "dark": return .dark
@@ -48,6 +67,19 @@ struct AppearanceSettingsSheet: View {
     @State private var jsPlugins: [String] = JSPluginRuntime.shared.pluginNames
     @Environment(\.dismiss) private var dismiss
 
+    private func themeTimeBinding(_ keyPath: ReferenceWritableKeyPath<AppearanceSettings, Int>) -> Binding<Date> {
+        Binding(
+            get: {
+                let minutes = settings[keyPath: keyPath]
+                return Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: Date()) ?? Date()
+            },
+            set: { newDate in
+                let comps = Calendar.current.dateComponents([.hour, .minute], from: newDate)
+                settings[keyPath: keyPath] = (comps.hour ?? 0) * 60 + (comps.minute ?? 0)
+            }
+        )
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -56,6 +88,11 @@ struct AppearanceSettingsSheet: View {
                         Text("跟随系统").tag("system")
                         Text("浅色").tag("light")
                         Text("深色").tag("dark")
+                    }
+                    Toggle("定时切换深色主题", isOn: $settings.darkScheduleEnabled)
+                    if settings.darkScheduleEnabled {
+                        DatePicker("开始时间", selection: themeTimeBinding(\.darkScheduleStartMinute), displayedComponents: .hourAndMinute)
+                        DatePicker("结束时间", selection: themeTimeBinding(\.darkScheduleEndMinute), displayedComponents: .hourAndMinute)
                     }
                     Toggle("主色使用 B 站粉", isOn: $settings.useRoseAccent)
                     Toggle("液态玻璃 / 毛玻璃", isOn: $settings.glassEnabled)

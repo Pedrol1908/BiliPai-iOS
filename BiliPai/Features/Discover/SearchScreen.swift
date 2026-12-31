@@ -27,8 +27,9 @@ final class SearchModel: ObservableObject {
     private let historyKey = "bilipai.search.history"
     private var page = 1
 
-    init(api: BiliAPI) {
+    init(api: BiliAPI, initialKeyword: String = "") {
         self.api = api
+        keyword = initialKeyword
         history = UserDefaults.standard.stringArray(forKey: historyKey) ?? []
     }
 
@@ -178,10 +179,13 @@ struct SearchScreen: View {
     @StateObject private var model: SearchModel
     @State private var selectedLiveRoom: LiveSearchRoom?
 
-    init(api: BiliAPI, vault: CredentialVault) {
+    let initialKeyword: String
+
+    init(api: BiliAPI, vault: CredentialVault, initialKeyword: String = "") {
         self.api = api
         self.vault = vault
-        _model = StateObject(wrappedValue: SearchModel(api: api))
+        self.initialKeyword = initialKeyword
+        _model = StateObject(wrappedValue: SearchModel(api: api, initialKeyword: initialKeyword))
     }
 
     var body: some View {
@@ -205,6 +209,11 @@ struct SearchScreen: View {
                 .padding(14)
             }
             .navigationTitle("搜索")
+            .task {
+                if !initialKeyword.isEmpty && model.results.isEmpty && !model.loading {
+                    await model.submit(initialKeyword)
+                }
+            }
             .searchable(text: $model.keyword, prompt: "视频、UP主、番剧")
             .onSubmit(of: .search) { Task { await model.submit() } }
             .onChange(of: model.keyword) { _, newValue in

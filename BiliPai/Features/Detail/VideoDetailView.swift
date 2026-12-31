@@ -93,11 +93,16 @@ struct VideoDetailView: View {
             HStack(spacing: 8) {
                 ForEach(model.tags) { tag in
                     if let name = tag.tagName, !name.isEmpty {
-                        Text("#\(name)")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(BiliPalette.sky)
-                            .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(.ultraThinMaterial, in: Capsule())
+                        NavigationLink {
+                            SearchScreen(api: api, vault: vault, initialKeyword: name)
+                        } label: {
+                            Text("#\(name)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(BiliPalette.sky)
+                                .padding(.horizontal, 10).padding(.vertical, 5)
+                                .background(.ultraThinMaterial, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }

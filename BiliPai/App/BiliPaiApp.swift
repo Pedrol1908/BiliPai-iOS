@@ -27,6 +27,7 @@ struct RootTabView: View {
     let vault: CredentialVault
     @ObservedObject private var appearance = AppearanceSettings.shared
     @State private var selection = 0
+    @State private var themeClock = Date()
 
     var body: some View {
         TabView(selection: $selection) {
@@ -47,6 +48,9 @@ struct RootTabView: View {
                 .tag(4)
         }
         .toolbarBackground(.ultraThinMaterial, for: .tabBar)
-        .preferredColorScheme(appearance.preferredColorScheme)
+        .preferredColorScheme(appearance.preferredColorScheme(at: themeClock))
+        .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { date in
+            themeClock = date
+        }
     }
 }
