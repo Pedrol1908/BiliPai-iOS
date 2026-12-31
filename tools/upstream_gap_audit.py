@@ -771,6 +771,11 @@ VERIFIED_PORTS = {
     "bangumi/policy/BangumiFollowStatusPolicy.kt": ("Features/Bangumi/BangumiFollowStatusPolicy.swift", "追番状态选项/合并解析/分页预加载与目标集追番状态回查"),
     "home/HomeUpAvatarCacheStore.kt": ("Features/Home/HomeUpAvatarCacheStore.swift", "首页 UP 主头像 URL 文件缓存（最多 320 条/7 天 TTL）"),
     "live/LiveMessageEmoteResourcePolicy.kt": ("Features/Live/LiveMessageEmoteResourcePolicy.swift", "直播间表情包转消息表情资源与解析器（聊天/画面弹幕共用）"),
+    "message/MessageGlassSurfacePolicy.kt": ("Features/Message/MessageGlassSurfacePolicy.swift", "消息气泡/分享卡片最大宽度、玻璃 Y 比例与回退颜色"),
+    "video/screen/PlayerCollapseAutoPausePolicy.kt": ("Features/Detail/PlayerCollapseAutoPausePolicy.swift", "下滑折叠自动暂停/展开恢复与布局折叠判定"),
+    "video/screen/LargeScreenVideoReturnPolicy.kt": ("Features/Detail/LargeScreenVideoReturnPolicy.swift", "大屏侧栏揭示宽度、返回媒体进度与返回后隐藏条件"),
+    "video/ui/section/VideoDanmakuRenderWorkState.kt": ("Features/Detail/VideoDanmakuRenderWorkState.swift", "弹幕画面工作是否继续（分屏/PiP 可见继续，进后台停止）"),
+    "dynamic/DynamicUserRequestPolicy.kt": ("Features/Dynamic/DynamicUserRequestPolicy.swift", "按 UP 过滤动态/结果归属/可见项合并与自动加载判定"),
 }
 
 FEATURE_AREA = {

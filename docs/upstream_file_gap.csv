@@ -272,7 +272,7 @@ dynamic,dynamic/DynamicStatusPalette.kt,735,open,,Features/Dynamic,android_compo
 dynamic,dynamic/DynamicTabPolicy.kt,4173,ported_verified,Features/Dynamic/DynamicTabPolicy.swift,Features/Dynamic,,动态页签规格、可见性/排序、切换保护、分页 key 与指示器位置
 dynamic,dynamic/DynamicTimelineRequestPolicy.kt,514,ported_verified,Features/Dynamic/DynamicTimelineRequestPolicy.swift,Features/Dynamic,,动态时间线请求类型与令牌匹配判定（单令牌与按类型令牌表）
 dynamic,dynamic/DynamicUpUpdateWindowPolicy.kt,14795,open,,Features/Dynamic,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
-dynamic,dynamic/DynamicUserRequestPolicy.kt,2159,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/DynamicUserRequestPolicy.kt,2159,ported_verified,Features/Dynamic/DynamicUserRequestPolicy.swift,Features/Dynamic,,按 UP 过滤动态/结果归属/可见项合并与自动加载判定
 dynamic,dynamic/DynamicViewModel.kt,195287,name_match_candidate,Features/Dynamic/DynamicScreen.swift,Features/Dynamic,,stem 文件名/词干匹配；仅作候选，未逐行核验
 dynamic,dynamic/DynamicWallpaperPolicy.kt,3135,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ActionButton.kt,7947,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -772,8 +772,8 @@ message,message/MessageAppScaffold.kt,886,open,,Features/Message + Features/Shar
 message,message/MessageAuxiliaryPages.kt,27174,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/MessageCenterPolicy.kt,3771,name_match_candidate,Features/Message/MessageCenterSheet.swift,Features/Message + Features/Share,,stem 文件名/词干匹配；仅作候选，未逐行核验
 message,message/MessageCenterScreen.kt,10158,name_match_candidate,Features/Message/MessageCenterSheet.swift,Features/Message + Features/Share,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
-message,message/MessageGlassSurface.kt,4310,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
-message,message/MessageGlassSurfacePolicy.kt,2386,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/MessageGlassSurface.kt,4310,name_match_candidate,Features/Message/MessageGlassSurfacePolicy.swift,Features/Message + Features/Share,,stem 文件名/词干匹配；仅作候选，未逐行核验
+message,message/MessageGlassSurfacePolicy.kt,2386,ported_verified,Features/Message/MessageGlassSurfacePolicy.swift,Features/Message + Features/Share,,消息气泡/分享卡片最大宽度、玻璃 Y 比例与回退颜色
 message,message/MessagePreviewParser.kt,8973,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/MessageUserInfoLoader.kt,5892,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/feed/AtMeScreen.kt,18892,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1415,9 +1415,9 @@ video,video/screen/LargeScreenInWindowFullscreenMotion.kt,14047,open,,Features/D
 video,video/screen/LargeScreenVideoLayout.kt,53209,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/LargeScreenVideoLayoutPolicy.kt,16235,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/LargeScreenVideoPlayerTransitionHost.kt,20578,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/LargeScreenVideoReturnPolicy.kt,2395,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/LargeScreenVideoReturnPolicy.kt,2395,ported_verified,Features/Detail/LargeScreenVideoReturnPolicy.swift,Features/Detail + Features/Player + Features/Video,,大屏侧栏揭示宽度、返回媒体进度与返回后隐藏条件
 video,video/screen/PlayerAutoRotateObserver.kt,16530,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/screen/PlayerCollapseAutoPausePolicy.kt,1813,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/PlayerCollapseAutoPausePolicy.kt,1813,ported_verified,Features/Detail/PlayerCollapseAutoPausePolicy.swift,Features/Detail + Features/Player + Features/Video,,下滑折叠自动暂停/展开恢复与布局折叠判定
 video,video/screen/PlayerCollapseFlingConnection.kt,5549,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/PlayerCollapsePlaybackEffect.kt,2440,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/PortraitDetailPresentationPolicy.kt,12977,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1787,7 +1787,7 @@ video,video/ui/section/SharedDetailPlayerView.kt,4093,open,,Features/Detail + Fe
 video,video/ui/section/SponsorVideoLinkDialog.kt,8808,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/section/VideoActionSection.kt,41975,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/section/VideoDanmakuRenderSurface.kt,5475,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/section/VideoDanmakuRenderWorkState.kt,956,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/section/VideoDanmakuRenderWorkState.kt,956,ported_verified,Features/Detail/VideoDanmakuRenderWorkState.swift,Features/Detail + Features/Player + Features/Video,,弹幕画面工作是否继续（分屏/PiP 可见继续，进后台停止）
 video,video/ui/section/VideoDetailMotionBudgetPolicy.kt,552,ported_verified,Features/Detail/VideoDetailMotionBudgetPolicy.swift,Features/Detail + Features/Player + Features/Video,,切 Tab/滚动时降低详情动效预算
 video,video/ui/section/VideoDetailSecondaryButton.kt,1327,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/section/VideoInfoDisplayPolicy.kt,10575,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
