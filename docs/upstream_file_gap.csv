@@ -1431,7 +1431,7 @@ video,video/screen/TabletOwnerUploadsViewModel.kt,3729,open,,Features/Detail + F
 video,video/screen/TabletVideoInfoEntrancePolicy.kt,1219,ported_verified,Features/Detail/TabletVideoInfoEntrancePolicy.swift,Features/Detail + Features/Player + Features/Video,,平板视频信息入场动效按 MotionTier/系统减少动态效果选择规格
 video,video/screen/TabletVideoLayout.kt,149922,name_match_candidate,Features/Detail/TabletVideoLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/screen/TabletVideoLayoutPolicy.kt,7780,ported_verified,Features/Detail/TabletVideoLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,平板/折叠屏播放器布局比例、影院模式、次级面板模式与标签测量
-video,video/screen/VideoCommentHeaderScroll.kt,3482,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoCommentHeaderScroll.kt,3482,ported_verified,Features/Detail/VideoCommentHeaderScroll.swift,Features/Detail + Features/Player + Features/Video,,评论浮动标题可见高度与标题淡出滚动进度计算
 video,video/screen/VideoCommentPerformancePolicy.kt,792,ported_verified,Features/Detail/VideoCommentPerformancePolicy.swift,Features/Detail + Features/Player + Features/Video,,评论预加载阈值与播放/滚动时轻量渲染
 video,video/screen/VideoCommentRefreshContainer.kt,6505,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoCommentScrollPositionEffects.kt,2132,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1602,7 +1602,7 @@ video,video/ui/components/PlayerMenuValues.kt,727,ported_verified,Features/Playe
 video,video/ui/components/PlayerNativeSettings.kt,20336,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/PlayerOptionStyle.kt,1786,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/PlayerPanelPopupBackHandler.kt,632,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/PlayerPanelViewport.kt,2563,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/PlayerPanelViewport.kt,2563,ported_verified,Features/Detail/PlayerPanelViewport.swift,Features/Detail + Features/Player + Features/Video,,横屏侧面板可见末端内缩量、多面板最小左边界与占用登记表
 video,video/ui/components/PlayerPipEntryAction.kt,806,ported_verified,Features/Player/PlayerPipEntryAction.swift,Features/Detail + Features/Player + Features/Video,android_media,按迷你播放器模式/系统 PiP 支持/后台播放选择系统 PiP 或应用内迷你窗
 video,video/ui/components/PlayerPopupGeometry.kt,4244,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/PlayerPopupHostState.kt,1938,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1834,7 +1834,7 @@ video,video/viewmodel/PlaybackResumeNoticePolicy.kt,2816,ported_verified,Feature
 video,video/viewmodel/PlayerToastPolicy.kt,755,ported_verified,Features/Player/PlayerToastPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器提示/清晰度居中高亮提示模型
 video,video/viewmodel/RelatedVideoFilter.kt,2329,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/viewmodel/RelatedVideoPublicationGate.kt,753,ported_verified,Features/Player/RelatedVideoPublicationGate.swift,Features/Detail + Features/Player + Features/Video,,相关推荐等待主加载/发布许可并校验请求仍为当前代次
-video,video/viewmodel/ReplyPreviewReactionViewModel.kt,3705,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/ReplyPreviewReactionViewModel.kt,3705,ported_verified,Features/Detail/ReplyPreviewReactionViewModel.swift,Features/Detail + Features/Player + Features/Video,,预览/详情共用点赞点踩缓存（512 条 LRU、乐观更新、失败回滚与 pending 去重）
 video,video/viewmodel/ReplyTranslationViewModel.kt,3383,ported_verified,Features/Detail/ReplyTranslationViewModel.swift,Features/Detail + Features/Player + Features/Video,,会话级评论翻译缓存（256 条 LRU、开关切显示、pending 去重与异步翻译结果写入）
 video,video/viewmodel/SponsorContributionDraftMemory.kt,3476,ported_verified,Features/Detail/SponsorContributionDraftMemory.swift,Features/Detail + Features/Player + Features/Video,,显式边界筛选、默认值恢复与同稿件同分P 5 分钟内草稿记忆
 video,video/viewmodel/SponsorContributionEditorState.kt,3767,ported_verified,Features/Detail/SponsorContributionEditorState.swift,Features/Detail + Features/Player + Features/Video,,赞助跳过片段编辑阶段/草稿字段/UI 状态/动作与时间码解析格式化

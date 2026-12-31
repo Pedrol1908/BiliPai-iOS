@@ -905,6 +905,9 @@ VERIFIED_PORTS = {
     "home/components/cards/VideoCardSourceInteraction.kt": ("Features/Home/VideoCardSourceInteraction.swift", "卡片按压/待处理点击的瞬时输入状态与点击时间戳"),
     "video/viewmodel/ReplyTranslationViewModel.kt": ("Features/Detail/ReplyTranslationViewModel.swift", "会话级评论翻译缓存（256 条 LRU、开关切显示、pending 去重与异步翻译结果写入）"),
     "video/state/PlayerErrorRecoveryPolicy.kt": ("Features/Detail/PlayerErrorRecoveryPolicy.swift", "播放错误恢复动作决策、网络/解码/超时错误识别"),
+    "video/ui/components/PlayerPanelViewport.kt": ("Features/Detail/PlayerPanelViewport.swift", "横屏侧面板可见末端内缩量、多面板最小左边界与占用登记表"),
+    "video/screen/VideoCommentHeaderScroll.kt": ("Features/Detail/VideoCommentHeaderScroll.swift", "评论浮动标题可见高度与标题淡出滚动进度计算"),
+    "video/viewmodel/ReplyPreviewReactionViewModel.kt": ("Features/Detail/ReplyPreviewReactionViewModel.swift", "预览/详情共用点赞点踩缓存（512 条 LRU、乐观更新、失败回滚与 pending 去重）"),
 }
 
 FEATURE_AREA = {
