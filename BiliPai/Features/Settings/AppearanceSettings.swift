@@ -1,4 +1,29 @@
 import SwiftUI
+import UniformTypeIdentifiers
+
+struct AppearanceRecipe: Identifiable, Equatable {
+    let id: String
+    let title: String
+    let summary: String
+    let icon: String
+    let useRoseAccent: Bool
+    let glassEnabled: Bool
+    let eyeProtection: Bool
+    let eyeWarmth: Double
+    let themeMode: String
+    let darkScheduleEnabled: Bool
+}
+
+struct AppearanceSnapshot: Equatable {
+    let useRoseAccent: Bool
+    let glassEnabled: Bool
+    let eyeProtection: Bool
+    let eyeWarmth: Double
+    let themeMode: String
+    let darkScheduleEnabled: Bool
+    let darkScheduleStartMinute: Int
+    let darkScheduleEndMinute: Int
+}
 
 final class AppearanceSettings: ObservableObject {
     static let shared = AppearanceSettings()
@@ -13,6 +38,22 @@ final class AppearanceSettings: ObservableObject {
     @Published var filterStore = FeedFilterStore()
 
     init() {
+        let u = UserDefaults.standard
+        useRoseAccent = u.object(forKey: "bilipai.accent.rose") as? Bool ?? true
+        glassEnabled = u.object(forKey: "bilipai.glass") as? Bool ?? true
+        eyeProtection = u.object(forKey: "bilipai.eye") as? Bool ?? false
+        eyeWarmth = u.object(forKey: "bilipai.eye.warmth") as? Double ?? 0.25
+        themeMode = u.string(forKey: "bilipai.theme.mode") ?? "system"
+        darkScheduleEnabled = u.object(forKey: "bilipai.theme.schedule.enabled") as? Bool ?? false
+        darkScheduleStartMinute = u.object(forKey: "bilipai.theme.schedule.start") as? Int ?? 22 * 60
+        darkScheduleEndMinute = u.object(forKey: "bilipai.theme.schedule.end") as? Int ?? 7 * 60
+        _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
+            self?.reloadFromDefaults()
+        }
+    }
+
+    /// 从 UserDefaults 重新载入外观设置（设置备份恢复后刷新）
+    func reloadFromDefaults() {
         let u = UserDefaults.standard
         useRoseAccent = u.object(forKey: "bilipai.accent.rose") as? Bool ?? true
         glassEnabled = u.object(forKey: "bilipai.glass") as? Bool ?? true
@@ -46,6 +87,47 @@ final class AppearanceSettings: ObservableObject {
         }
     }
 
+    /// 外观配方（对齐上游 AppearanceRecipeStore / AppearanceRecipeDialog：场景预设 + 可撤销）
+    static let recipes: [AppearanceRecipe] = [
+        AppearanceRecipe(id: "native", title: "原生质感", summary: "B 站粉主色、毛玻璃表面、跟随系统主题", icon: "square.stack.3d.up.fill", useRoseAccent: true, glassEnabled: true, eyeProtection: false, eyeWarmth: 0.25, themeMode: "system", darkScheduleEnabled: false),
+        AppearanceRecipe(id: "fluid", title: "清透流体", summary: "天空蓝主色、关闭毛玻璃、跟随系统主题", icon: "drop.fill", useRoseAccent: false, glassEnabled: false, eyeProtection: false, eyeWarmth: 0.25, themeMode: "system", darkScheduleEnabled: false),
+        AppearanceRecipe(id: "glass", title: "液态玻璃", summary: "B 站粉主色、开启毛玻璃、固定浅色主题", icon: "sparkles", useRoseAccent: true, glassEnabled: true, eyeProtection: false, eyeWarmth: 0.25, themeMode: "light", darkScheduleEnabled: false),
+        AppearanceRecipe(id: "midnight", title: "午夜纯黑", summary: "固定深色主题、关闭定时切换、关闭护眼", icon: "moon.stars.fill", useRoseAccent: true, glassEnabled: false, eyeProtection: false, eyeWarmth: 0.25, themeMode: "dark", darkScheduleEnabled: false)
+    ]
+
+    func snapshot() -> AppearanceSnapshot {
+        AppearanceSnapshot(
+            useRoseAccent: useRoseAccent, glassEnabled: glassEnabled,
+            eyeProtection: eyeProtection, eyeWarmth: eyeWarmth,
+            themeMode: themeMode, darkScheduleEnabled: darkScheduleEnabled,
+            darkScheduleStartMinute: darkScheduleStartMinute, darkScheduleEndMinute: darkScheduleEndMinute
+        )
+    }
+
+    func restore(_ snapshot: AppearanceSnapshot) {
+        useRoseAccent = snapshot.useRoseAccent
+        glassEnabled = snapshot.glassEnabled
+        eyeProtection = snapshot.eyeProtection
+        eyeWarmth = snapshot.eyeWarmth
+        themeMode = snapshot.themeMode
+        darkScheduleEnabled = snapshot.darkScheduleEnabled
+        darkScheduleStartMinute = snapshot.darkScheduleStartMinute
+        darkScheduleEndMinute = snapshot.darkScheduleEndMinute
+    }
+
+    /// 应用配方并返回应用前快照（无实际变化返回 nil），供撤销使用
+    @discardableResult
+    func applyRecipe(_ recipe: AppearanceRecipe) -> AppearanceSnapshot? {
+        let before = snapshot()
+        useRoseAccent = recipe.useRoseAccent
+        glassEnabled = recipe.glassEnabled
+        eyeProtection = recipe.eyeProtection
+        eyeWarmth = recipe.eyeWarmth
+        themeMode = recipe.themeMode
+        darkScheduleEnabled = recipe.darkScheduleEnabled
+        return snapshot() == before ? nil : before
+    }
+
     var accent: Color { useRoseAccent ? BiliPalette.rose : BiliPalette.sky }
 
     func clearImageCache() {
@@ -65,6 +147,14 @@ struct AppearanceSettingsSheet: View {
     @State private var jsScript = ""
     @State private var jsStatus = ""
     @State private var jsPlugins: [String] = JSPluginRuntime.shared.pluginNames
+    @State private var recipePreview: AppearanceRecipe?
+    @State private var recipeUndo: AppearanceSnapshot?
+    @State private var backupFileURL: URL?
+    @State private var showShareBackup = false
+    @State private var showImportPicker = false
+    @State private var pendingBackupData: Data?
+    @State private var showRestoreConfirm = false
+    @State private var backupStatus = ""
     @Environment(\.dismiss) private var dismiss
 
     private func themeTimeBinding(_ keyPath: ReferenceWritableKeyPath<AppearanceSettings, Int>) -> Binding<Date> {
@@ -83,6 +173,36 @@ struct AppearanceSettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section("外观配方") {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ForEach(AppearanceSettings.recipes) { recipe in
+                                Button { recipePreview = recipe } label: {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Image(systemName: recipe.icon).font(.title3)
+                                            .foregroundStyle(recipe.useRoseAccent ? BiliPalette.rose : BiliPalette.sky)
+                                        Text(recipe.title).font(.caption.weight(.semibold))
+                                        Text(recipe.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(3)
+                                    }
+                                    .padding(10)
+                                    .frame(width: 130, alignment: .leading)
+                                    .glassSurface(radius: 12)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                    if let undo = recipeUndo {
+                        Button {
+                            settings.restore(undo)
+                            recipeUndo = nil
+                            status = "已撤销上一次配方"
+                        } label: {
+                            Label("撤销上一次配方", systemImage: "arrow.uturn.backward")
+                        }
+                    }
+                }
                 Section("外观") {
                     Picker("主题模式", selection: $settings.themeMode) {
                         Text("跟随系统").tag("system")
@@ -154,6 +274,27 @@ struct AppearanceSettingsSheet: View {
                     Text("可用钩子：shouldHide(item) 过滤首页/搜索/分区/关注流；filterDanmaku(text) 屏蔽视频弹幕；filterLiveDanmaku(text) 屏蔽直播弹幕；filterComment(text) 屏蔽评论（返回 true 即屏蔽）。\n示例：function shouldHide(item) { return item.title.indexOf('广告') >= 0 }").font(.caption2).foregroundStyle(.secondary)
                     if !jsStatus.isEmpty { Text(jsStatus).font(.caption).foregroundStyle(.secondary) }
                 }
+                Section("设置备份") {
+                    Button {
+                        do {
+                            backupFileURL = try SettingsBackupManager.exportFile()
+                            showShareBackup = true
+                            backupStatus = "备份文件已生成"
+                        } catch {
+                            backupStatus = error.localizedDescription
+                        }
+                    } label: {
+                        Label("导出设置备份", systemImage: "square.and.arrow.up")
+                    }
+                    Button {
+                        showImportPicker = true
+                    } label: {
+                        Label("导入设置备份", systemImage: "square.and.arrow.down")
+                    }
+                    if !backupStatus.isEmpty {
+                        Text(backupStatus).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
                 Section("存储") {
                     Button("清理图片缓存", role: .destructive) {
                         settings.clearImageCache()
@@ -171,6 +312,45 @@ struct AppearanceSettingsSheet: View {
             }
             .navigationTitle("外观与插件规则")
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } } }
+            .sheet(item: $recipePreview) { recipe in
+                AppearanceRecipePreviewSheet(recipe: recipe, settings: settings) { snapshot in
+                    recipeUndo = snapshot
+                    status = snapshot == nil ? "当前外观已符合「\(recipe.title)」" : "已应用配方「\(recipe.title)」"
+                }
+            }
+            .sheet(isPresented: $showShareBackup) {
+                if let backupFileURL { ShareSheet(items: [backupFileURL]) }
+            }
+            .fileImporter(isPresented: $showImportPicker, allowedContentTypes: [.json]) { result in
+                switch result {
+                case .success(let url):
+                    let accessing = url.startAccessingSecurityScopedResource()
+                    defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+                    if let data = try? Data(contentsOf: url) {
+                        pendingBackupData = data
+                        showRestoreConfirm = true
+                    } else {
+                        backupStatus = "无法读取备份文件"
+                    }
+                case .failure(let error):
+                    backupStatus = error.localizedDescription
+                }
+            }
+            .alert("恢复设置备份？", isPresented: $showRestoreConfirm) {
+                Button("恢复", role: .destructive) {
+                    guard let data = pendingBackupData else { return }
+                    do {
+                        let count = try SettingsBackupManager.restore(data)
+                        backupStatus = "已恢复 \(count) 项设置"
+                    } catch {
+                        backupStatus = error.localizedDescription
+                    }
+                    pendingBackupData = nil
+                }
+                Button("取消", role: .cancel) { pendingBackupData = nil }
+            } message: {
+                Text("将覆盖当前外观、播放、弹幕与过滤规则等本地设置，登录态与账号资料不受影响。")
+            }
         }
     }
 }

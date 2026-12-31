@@ -34,6 +34,14 @@ final class FeedFilterStore: ObservableObject {
     private let key = "bilipai.filter.rules.v1"
 
     init() {
+        reload()
+        _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
+            self?.reload()
+        }
+    }
+
+    /// 从 UserDefaults 重新载入过滤规则（设置备份恢复后刷新）
+    func reload() {
         if let data = UserDefaults.standard.data(forKey: key),
            let saved = try? JSONDecoder().decode([FeedFilterRule].self, from: data) {
             rules = saved

@@ -15,7 +15,18 @@ final class JSPluginRuntime {
     private let storeKey = "bilipai.jsplugins.v1"
     private var loaded = false
 
-    private init() {}
+    private init() {
+        _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
+            self?.reload()
+        }
+    }
+
+    /// 从 UserDefaults 重新载入 JS 过滤插件（设置备份恢复后刷新）
+    func reload() {
+        entries.removeAll()
+        loaded = false
+        ensureLoaded()
+    }
 
     private func ensureLoaded() {
         guard !loaded else { return }

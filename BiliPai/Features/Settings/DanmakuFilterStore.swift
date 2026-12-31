@@ -14,6 +14,15 @@ final class DanmakuFilterStore: ObservableObject {
     private init() {
         enabled = defaults.object(forKey: prefix + "enabled") as? Bool ?? true
         keywords = defaults.stringArray(forKey: prefix + "keywords") ?? []
+        _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
+            self?.reload()
+        }
+    }
+
+    /// 从 UserDefaults 重新载入弹幕屏蔽词（设置备份恢复后刷新）
+    func reload() {
+        enabled = defaults.object(forKey: prefix + "enabled") as? Bool ?? true
+        keywords = defaults.stringArray(forKey: prefix + "keywords") ?? []
     }
 
     private func save() {

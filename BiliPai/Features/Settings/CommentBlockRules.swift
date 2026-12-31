@@ -56,6 +56,22 @@ final class CommentBlockStore: ObservableObject {
         nicknames = defaults.stringArray(forKey: prefix + "nicknames") ?? []
         exactNicknames = defaults.stringArray(forKey: prefix + "exactNicknames") ?? []
         keywords = defaults.stringArray(forKey: prefix + "keywords") ?? []
+        _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
+            self?.reload()
+        }
+    }
+
+    /// 从 UserDefaults 重新载入评论屏蔽规则（设置备份恢复后刷新）
+    func reload() {
+        enabled = defaults.object(forKey: prefix + "enabled") as? Bool ?? true
+        blockGoodsReply = defaults.object(forKey: prefix + "blockGoodsReply") as? Bool ?? false
+        mentionMode = defaults.object(forKey: prefix + "mentionMode") as? Int ?? 0
+        pureEmotionOnly = defaults.object(forKey: prefix + "pureEmotion") as? Bool ?? false
+        maxBlockedLevel = defaults.object(forKey: prefix + "maxLevel") as? Int ?? -1
+        authors = defaults.stringArray(forKey: prefix + "authors") ?? []
+        nicknames = defaults.stringArray(forKey: prefix + "nicknames") ?? []
+        exactNicknames = defaults.stringArray(forKey: prefix + "exactNicknames") ?? []
+        keywords = defaults.stringArray(forKey: prefix + "keywords") ?? []
     }
 
     private func save() {

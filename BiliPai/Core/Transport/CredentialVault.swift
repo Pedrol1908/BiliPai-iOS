@@ -85,6 +85,46 @@ final class CredentialVault: ObservableObject {
         danmakuMassiveMode = UserDefaults.standard.object(forKey: settingsKey + ".dmMassive") as? Bool ?? false
         if let data = UserDefaults.standard.data(forKey: profileKey),
            let p = try? JSONDecoder().decode(AccountProfile.self, from: data) { profile = p }
+        _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
+            self?.reloadPreferences()
+        }
+    }
+
+    /// 从 UserDefaults 重新载入播放/弹幕偏好（设置备份恢复后刷新）
+    func reloadPreferences() {
+        let d = UserDefaults.standard
+        let k = settingsKey
+        preferredQuality = d.object(forKey: k + ".quality") as? Int ?? 80
+        autoHighestQuality = d.object(forKey: k + ".autoQuality") as? Bool ?? false
+        danmakuEnabled = d.object(forKey: k + ".danmaku") as? Bool ?? true
+        danmakuOpacity = d.object(forKey: k + ".dmOpacity") as? Double ?? 0.9
+        autoPlayNext = d.object(forKey: k + ".autoNext") as? Bool ?? false
+        defaultRate = d.object(forKey: k + ".rate") as? Double ?? 1.0
+        rememberLastRate = d.object(forKey: k + ".rememberRate") as? Bool ?? false
+        longPressSpeed = d.object(forKey: k + ".longPressSpeed") as? Bool ?? true
+        autoPlayOnOpen = d.object(forKey: k + ".autoPlay") as? Bool ?? true
+        backgroundPlayback = d.object(forKey: k + ".bgPlay") as? Bool ?? true
+        audioFocusEnabled = d.object(forKey: k + ".audioFocus") as? Bool ?? true
+        sleepFadeEnabled = d.object(forKey: k + ".sleepFade") as? Bool ?? true
+        listenAutoResume = d.object(forKey: k + ".listenResume") as? Bool ?? true
+        startupAutoPlay = d.object(forKey: k + ".startupResume") as? Bool ?? true
+        sleepFadeDuration = d.object(forKey: k + ".sleepFadeSec") as? Int ?? 12
+        showResumeNotice = d.object(forKey: k + ".resumeNotice") as? Bool ?? true
+        showDetailRelatedVideos = d.object(forKey: k + ".detailRelated") as? Bool ?? true
+        danmakuSpeed = d.object(forKey: k + ".dmSpeed") as? Double ?? 1.0
+        danmakuFontScale = d.object(forKey: k + ".dmFont") as? Double ?? 1.0
+        danmakuAllowScroll = d.object(forKey: k + ".dmScroll") as? Bool ?? true
+        danmakuAllowTop = d.object(forKey: k + ".dmTop") as? Bool ?? true
+        danmakuAllowBottom = d.object(forKey: k + ".dmBottom") as? Bool ?? true
+        danmakuAllowColorful = d.object(forKey: k + ".dmColor") as? Bool ?? true
+        danmakuAllowSpecial = d.object(forKey: k + ".dmSpecial") as? Bool ?? true
+        danmakuMergeDuplicates = d.object(forKey: k + ".dmMerge") as? Bool ?? true
+        danmakuMergeWindow = d.object(forKey: k + ".dmMergeWin") as? Int ?? 15
+        danmakuDisplayArea = d.object(forKey: k + ".dmArea") as? Double ?? 0.5
+        danmakuLineHeight = d.object(forKey: k + ".dmLine") as? Double ?? 1.2
+        danmakuStaticDuration = d.object(forKey: k + ".dmStatic") as? Double ?? 4.0
+        danmakuStaticToScroll = d.object(forKey: k + ".dmStaticToScroll") as? Bool ?? false
+        danmakuMassiveMode = d.object(forKey: k + ".dmMassive") as? Bool ?? false
     }
 
     func setCookie(_ name: String, _ value: String) {
