@@ -924,6 +924,19 @@ VERIFIED_PORTS = {
     "search/SearchPagingSession.kt": ("Features/Discover/SearchPagingPolicy.swift", "搜索分页键（页码+游标）、下一页推进判定与加载结果构造"),
     "video/screen/VideoDetailSkeletonHandoff.kt": ("Features/Detail/VideoDetailSkeletonHandoffPolicy.swift", "正文挂载许可与骨架保留判定（分栏独立交接）"),
     "video/screen/VideoCommentScrollPositionEffects.kt": ("Features/Detail/VideoCommentScrollResetPolicy.swift", "评论排序切换时重置详情/横屏列表滚动位置"),
+    "list/InteractionVideosPagingSource.kt": ("Features/Discover/InteractionVideosPagingPolicy.swift", "点赞/投币列表按服务端页码加载、bvid/ID 去重与重复页终止"),
+    "dynamic/DynamicPagingSource.kt": ("Features/Dynamic/DynamicPagingPolicy.swift", "动态时间线偏移分页防环、刷新保留旧尾与页面交互回填合并"),
+    "comment/SubReplyPagingSource.kt": ("Features/Detail/SubReplyPagingPolicy.swift", "楼中楼游标分页键推进、缺失/卡死游标校验与历史偏移记录"),
+    "live/LiveGridPagination.kt": ("Features/Live/LiveGridPaginationPolicy.swift", "直播网格分页触发阈值（最后可见项进入末尾 4 项内）"),
+    "profile/ProfileHeaderMotion.kt": ("Features/Profile/ProfileHeaderMotionPolicy.swift", "资料头部展开比例与松手吸附目标（60% 阈值/向上 1000px/s 捷径）"),
+    "livesite/huya/HuyaAnticode.kt": ("Features/Live/HuyaAnticode.swift", "虎牙 anticode 签名参数生成、查询串解析与 32 位旋转"),
+    "nearby/NearbyTlsKeyManager.kt": ("Features/Live/NearbyTlsKeyManagerPolicy.swift", "普通 Socket/SSLEngine 选择同一设备身份别名（算法名或 算法_ 前缀）"),
+    "settings/update/AppBuildVerificationRuntime.kt": ("Features/Settings/AppBuildVerificationRuntime.swift", "构建溯源信息、安装包 SHA-256 流式计算与按源路径缓存"),
+    "video/ui/components/VideoCommentSkeletonSlots.kt": ("Features/Detail/VideoCommentSkeletonSlotsPolicy.swift", "评论骨架独立槽位常量、动画参数与最小槽位数"),
+    "video/screen/VideoDetailRouteCommentEffect.kt": ("Features/Detail/VideoDetailRouteCommentPolicy.swift", "路由评论定位决策（命中根评论打开、未命中回退、加载中等待）"),
+    "video/ui/components/DanmakuSameSendConfirmation.kt": ("Features/Detail/DanmakuSameSendConfirmationPolicy.swift", "重复弹幕确认弹窗按钮可用性与文案"),
+    "video/ui/pager/PortraitPageSupplement.kt": ("Features/Detail/PortraitPageSupplementPolicy.swift", "竖屏页 PlayerInfo/热度曲线按需加载门控与密度回退"),
+    "video/playback/loader/PlaybackLoadResult.kt": ("Features/Player/PlaybackLoadResult.swift", "加载结果与请求/缓存进度组合映射"),
 }
 
 FEATURE_AREA = {
