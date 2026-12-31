@@ -821,6 +821,10 @@ VERIFIED_PORTS = {
     "video/playback/policy/VideoAbLoopPolicy.kt": ("Features/Player/VideoAbLoopPolicy.swift", "A-B 循环点位/最小跨度判定、回跳条件、摘要与进度比例"),
     "video/danmaku/DanmakuAdaptiveContrastPolicy.kt": ("Features/Detail/DanmakuAdaptiveContrastPolicy.swift", "弹幕自动对比度调色板、像素亮度采样与亮/暗背景迟滞判定"),
     "video/screen/TabletVideoLayoutPolicy.kt": ("Features/Detail/TabletVideoLayoutPolicy.swift", "平板/折叠屏播放器布局比例、影院模式、次级面板模式与标签测量"),
+    "home/components/cards/VideoCardCoverColorDiskCache.kt": ("Features/Home/VideoCardCoverColorDiskCache.swift", "封面代表色 FNV-1a 哈希、BPCC v2 二进制编解码与 LRU 文件缓存"),
+    "video/ambient/AmbientFramePolicy.kt": ("Features/Player/AmbientFramePolicy.swift", "环境光设置/采样尺寸与间隔、像素黑边分析、模糊核与静态帧判定"),
+    "video/ui/pager/PortraitCommentPresentationPolicy.kt": ("Features/Detail/PortraitCommentPresentationPolicy.swift", "竖屏评论半屏可见性、播放器缩放/位移变换、下拉关闭与子评论 sheet 高度比例"),
+    "video/ui/components/UpPreviewSheetPolicy.kt": ("Features/Detail/UpPreviewSheetPolicy.swift", "UP 半屏表面色/统计文本/视频点击/拖动关闭/可见进度与联合扩张"),
 }
 
 FEATURE_AREA = {

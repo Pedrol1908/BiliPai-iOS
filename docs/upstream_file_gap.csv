@@ -542,7 +542,7 @@ home,home/components/cards/StoryVideoCard.kt,37038,open,,Features/Home,android_c
 home,home/components/cards/VideoCard.kt,167067,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardAdaptiveTintPolicy.kt,12460,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardCaptureState.kt,3918,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/cards/VideoCardCoverColorDiskCache.kt,7122,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/cards/VideoCardCoverColorDiskCache.kt,7122,ported_verified,Features/Home/VideoCardCoverColorDiskCache.swift,Features/Home,,封面代表色 FNV-1a 哈希、BPCC v2 二进制编解码与 LRU 文件缓存
 home,home/components/cards/VideoCardCoverColorStore.kt,10052,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardCoverDurationText.kt,1083,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/VideoCardCoverMetadataLayout.kt,6126,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1287,8 +1287,8 @@ video,video/VideoDetailOpeningSeed.kt,6296,open,,Features/Detail + Features/Play
 video,video/VideoOpenRequest.kt,4762,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/VivoVideoCardTransition.kt,10911,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ambient/AmbientEnvironment.kt,2842,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ambient/AmbientFrameController.kt,18791,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ambient/AmbientFramePolicy.kt,7757,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ambient/AmbientFrameController.kt,18791,name_match_candidate,Features/Player/AmbientFramePolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/ambient/AmbientFramePolicy.kt,7757,ported_verified,Features/Player/AmbientFramePolicy.swift,Features/Detail + Features/Player + Features/Video,,环境光设置/采样尺寸与间隔、像素黑边分析、模糊核与静态帧判定
 video,video/ambient/AmbientGpuBlurPolicy.kt,8824,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ambient/AmbientPlayerBinding.kt,13035,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ambient/PlayerAmbientGlow.kt,24268,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1637,8 +1637,8 @@ video,video/ui/components/SubReplySheet.kt,9902,open,,Features/Detail + Features
 video,video/ui/components/SubReplyThreadRowContent.kt,6498,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/SubReplyThreadRows.kt,5731,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/TwoFingerSpeedFeedbackOverlay.kt,6407,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/UpPreviewSheet.kt,33016,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/UpPreviewSheetPolicy.kt,5202,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/UpPreviewSheet.kt,33016,name_match_candidate,Features/Detail/UpPreviewSheetPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/ui/components/UpPreviewSheetPolicy.kt,5202,ported_verified,Features/Detail/UpPreviewSheetPolicy.swift,Features/Detail + Features/Player + Features/Video,,UP 半屏表面色/统计文本/视频点击/拖动关闭/可见进度与联合扩张
 video,video/ui/components/VideoActionFeedbackHost.kt,4186,name_match_candidate,Features/Detail/VideoActionFeedbackPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/components/VideoActionSuccessHaptic.kt,691,open,,Features/Detail + Features/Player + Features/Video,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/VideoAspectRatio.kt,29009,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1753,7 +1753,7 @@ video,video/ui/overlay/WeakNetworkPromptLearningPolicy.kt,9548,open,,Features/De
 video,video/ui/overlay/WeakNetworkQualityDegradeBanner.kt,32226,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitAudioPlaybackController.kt,3673,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitCollectionPolicy.kt,15788,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/pager/PortraitCommentPresentationPolicy.kt,8723,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/pager/PortraitCommentPresentationPolicy.kt,8723,ported_verified,Features/Detail/PortraitCommentPresentationPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏评论半屏可见性、播放器缩放/位移变换、下拉关闭与子评论 sheet 高度比例
 video,video/ui/pager/PortraitCommentSheet.kt,2357,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitDetailSheet.kt,33272,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitDetailVideoListPolicy.kt,2204,ported_verified,Features/Detail/PortraitDetailVideoListPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏详情相关视频列表优先稍后再看，否则推荐并过滤当前稿件
