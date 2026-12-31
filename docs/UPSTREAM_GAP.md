@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**543**
+- 已核销（ported_verified）：**545**
 - 同名/词干候选（name_match_candidate）：**146**
-- 未核销缺口（open + name_match_candidate）：**1345**
+- 未核销缺口（open + name_match_candidate）：**1343**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -30,11 +30,11 @@
 | `following` | 11 | 4 | 2 | 7 | 4 | Features/Following + Features/Space/FollowListView |
 | `home` | 226 | 93 | 10 | 133 | 47 | Features/Home |
 | `list` | 48 | 22 | 4 | 26 | 13 | Features/Space/FavFolderScreen + Features/Profile |
-| `live` | 90 | 24 | 7 | 66 | 29 | Features/Live |
+| `live` | 90 | 25 | 7 | 65 | 29 | Features/Live |
 | `livesite` | 4 | 0 | 0 | 4 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
 | `login` | 27 | 12 | 0 | 15 | 5 | Features/Login + Features/Profile/QRLoginSheet |
 | `matchinfo` | 2 | 0 | 0 | 2 | 1 | Features/Esports/SeasonDetailSheet |
-| `message` | 40 | 11 | 5 | 29 | 23 | Features/Message + Features/Share |
+| `message` | 40 | 12 | 5 | 28 | 23 | Features/Message + Features/Share |
 | `nearby` | 20 | 0 | 0 | 20 | 3 | 无（近场互传未迁移） |
 | `onboarding` | 10 | 5 | 2 | 5 | 3 | Features/Onboarding + Features/Settings |
 | `partition` | 1 | 0 | 0 | 1 | 1 | Features/Category |
@@ -300,6 +300,7 @@
 | `list/VideoProgressDisplayPolicy.kt` | `Features/Profile/VideoProgressDisplayPolicy.swift` | 移动端列表入口转发共享进度显示策略 |
 | `live/LiveAreaScreenPolicy.kt` | `Features/Live/LiveAreaScreenPolicy.swift` | 直播分区热标优先稳定排序、收藏标签切换、父分区 Tab 宽度与液态指示器条件 |
 | `live/LiveAudioOnlyPlaybackPolicy.kt` | `Features/Live/LiveAudioOnlyPlaybackPolicy.swift` | 直播音频模式画面/弹幕禁用、纹理表面选择与音轨参数 |
+| `live/LiveBiliPaiVisualPolicy.kt` | `Features/Live/LiveBiliPaiVisualPolicy.swift` | 直播间首页/聊天输入/面板/播放器控件/徽章等视觉规格与颜色回退 |
 | `live/LiveBrowseRequestPolicy.kt` | `Features/Live/LiveBrowseRequestPolicy.swift` | 直播列表刷新/加载更多请求所有权、成功失败与失效处理 |
 | `live/LiveDanmakuDraftPolicy.kt` | `Features/Live/LiveDanmakuDraftPolicy.swift` | 直播弹幕草稿选中文本替换为表情标记并重置光标/组合区 |
 | `live/LiveDanmakuFilterPolicy.kt` | `Features/Live/LiveDanmakuFilterPolicy.swift` | 直播弹幕屏蔽规则匹配、纯表情弹幕判定与命中原因 |
@@ -342,6 +343,7 @@
 | `message/InboxUserInfoResolver.kt` | `Features/Message/InboxUserInfoResolver.swift` | 私信会话用户信息展示/拉取判定/缺失 mid 选择与合并 |
 | `message/MessageGlassSurfacePolicy.kt` | `Features/Message/MessageGlassSurfacePolicy.swift` | 消息气泡/分享卡片最大宽度、玻璃 Y 比例与回退颜色 |
 | `message/MessagePreviewParser.kt` | `Features/Message/MessagePreviewParser.swift` | 私信会话预览/分享卡/视频卡/专栏卡 JSON 解析与 BV 规范化（配合 BiliIdUtils av2bv/bv2av） |
+| `message/MessageUserInfoLoader.kt` | `Features/Message/MessageUserInfoLoader.swift` | 收件箱/分享会话选择器共享用户资料补全、账号隔离 LRU 缓存与并发请求合并 |
 | `message/feed/SystemNoticeContentPolicy.kt` | `Features/Message/SystemNoticeContentPolicy.swift` | 系统通知内容 `#{label}{link}` 标记与纯文本链接分段解析 |
 | `message/notification/MessageNotificationPolicy.kt` | `Features/Message/MessageNotificationPolicy.swift` | 通知轮询节奏、私信会话过滤、已见列表有界合并、动态 ID 比较与近期检查跳过 |
 | `message/notification/MessageNotificationStateStore.kt` | `Features/Message/MessageNotificationStateStore.swift` | 账号通知基线模型与 JSON 持久化（UserDefaults 版等效 DataStore） |
@@ -744,7 +746,7 @@
 - `list/HistoryRecapCard.kt`（18322 B） [platform_hint: android_compose_ui]
 - …其余 18 个见 CSV
 
-### `live`（未核销 66 / 共 90）
+### `live`（未核销 65 / 共 90）
 
 - `live/LivePlayerScreen.kt`（175844 B） [platform_hint: android_compose_ui]
 - `live/LivePlayerViewModel.kt`（103426 B）
@@ -754,7 +756,7 @@
 - `live/components/LiveInteractionSheets.kt`（27412 B）
 - `live/LiveAreaDetailScreen.kt`（23785 B） [platform_hint: android_compose_ui]
 - `live/LiveAreaScreen.kt`（22868 B） [platform_hint: android_compose_ui]
-- …其余 58 个见 CSV
+- …其余 57 个见 CSV
 
 ### `livesite`（未核销 4 / 共 4）
 
@@ -780,7 +782,7 @@
 - `matchinfo/MatchInfoScreen.kt`（13658 B） [platform_hint: android_compose_ui]
 - `matchinfo/MatchInfoViewModel.kt`（2822 B）
 
-### `message`（未核销 29 / 共 40）
+### `message`（未核销 28 / 共 40）
 
 - `message/ChatScreen.kt`（96790 B） [platform_hint: android_compose_ui]
 - `message/InboxScreen.kt`（43747 B） [platform_hint: android_compose_ui]
@@ -790,7 +792,7 @@
 - `message/feed/LikeMeScreen.kt`（26942 B） [platform_hint: android_compose_ui]
 - `message/feed/ReplyMeScreen.kt`（20162 B） [platform_hint: android_compose_ui]
 - `message/feed/SystemNoticeScreen.kt`（18987 B） [platform_hint: android_compose_ui]
-- …其余 21 个见 CSV
+- …其余 20 个见 CSV
 
 ### `nearby`（未核销 20 / 共 20）
 

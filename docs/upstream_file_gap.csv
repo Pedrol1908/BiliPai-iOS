@@ -635,7 +635,7 @@ live,live/LiveAreaDetailScreen.kt,23785,open,,Features/Live,android_compose_ui,�
 live,live/LiveAreaScreen.kt,22868,name_match_candidate,Core/Models/LiveAreaModels.swift;Features/Live/LiveAreaScreenPolicy.swift,Features/Live,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 live,live/LiveAreaScreenPolicy.kt,2231,ported_verified,Features/Live/LiveAreaScreenPolicy.swift,Features/Live,,直播分区热标优先稳定排序、收藏标签切换、父分区 Tab 宽度与液态指示器条件
 live,live/LiveAudioOnlyPlaybackPolicy.kt,1352,ported_verified,Features/Live/LiveAudioOnlyPlaybackPolicy.swift,Features/Live,,直播音频模式画面/弹幕禁用、纹理表面选择与音轨参数
-live,live/LiveBiliPaiVisualPolicy.kt,8885,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveBiliPaiVisualPolicy.kt,8885,ported_verified,Features/Live/LiveBiliPaiVisualPolicy.swift,Features/Live,,直播间首页/聊天输入/面板/播放器控件/徽章等视觉规格与颜色回退
 live,live/LiveBlockEditor.kt,7280,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveBrowseRequestPolicy.kt,1178,ported_verified,Features/Live/LiveBrowseRequestPolicy.swift,Features/Live,,直播列表刷新/加载更多请求所有权、成功失败与失效处理
 live,live/LiveCardContainerTransition.kt,6055,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -775,7 +775,7 @@ message,message/MessageCenterScreen.kt,10158,name_match_candidate,Features/Messa
 message,message/MessageGlassSurface.kt,4310,name_match_candidate,Features/Message/MessageGlassSurfacePolicy.swift,Features/Message + Features/Share,,stem 文件名/词干匹配；仅作候选，未逐行核验
 message,message/MessageGlassSurfacePolicy.kt,2386,ported_verified,Features/Message/MessageGlassSurfacePolicy.swift,Features/Message + Features/Share,,消息气泡/分享卡片最大宽度、玻璃 Y 比例与回退颜色
 message,message/MessagePreviewParser.kt,8973,ported_verified,Features/Message/MessagePreviewParser.swift,Features/Message + Features/Share,,私信会话预览/分享卡/视频卡/专栏卡 JSON 解析与 BV 规范化（配合 BiliIdUtils av2bv/bv2av）
-message,message/MessageUserInfoLoader.kt,5892,open,,Features/Message + Features/Share,,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/MessageUserInfoLoader.kt,5892,ported_verified,Features/Message/MessageUserInfoLoader.swift,Features/Message + Features/Share,,收件箱/分享会话选择器共享用户资料补全、账号隔离 LRU 缓存与并发请求合并
 message,message/feed/AtMeScreen.kt,18892,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/feed/LikeDetailScreen.kt,7254,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/feed/LikeMeScreen.kt,26942,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
