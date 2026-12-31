@@ -957,6 +957,17 @@ VERIFIED_PORTS = {
     "video/ui/overlay/CommandDanmakuOverlayState.kt": ("Features/Detail/CommandDanmakuOverlayState.swift", "互动弹幕投票/评分会话状态（已关闭、选择、提交中与评分汇总）"),
     "video/screen/CollapsedPlayerControls.kt": ("Features/Detail/CollapsedPlayerControlsPolicy.swift", "折叠播放器动作判定（重播/暂停/继续/立即播放）与叠加层播放态"),
     "video/ui/section/PartResumeNoticeChip.kt": ("Features/Detail/PartResumeNoticePolicy.swift", "分P续播提示左滑阈值、5 秒自动隐藏与仅允许向左拖出"),
+    "home/components/cards/CoverCardBlur.kt": ("Features/Home/CoverCardBlurPolicy.swift", "封面高斯模糊采样尺寸、归一化权重与 alpha 加权可分离模糊"),
+    "live/LiveSearchResults.kt": ("Features/Live/LiveSearchResultsPolicy.swift", "直播搜索结果状态（去重合并、总数/下一页/是否还有更多与错误分流）"),
+    "home/HomeFollowFeedSource.kt": ("Features/Home/HomeFollowFeedPolicy.swift", "关注视频流基线探测、增量/整页请求决策与探测到新内容后的整页替换"),
+    "dynamic/components/DynamicReserveCardSession.kt": ("Features/Dynamic/DynamicReserveCardSession.swift", "动态预约卡片提交会话与预约结果回写模型"),
+    "video/ui/components/ReportReasonDialog.kt": ("Features/Detail/ReportReasonPolicy.swift", "举报原因代码与文案列表"),
+    "space/SpaceContributionPagingSource.kt": ("Features/Discover/SpaceContributionPagingPolicy.swift", "空间投稿分页按 itemKey 去重、fresh 为空即终止并推进页码"),
+    "list/FavoritePagingSources.kt": ("Features/Discover/FavoriteFolderPagingPolicy.swift", "订阅收藏夹分页去重与按总数/页大小判定下一页"),
+    "message/notification/MessageNotificationProcess.kt": ("Features/Message/MessageNotificationProcessPolicy.swift", "应用私有进程后缀与轻量服务进程判定"),
+    "video/viewmodel/VideoCommentPagePreparation.kt": ("Features/Detail/VideoCommentPagePreparation.swift", "评论首页置顶/热门/普通合并去重、置顶集合与已加载反应集合解析"),
+    "video/viewmodel/SubReplySortPolicy.kt": ("Features/Detail/SubReplySortPolicy.swift", "楼中楼排序重置、发送回复插入/合并、发送结果归属与回写状态"),
+    "video/ui/overlay/LiveDanmakuRenderPolicy.kt": ("Features/Detail/LiveDanmakuRenderPolicy.swift", "直播弹幕多窗口/渲染工作门控与显示区域安全钳制"),
 }
 
 FEATURE_AREA = {
