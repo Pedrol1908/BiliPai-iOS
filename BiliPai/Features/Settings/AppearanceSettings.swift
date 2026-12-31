@@ -564,6 +564,13 @@ struct AppearanceSettingsSheet: View {
                         PlaybackProgressStore.shared.clearAll()
                         status = "播放进度已清除"
                     }
+                    Button("清除本地草稿", role: .destructive) {
+                        let defaults = UserDefaults.standard
+                        for key in defaults.dictionaryRepresentation().keys where key == "bilipai.dynamic.draft" || key.hasPrefix("bilipai.comment.draft.") || key.hasPrefix("bilipai.im.draft.") {
+                            defaults.removeObject(forKey: key)
+                        }
+                        status = "本地草稿已清除"
+                    }
                 }
             }
             .navigationTitle("外观与插件规则")

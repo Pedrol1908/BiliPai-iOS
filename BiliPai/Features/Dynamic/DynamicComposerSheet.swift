@@ -32,6 +32,20 @@ struct DynamicComposerSheet: View {
         NavigationStack {
             Form {
                 Section("发布动态") {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(["😂", "👍", "❤️", "🎉", "666", "支持", "好耶"], id: \.self) { emoji in
+                                Button {
+                                    content += emoji
+                                } label: {
+                                    Text(emoji).font(.callout)
+                                        .padding(.horizontal, 8).padding(.vertical, 4)
+                                        .background(.ultraThinMaterial, in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
                     TextEditor(text: $content)
                         .frame(minHeight: 140)
                         .font(.subheadline)
