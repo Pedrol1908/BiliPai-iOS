@@ -420,7 +420,10 @@ struct LiveRoomScreen: View {
             LiveEmoticonSheet(
                 roomID: detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0,
                 api: api
-            )
+            ) { emoticon in
+                let text = (emoticon.emoji?.isEmpty == false) ? (emoticon.emoji ?? "") : (emoticon.des ?? "")
+                if !text.isEmpty { danmakuText += text }
+            }
         }
         .task { await load() }
         .onDisappear {

@@ -25,11 +25,12 @@ struct VideoPlayerScreen: View {
     let pages: [VideoPage]
     let upName: String
     let coverURL: String?
+    let epID: Int
     private let initialCID: Int
     @State private var index: Int
     @State private var currentTitle: String
 
-    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, pages: [VideoPage] = [], upName: String = "", coverURL: String? = nil) {
+    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, pages: [VideoPage] = [], upName: String = "", coverURL: String? = nil, epID: Int = 0) {
         self.bvid = bvid
         self.aid = aid
         self.api = api
@@ -37,6 +38,7 @@ struct VideoPlayerScreen: View {
         self.pages = pages
         self.upName = upName
         self.coverURL = coverURL
+        self.epID = epID
         self.initialCID = cid
         let found = pages.firstIndex(where: { $0.cid?.value == cid }) ?? 0
         _index = State(initialValue: pages.isEmpty ? 0 : found)
@@ -50,7 +52,7 @@ struct VideoPlayerScreen: View {
 
     var body: some View {
         let hasNext = pages.indices.contains(index + 1)
-        PlayerContent(bvid: bvid, cid: activeCID, aid: aid, title: currentTitle, api: api, vault: vault, hasNext: hasNext, upName: upName, coverURL: coverURL) {
+        PlayerContent(bvid: bvid, cid: activeCID, aid: aid, title: currentTitle, api: api, vault: vault, hasNext: hasNext, upName: upName, coverURL: coverURL, epID: epID) {
             guard pages.indices.contains(index + 1) else { return }
             index += 1
             if let part = pages[index].part, !part.isEmpty {
@@ -73,6 +75,7 @@ struct PlayerContent: View {
     let hasNext: Bool
     let upName: String
     let coverURL: String?
+    let epID: Int
     let onNext: () -> Void
     @StateObject private var engine = DualStreamEngine()
     @StateObject private var model: PlayerModel
@@ -94,7 +97,7 @@ struct PlayerContent: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
 
-    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, hasNext: Bool = false, upName: String = "", coverURL: String? = nil, onNext: @escaping () -> Void = {}) {
+    init(bvid: String, cid: Int, aid: Int, title: String, api: BiliAPI, vault: CredentialVault, hasNext: Bool = false, upName: String = "", coverURL: String? = nil, epID: Int = 0, onNext: @escaping () -> Void = {}) {
         self.bvid = bvid
         self.cid = cid
         self.aid = aid
@@ -104,10 +107,11 @@ struct PlayerContent: View {
         self.hasNext = hasNext
         self.upName = upName
         self.coverURL = coverURL
+        self.epID = epID
         self.onNext = onNext
         let eng = DualStreamEngine()
         _engine = StateObject(wrappedValue: eng)
-        _model = StateObject(wrappedValue: PlayerModel(api: api, engine: eng, vault: vault, bvid: bvid, cid: cid, aid: aid))
+        _model = StateObject(wrappedValue: PlayerModel(api: api, engine: eng, vault: vault, bvid: bvid, cid: cid, aid: aid, epID: epID))
     }
 
     private struct QualityOption: Identifiable {

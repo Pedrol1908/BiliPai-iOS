@@ -41,6 +41,7 @@ struct BangumiDetailScreen: View {
     let api: BiliAPI
     let vault: CredentialVault
     @StateObject private var model: BangumiDetailModel
+    @State private var selectedEpisode: BangumiEpisode?
 
     init(seasonID: Int, api: BiliAPI, vault: CredentialVault) {
         self.seasonID = seasonID
@@ -75,12 +76,24 @@ struct BangumiDetailScreen: View {
                         Text("选集 · \(episodes.count)").font(.subheadline.weight(.bold))
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 70), spacing: 8)], spacing: 8) {
                             ForEach(episodes) { ep in
-                                Button(ep.title ?? "P\(ep.id)") { }
-                                    .font(.caption)
+                                Button {
+                                    if let cid = ep.cid?.value, cid > 0 {
+                                        selectedEpisode = ep
+                                    } else {
+                                        model.feedback = "该集暂无可播放的 CID"
+                                    }
+                                } label: {
+                                    VStack(spacing: 2) {
+                                        Text(ep.title ?? "P\(ep.id)").font(.caption)
+                                        if let badge = ep.badge, !badge.isEmpty {
+                                            Text(badge).font(.caption2).foregroundStyle(BiliPalette.rose)
+                                        }
+                                    }
                                     .padding(.vertical, 8)
                                     .frame(maxWidth: .infinity)
                                     .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 8))
-                                    .buttonStyle(.plain)
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
@@ -93,5 +106,18 @@ struct BangumiDetailScreen: View {
         .navigationTitle("番剧详情")
         .navigationBarTitleDisplayMode(.inline)
         .task { await model.load() }
+        .fullScreenCover(item: $selectedEpisode) { ep in
+            VideoPlayerScreen(
+                bvid: ep.bvid ?? "",
+                cid: ep.cid?.value ?? 0,
+                aid: ep.aid?.value ?? 0,
+                title: "\(model.detail?.title ?? "") \(ep.displayTitle)",
+                api: api,
+                vault: vault,
+                upName: model.detail?.title ?? "",
+                coverURL: ep.cover ?? model.detail?.cover,
+                epID: ep.ep_id?.value ?? 0
+            )
+        }
     }
 }

@@ -29,6 +29,7 @@ final class PlayerModel: ObservableObject {
     private let bvid: String
     private let cid: Int
     private let aid: Int
+    private let epID: Int
     private var canvasWidth: CGFloat = 390
     private var canvasHeight: CGFloat = 220
     private var rawDanmaku: [DanmakuItem] = []
@@ -37,15 +38,16 @@ final class PlayerModel: ObservableObject {
     private var savedRateBeforeLongPress: Float?
     private var manualQuality = false
 
-    private var progressKey: String { PlaybackProgressStore.key(bvid: bvid, cid: cid) }
+    private var progressKey: String { PlaybackProgressStore.key(bvid: epID > 0 ? "ep\(epID)" : bvid, cid: cid) }
 
-    init(api: BiliAPI, engine: DualStreamEngine, vault: CredentialVault, bvid: String, cid: Int, aid: Int) {
+    init(api: BiliAPI, engine: DualStreamEngine, vault: CredentialVault, bvid: String, cid: Int, aid: Int, epID: Int = 0) {
         self.api = api
         self.engine = engine
         self.vault = vault
         self.bvid = bvid
         self.cid = cid
         self.aid = aid
+        self.epID = epID
         self.quality = vault.preferredQuality
         self.danmakuVisible = vault.danmakuEnabled
         self.currentRate = vault.defaultRate
@@ -84,7 +86,12 @@ final class PlayerModel: ObservableObject {
         errorMessage = nil
         do {
             let requestedQuality = (vault.autoHighestQuality && !manualQuality) ? 127 : quality
-            let source = try await api.playback(bvid: bvid, cid: cid, quality: requestedQuality)
+            let source: PlaybackSource
+            if epID > 0 {
+                source = try await api.bangumiPlayback(epID: epID, cid: cid, quality: requestedQuality)
+            } else {
+                source = try await api.playback(bvid: bvid, cid: cid, quality: requestedQuality)
+            }
             let actualQuality = source.quality?.value ?? requestedQuality
             currentQuality = actualQuality
             if vault.autoHighestQuality && !manualQuality { quality = actualQuality }
@@ -123,14 +130,14 @@ final class PlayerModel: ObservableObject {
                 mergeCountThreshold: 2
             ))
             rebuildLanes()
-            if let v2 = try? await api.playerV2(bvid: bvid, cid: cid) {
+            if !bvid.isEmpty, let v2 = try? await api.playerV2(bvid: bvid, cid: cid) {
                 chapters = (v2.viewPoints ?? []).sorted { ($0.from?.value ?? 0) < ($1.from?.value ?? 0) }
                 subtitleTracks = v2.subtitle?.subtitles ?? []
             } else {
                 chapters = []
                 subtitleTracks = []
             }
-            if let info = try? await api.onlineCount(bvid: bvid, cid: cid) {
+            if !bvid.isEmpty, let info = try? await api.onlineCount(bvid: bvid, cid: cid) {
                 onlineCount = info.total?.value ?? info.count?.value
             }
         } catch {
