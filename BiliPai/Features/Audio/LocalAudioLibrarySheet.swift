@@ -13,6 +13,8 @@ final class LocalAudioPlayerModel: ObservableObject {
     @Published private(set) var lyrics: [LyricLine] = []
     @Published var shuffle = false
     @Published var repeatMode: LocalRepeatMode = .all
+    @Published var sleepMinutes = 0
+    private var sleepDeadline: Date?
     private var player: AVPlayer?
     private var ticker: Timer?
     private let tracks: [LocalAudioTrack]
@@ -55,6 +57,12 @@ final class LocalAudioPlayerModel: ObservableObject {
                 if let d = p.currentItem?.duration.seconds, d.isFinite, d > 0 { self.duration = d }
                 if self.isPlaying, self.duration > 1, self.currentTime >= self.duration - 0.2 {
                     self.handleTrackEnded()
+                }
+                if let deadline = self.sleepDeadline, deadline.timeIntervalSinceNow <= 0 {
+                    self.player?.pause()
+                    self.isPlaying = false
+                    self.sleepDeadline = nil
+                    self.sleepMinutes = 0
                 }
             }
         }
@@ -99,6 +107,11 @@ final class LocalAudioPlayerModel: ObservableObject {
         }
     }
 
+    func setSleep(_ minutes: Int) {
+        sleepMinutes = minutes
+        sleepDeadline = minutes > 0 ? Date().addingTimeInterval(TimeInterval(minutes * 60)) : nil
+    }
+
     func toggleShuffle() { shuffle.toggle() }
 
     func cycleRepeatMode() {
@@ -129,6 +142,8 @@ final class LocalAudioPlayerModel: ObservableObject {
         player?.pause()
         player = nil
         isPlaying = false
+        sleepDeadline = nil
+        sleepMinutes = 0
     }
 }
 
@@ -352,6 +367,16 @@ struct LocalAudioPlayerSheet: View {
                             .foregroundStyle(model.repeatMode == .off ? .secondary : BiliPalette.rose)
                     }
                 }
+                Menu("定时关闭：\(model.sleepMinutes == 0 ? "关" : "\(model.sleepMinutes) 分钟")") {
+                    ForEach([0, 15, 30, 60], id: \.self) { minutes in
+                        Button(minutes == 0 ? "关闭定时" : "\(minutes) 分钟") {
+                            model.setSleep(minutes)
+                        }
+                    }
+                }
+                .font(.caption.weight(.semibold))
+                .buttonStyle(.bordered)
+                .tint(BiliPalette.rose)
                 Spacer()
             }
             .padding(20)
