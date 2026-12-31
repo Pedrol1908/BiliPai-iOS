@@ -468,6 +468,11 @@ struct AppearanceSettingsSheet: View {
                         Label("空间隐私设置", systemImage: "eye.slash")
                     }
                     NavigationLink {
+                        TipsSettingsView()
+                    } label: {
+                        Label("使用技巧", systemImage: "lightbulb")
+                    }
+                    NavigationLink {
                         OpenSourceLicensesView()
                     } label: {
                         Label("开源许可", systemImage: "doc.text")
