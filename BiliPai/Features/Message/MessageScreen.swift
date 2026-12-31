@@ -48,6 +48,7 @@ struct MessageScreen: View {
     let api: BiliAPI
     let vault: CredentialVault
     @StateObject private var model: MessageModel
+    @State private var showCenter = false
 
     init(api: BiliAPI, vault: CredentialVault) {
         self.api = api
@@ -90,6 +91,18 @@ struct MessageScreen: View {
                 }
             }
             .navigationTitle("消息")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showCenter = true
+                    } label: {
+                        Label("消息中心", systemImage: "bell")
+                    }
+                }
+            }
+            .sheet(isPresented: $showCenter) {
+                MessageCenterSheet(api: api)
+            }
             .refreshable { await model.loadSessions() }
             .task { await model.loadSessions() }
             .navigationDestination(item: $model.activeSession) { session in
