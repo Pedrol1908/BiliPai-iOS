@@ -851,6 +851,8 @@ VERIFIED_PORTS = {
     "video/ui/overlay/ViewPointSegmentBarPolicy.kt": ("Features/Detail/ViewPointSegmentBarPolicy.swift", "章节分段归一化/命中/填充比例、比例/滚动布局选择与常驻章节条显示判定"),
     "video/ui/section/VideoInfoDisplayPolicy.kt": ("Features/Detail/VideoInfoDisplayPolicy.swift", "视频信息区入口显隐、紧凑布局、UP 统计文案、发布时间强调与荣誉徽标"),
     "video/player/PlaybackSuperIslandSharePolicy.kt": ("Features/Player/PlaybackSuperIslandSharePolicy.swift", "小米 HyperOS 超级岛分享数据、设备判定与 miui.focus.param.media JSON"),
+    "home/HomeCoverPreloadWindowPolicy.kt": ("Features/Home/HomeCoverPreloadWindowPolicy.swift", "封面预取近/远场窗口、滚动速度分级与解码字节预算"),
+    "video/ui/overlay/WeakNetworkPromptLearningPolicy.kt": ("Features/Detail/WeakNetworkPromptLearningPolicy.swift", "弱网降画质提示灵敏度档位、冷却、Wi-Fi/移动网络分别学习与设置副标题"),
 }
 
 FEATURE_AREA = {

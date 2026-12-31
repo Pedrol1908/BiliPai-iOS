@@ -371,7 +371,7 @@ home,home/HomeContentFilterProjection.kt,5826,open,,Features/Home,,无直接同�
 home,home/HomeCoverPrefetchLedger.kt,2092,ported_verified,Features/Home/HomeCoverPrefetchLedger.swift,Features/Home,,容量 256 的封面预取 LRU 记录，命中刷新访问顺序
 home,home/HomeCoverPreloadDeviceProfile.kt,4315,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/HomeCoverPreloadScheduler.kt,1779,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/HomeCoverPreloadWindowPolicy.kt,11700,open,,Features/Home,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeCoverPreloadWindowPolicy.kt,11700,ported_verified,Features/Home/HomeCoverPreloadWindowPolicy.swift,Features/Home,android_compat,封面预取近/远场窗口、滚动速度分级与解码字节预算
 home,home/HomeCoverRequestPolicy.kt,3058,ported_verified,Features/Home/HomeCoverRequestPolicy.swift,Features/Home,,4:3 官方封面优先、32px 桶宽请求规格/缓存键与图片 URL 规格
 home,home/HomeDockBackdropReusePolicy.kt,3693,ported_verified,Features/Home/HomeDockBackdropReusePolicy.swift,Features/Home,,首页背景/导航 Dock 复用 Haze 的纯布尔协调规则
 home,home/HomeDrawerGesturePolicy.kt,1061,ported_verified,Features/Home/HomeDrawerGesturePolicy.swift,Features/Home,,抽屉打开状态手势启用与首分页右滑打开抽屉条件
@@ -1749,7 +1749,7 @@ video,video/ui/overlay/VideoProgressBarLayoutPolicy.kt,3898,ported_verified,Feat
 video,video/ui/overlay/VideoProgressScrubbingPolicy.kt,25646,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/ViewPointSegmentBar.kt,9959,name_match_candidate,Features/Detail/ViewPointSegmentBarPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/overlay/ViewPointSegmentBarPolicy.kt,9775,ported_verified,Features/Detail/ViewPointSegmentBarPolicy.swift,Features/Detail + Features/Player + Features/Video,,章节分段归一化/命中/填充比例、比例/滚动布局选择与常驻章节条显示判定
-video,video/ui/overlay/WeakNetworkPromptLearningPolicy.kt,9548,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/WeakNetworkPromptLearningPolicy.kt,9548,ported_verified,Features/Detail/WeakNetworkPromptLearningPolicy.swift,Features/Detail + Features/Player + Features/Video,,弱网降画质提示灵敏度档位、冷却、Wi-Fi/移动网络分别学习与设置副标题
 video,video/ui/overlay/WeakNetworkQualityDegradeBanner.kt,32226,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitAudioPlaybackController.kt,3673,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/pager/PortraitCollectionPolicy.kt,15788,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
