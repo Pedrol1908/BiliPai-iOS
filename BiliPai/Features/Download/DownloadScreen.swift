@@ -18,6 +18,26 @@ struct DownloadScreen: View {
             .padding(14)
         }
         .navigationTitle("离线缓存")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button { manager.pauseAll() } label: {
+                        Label("全部暂停", systemImage: "pause.circle")
+                    }
+                    .disabled(!manager.records.contains { !$0.completed && (manager.status(of: $0) == .downloading || manager.status(of: $0) == .queued) })
+                    Button { manager.resumeAll() } label: {
+                        Label("全部继续", systemImage: "play.circle")
+                    }
+                    .disabled(!manager.records.contains { !$0.completed && (manager.status(of: $0) == .paused || manager.status(of: $0) == .failed) })
+                    Button(role: .destructive) { manager.clearCompleted() } label: {
+                        Label("清除已完成", systemImage: "trash")
+                    }
+                    .disabled(!manager.records.contains { $0.completed })
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+            }
+        }
         .sheet(item: $playingRecord) { record in
             OfflinePlayerSheet(url: manager.localPlaybackURL(for: record), title: record.title)
         }
@@ -33,6 +53,8 @@ struct DownloadScreen: View {
             Label("已完成 \(done)", systemImage: "checkmark.circle").foregroundStyle(.green)
             Label("队列中 \(active)", systemImage: "arrow.down.circle").foregroundStyle(BiliPalette.rose)
             Spacer()
+            Text(ByteCountFormatter.string(fromByteCount: manager.totalStorageBytes, countStyle: .file))
+                .foregroundStyle(.secondary)
         }
         .font(.caption.weight(.semibold))
         .padding(.horizontal, 4)
@@ -77,12 +99,16 @@ struct DownloadScreen: View {
         .glassSurface(radius: 14)
     }
 
+    private func qualityName(_ qn: Int) -> String {
+        PlayerModel.defaultQualityName(qn)
+    }
+
     private func statusText(_ status: DownloadStatus, record: DownloadRecord) -> String {
         switch status {
         case .queued: return "排队中…"
         case .downloading: return String(format: "下载中 %.0f%%（可暂停续传）", record.progress * 100)
         case .paused: return String(format: "已暂停 %.0f%% · 点击继续", record.progress * 100)
-        case .completed: return "已缓存 · 可离线播放"
+        case .completed: return "已缓存 · \(qualityName(record.quality)) · 可离线播放"
         case .failed: return "下载失败 · 点击重试"
         }
     }

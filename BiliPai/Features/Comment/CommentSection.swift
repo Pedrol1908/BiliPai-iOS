@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @MainActor
 final class CommentModel: ObservableObject {
@@ -248,5 +249,12 @@ struct CommentSection: View {
         }
         .padding(12)
         .glassSurface(radius: 14)
+        .contextMenu {
+            Button {
+                UIPasteboard.general.string = comment.content?.message ?? ""
+            } label: {
+                Label("复制评论", systemImage: "doc.on.doc")
+            }
+        }
     }
 }

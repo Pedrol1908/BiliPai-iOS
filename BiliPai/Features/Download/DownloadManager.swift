@@ -54,6 +54,21 @@ final class DownloadManager: ObservableObject {
         return DownloadStatus(rawValue: record.status ?? "") ?? .queued
     }
 
+    /// 离线文件占用空间（视频 + 音频）
+    var totalStorageBytes: Int64 {
+        records.reduce(0) { partial, record in
+            var size = partial + fileSize(record.videoPath)
+            if let audio = record.audioPath { size += fileSize(audio) }
+            return size
+        }
+    }
+
+    private func fileSize(_ relativePath: String) -> Int64 {
+        let url = directory.appendingPathComponent(relativePath)
+        let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
+        return (attrs?[.size] as? NSNumber)?.int64Value ?? 0
+    }
+
     // MARK: - 入队
 
     @discardableResult
@@ -119,6 +134,37 @@ final class DownloadManager: ObservableObject {
     }
 
     func retry(_ record: DownloadRecord) { resume(record) }
+
+    /// 全部暂停：排队中的任务标记暂停，正在下载的当前任务请求暂停
+    func pauseAll() {
+        for idx in records.indices where records[idx].status == DownloadStatus.queued.rawValue {
+            records[idx].status = DownloadStatus.paused.rawValue
+        }
+        if let active = records.first(where: { $0.id == activeID }) {
+            pause(active)
+        }
+        save()
+    }
+
+    /// 全部继续：暂停/失败的任务重新入队并启动串行队列
+    func resumeAll() {
+        for idx in records.indices {
+            let s = records[idx].status
+            if s == DownloadStatus.paused.rawValue || s == DownloadStatus.failed.rawValue {
+                records[idx].status = DownloadStatus.queued.rawValue
+            }
+        }
+        save()
+        startWorkerIfNeeded()
+    }
+
+    /// 清除已完成任务及其本地文件
+    func clearCompleted() {
+        let completed = records.filter { $0.completed }
+        for record in completed {
+            delete(record)
+        }
+    }
 
     func delete(_ record: DownloadRecord) {
         if record.id == activeID {
