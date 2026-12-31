@@ -223,6 +223,11 @@ final class PlayerModel: ObservableObject {
         loopB = nil
     }
 
+    /// 弹幕列表（按出现时间升序，供弹幕列表面板展示/搜索/跳转）
+    func danmakuList() -> [DanmakuItem] {
+        rawDanmaku.sorted { $0.progress < $1.progress }
+    }
+
     /// 当前播放时间附近 5 秒内的弹幕候选（去重、去除过短噪音，适配上游 selectNearbyPostcardDanmaku）
     func nearbyDanmaku(at time: TimeInterval, window: TimeInterval = 5, limit: Int = 6) -> [String] {
         let target = Int(time * 1000)

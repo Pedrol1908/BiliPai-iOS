@@ -90,6 +90,7 @@ struct PlayerContent: View {
     @State private var showClipStudio = false
     @State private var showPostcard = false
     @State private var showOcr = false
+    @State private var showDanmakuList = false
     @State private var longPressActive = false
     @State private var seekToast: String?
     @State private var gestureHUD: String?
@@ -249,6 +250,11 @@ struct PlayerContent: View {
         .sheet(isPresented: $showOcr) {
             VideoFrameOcrSheet(videoURL: model.videoSourceURL, coverURL: coverURL, position: engine.currentTime)
         }
+        .sheet(isPresented: $showDanmakuList) {
+            DanmakuListSheet(items: model.danmakuList()) { time in
+                engine.seek(to: time)
+            }
+        }
         .task { await model.load() }
         .onChange(of: engine.currentTime) { _, time in
             if let a = model.loopA, let b = model.loopB, b - a >= 0.5, time >= b {
@@ -362,6 +368,7 @@ struct PlayerContent: View {
                 Menu {
                     Button { showPostcard = true } label: { Label("台词明信片", systemImage: "photo.on.rectangle") }
                     Button { showOcr = true } label: { Label("识别画面文字", systemImage: "text.viewfinder") }
+                    Button { showDanmakuList = true } label: { Label("弹幕列表", systemImage: "list.bullet") }
                 } label: {
                     Image(systemName: "photo.on.rectangle").foregroundStyle(.white)
                 }
