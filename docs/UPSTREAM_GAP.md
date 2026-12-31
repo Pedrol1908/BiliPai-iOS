@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**7**
+- 已核销（ported_verified）：**9**
 - 同名/词干候选（name_match_candidate）：**85**
-- 未核销缺口（open + name_match_candidate）：**1881**
+- 未核销缺口（open + name_match_candidate）：**1879**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -25,7 +25,7 @@
 | `category` | 1 | 0 | 1 | 1 | 1 | Features/Category |
 | `comment` | 11 | 0 | 0 | 11 | 3 | Features/Comment + BiliAPI+CommentTranslate |
 | `common` | 2 | 0 | 0 | 2 | 0 | Core/Models + Core/Transport（分散） |
-| `download` | 46 | 3 | 1 | 43 | 9 | Features/Download |
+| `download` | 46 | 5 | 1 | 41 | 9 | Features/Download |
 | `dynamic` | 100 | 0 | 7 | 100 | 28 | Features/Dynamic |
 | `following` | 11 | 0 | 0 | 11 | 4 | Features/Following + Features/Space/FollowListView |
 | `home` | 226 | 0 | 2 | 226 | 47 | Features/Home |
@@ -64,6 +64,8 @@
 | `agreement/UserAgreementTelemetryPolicy.kt` | `Features/Agreement/UserAgreementTelemetryPolicy.swift` | 偏好读取/持久化与 shouldEnableStartupTelemetry 对照实现；iOS 当前不自动上传 |
 | `agreement/UserAgreementText.kt` | `Features/Agreement/UserAgreementText.swift` | 逐节转写 6 节协议文案，按 iOS 本地存储与无第三方遥测 SDK 的实际情况改写隐私说明；版本 2 |
 | `download/DownloadCleanupPolicy.kt` | `Features/Download/DownloadCleanupPolicy.swift` | 生成视频/音频/封面/续传 data/part/source 清理目标；已接入 DownloadManager.delete |
+| `download/DownloadPersistencePolicy.kt` | `Features/Download/DownloadPersistencePolicy.swift` | 恢复任务状态归一化（活跃状态回 queued、完成态修正、进度清洗）与关键字段变更判定；已接入 DownloadManager 初始化恢复 |
+| `download/DownloadProgressUpdateGate.kt` | `Features/Download/DownloadProgressUpdateGate.swift` | 进度单调递增、相同值去重、200ms 最小更新间隔（完成/总量变化除外）；已接入 ResumableFileDownloader 进度回调 |
 | `download/DownloadRetryPolicy.kt` | `Features/Download/DownloadRetryPolicy.swift` | 30s/60s 两级自动重试退避、可重试网络错误与 408/429/5xx 判定；已接入 DownloadManager 队列等待与失败重试 |
 | `download/DownloadTaskProgressPolicy.kt` | `Features/Download/DownloadProgressPolicy.swift` | 进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新 |
 
@@ -162,7 +164,7 @@
 - `common/ListLoadError.kt`（1304 B）
 - `common/VideoLazyKeyPolicy.kt`（580 B）
 
-### `download`（未核销 43 / 共 46）
+### `download`（未核销 41 / 共 46）
 
 - `download/OfflineVideoPlayerScreen.kt`（169305 B） [platform_hint: android_compose_ui]
 - `download/DownloadListScreen.kt`（124053 B） [platform_hint: android_compose_ui]
@@ -172,7 +174,7 @@
 - `download/BatchDownloadDialog.kt`（24296 B） [platform_hint: android_compose_ui]
 - `download/ResumableAssetDownloader.kt`（17357 B）
 - `download/DownloadWorker.kt`（13145 B）
-- …其余 35 个见 CSV
+- …其余 33 个见 CSV
 
 ### `dynamic`（未核销 100 / 共 100）
 

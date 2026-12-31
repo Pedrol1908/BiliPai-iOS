@@ -217,10 +217,10 @@ download,download/DownloadListQueryPolicy.kt,12193,open,,Features/Download,,无�
 download,download/DownloadListScreen.kt,124053,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadManager.kt,95615,name_match_candidate,Features/Download/DownloadManager.swift,Features/Download,android_runtime,exact 文件名/词干匹配；仅作候选，未逐行核验
 download,download/DownloadMultiPartGroupItem.kt,46471,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadPersistencePolicy.kt,2469,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadPersistencePolicy.kt,2469,ported_verified,Features/Download/DownloadPersistencePolicy.swift,Features/Download,,恢复任务状态归一化（活跃状态回 queued、完成态修正、进度清洗）与关键字段变更判定；已接入 DownloadManager 初始化恢复
 download,download/DownloadPreferenceControls.kt,5047,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadPreferencePolicy.kt,1391,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadProgressUpdateGate.kt,1065,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadProgressUpdateGate.kt,1065,ported_verified,Features/Download/DownloadProgressUpdateGate.swift,Features/Download,,进度单调递增、相同值去重、200ms 最小更新间隔（完成/总量变化除外）；已接入 ResumableFileDownloader 进度回调
 download,download/DownloadQualityDialog.kt,5357,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadQueuePolicy.kt,3345,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadRequestHeaders.kt,1116,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销

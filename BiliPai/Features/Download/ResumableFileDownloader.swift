@@ -10,6 +10,7 @@ final class ResumableFileDownloader: NSObject, URLSessionDownloadDelegate {
     private var continuation: CheckedContinuation<Void, Error>?
     /// 暂停后由系统生成的续传数据
     private(set) var resumeData: Data?
+    private let progressGate = DownloadProgressUpdateGate()
 
     override init() {
         super.init()
@@ -57,8 +58,10 @@ final class ResumableFileDownloader: NSObject, URLSessionDownloadDelegate {
     // MARK: - URLSessionDownloadDelegate
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         guard totalBytesExpectedToWrite > 0 else { return }
-        let value = DownloadProgressPolicy.sanitize(Double(totalBytesWritten) / Double(totalBytesExpectedToWrite))
-        DispatchQueue.main.async { [weak self] in self?.onProgress?(value) }
+        progressGate.emit(downloadedBytes: totalBytesWritten, totalBytes: totalBytesExpectedToWrite) { [weak self] downloaded, total in
+            let value = DownloadProgressPolicy.sanitize(Double(downloaded) / Double(total))
+            DispatchQueue.main.async { self?.onProgress?(value) }
+        }
     }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {

@@ -22,11 +22,7 @@ final class DownloadManager: ObservableObject {
         self.api = api
         if let data = UserDefaults.standard.data(forKey: storageKey),
            let saved = try? JSONDecoder().decode([DownloadRecord].self, from: data) {
-            records = saved
-        }
-        // 上次退出时仍在下载的任务改为已暂停，用户可手动继续
-        for idx in records.indices where records[idx].status == DownloadStatus.downloading.rawValue {
-            records[idx].status = DownloadStatus.paused.rawValue
+            records = saved.map { DownloadPersistencePolicy.normalizeRestoredRecord($0) }
         }
         save()
     }

@@ -47,6 +47,14 @@ VERIFIED_PORTS = {
         "Features/Download/DownloadProgressPolicy.swift",
         "进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新",
     ),
+    "download/DownloadPersistencePolicy.kt": (
+        "Features/Download/DownloadPersistencePolicy.swift",
+        "恢复任务状态归一化（活跃状态回 queued、完成态修正、进度清洗）与关键字段变更判定；已接入 DownloadManager 初始化恢复",
+    ),
+    "download/DownloadProgressUpdateGate.kt": (
+        "Features/Download/DownloadProgressUpdateGate.swift",
+        "进度单调递增、相同值去重、200ms 最小更新间隔（完成/总量变化除外）；已接入 ResumableFileDownloader 进度回调",
+    ),
 }
 
 FEATURE_AREA = {
