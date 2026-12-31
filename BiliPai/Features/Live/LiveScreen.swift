@@ -280,6 +280,7 @@ struct LiveRoomScreen: View {
     @State private var followingAnchor = false
     @State private var showLiveShare = false
     @State private var superChats: [LiveSuperChatMessage] = []
+    @State private var liveQuality = 80
     @StateObject private var socket = LiveDanmakuSocket()
     @Environment(\.dismiss) private var dismiss
 
@@ -427,7 +428,22 @@ struct LiveRoomScreen: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { Button("关闭") { dismiss() } }
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Menu {
+                    ForEach([(10000, "原画"), (400, "蓝光"), (250, "超清"), (150, "高清"), (80, "流畅")], id: \.0) { item in
+                        Button {
+                            Task { await switchLiveQuality(item.0) }
+                        } label: {
+                            if liveQuality == item.0 {
+                                Label(item.1, systemImage: "checkmark")
+                            } else {
+                                Text(item.1)
+                            }
+                        }
+                    }
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                }
                 Button { showLiveShare = true } label: {
                     Image(systemName: "square.and.arrow.up")
                 }
@@ -472,6 +488,25 @@ struct LiveRoomScreen: View {
             socket.disconnect()
             player?.pause()
             player = nil
+        }
+    }
+
+    /// 切换直播清晰度（重新请求 getRoomPlayInfo 并替换播放器）
+    private func switchLiveQuality(_ qn: Int) async {
+        let roomID = detail?.room_info?.roomId?.value ?? room.roomid?.value ?? 0
+        guard roomID > 0 else { return }
+        do {
+            guard let urlString = try await api.livePlayURL(roomID: roomID, quality: qn), let url = URL(string: urlString) else {
+                likeMessage = "当前清晰度暂不可用"
+                return
+            }
+            liveQuality = qn
+            let p = AVPlayer(url: url)
+            p.play()
+            player = p
+            likeMessage = "已切换清晰度"
+        } catch {
+            likeMessage = error.localizedDescription
         }
     }
 
@@ -548,7 +583,7 @@ struct LiveRoomScreen: View {
             if vault.isLoggedIn {
                 Task { _ = try? await api.reportLiveRoomEntry(roomID: roomID) }
             }
-            guard let urlString = try await api.livePlayURL(roomID: roomID), let url = URL(string: urlString) else {
+            guard let urlString = try await api.livePlayURL(roomID: roomID, quality: liveQuality), let url = URL(string: urlString) else {
                 errorMessage = "当前直播间暂无可用 HLS 流"
                 return
             }

@@ -14,6 +14,7 @@ struct VideoDetailView: View {
     @ObservedObject private var displayPrefs = ContentDisplayPreferences.shared
     @State private var ownerFollowing = false
     @State private var ownerFollowLoading = false
+    @State private var showListen = false
 
     init(bvid: String, api: BiliAPI, vault: CredentialVault) {
         self.bvid = bvid
@@ -91,6 +92,24 @@ struct VideoDetailView: View {
                            upMid: model.detail?.owner?.mid?.value ?? 0,
                            aid: model.detail?.aid?.value ?? 0,
                            title: model.detail?.title ?? "")
+        }
+        .fullScreenCover(isPresented: $showListen) {
+            if let detail = model.detail {
+                ListenVideoMode(api: api, vault: vault, queue: [
+                    FeedItem(
+                        bvid: detail.bvid ?? bvid,
+                        aid: detail.aid,
+                        cid: FlexibleInt(detail.cid?.value ?? model.selectedCID),
+                        title: detail.title,
+                        pic: detail.pic,
+                        desc: detail.desc,
+                        duration: detail.duration,
+                        pubdate: detail.pubdate,
+                        owner: detail.owner,
+                        stat: detail.stat
+                    )
+                ])
+            }
         }
         .sheet(item: $selectedBgm) { bgm in
             BgmDetailSheet(
@@ -281,6 +300,11 @@ struct VideoDetailView: View {
                 .buttonStyle(.bordered)
                 .tint(BiliPalette.violet)
             }
+            Button { showListen = true } label: {
+                Label("听视频", systemImage: "headphones").font(.caption.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .tint(BiliPalette.rose)
             if let mid = detail.owner?.mid?.value {
                 Button { showSpace = true } label: {
                     Label("空间", systemImage: "person.crop.circle").font(.caption.weight(.semibold))
