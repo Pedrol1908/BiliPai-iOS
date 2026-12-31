@@ -348,6 +348,14 @@ struct DynamicScreen: View {
                     Label("复制动态文字", systemImage: "doc.on.doc")
                 }
             }
+            if let id = dynamicIDString(entry) {
+                Button {
+                    UIPasteboard.general.string = "https://t.bilibili.com/\(id)"
+                    likeHint = "已复制动态链接"
+                } label: {
+                    Label("复制动态链接", systemImage: "link")
+                }
+            }
             Button {
                 shareImageEntry = entry
             } label: {
