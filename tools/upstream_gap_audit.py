@@ -2183,6 +2183,9 @@ VERIFIED_PORTS = {
     "profile/ProfileScreen.kt": ("Features/Profile/ProfileScreenSpecPolicy.swift", "个人页（未登录才可点登录、壁纸操作列数 2/3 与两行标题条件 360..430、标题拆分前 2 字、混合带 196dp、解码尺寸 720..1440 与高>=1280、模糊或判定、沉浸只取顶图、固定顶栏渐隐 120px 与遮罩公式、状态栏浅色判定、历史入口按底栏页签、皮肤图分栏优先方形、视频循环模式）"),
     "space/SpaceScreen.kt": ("Features/Space/SpaceScreenSpecPolicy.swift", "UP 空间页（轮播 4000ms、课堂行 contentType、粉丝管理 VM key fan_management_{mid} 与身份校验、移除粉丝确认与返回刷新标记、排序图标映射、贡献布局支持子页签、反馈空串过滤、目标视频高亮、主 Tab 内边距 6/2dp）"),
     "video/ui/section/VideoPlayerSection.kt": ("Features/Detail/VideoPlayerSectionPolicy.swift", "播放器分区主体（环境光与控制器取宿主或自建、恢复采用条件 bvid/cid/账号作用域、诊断报告与复制提示、CompositionLocal 注入与 liquidGlass 取 playerGlassEnabled、长按倍速门控与起始决策含清除锁定、缩放 1.0..2.5、反馈码与启动状态、手势与覆盖层组件清单）"),
+    "plugin/AdFilterInsightPolicy.kt": ("Features/Plugin/AdFilterInsightPolicy.swift", "广告过滤洞察策略（历史/UP 档案存储名与 120/160 上限、六类过滤原因与本地化标签、记录与摘要结构、最近条数下限 1、自定义关键词合并 TAG_KEYWORD、拉黑 UP 档案名忽略大小写匹配与头像/mid 回退、已知 UP 档案合并去重、记录头像按 mid 优先回退、去重键与追加截断、档案 upsert 上限与空字段补全、解码失败回退空列表）"),
+    "plugin/AdFilterPlugin.kt": ("Features/Plugin/AdFilterPluginPolicy.swift", "广告过滤插件策略（预览上限 3 与刷新上限 10、事件时间格式、自定义列表摘要计数/顿号预览/隐藏提示、展开与移除、标签查询更新流容量 1 丢弃最旧、标签规则启用或判定、过滤提示冷却、AdFilterConfig 默认值、低播放量/UP 拉黑/广告/标题党判定、刷新数量钳制）"),
+    "plugin/DanmakuEnhancePlugin.kt": ("Features/Plugin/DanmakuEnhancePluginPolicy.swift", "弹幕增强插件策略（插件 id/版本 1.1.1/入口类/三项能力、配置默认 启用屏蔽/高亮、屏蔽关键词 剧透/前方高能、高亮关键词 【/】/同传/翻译、关键词切分去重、用户屏蔽相等/前缀/包含匹配、过滤与高亮入口门控、高亮样式金色 0xFFFFD700/背景 0x80000000/加粗/缩放 1.05、旧关键词迁移清空写回、统一弹幕过滤开关、本地化名称/描述/作者键）"),
 }
 
 FEATURE_AREA = {

@@ -835,8 +835,8 @@ personal,personal/MealtimeGachaSheet.kt,19794,ported_verified,Features/Profile/M
 personal,personal/PersonalCardVideoTransition.kt,5980,ported_verified,Features/Profile/PersonalCardVideoTransitionPolicy.swift,Features/Profile/PersonalRecapView,android_compose_ui,个人卡片视频转场（源锚点/壳共享边界条件、封面解码宽度钳制、返回落地样式）
 personal,personal/PersonalListLayoutPolicy.kt,2780,ported_verified,Features/Profile/PersonalListLayoutPolicy.swift,Features/Profile/PersonalRecapView,,个人列表默认列数/宽屏列数/项宽与最小高度
 personal,personal/PersonalMediaCard.kt,13020,ported_verified,Features/Profile/PersonalMediaCardPolicy.swift,Features/Profile/PersonalRecapView,android_compose_ui,个人媒体卡（封面比例、标题、选中态、多选高亮与操作标签）
-plugin,plugin/AdFilterInsightPolicy.kt,12061,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/AdFilterPlugin.kt,60646,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/AdFilterInsightPolicy.kt,12061,ported_verified,Features/Plugin/AdFilterInsightPolicy.swift,Features/Plugin,,广告过滤洞察策略（历史/UP 档案存储名与 120/160 上限、六类过滤原因与本地化标签、记录与摘要结构、最近条数下限 1、自定义关键词合并 TAG_KEYWORD、拉黑 UP 档案名忽略大小写匹配与头像/mid 回退、已知 UP 档案合并去重、记录头像按 mid 优先回退、去重键与追加截断、档案 upsert 上限与空字段补全、解码失败回退空列表）
+plugin,plugin/AdFilterPlugin.kt,60646,ported_verified,Features/Plugin/AdFilterPluginPolicy.swift,Features/Plugin,,广告过滤插件策略（预览上限 3 与刷新上限 10、事件时间格式、自定义列表摘要计数/顿号预览/隐藏提示、展开与移除、标签查询更新流容量 1 丢弃最旧、标签规则启用或判定、过滤提示冷却、AdFilterConfig 默认值、低播放量/UP 拉黑/广告/标题党判定、刷新数量钳制）
 plugin,plugin/Anime4KPlugin.kt,12251,ported_verified,Features/Plugin/Anime4KPluginPolicy.swift,Features/Plugin,gl_renderer,Anime4K 内建插件（开关、锐度滑杆、预设、安装前缺失确认与能力清单）
 plugin,plugin/BiliPaiFeedFilterPlugin.kt,47197,ported_verified,Features/Plugin/BiliPaiFeedFilterPluginPolicy.swift,Features/Plugin,,内容过滤插件（30 广告词/29 标题党词、19 项默认配置、弹幕分词去重与分区屏蔽词合并移除）
 plugin,plugin/CdnAutoConcurrencyController.kt,9870,ported_verified,Features/Plugin/CdnAutoConcurrencyController.swift,Features/Plugin,,CDN 并发线程阶梯自适应（起播加速、低缓冲爬坡、吞吐试验回退与限流保护）
@@ -857,7 +857,7 @@ plugin,plugin/CdnTransferPolicy.kt,6025,ported_verified,Features/Plugin/CdnTrans
 plugin,plugin/CdnTransferRuntime.kt,28050,ported_verified,Features/Plugin/CdnTransferRuntimePolicy.swift,Features/Plugin,,CDN 传输运行时快照（节点活跃/封禁/冷却统计、回退续传救援计数、并行与连接数聚合）
 plugin,plugin/ContentFilterHistoryPreference.kt,1117,ported_verified,Features/Plugin/ContentFilterHistoryPreferencePolicy.swift,Features/Plugin,,已过滤内容历史入口标题/副标题/路由与导航容器跳转语义
 plugin,plugin/ContentFilterPreferences.kt,12654,ported_verified,Features/Plugin/ContentFilterPreferencesPolicy.swift,Features/Plugin,,共享内容过滤偏好（首页/直播/搜索/评论作用域规则计数、保存确认、清空与摘要文案）
-plugin,plugin/DanmakuEnhancePlugin.kt,14269,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/DanmakuEnhancePlugin.kt,14269,ported_verified,Features/Plugin/DanmakuEnhancePluginPolicy.swift,Features/Plugin,,弹幕增强插件策略（插件 id/版本 1.1.1/入口类/三项能力、配置默认 启用屏蔽/高亮、屏蔽关键词 剧透/前方高能、高亮关键词 【/】/同传/翻译、关键词切分去重、用户屏蔽相等/前缀/包含匹配、过滤与高亮入口门控、高亮样式金色 0xFFFFD700/背景 0x80000000/加粗/缩放 1.05、旧关键词迁移清空写回、统一弹幕过滤开关、本地化名称/描述/作者键）
 plugin,plugin/EyeProtectionOverlay.kt,10303,ported_verified,Features/Plugin/EyeProtectionOverlayPolicy.swift,Features/Plugin,android_compose_ui,护眼遮罩（启用或预览门控、播放削弱、夜间归零、420ms 插值、0.004 阈值、暖色渐变 1.12/0.38/0.45/0.72 与弹层 56/28/0.14/6dp）
 plugin,plugin/EyeProtectionPlugin.kt,15038,ported_verified,Features/Plugin/EyeProtectionPluginPolicy.swift,Features/Plugin,,护眼提醒内建插件（提醒开关、间隔 5..120 分钟、3s 冷却、效果提示与下次提醒延迟）
 plugin,plugin/EyeProtectionPolicy.kt,12973,ported_verified,Features/Plugin/EyeProtectionPolicy.swift,Features/Plugin,,护眼定时窗口（跨午夜）、渐变进度、休息提醒、视觉状态、遮罩透明度与状态文案

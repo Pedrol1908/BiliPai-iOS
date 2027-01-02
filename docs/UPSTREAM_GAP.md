@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**1885**
+- 已核销（ported_verified）：**1888**
 - 同名/词干候选（name_match_candidate）：**0**
-- 未核销缺口（open + name_match_candidate）：**3**
+- 未核销缺口（open + name_match_candidate）：**0**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -39,7 +39,7 @@
 | `onboarding` | 10 | 10 | 0 | 0 | 3 | Features/Onboarding + Features/Settings |
 | `partition` | 1 | 1 | 0 | 0 | 1 | Features/Category |
 | `personal` | 10 | 10 | 0 | 0 | 5 | Features/Profile/PersonalRecapView |
-| `plugin` | 81 | 78 | 0 | 3 | 22 | Features/Plugin |
+| `plugin` | 81 | 81 | 0 | 0 | 22 | Features/Plugin |
 | `privacy` | 2 | 2 | 0 | 0 | 0 | Features/Settings/PrivacyLockManager |
 | `profile` | 34 | 34 | 0 | 0 | 10 | Features/Profile |
 | `screenshot` | 8 | 8 | 0 | 0 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
@@ -895,6 +895,8 @@
 | `personal/PersonalCardVideoTransition.kt` | `Features/Profile/PersonalCardVideoTransitionPolicy.swift` | 个人卡片视频转场（源锚点/壳共享边界条件、封面解码宽度钳制、返回落地样式） |
 | `personal/PersonalListLayoutPolicy.kt` | `Features/Profile/PersonalListLayoutPolicy.swift` | 个人列表默认列数/宽屏列数/项宽与最小高度 |
 | `personal/PersonalMediaCard.kt` | `Features/Profile/PersonalMediaCardPolicy.swift` | 个人媒体卡（封面比例、标题、选中态、多选高亮与操作标签） |
+| `plugin/AdFilterInsightPolicy.kt` | `Features/Plugin/AdFilterInsightPolicy.swift` | 广告过滤洞察策略（历史/UP 档案存储名与 120/160 上限、六类过滤原因与本地化标签、记录与摘要结构、最近条数下限 1、自定义关键词合并 TAG_KEYWORD、拉黑 UP 档案名忽略大小写匹配与头像/mid 回退、已知 UP 档案合并去重、记录头像按 mid 优先回退、去重键与追加截断、档案 upsert 上限与空字段补全、解码失败回退空列表） |
+| `plugin/AdFilterPlugin.kt` | `Features/Plugin/AdFilterPluginPolicy.swift` | 广告过滤插件策略（预览上限 3 与刷新上限 10、事件时间格式、自定义列表摘要计数/顿号预览/隐藏提示、展开与移除、标签查询更新流容量 1 丢弃最旧、标签规则启用或判定、过滤提示冷却、AdFilterConfig 默认值、低播放量/UP 拉黑/广告/标题党判定、刷新数量钳制） |
 | `plugin/Anime4KPlugin.kt` | `Features/Plugin/Anime4KPluginPolicy.swift` | Anime4K 内建插件（开关、锐度滑杆、预设、安装前缺失确认与能力清单） |
 | `plugin/BiliPaiFeedFilterPlugin.kt` | `Features/Plugin/BiliPaiFeedFilterPluginPolicy.swift` | 内容过滤插件（30 广告词/29 标题党词、19 项默认配置、弹幕分词去重与分区屏蔽词合并移除） |
 | `plugin/CdnAutoConcurrencyController.kt` | `Features/Plugin/CdnAutoConcurrencyController.swift` | CDN 并发线程阶梯自适应（起播加速、低缓冲爬坡、吞吐试验回退与限流保护） |
@@ -915,6 +917,7 @@
 | `plugin/CdnTransferRuntime.kt` | `Features/Plugin/CdnTransferRuntimePolicy.swift` | CDN 传输运行时快照（节点活跃/封禁/冷却统计、回退续传救援计数、并行与连接数聚合） |
 | `plugin/ContentFilterHistoryPreference.kt` | `Features/Plugin/ContentFilterHistoryPreferencePolicy.swift` | 已过滤内容历史入口标题/副标题/路由与导航容器跳转语义 |
 | `plugin/ContentFilterPreferences.kt` | `Features/Plugin/ContentFilterPreferencesPolicy.swift` | 共享内容过滤偏好（首页/直播/搜索/评论作用域规则计数、保存确认、清空与摘要文案） |
+| `plugin/DanmakuEnhancePlugin.kt` | `Features/Plugin/DanmakuEnhancePluginPolicy.swift` | 弹幕增强插件策略（插件 id/版本 1.1.1/入口类/三项能力、配置默认 启用屏蔽/高亮、屏蔽关键词 剧透/前方高能、高亮关键词 【/】/同传/翻译、关键词切分去重、用户屏蔽相等/前缀/包含匹配、过滤与高亮入口门控、高亮样式金色 0xFFFFD700/背景 0x80000000/加粗/缩放 1.05、旧关键词迁移清空写回、统一弹幕过滤开关、本地化名称/描述/作者键） |
 | `plugin/EyeProtectionOverlay.kt` | `Features/Plugin/EyeProtectionOverlayPolicy.swift` | 护眼遮罩（启用或预览门控、播放削弱、夜间归零、420ms 插值、0.004 阈值、暖色渐变 1.12/0.38/0.45/0.72 与弹层 56/28/0.14/6dp） |
 | `plugin/EyeProtectionPlugin.kt` | `Features/Plugin/EyeProtectionPluginPolicy.swift` | 护眼提醒内建插件（提醒开关、间隔 5..120 分钟、3s 冷却、效果提示与下次提醒延迟） |
 | `plugin/EyeProtectionPolicy.kt` | `Features/Plugin/EyeProtectionPolicy.swift` | 护眼定时窗口（跨午夜）、渐变进度、休息提醒、视觉状态、遮罩透明度与状态文案 |
@@ -1946,9 +1949,3 @@
 | `widget/WatchLaterBangumiWidgetProvider.kt` | `Features/WatchLater/WatchLaterBangumiWidgetProviderPolicy.swift` | 稍后再看番剧小组件（标签键、删除清理、8s 超时与世代号丢弃、切换标签需合法 id、隐私/登录/标签快照一致性、API31+ 滚动集合、空列表早退） |
 
 ## 各 feature 待转写缺口（按文件字节数取前 8 个未核销文件）
-
-### `plugin`（未核销 3 / 共 81）
-
-- `plugin/AdFilterPlugin.kt`（60646 B）
-- `plugin/DanmakuEnhancePlugin.kt`（14269 B）
-- `plugin/AdFilterInsightPolicy.kt`（12061 B）
