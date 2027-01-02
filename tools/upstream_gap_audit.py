@@ -1543,6 +1543,18 @@ VERIFIED_PORTS = {
     "tile/BackgroundAudioTileService.kt": ("Features/Audio/BackgroundAudioTilePolicy.swift", "后台听视频快捷磁贴（播放态图标切换、点击播放暂停、隐私锁拦截、超时提示与取消透传）"),
     "settings/screen/ThemeTimeWheelPicker.kt": ("Features/Settings/ThemeTimeWheelPickerPolicy.swift", "主题定时时间滚轮（小时 0..23、分钟 5 分钟步进取整、选中吸附与分钟回算）"),
     "settings/SettingsDetailNavigation.kt": ("Features/Settings/SettingsDetailNavigationPolicy.swift", "设置详情导航条目（配色/字体/播放/网络/隐私的标题、图标角色与设置键归属；分节下推）"),
+    "dynamic/components/LiveCard.kt": ("Features/Dynamic/LiveCardPolicy.swift", "动态直播卡（房间标题/UP 名/封面/分区/人气与开播徽标，点击进入直播间）"),
+    "download/DownloadTrackMuxer.kt": ("Features/Download/DownloadTrackMuxerPolicy.swift", "下载音视频轨道合并（非 AAC 音频或 Dolby Vision 保留分离轨道；MIME 归一；失败清理与取消透传）"),
+    "settings/screen/CustomPushQrSheets.kt": ("Features/Settings/CustomPushQrSheetsPolicy.swift", "自定义推送二维码面板（二维码位图、复制、关闭、导航栏内边距与过期提示）"),
+    "profile/ProfileAvatarEffect.kt": ("Features/Profile/ProfileAvatarEffectPolicy.swift", "个人页头像融合动效（随滚动收缩、窗口坐标锚定、透明度描边、动效与无障碍降级）"),
+    "settings/diagnostics/PerformanceHistoryChart.kt": ("Features/Settings/PerformanceHistoryChartPolicy.swift", "性能历史折线图（采样点、悬停/键盘选择、无障碍描述与明暗主题对比度阈值）"),
+    "story/StoryFeedSession.kt": ("Features/Story/StoryFeedSessionPolicy.swift", "故事流续播（进程内按账号隔离的单一续播快照：claim/save/clear、TTL、来源与显示 ID）"),
+    "video/ui/overlay/NextWatchOverlay.kt": ("Features/Detail/NextWatchOverlayPolicy.swift", "下一集续播浮层（播放结束显示、倒计时自动播、关闭与生命周期前台判定）"),
+    "settings/screen/JsonRuleSourceEditorScreen.kt": ("Features/Settings/JsonRuleSourceEditorScreenPolicy.swift", "JSON 规则源码编辑页（源码校验、错误信息、脏状态、保存禁用与返回确认）"),
+    "video/ui/pager/PortraitWifiPreloadQueue.kt": ("Features/Detail/PortraitWifiPreloadQueuePolicy.swift", "竖屏仅 Wi-Fi 预加载队列（非计费 Wi-Fi 触发、预取数量、离页/省流取消、并发上限）"),
+    "audio/local/LocalAudioArtworkCache.kt": ("Features/Audio/LocalAudioArtworkCachePolicy.swift", "本地音频封面按需提取（600px 上限、JPEG 86、48MB LRU、并发 2 与负缓存）"),
+    "audio/screen/MusicWavySlider.kt": ("Features/Audio/MusicWavySliderPolicy.swift", "音乐波浪进度滑杆（点击拖动定位、进度钳制、抖动相位、松手跳转与条高规格）"),
+    "plugin/CdnSpeedTest.kt": ("Features/Plugin/CdnSpeedTestPolicy.swift", "CDN 测速（示例视频采样 512KB、30 分钟结果 TTL、单测互斥与偏好应用比较）"),
 }
 
 FEATURE_AREA = {
