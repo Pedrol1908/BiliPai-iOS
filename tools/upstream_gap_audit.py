@@ -1591,6 +1591,18 @@ VERIFIED_PORTS = {
     "settings/SettingsDestinationCopy.kt": ("Features/Settings/SettingsDestinationCopyPolicy.swift", "设置目的地文案单一来源（分类入口、分组行与搜索索引共用标题与摘要）"),
     "settings/ThemeHomePreview.kt": ("Features/Settings/ThemeHomePreviewPolicy.swift", "主题首页预览小卡（选中态、主题色采样、16:9 比例、圆角与无障碍描述）"),
     "dynamic/components/DynamicCreateVoteDialog.kt": ("Features/Dynamic/DynamicCreateVoteDialogPolicy.swift", "创建动态投票（问题与 2..10 选项校验、多选开关、时长档位、选项增删与提交禁用）"),
+    "video/haptics/OfficialVibrationTrackPlayer.kt": ("Features/Detail/OfficialVibrationTrackPlayerPolicy.swift", "官方振动轨道播放（28ms 同步轮询/180ms 空闲轮询、18ms 瞬态事件、会话缓存、后台暂停与取消透传）"),
+    "settings/ProgressiveBlurComparisonPreview.kt": ("Features/Settings/ProgressiveBlurComparisonPreviewPolicy.swift", "渐进模糊对比预览（采样进度滑杆、左右对比布局、SDK 31 门槛与遮罩降级提示）"),
+    "home/HomeRefreshOverlays.kt": ("Features/Home/HomeRefreshOverlaysPolicy.swift", "首页刷新浮层（刷新中/错误提示条、横向拖动关闭、层级与自动隐藏时长）"),
+    "widget/PlaybackWidgetProvider.kt": ("Features/Settings/PlaybackWidgetProviderPolicy.swift", "播放小组件（播放暂停下一首、当前媒体标题封面、隐私锁隐藏内容、活跃播放器与后台音频回退）"),
+    "video/util/VideoScreenshotUtils.kt": ("Features/Detail/VideoScreenshotUtilsPolicy.swift", "视频截图工具（分辨率优先级 视频>表面>1x1、时间戳文件名与非法字符替换）"),
+    "bangumi/ui/player/BangumiIntroductionPanel.kt": ("Features/Bangumi/BangumiIntroductionPanelPolicy.swift", "番剧简介面板（介绍/详情标签、垂直优先翻页、关闭与返回拦截）"),
+    "video/ui/components/PagesSelector.kt": ("Features/Detail/PagesSelectorPolicy.swift", "分 P 选择器（分页列表、当前 P 高亮、倒序、滚动到当前项与触感）"),
+    "plugin/Anime4KPlugin.kt": ("Features/Plugin/Anime4KPluginPolicy.swift", "Anime4K 内建插件（开关、锐度滑杆、预设、安装前缺失确认与能力清单）"),
+    "home/components/ScrollCompactNavigation.kt": ("Features/Home/ScrollCompactNavigationPolicy.swift", "滚动紧凑导航（超阈值收起/回顶显示、位移与透明度、指针只观察不消费）"),
+    "aicu/AicuViewModel.kt": ("Features/Aicu/AicuStatePolicy.swift", "AICU 状态机（同意 4 态与加载 6 态、分类筛选、结果判定与超时重试判定）"),
+    "anime4k/gl/Fsr1Shaders.kt": ("Features/Player/Fsr1ShadersPolicy.swift", "AMD FSR 1.0 GLES 3.0 RGB 着色器（EASU 12-tap / RCAS 5-tap、无自定义卷积核与通道顺序）"),
+    "settings/HapticScenePreference.kt": ("Features/Settings/HapticScenePreferencePolicy.swift", "触感场景偏好（逐场景开关、全局联动、标签描述映射与有效场景解析）"),
 }
 
 FEATURE_AREA = {
