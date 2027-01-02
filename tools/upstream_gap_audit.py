@@ -1867,6 +1867,18 @@ VERIFIED_PORTS = {
     "message/MessageAuxiliaryPages.kt": ("Features/Message/MessageAuxiliaryPagesPolicy.swift", "消息辅助页（4 类页标题、按 mid 去重合并、每页 50 条 hasMore 与默认错误文案）"),
     "settings/DonateDialog.kt": ("Features/Settings/DonateDialogPolicy.swift", "捐赠弹窗弹簧（刚度 500、无回弹阻尼比 1.0、可见阈值 0.001）"),
     "dynamic/components/DynamicSidebar.kt": ("Features/Dynamic/DynamicSidebarPolicy.swift", "动态侧栏（收起时长 80dp 基准 + 40ms/100dp 上限 480ms×sqrt、壁纸透明度 0.74/0.80）"),
+    "settings/SettingsAssistantStore.kt": ("Features/Settings/SettingsAssistantStorePolicy.swift", "设置助手工具预算（5 轮/24 步上限与达限收尾提示文案）"),
+    "video/player/PlaylistManager.kt": ("Features/Detail/PlaylistManagerPolicy.swift", "播放列表管理（playlist_manager_state 持久化、SHUFFLE 恢复为 REPEAT_ALL+随机、线性上下曲与随机历史推进）"),
+    "nearby/NearbySession.kt": ("Features/Discover/NearbySessionPolicy.swift", "附近接力会话（设备名换行转空格/trim/24 字截断、nearby_trusted_devices_v1 偏好与默认型号 40 字）"),
+    "video/ui/components/RelatedVideoItem.kt": ("Features/Detail/RelatedVideoItemPolicy.swift", "相关推荐卡片（单列/骨架 3 行、无按压缩放与触感、来源路由去查询与 video/ 前缀宿主路由）"),
+    "audio/screen/MusicPlayerIcons.kt": ("Features/Audio/MusicPlayerIconsPolicy.swift", "音乐播放器自绘图标（24dp 视口、圆角剪影与播放/暂停光学居中）"),
+    "home/components/cards/StoryVideoCard.kt": ("Features/Home/StoryVideoCardPolicy.swift", "故事样式视频卡（24dp 圆角、16:10 封面、标题 1..2 行叠底与 20 项样式默认值）"),
+    "dynamic/components/ZoomableImage.kt": ("Features/Dynamic/ZoomableImagePolicy.swift", "可缩放图片（18% 越界橡皮筋、双击拖动 exp 缩放 ±2.5、边缘 ±1 翻页交接与旋转适配缩放）"),
+    "video/ui/overlay/BottomControlBar.kt": ("Features/Detail/BottomControlBarPolicy.swift", "底部控制条（时长回退、预览/过渡位置钳制、触摸映射进度、字幕轨过滤去重与共享外层宿主）"),
+    "settings/highlights/UpdateHighlightsHost.kt": ("Features/Settings/UpdateHighlightsHostPolicy.swift", "更新亮点图标映射（26 图标与 15 动作回退到图标名、默认 AutoAwesome 与 0.22/1/0.36/1 缓动）"),
+    "nearby/NearbyRemotePlaybackBanner.kt": ("Features/Discover/NearbyRemotePlaybackBannerPolicy.swift", "附近远端播放浮条（跳秒 1000/speed 钳制 400..1000ms、5 类浮条 key 与设备/媒体图标语义）"),
+    "web/IsolatedWebBrowserActivity.kt": ("Features/Web/IsolatedWebBrowserActivityPolicy.swift", "隔离网页浏览器（10 位 handler 标志位组合、允许判定与目标回退动作）"),
+    "settings/screen/ThemeSkinScreen.kt": ("Features/Settings/ThemeSkinScreenPolicy.swift", "主题皮肤管理页（FULL_SKIN 导入默认、导入预览/错误与删除/管理弹窗状态）"),
 }
 
 FEATURE_AREA = {
