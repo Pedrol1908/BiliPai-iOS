@@ -2023,6 +2023,18 @@ VERIFIED_PORTS = {
     "profile/ProfileLayoutPolicy.kt": ("Features/Profile/ProfileLayoutSpecPolicy.swift", "个人页布局（9 布局 token 与 4 卡片 token、0.92 宽屏缩放、800/900/1000 参考屏高、头像/统计公式与平板视差/列数/侧栏宽）"),
     "live/components/LiveRoomSheetHost.kt": ("Features/Live/LiveRoomSheetHostPolicy.swift", "直播间弹层宿主（横屏或屏宽≥600dp 走 SideSheet，否则底部弹层）"),
     "plugin/googlecast/GoogleCastRouteManager.kt": ("Features/Plugin/GoogleCastRouteManagerPolicy.swift", "Google Cast 路由发现（8000ms 扫描窗、API≥37 局域网权限门控、路由映射与 A2DP/默认标记、routeId 去重）"),
+    "dynamic/DynamicLayoutPolicy.kt": ("Features/Dynamic/DynamicLayoutSpecPolicy.swift", "动态布局（视频卡恒纵向、时间线 1840/360/18/6、顶栏 14/20/50、侧栏 68/60、指示器有限值钳制与 12/8 卡片间距）"),
+    "space/FavoriteResourceOrderViewModel.kt": ("Features/Space/FavoriteResourceOrderViewModelPolicy.swift", "收藏资源排序（orderKey dirty、加载/翻页/移动/保存门控与归属/变化/空页/重复/无效身份五类校验文案）"),
+    "message/notification/MessageNotificationSettingsStore.kt": ("Features/Settings/MessageNotificationSettingsStorePolicy.swift", "消息通知设置（12 键与 11 默认值、旧 msg_center 一次性迁移到 5 细分类并删除、未知模式回退省电）"),
+    "onboarding/FirstLaunchSetupPolicy.kt": ("Features/Onboarding/FirstLaunchSetupFlowPolicy.swift", "首次引导流程（4 步骤与 API33+ 玻璃、API31+ 动态取色、前后跳转、草稿归一、暗色/背景/Mockup 动效与翻页 0.05/0.52 公式）"),
+    "web/WebHostBridgeProvider.kt": ("Features/Web/WebHostBridgeProviderPolicy.swift", "Web 宿主桥（8 调用/参数键、web-host 权限、6 cookie 白名单、身份变更通知与 cookie 一致性校验、可见窗口计数）"),
+    "home/HomeFeedGridState.kt": ("Features/Home/HomeFeedGridStatePolicy.swift", "首页网格状态（常规/瀑布双视口、home_video_ 首项 key、锚点 -y/density、顶部剩余滚动、可见项映射与布局分发）"),
+    "settings/screen/SpacePrivacySettingsScreen.kt": ("Features/Settings/SpacePrivacySettingsScreenPolicy.swift", "空间隐私设置页（身份不匹配回退 loading、保存中忽略返回、有改动确认放弃与返回处理启用条件）"),
+    "list/PersonalRecapPolicy.kt": ("Features/Profile/PersonalRecapPolicySpec.swift", "个人回顾（今日/7 天/30 天窗口、RSS \u001f 首段聚合最常读源、视频 3 类业务与 progress=-1 全时长、UP 排序与翻页终止）"),
+    "audio/lyrics/LyricsParser.kt": ("Features/Audio/LyricsParserPolicy.swift", "SPL 歌词解析（4 正则、秒 0..59 与小数右补零 3 位毫秒、同起点合并、行结束时间与 span 钳制）"),
+    "widget/KeepsakeMoodWidgetProvider.kt": ("Features/Profile/KeepsakeMoodWidgetProviderPolicy.swift", "纪念情绪小组件（prefs/偏移 10000 取模、shuffle 广播、5000ms 超时、问候拼接与请求码 201/202/203）"),
+    "home/HomePagerSyncEffects.kt": ("Features/Home/HomePagerSyncEffectsPolicy.swift", "首页 Pager 同步（300ms 清切换标记、顶层活跃+已对齐反向同步、静止非切换回写、SWITCH_CATEGORY 与隐藏分类回退）"),
+    "personal/CompletionKeepsakeSheet.kt": ("Features/Profile/CompletionKeepsakeSheetPolicy.swift", "完结留念弹层（16/10/12/8 间距、96x60 封面 16:10、140 字反思与 3 行、保存 trim 与编辑/结局文案资源键）"),
 }
 
 FEATURE_AREA = {
