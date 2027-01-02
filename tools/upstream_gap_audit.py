@@ -1819,6 +1819,18 @@ VERIFIED_PORTS = {
     "settings/backup/AppBackupArchiveEngine.kt": ("Features/Settings/AppBackupArchiveEnginePolicy.swift", "应用备份归档（schema 2、manifest.json、16MiB 上限、三域分类与 js 插件包路径校验）"),
     "home/components/BottomBarMatchedLiquidChrome.kt": ("Features/Home/BottomBarMatchedLiquidChromePolicy.swift", "底栏匹配液态玻璃（横/纵向判定、TOP/BOTTOM 捕获边与 BILIPAI_TUNED 默认配置）"),
     "settings/UiSkinCompositionPreview.kt": ("Features/Settings/UiSkinCompositionPreviewPolicy.swift", "皮肤合成预览（首页/个人页 Tab、9 图层路径解析、颜色回退与深浅前景 0x1F2329/白）"),
+    "article/ArticleContentBlockParser.kt": ("Features/Article/ArticleContentBlockParserPolicy.swift", "专栏正文块解析（22sp 标题、7 类块、7 字段行内 span 与 #RRGGBB/#AARRGGBB/rgb() 颜色）"),
+    "plugin/CdnRegionPolicy.kt": ("Features/Plugin/CdnRegionPolicy.swift", "CDN 地区策略（20 个线路主机映射、城市/省份/国家/海外区域选择、自定义规则空值与正则校验）"),
+    "video/ui/overlay/WeakNetworkQualityDegradeBanner.kt": ("Features/Detail/WeakNetworkQualityDegradeBannerPolicy.swift", "弱网降级提示（7.5s 单次/45s 3 次 4.5s 阈值、2.5s 欠载缓冲、8s 恢复消失与抑制条件）"),
+    "video/ui/overlay/VideoMiniPlayerMotion.kt": ("Features/Detail/VideoMiniPlayerMotionPolicy.swift", "小窗转场动画（84/200/700/300/500ms 超时、960 帧边、0.82 手势上限与 0.04 立即预览阈值）"),
+    "settings/AiModelConfigFormController.kt": ("Features/Settings/AiModelConfigFormControllerPolicy.swift", "AI 模型配置表单（18 字段、密钥默认隐藏清空、busy 合成与保存门控）"),
+    "settings/BiliPaiIconLiveColorEditor.kt": ("Features/Settings/BiliPaiIconLiveColorEditorPolicy.swift", "B 站图标实时配色（432px 精确 ARGB 位图、bilipai_exact_fg_bg 快捷方式 id 与固定门控）"),
+    "home/components/BottomBarFloatingSegmentedControl.kt": ("Features/Home/BottomBarFloatingSegmentedControlPolicy.swift", "底栏悬浮分段控件（选中索引钳制与指示器中心比例）"),
+    "settings/AssistantMarkdownComponents.kt": ("Features/Settings/AssistantMarkdownComponentsPolicy.swift", "助手 Markdown（表格分隔与对齐解析、ASCII 0.58 宽度估算、水平线与 3 种智能 UI 围栏）"),
+    "live/components/LiveInteractionSheets.kt": ("Features/Live/LiveInteractionSheetsPolicy.swift", "直播互动弹层（屏蔽设置两页签、登录/更新中不可添加与登录同步提示）"),
+    "message/ChatViewModel.kt": ("Features/Message/ChatViewModelPolicy.swift", "私信会话状态（图片 15MiB 上限、视频预览缓存 128 条、最小 seqno 与错误字段清洗）"),
+    "space/SeasonSeriesDetailViewModel.kt": ("Features/Discover/SeasonSeriesDetailViewModelPolicy.swift", "合集/系列详情（4 类收藏判定、collection:type:id 分组键与下载/复制/管理门控）"),
+    "settings/ThemeCustomColorPickerDialog.kt": ("Features/Settings/ThemeCustomColorPickerDialogPolicy.swift", "主题取色（HSV 钳制、6 位 HEX 校验与百分比/角度取整）"),
 }
 
 FEATURE_AREA = {
