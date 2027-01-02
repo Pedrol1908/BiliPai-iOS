@@ -125,7 +125,7 @@ audio,audio/screen/MusicWavyProgressPolicy.kt,1476,ported_verified,Features/Audi
 audio,audio/screen/MusicWavySlider.kt,10783,ported_verified,Features/Audio/MusicWavySliderPolicy.swift,Features/Audio,,音乐波浪进度滑杆（点击拖动定位、进度钳制、抖动相位、松手跳转与条高规格）
 audio,audio/screen/PlayHistorySheet.kt,8732,ported_verified,Features/Audio/PlayHistorySheetPolicy.swift,Features/Audio,android_compose_ui,播放历史面板（列表当前播放标记、清空确认、空态与加载更多）
 audio,audio/screen/PodcastListenLayoutPolicy.kt,7943,ported_verified,Features/Audio/PodcastListenLayoutPolicy.swift,Features/Audio,android_media,播客进度跳转/速度标签/播放模式/封面与卡片尺寸/竖滑同步
-audio,audio/screen/PodcastListenPlayerPage.kt,76232,open,,Features/Audio,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/screen/PodcastListenPlayerPage.kt,76232,ported_verified,Features/Audio/PodcastListenPlayerPagePolicy.swift,Features/Audio,android_media,播客收听页（三布局内边距 16/36/56/18dp、状态栏/导航栏开关与 12dp 紧凑间距）
 audio,audio/viewmodel/ListenVideoCollectionViewModel.kt,5113,ported_verified,Features/Audio/ListenVideoCollectionStatePolicy.swift,Features/Audio,,听视频合集状态（黑名单过滤、播放选中解析、后台队列每批 10 条刷新、切换合集取消旧任务）
 audio,audio/viewmodel/ListenVideoViewModel.kt,25183,name_match_candidate,Features/Audio/ListenVideoLayoutPolicy.swift;Features/Audio/ListenVideoModel.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/viewmodel/MusicViewModel.kt,17339,ported_verified,Features/Audio/MusicStatePolicy.swift,Features/Audio,,音乐播放状态（当前曲目/队列/播放态、歌词加载与候选、错误、循环随机与下一曲）
@@ -136,7 +136,7 @@ bangumi,bangumi/BangumiDetailHeroBackdrop.kt,3416,ported_verified,Features/Bangu
 bangumi,bangumi/BangumiDetailScreen.kt,85028,name_match_candidate,Features/Bangumi/BangumiDetailScreen.swift,Features/Bangumi,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/BangumiEntryNavigation.kt,478,ported_verified,Features/Bangumi/BangumiEntryNavigationPolicy.swift,Features/Bangumi,,点击即导航：详情路由转播放路由并保留 seasonId/epId/mediaId
 bangumi,bangumi/BangumiHubBlurPolicy.kt,1161,ported_verified,Features/Bangumi/BangumiHubBlurPolicy.swift,Features/Bangumi,,追番 Hub 顶栏/底栏磨砂捕获时机（骨架屏分支不捕获）
-bangumi,bangumi/BangumiHubContent.kt,76657,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/BangumiHubContent.kt,76657,ported_verified,Features/Bangumi/BangumiHubContentPolicy.swift,Features/Bangumi,,番剧中心（海报 0.75 宽高比、网格滚动三元组编解码与频道 pager 初始/切换判定）
 bangumi,bangumi/BangumiHubSkeletons.kt,10410,ported_verified,Features/Bangumi/BangumiHubSkeletonsPolicy.swift,Features/Bangumi,,番剧中心骨架（横幅、标签行、网格卡片数与标题行、静态占位块）
 bangumi,bangumi/BangumiHubViewModel.kt,42119,name_match_candidate,Features/Bangumi/BangumiHubPolicy.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
 bangumi,bangumi/BangumiPlayerFactory.kt,1564,name_match_candidate,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -171,7 +171,7 @@ bangumi,bangumi/ui/player/BangumiEpisodeChoices.kt,10859,ported_verified,Feature
 bangumi,bangumi/ui/player/BangumiIntroductionPanel.kt,12148,ported_verified,Features/Bangumi/BangumiIntroductionPanelPolicy.swift,Features/Bangumi,,番剧简介面板（介绍/详情标签、垂直优先翻页、关闭与返回拦截）
 bangumi,bangumi/ui/player/BangumiLargeScreenLayout.kt,8909,ported_verified,Features/Bangumi/BangumiLargeScreenLayoutPolicy.swift,Features/Bangumi,android_compose_ui,番剧播放页大屏布局（宽屏双栏/折叠铰链判定、铰链视差、回退磨砂面板与内容深色主题）
 bangumi,bangumi/ui/player/BangumiPlayerComponents.kt,120073,name_match_candidate,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
-bangumi,bangumi/ui/player/BangumiPlayerContent.kt,77328,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/ui/player/BangumiPlayerContent.kt,77328,ported_verified,Features/Bangumi/BangumiPlayerContentPolicy.swift,Features/Bangumi,,番剧播放内容（4 展示模式、默认配置、下载进度 -1 哨兵与回复分享上下文）
 bangumi,bangumi/ui/player/BangumiPlayerFeatures.kt,12488,ported_verified,Features/Bangumi/BangumiPlayerFeaturesPolicy.swift,Features/Bangumi,,番剧播放页特性（字幕轨与自动偏好、前台恢复刷新、亮度音量拖动与控制延迟隐藏）
 bangumi,bangumi/ui/player/BangumiPlayerForegroundRecovery.kt,13376,ported_verified,Features/Bangumi/BangumiPlayerForegroundRecoveryPolicy.swift,Features/Bangumi,android_service,番剧播放器回前台恢复（延迟重建 Surface、1.5s 超时、尝试次数与播放位置保持）
 bangumi,bangumi/ui/player/BangumiPlayerOverlayHost.kt,25437,name_match_candidate,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -354,7 +354,7 @@ following,following/FollowGroupOrderPolicy.kt,1576,ported_verified,Features/Foll
 following,following/FollowGroupOrderViewModel.kt,3900,name_match_candidate,Features/Following/FollowGroupOrderPolicy.swift,Features/Following + Features/Space/FollowListView,,stem 文件名/词干匹配；仅作候选，未逐行核验
 following,following/FollowingGroupPolicy.kt,1843,ported_verified,Features/Following/FollowingGroupPolicy.swift,Features/Following + Features/Space/FollowListView,,关注列表去重合并、分页继续条件、批次发布与缓存页复用校验
 following,following/FollowingLayoutPolicy.kt,251,ported_verified,Features/Following/FollowingLayoutPolicy.swift,Features/Following + Features/Space/FollowListView,,关注列表最大宽度 720 与批量分组弹窗最大高度 320
-following,following/FollowingListScreen.kt,83425,open,,Features/Following + Features/Space/FollowListView,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+following,following/FollowingListScreen.kt,83425,ported_verified,Features/Following/FollowingListScreenPolicy.swift,Features/Following + Features/Space/FollowListView,android_compose_ui,关注列表（全选切换、批量取关文案、跳过重载、可重试错误词、分组初选与 50/320ms/3/900ms 常量）
 following,following/FollowingUserPresentationPolicy.kt,1363,ported_verified,Features/Following/FollowingUserPresentationPolicy.swift,Features/Following + Features/Space/FollowListView,,关注时间标签与认证徽章展示
 following,following/RemoveFanConfirmDialog.kt,1140,ported_verified,Features/Profile/RemoveFanConfirmDialogPolicy.swift,Features/Following + Features/Space/FollowListView,android_compose_ui,移除粉丝确认弹窗标题/正文（空名回退“该用户”）与确认/取消按钮文案
 home,home/FeedGridColumnPreference.kt,7511,ported_verified,Features/Home/FeedGridColumnPreferencePolicy.swift,Features/Home,,首页网格列数偏好（自定义开关生效、紧凑/宽竖屏/宽横屏作用域判定、按作用域给列数）
@@ -533,7 +533,7 @@ home,home/components/cards/CoverCardBlur.kt,3075,ported_verified,Features/Home/C
 home,home/components/cards/HomeCardTintTimingPolicy.kt,2532,ported_verified,Features/Home/HomeCardTintTimingPolicy.swift,Features/Home,,首页卡片跟随取色的渐入时长决策
 home,home/components/cards/HomeCardTintWarm.kt,2644,ported_verified,Features/Home/HomeCardTintWarmPolicy.swift,Features/Home,,预取成功后取色预热 90ms 静默等待与空键/空 URL 门控
 home,home/components/cards/HomeCoverRegistration.kt,3369,ported_verified,Features/Home/HomeCoverRegistrationPolicy.swift,Features/Home,,可见卡片封面登记与点击冻结图源继承（仅实际点击卡片来源实例可继承）
-home,home/components/cards/HomeStyleSingleColumnVideoCard.kt,29331,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/cards/HomeStyleSingleColumnVideoCard.kt,29331,ported_verified,Features/Home/HomeStyleSingleColumnVideoCardPolicy.swift,Features/Home,android_compose_ui,单列视频卡（转场默认链、紧凑分区卡片/封面圆角回退与发布时替换 UP 名条件）
 home,home/components/cards/HomeVideoGlassBadgeStylePolicy.kt,3483,ported_verified,Features/Home/HomeVideoGlassBadgeStylePolicy.swift,Features/Home,,卡片角标效果模式到玻璃/纯色视觉决策
 home,home/components/cards/HorizontalVideoCardFrame.kt,10393,ported_verified,Features/Home/HorizontalVideoCardFramePolicy.swift,Features/Home,,横向视频卡并排几何（封面宽高、16:9、标题行数、内边距与间距、按宽度切布局）
 home,home/components/cards/HorizontalVideoCardLayoutPolicy.kt,4265,ported_verified,Features/Home/HorizontalVideoCardLayoutPolicy.swift,Features/Home,,横向视频卡封面/行高/最小高度与比例计算
@@ -659,7 +659,7 @@ live,live/LiveHomeAreaSelectionPolicy.kt,2516,ported_verified,Features/Live/Live
 live,live/LiveHomeCategoryIndicatorPolicy.kt,2767,ported_verified,Features/Live/LiveHomeCategoryIndicatorPolicy.swift,Features/Live,,直播分区选中索引、分段控件规格与跟随滚动目标
 live,live/LiveHomeSelectableChip.kt,3015,ported_verified,Features/Live/LiveHomeSelectableChipPolicy.swift,Features/Live,,直播首页分区 Chip（Miuix 非玻璃走筛选 Chip；原生 Material3 未开玻璃走原生样式）
 live,live/LiveHomeSkeleton.kt,4726,ported_verified,Features/Live/LiveHomeSkeletonPolicy.swift,Features/Live,android_compose_ui,直播首页骨架卡数（按实际可用宽高、列数与封面比例铺满视口）
-live,live/LiveListScreen.kt,79112,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveListScreen.kt,79112,ported_verified,Features/Live/LiveListScreenPolicy.swift,Features/Live,android_compose_ui,直播列表（封面三级回退、systemCover 空回退 keyframe、分区下标映射与排序标签选项/回退）
 live,live/LiveListTabColorPolicy.kt,970,ported_verified,Features/Live/LiveListTabColorPolicy.swift,Features/Live,,直播列表 Tab 配色完全由主题色派生（选中/未选中容器与内容色）
 live,live/LiveMatchBracketPolicy.kt,2236,ported_verified,Features/Esports/LiveMatchBracketPolicy.swift,Features/Live,,淘汰赛括号节点/连线/列行布局（64 节点/深度 8 截断）与评分标签
 live,live/LiveMatchGradeDialog.kt,9706,ported_verified,Features/Live/LiveMatchGradeDialogPolicy.swift,Features/Live,android_compose_ui,赛事评分弹窗（未登录引导、直播/视频/评论跳转、评分条目加载与错误态）
@@ -1403,7 +1403,7 @@ video,video/postcard/VideoPostcardRenderer.kt,20135,name_match_candidate,Feature
 video,video/postcard/VideoPostcardSheet.kt,21095,name_match_candidate,Features/Video/VideoPostcardModels.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/progress/PbpProgressPolicy.kt,3708,ported_verified,Features/Detail/PbpProgressPolicy.swift,Features/Detail + Features/Player + Features/Video,,pbp 进度 JSON 解析、归一化、热度密度分档、本地弹幕密度与山脊采样
 video,video/screen/AudioModeCoverLayoutPolicy.kt,4294,ported_verified,Features/Detail/AudioModeCoverLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,音频模式封面样式/居中尺寸/页面翻转变换
-video,video/screen/AudioModeMusicPlayer.kt,55604,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/AudioModeMusicPlayer.kt,55604,ported_verified,Features/Detail/AudioModeMusicPlayerPolicy.swift,Features/Detail + Features/Player + Features/Video,,听视频模式（曲目标题回退、分享标题、歌手解析与播放队列分 P/相关/歌单展开）
 video,video/screen/AudioModeRenderPolicy.kt,668,ported_verified,Features/Player/AudioModeRenderPolicy.swift,Features/Detail + Features/Player + Features/Video,,音频模式/画中画控制项显示策略
 video,video/screen/AudioModeScreen.kt,37248,name_match_candidate,Features/Detail/AudioModeSourcePolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/screen/AudioModeSourcePolicy.kt,1850,ported_verified,Features/Detail/AudioModeSourcePolicy.swift,Features/Detail + Features/Player + Features/Video,,听视频入口首屏 bvid/cid 匹配、Loading 后放行与在途切歌时跳过入口加载
@@ -1459,7 +1459,7 @@ video,video/screen/VideoDetailInlineScrollRecovery.kt,1940,ported_verified,Featu
 video,video/screen/VideoDetailInputOverlayAdapter.kt,15453,ported_verified,Features/Detail/VideoDetailInputOverlayAdapterPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情输入浮层适配（状态栏内边距含隐藏场景、横竖屏、草稿发送与 IME 联动）
 video,video/screen/VideoDetailOverlayHost.kt,51082,name_match_candidate,Features/Detail/VideoDetailModel.swift;Features/Detail/VideoDetailView.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/screen/VideoDetailParentUiSnapshot.kt,7363,ported_verified,Features/Detail/VideoDetailParentUiSnapshotPolicy.swift,Features/Detail + Features/Player + Features/Video,,推荐行锚点重排恢复、父页 UI 快照与嵌套返回导航释放门控
-video,video/screen/VideoDetailPhoneContent.kt,47952,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailPhoneContent.kt,47952,ported_verified,Features/Detail/VideoDetailPhoneContentPolicy.swift,Features/Detail + Features/Player + Features/Video,,手机详情正文可见性（导航入场/返回预览保活、竖屏直达抑制与骨架交接规则）
 video,video/screen/VideoDetailPhoneInlineLayout.kt,55032,ported_verified,Features/Detail/VideoDetailPhoneInlineLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,手机详情内联布局（同父全屏条件与 player/backdrop/body 三槽位）
 video,video/screen/VideoDetailPlatformEffectsHost.kt,12672,ported_verified,Features/Detail/VideoDetailPlatformEffectsHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情平台效果宿主（画中画安全纵横比与 Android 26+ 门槛、系统栏图标明暗、屏幕常亮）
 video,video/screen/VideoDetailPlatformPolicy.kt,52877,name_match_candidate,Features/Detail/VideoDetailPlatformEffectsHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1611,7 +1611,7 @@ video,video/ui/components/PlayerSettingsMenuLayoutPolicy.kt,781,ported_verified,
 video,video/ui/components/PlayerSleepTimerPolicy.kt,211,ported_verified,Features/Player/PlayerSleepTimerPolicy.swift,Features/Detail + Features/Player + Features/Video,,睡眠定时预设分钟去重排序
 video,video/ui/components/PlayerSleepTimerSettings.kt,6613,ported_verified,Features/Detail/PlayerSleepTimerSettingsPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器睡眠定时设置（预设档位、播放完当前视频停、深夜建议、关闭定时）
 video,video/ui/components/PlayerSubtitleSettingsPanel.kt,16548,ported_verified,Features/Detail/PlayerSubtitleSettingsPanelPolicy.swift,Features/Detail + Features/Player + Features/Video,,字幕设置面板（显示模式、字号缩放、颜色、描边、背景透明度、底部偏移与恢复默认）
-video,video/ui/components/PlayerUpNextAndDrawerOverlays.kt,38855,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/PlayerUpNextAndDrawerOverlays.kt,38855,ported_verified,Features/Detail/PlayerUpNextAndDrawerOverlaysPolicy.swift,Features/Detail + Features/Player + Features/Video,,播完推荐（8s 倒计时窗口、30s 最小时长、队列优先与门控）与全屏抽屉初始页签
 video,video/ui/components/PortraitVideoEnhancementSurface.kt,20863,ported_verified,Features/Detail/PortraitVideoEnhancementSurfacePolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏视频增强输出会话（预期媒体 ID、首帧确认、GL 管线与原生截图门控）
 video,video/ui/components/QualityMenu.kt,5535,ported_verified,Features/Detail/QualityMenuPolicy.swift,Features/Detail + Features/Player + Features/Video,,清晰度选择菜单（是否可切换、登录/VIP 解锁提示、选中项、居中弹出与关闭）
 video,video/ui/components/QualitySelectionPolicy.kt,745,ported_verified,Features/Player/QualitySelectionPolicy.swift,Features/Detail + Features/Player + Features/Video,,清晰度不可用原因（大会员/登录/不可切换）
@@ -1632,7 +1632,7 @@ video,video/ui/components/SkeletonComponents.kt,18159,ported_verified,Features/D
 video,video/ui/components/SleepTimerWindDownComponents.kt,13742,ported_verified,Features/Detail/SleepTimerWindDownComponentsPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,睡眠定时渐弱组件（剩余倒计时、渐弱阶段、提前提示、自定义分钟校验与取消）
 video,video/ui/components/SpeedSelectionPanel.kt,2473,ported_verified,Features/Detail/SpeedSelectionPanel.swift,Features/Detail + Features/Player + Features/Video,,播放倍速按钮文案格式化（1.0 显示倍速/正常，其余显示倍速值）
 video,video/ui/components/SponsorSkipUI.kt,25738,ported_verified,Features/Detail/SponsorSkipUIPolicy.swift,Features/Detail + Features/Player + Features/Video,,空降跳过 UI（SKIP/MUTE/FULL/POI 动作标签与撤销条/静音条可见性）
-video,video/ui/components/SubReplyDetailComponents.kt,72550,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/SubReplyDetailComponents.kt,72550,ported_verified,Features/Detail/SubReplyDetailComponentsPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,楼中楼详情（语义标签、8/0/0/6dp 布局、滚动恢复四动作、加载更多与对话入口条件）
 video,video/ui/components/SubReplySheet.kt,9902,ported_verified,Features/Detail/SubReplySheetPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,楼中楼面板（安全区绘制内边距、最大高度 85%、返回手势处理、材质样式与裁切）
 video,video/ui/components/SubReplyThreadRowContent.kt,6498,ported_verified,Features/Detail/SubReplyThreadRowContentPolicy.swift,Features/Detail + Features/Player + Features/Video,,楼中楼行内容（1.5dp 连线、缩进肘部、折叠/展开发回复箭头、子孙数文案）
 video,video/ui/components/SubReplyThreadRows.kt,5731,ported_verified,Features/Detail/SubReplyThreadRowsPolicy.swift,Features/Detail + Features/Player + Features/Video,,楼中楼线程缩进与连线（宽度 ≥840/680/520 对应 5/4/3 层；最大深度 30；回复前缀识别）
@@ -1648,7 +1648,7 @@ video,video/ui/components/VideoCommentAppearance.kt,6066,ported_verified,Feature
 video,video/ui/components/VideoCommentBackToTopPolicy.kt,335,ported_verified,Features/Comment/VideoCommentBackToTopPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频评论区回到顶部按钮阈值
 video,video/ui/components/VideoCommentFloatingHeader.kt,3309,ported_verified,Features/Detail/VideoCommentFloatingHeaderPolicy.swift,Features/Detail + Features/Player + Features/Video,,普通视频与番剧共用评论操作栏（标题随滚动折叠、排序控件不跟随）
 video,video/ui/components/VideoCommentLoadError.kt,1519,ported_verified,Features/Detail/VideoCommentLoadErrorPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论区加载错误居中排版规范（左右 24dp/上下 16dp/间距 12dp、错误色标题 + 重试按钮）
-video,video/ui/components/VideoCommentSheetHost.kt,70946,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/VideoCommentSheetHost.kt,70946,ported_verified,Features/Detail/VideoCommentSheetHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论区宿主（0.60 高度/0.5 遮罩、预测返回三级目标、拖动 0.98 关闭与进度合成）
 video,video/ui/components/VideoCommentSkeletonSlots.kt,3003,ported_verified,Features/Detail/VideoCommentSkeletonSlotsPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论骨架独立槽位常量、动画参数与最小槽位数
 video,video/ui/components/VideoCommentVoteCard.kt,6661,ported_verified,Features/Detail/VideoCommentVoteCardPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,评论投票卡（选项百分比取整、总票数、我的已投选项、截止状态与投票弹窗入口）
 video,video/ui/components/VideoControlCenterMotion.kt,7103,ported_verified,Features/Detail/VideoControlCenterMotionPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,视频控制中心面板拖拽动效（位移映射进度、松手收起、变换原点、高度约束与动效开关）
@@ -1785,7 +1785,7 @@ video,video/ui/section/PlayerPageBackdrop.kt,13313,ported_verified,Features/Deta
 video,video/ui/section/PortraitExitFrame.kt,5903,ported_verified,Features/Detail/PortraitExitFramePolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏退出帧交接（同会话仅一张 SDR 帧；84ms 超时；失败不阻塞返回；bvid/cid 匹配）
 video,video/ui/section/SharedDetailPlayerView.kt,4093,ported_verified,Features/Detail/SharedDetailPlayerViewPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情内联与竖屏全屏交接帧（切换前同步捕获，真实首帧前垫底，不伪造首帧）
 video,video/ui/section/SponsorVideoLinkDialog.kt,8808,ported_verified,Features/Detail/SponsorVideoLinkDialogPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,SponsorBlock 视频链接提交弹窗（插件启用与数据源模式、载入提交成功失败状态、可复制链接）
-video,video/ui/section/VideoActionSection.kt,41975,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/section/VideoActionSection.kt,41975,ported_verified,Features/Detail/VideoActionSectionPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频操作区（三连长按/抬手、分享文案回退、7 基础操作数与 ≥6 项收紧间距/内边距）
 video,video/ui/section/VideoDanmakuRenderSurface.kt,5475,ported_verified,Features/Detail/VideoDanmakuRenderSurfacePolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕渲染表面规格（被动覆盖层、视口、全屏字号、暂停保留帧、亮度、目标帧率、可见性）
 video,video/ui/section/VideoDanmakuRenderWorkState.kt,956,ported_verified,Features/Detail/VideoDanmakuRenderWorkState.swift,Features/Detail + Features/Player + Features/Video,,弹幕画面工作是否继续（分屏/PiP 可见继续，进后台停止）
 video,video/ui/section/VideoDetailMotionBudgetPolicy.kt,552,ported_verified,Features/Detail/VideoDetailMotionBudgetPolicy.swift,Features/Detail + Features/Player + Features/Video,,切 Tab/滚动时降低详情动效预算
@@ -1844,7 +1844,7 @@ video,video/viewmodel/VideoCodecSessionPolicy.kt,3799,ported_verified,Features/P
 video,video/viewmodel/VideoCommentCountPolicy.kt,566,ported_verified,Features/Detail/VideoCommentCountPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论计数优先服务器权威值，详情种子回退与负值归零
 video,video/viewmodel/VideoCommentLoadPolicy.kt,4980,ported_verified,Features/Detail/VideoCommentLoadPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论分页常量、骨架槽位估算、缓存键与进程级 LRU 首屏缓存
 video,video/viewmodel/VideoCommentPagePreparation.kt,2259,ported_verified,Features/Detail/VideoCommentPagePreparation.swift,Features/Detail + Features/Player + Features/Video,,评论首页置顶/热门/普通合并去重、置顶集合与已加载反应集合解析
-video,video/viewmodel/VideoCommentViewModel.kt,83962,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/viewmodel/VideoCommentViewModel.kt,83962,name_match_candidate,Features/Detail/VideoCommentSheetHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/viewmodel/VideoComposerDraftState.kt,3592,ported_verified,Features/Detail/VideoComposerDraftState.swift,Features/Detail + Features/Player + Features/Video,,弹幕/评论草稿模型、会话草稿表更新/完成与按视频切换重置
 video,video/viewmodel/VideoComposerViewModel.kt,1894,ported_verified,Features/Detail/VideoComposerViewModel.swift,Features/Detail + Features/Player + Features/Video,,视频评论/弹幕草稿状态、主体绑定与发送事件
 video,video/viewmodel/VideoDetailUiState.kt,3122,ported_verified,Features/Detail/VideoDetailUiStatePolicy.swift,Features/Detail + Features/Player + Features/Video,,同一稿件/分 P 复用正文快照、新请求保留内容与分 P CID 选中判定

@@ -1939,6 +1939,18 @@ VERIFIED_PORTS = {
     "search/SearchResultPageContent.kt": ("Features/Discover/SearchResultPageContentPolicy.swift", "搜索结果页外观模型（单列/列数、动画与转场门控、返回态标记与内边距合成）"),
     "plugin/js/BiliPaiJsPluginContentScreen.kt": ("Features/Plugin/BiliPaiJsPluginContentScreenPolicy.swift", "BiliPai JS 插件内容页（2 列网格/2..4 双指缩放、分页起始 1/0、参数优先级与 js_param_ 偏好键）"),
     "home/components/VerticalPhoneDock.kt": ("Features/Home/VerticalPhoneDockPolicy.swift", "竖屏侧栏底栏（8/52/4dp 常量、64/56dp 宽度与水平+顶部安全边保护）"),
+    "home/components/cards/HomeStyleSingleColumnVideoCard.kt": ("Features/Home/HomeStyleSingleColumnVideoCardPolicy.swift", "单列视频卡（转场默认链、紧凑分区卡片/封面圆角回退与发布时替换 UP 名条件）"),
+    "video/ui/components/PlayerUpNextAndDrawerOverlays.kt": ("Features/Detail/PlayerUpNextAndDrawerOverlaysPolicy.swift", "播完推荐（8s 倒计时窗口、30s 最小时长、队列优先与门控）与全屏抽屉初始页签"),
+    "video/ui/section/VideoActionSection.kt": ("Features/Detail/VideoActionSectionPolicy.swift", "视频操作区（三连长按/抬手、分享文案回退、7 基础操作数与 ≥6 项收紧间距/内边距）"),
+    "video/screen/VideoDetailPhoneContent.kt": ("Features/Detail/VideoDetailPhoneContentPolicy.swift", "手机详情正文可见性（导航入场/返回预览保活、竖屏直达抑制与骨架交接规则）"),
+    "video/screen/AudioModeMusicPlayer.kt": ("Features/Detail/AudioModeMusicPlayerPolicy.swift", "听视频模式（曲目标题回退、分享标题、歌手解析与播放队列分 P/相关/歌单展开）"),
+    "video/ui/components/VideoCommentSheetHost.kt": ("Features/Detail/VideoCommentSheetHostPolicy.swift", "评论区宿主（0.60 高度/0.5 遮罩、预测返回三级目标、拖动 0.98 关闭与进度合成）"),
+    "video/ui/components/SubReplyDetailComponents.kt": ("Features/Detail/SubReplyDetailComponentsPolicy.swift", "楼中楼详情（语义标签、8/0/0/6dp 布局、滚动恢复四动作、加载更多与对话入口条件）"),
+    "audio/screen/PodcastListenPlayerPage.kt": ("Features/Audio/PodcastListenPlayerPagePolicy.swift", "播客收听页（三布局内边距 16/36/56/18dp、状态栏/导航栏开关与 12dp 紧凑间距）"),
+    "bangumi/BangumiHubContent.kt": ("Features/Bangumi/BangumiHubContentPolicy.swift", "番剧中心（海报 0.75 宽高比、网格滚动三元组编解码与频道 pager 初始/切换判定）"),
+    "bangumi/ui/player/BangumiPlayerContent.kt": ("Features/Bangumi/BangumiPlayerContentPolicy.swift", "番剧播放内容（4 展示模式、默认配置、下载进度 -1 哨兵与回复分享上下文）"),
+    "live/LiveListScreen.kt": ("Features/Live/LiveListScreenPolicy.swift", "直播列表（封面三级回退、systemCover 空回退 keyframe、分区下标映射与排序标签选项/回退）"),
+    "following/FollowingListScreen.kt": ("Features/Following/FollowingListScreenPolicy.swift", "关注列表（全选切换、批量取关文案、跳过重载、可重试错误词、分组初选与 50/320ms/3/900ms 常量）"),
 }
 
 FEATURE_AREA = {
