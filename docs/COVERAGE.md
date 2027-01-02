@@ -2,7 +2,7 @@
 
 上游 `jay3-yy/BiliPai` 共 8171 个条目、5477 个 Kotlin 文件、18 个 Gradle 模块、40 个 feature 包。本文件仅记录**功能归并覆盖**，不能作为“全量迁移完成”的证明。文件级逐项核销请以 `docs/UPSTREAM_GAP.md` 与 `docs/upstream_file_gap.csv` 为准。
 
-- 构建验证状态：**2026-01-02 全量构建通过**，最新 GitHub Actions run `746`（提交 `d393db1`，2094 个 Swift 文件约 124971 行，1888 个上游核销策略文件调用点全部接通）——`Build for device (unsigned)`、未签名 IPA 打包、`Build for iOS Simulator` 与模拟器安装启动 smoke test 全部成功；此前 run 741（`3dbe8e4`）为首次全量编译通过。
+- 构建验证状态：**2026-01-02 全量构建通过**，最新 GitHub Actions run `746`（提交 `d393db1`，2094 个 Swift 文件约 124990 行，1888 个上游核销策略文件调用点全部接通）——`Build for device (unsigned)`、未签名 IPA 打包、`Build for iOS Simulator` 与模拟器安装启动 smoke test 全部成功；此前 run 741（`3dbe8e4`）为首次全量编译通过。
 
 ## 核心模块
 
@@ -62,7 +62,7 @@
 
 - **撤回此前“全部写完”的结论**：本表是功能归并台账，不是上游文件级迁移证明。
 - 上游 `feature/` 下 40 个包共有 **1888 个 main Kotlin 文件**；当前审计结果：**已核销 1888 个（agreement 4 + download 46 + common 2 + watchlater 3 + story 4 + web 20 + comment 11 + dynamic 100 + appfunctions 2 + bangumi 48 + aicu 4 + settings 232 + live 90 + list 48 + profile 34 + personal 10 + home 226 + search 32 + onboarding 10 + login 27 + matchinfo 2 + video 580 + following 11 + audio 79 + plugin 81 + article 25 + space 36 + screenshot 8 + anime4k 16 + message 40 + cast 9 + share 10 + livesite 4 + nearby 20 + privacy 2 + widget 5 + tile 3 + wear 2 + partition 1 + category 1）**、同名/词干候选 **0 个**、其余 **0 个 open**，**未核销合计 0 个**。逐文件明细见 `docs/upstream_file_gap.csv`。
-- 当前 iOS 工程 **2094 个 Swift 文件、约 124971 行**（含上述 1888 个已核销策略文件 + 1 个策略接入注册表）；此后每次新增/核销都需同步更新 `UPSTREAM_GAP.md`，不能再以粗粒度 ◐ 宣称完成。
+- 当前 iOS 工程 **2094 个 Swift 文件、约 124990 行**（含上述 1888 个已核销策略文件 + 1 个策略接入注册表）；此后每次新增/核销都需同步更新 `UPSTREAM_GAP.md`，不能再以粗粒度 ◐ 宣称完成。
 - 剩余按缺口优先级推进：先处理与用户路径直接相关的功能文件（download/live/dynamic/video/settings/home/profile 等），再处理平台专属等效或明确标注“不迁移”的依据。
 
 ## 编译清理与构建验证结果（2026-01-02）
@@ -105,3 +105,5 @@
 - `PlayerToastPolicy.swift` → `Features/Player/PlayerModel.swift`：弹幕发送/越界提示/失败提示的 toast 文案改由 `buildPlayerToastMessage` / `buildQualityToastMessage` 产出（嵌套静态函数，审计的 called_functions 暂未计入，但 business_wired 已接通）。
 - 第四批（首页/搜索）业务接线（提交 `a32e1be`）：`HomeFeedVideoSourcePolicy` → `Features/Home/HomeFeedModel.swift`（`resolveRecommendFeedRequestIndex` 驱动 reload/shuffle/loadMore 的 freshIndex）；`SearchViewModelPolicy` → `Features/Discover/SearchScreen.swift`（`resolveSearchSubmittedQuerySpec` 归一提交词、`shouldRecordSearchHistorySpec` 控制历史记录）。
 - 审计升级：提取策略文件的嵌套/静态函数（如 `enum XxxPolicy { static func ... }`）并计入引用与函数调用检测；当前 **`business_wired = 246 / 1888`，`called_function_count > 0` 的策略文件 141 个**（含同名误报，趋势指标）。其余策略仍主要靠 `PolicyIntegrationRegistry` 保持运行时链接，后续轮次继续按模块把判定函数下沉到业务文件。
+
+- 第五批（设置补充，提交 `d0fa4de` / `0bf512c`）：`d0fa4de` 修复 `HomeFeedModel` 对 `HomeFeedVideoSourcePolicy.resolveRecommendFeedRequestIndex` 的类型限定调用（run 750 报错）；`PlaybackNetworkSettingsScreenPolicy` → `Features/Settings/PlaybackNetworkSettings.swift`（`PLAYBACK_NETWORK_DEFAULT_RESILIENT_BUFFER`、`resolvePlaybackNetworkWeakPromptDefaultSpec` 作为默认值）；`AppBackupArchiveEnginePolicy` → `Features/Settings/SettingsBackupManager.swift`（`APP_BACKUP_SCHEMA_VERSION` 作为备份 schema、`isAppBackupRestoreEntrySizeAcceptable` 校验恢复数据体积）。当前 **`business_wired = 249 / 1888`，`called_function_count > 0` 的策略文件 143 个**。
