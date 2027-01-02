@@ -2155,6 +2155,18 @@ VERIFIED_PORTS = {
     "video/ui/overlay/MiniPlayerOverlay.kt": ("Features/Detail/MiniPlayerOverlayPolicy.swift", "小窗播放器（160x90 与 16:9、缩放 0.7..1.4、左右边缘吸附与纵向边界、惯性目标、拖拽暂停、铰链约束、上下集边界、PiP 门控与位置保存键）"),
     "settings/SettingsSearchPolicy.kt": ("Features/Settings/SettingsSearchSpecPolicy.swift", "设置搜索策略（41 项 SearchTarget、结果与条目结构、settingId 小写与 path 回退、查询归一与匹配/排序分档、主题别名 40+ 关键词、settingId legacy.001 与最大 50 条）"),
     "bangumi/BangumiDetailScreen.kt": ("Features/Bangumi/BangumiDetailScreenSpecPolicy.swift", "番剧详情页（剧集列数按最小 104dp、排序 ASC/DESC、选中高亮与关键词过滤、四态分支、追番动作、进度条显隐、头部 320dp 与封面 120dp/0.75、片头遮罩 0.3..0.8）"),
+    "video/ui/section/VideoPlayerSectionPolicy.kt": ("Features/Detail/VideoPlayerSectionSpecPolicy.swift", "播放器分区策略（初始控件 false/chrome 自动隐藏已处理 true、手势六态、卡顿日志 700ms、封面淡入 200ms/表面揭示 140ms、长按解锁 1000ms 与锁定区 96dp、前台恢复延迟 80ms/超时 1200ms、封面圆角/字幕偏移/灵敏度/可定位时长解析）"),
+    "settings/screen/AnimationSettingsScreen.kt": ("Features/Settings/AnimationSettingsScreenPolicy.swift", "动画设置页（21 项设置 id 到本地化标题键映射、高级模式标题、Foldable/Glass/Touch 链接过滤、固定 Glass 链接、顶栏模糊受减动效约束）"),
+    "video/state/VideoPlayerState.kt": ("Features/Player/VideoPlayerStatePolicy.swift", "播放器状态与缓冲策略（通知 1001/通道/主题色、4MB/16MB/28MB/40MB 目标缓冲、按 Wi-Fi/低内存/弹性解析、早播上限随倍速换算加 250ms、前四分之一限流、无视频轨压到 4MB、直播与本地文件策略）"),
+    "download/DownloadManager.kt": ("Features/Download/DownloadManagerPolicy.swift", "下载管理策略（1MB 封装器采样缓冲、206 Partial Content 与 Content-Range 校验、按输入上限解析采样缓冲、Cookie 仅 https 媒体域、下载客户端按代理修订号缓存重建）"),
+    "message/ChatScreen.kt": ("Features/Message/ChatScreenPolicy.swift", "私信聊天页（16:9 大视频封面、输入坞与列表底部内边距公式、小窗最小化避让、草稿键含账号身份、账号身份回退、发送清空判定、RESUMED 5s 轮询门控、滚动跟随快照）"),
+    "settings/SettingsAssistantViewModel.kt": ("Features/Settings/SettingsAssistantViewModelPolicy.swift", "设置助手 ViewModel（计划反馈默认值、变更/整理挂起对话框含 turnId+confirmationId、发送预览、UiState 全字段、generating 判定、置顶技能启用过滤、插件禁用与代数变化重置、撤销门控、隐私锁定）"),
+    "audio/screen/ListenVideoScreen.kt": ("Features/Audio/ListenVideoScreenPolicy.swift", "听视频页（NowPlaying 与曲目映射含秒转毫秒与 artists 回退、起始曲目解析、分区偏好 reconcile 与默认分区回退、黑名单过滤、睡眠定时入口与副标题回退）"),
+    "video/ui/components/DanmakuSettingsPanel.kt": ("Features/Detail/DanmakuSettingsPanelSpecPolicy.swift", "弹幕设置面板（锚点三态、17 色表面与深浅色 alpha 表、屏蔽规则三段分区/合并/计数/徽标 99+、页签带计数、横竖屏布局与最大宽高、背板拖拽关闭阈值、九种滑条参数与预览钳制）"),
+    "bangumi/BangumiPlayerViewModel.kt": ("Features/Bangumi/BangumiPlayerViewModelPolicy.swift", "番剧播放 ViewModel（登录与 VIP 判定、缓存恢复门控含 URL 非空与已附加媒体数 0、三态与 Error 三标记、收藏夹状态集合对比、外部播放列表构建与标题/时长/封面回退、起始索引回退 0）"),
+    "bangumi/ui/player/BangumiPlayerComponents.kt": ("Features/Bangumi/BangumiPlayerComponentsPolicy.swift", "番剧播放器组件（手势五态仲裁、画质选项与当前标签、迷你与细进度条比例含缓冲值、长按 2 倍速状态切换、封面占位与迷你进度条显隐）"),
+    "watchlater/WatchLaterScreen.kt": ("Features/WatchLater/WatchLaterScreenSpecPolicy.swift", "稍后再看页（时长格式化、封面 URL 协议修复、排序图标映射、删除错误码与关键词重试、退避 850ms 指数、全部播放起点、目标回退 cid>=0、标题模板、UiState 全字段与激活重载、标题过滤）"),
+    "bangumi/BangumiPlayerScreen.kt": ("Features/Bangumi/BangumiPlayerScreenPolicy.swift", "番剧播放页（入口槽按季:集复用判定、加载占位、提示浮层按 87009/-101 分流、进入播放自动全屏门控、课程下载弹层显隐与进度比例）"),
 }
 
 FEATURE_AREA = {
