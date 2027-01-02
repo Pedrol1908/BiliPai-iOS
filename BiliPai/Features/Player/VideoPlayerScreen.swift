@@ -540,9 +540,14 @@ struct PlayerContent: View {
                     }
                 }
                 Slider(value: Binding(
-                    get: { engine.currentTime },
-                    set: { engine.seek(to: $0) }
-                ), in: 0...max(1, engine.duration))
+                    get: {
+                        Double(resolveProgressBarFractionSpec(positionMs: Int64(engine.currentTime * 1000), durationMs: Int64(engine.duration * 1000)))
+                    },
+                    set: { fraction in
+                        let targetMs = resolveSeekTargetFromFractionSpec(fraction: Float(fraction), durationMs: Int64(engine.duration * 1000))
+                        engine.seek(to: TimeInterval(targetMs) / 1000.0)
+                    }
+                ), in: 0...1)
                 .tint(BiliPalette.rose)
                 HStack(spacing: 16) {
                     Button { engine.toggle() } label: {
