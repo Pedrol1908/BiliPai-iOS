@@ -1063,6 +1063,16 @@ VERIFIED_PORTS = {
     "live/LiveRoomLayoutPolicy.kt": ("Features/Live/LiveRoomLayoutPolicy.swift", "直播房间方向/布局模式、互动窗口尺寸、分栏宽度与开播时长"),
     "video/danmaku/DanmakuConfig.kt": ("Features/Detail/DanmakuConfigPolicy.swift", "弹幕配置默认值、渲染参数换算、显示区域/行数预算与滚动时长"),
     "dynamic/DynamicBottomBarScrollPolicy.kt": ("Features/Discover/DynamicBottomBarScrollPolicy.swift", "列表底栏向下滚动隐藏、近顶显示与方向反转重新累计"),
+    "plugin/EyeProtectionPolicy.kt": ("Features/Plugin/EyeProtectionPolicy.swift", "护眼定时窗口（跨午夜）、渐变进度、休息提醒、视觉状态、遮罩透明度与状态文案"),
+    "settings/CacheClearUiPolicy.kt": ("Features/Settings/CacheClearUiPolicy.swift", "缓存清理选项、预设目标集合、自动清理状态摘要、清理前后对比与确认文案"),
+    "settings/PlaybackSettingsSelectionPolicy.kt": ("Features/Settings/PlaybackSettingsSelectionPolicy.swift", "分段选中索引/标签、省流画质上限、滑动切换阈值、默认画质/音质选项与副标题文案"),
+    "video/screen/VideoDetailReturnLoadBudgetPolicy.kt": ("Features/Detail/VideoDetailReturnLoadBudgetPolicy.swift", "已结算详情→列表返回运动预算与视觉相位（LiveMorph 不因性能降级为封面）"),
+    "settings/SettingsSearchNavigationPolicy.kt": ("Features/Settings/SettingsSearchNavigationPolicy.swift", "设置搜索结果→导航目标解析（特殊入口、场景条目与根分类回退）"),
+    "download/DownloadListQueryPolicy.kt": ("Features/Download/DownloadListQueryPolicy.swift", "下载列表筛选/排序、多词查询与分 P/合集分组键"),
+    "live/LiveCdnHealthStore.kt": ("Features/Live/LiveCdnHealthPolicy.swift", "直播 CDN 延迟 EWMA、连续故障冷却（45s/120s/300s）与按健康度排序线路"),
+    "space/SpaceDynamicLoadPolicy.kt": ("Features/Discover/SpaceDynamicLoadPolicy.swift", "空间动态展示态、搜索补拉、分页去重合并与可搜索纯文本构造"),
+    "video/ui/pager/PortraitPagerSwitchPolicy.kt": ("Features/Detail/PortraitPagerSwitchPolicy.swift", "竖屏分页提交/加载结果应用、媒体 ID、封面与暂停图标、锁定/滚动门控、进度与推荐预取合并"),
+    "video/screen/PortraitDetailPresentationPolicy.kt": ("Features/Detail/PortraitDetailPresentationPolicy.swift", "竖屏内联详情/独立分页/全屏展示条件、动画规格、评论与折叠播放器交互门控"),
 }
 
 FEATURE_AREA = {
