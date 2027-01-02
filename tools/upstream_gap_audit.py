@@ -1279,6 +1279,18 @@ VERIFIED_PORTS = {
     "video/player/PlaybackMediaNotificationProvider.kt": ("Features/Detail/PlaybackMediaNotificationPolicy.swift", "复用标准媒体通知与动作，保留应用外观和下一曲/播放/上一曲顺序"),
     "audio/lyrics/halcyon/PlayerFlowBackground.kt": ("Features/Audio/PlayerFlowBackgroundPolicy.swift", "沉浸歌词下流动背景层（动画门控与播放器活跃时漂移、14s 线性循环）"),
     "home/HomeHeroCarouselDrawerGesture.kt": ("Features/Home/HomeHeroCarouselDrawerGesturePolicy.swift", "首页头图轮播抽屉手势（RTL 反向、开启距离 touchSlop + 16dp、主 pass 首 down 检测）"),
+    "video/ui/overlay/LandscapeUpInfo.kt": ("Features/Detail/LandscapeUpInfoPolicy.swift", "横屏左上角 UP 主信息（圆形头像 + 单行省略昵称、卡片容器承载）"),
+    "plugin/bpx/PluginActivitySheet.kt": ("Features/Plugin/PluginActivitySheetPolicy.swift", "插件活动记录 Sheet（监听生命周期日志事件流、中等时间格式、空记录空态）"),
+    "video/ui/components/PiliDanmakuReportActions.kt": ("Features/Detail/PiliDanmakuReportActionsPolicy.swift", "弹幕举报提交（ID 非法直接提示；说明文本去空白；成功后按需屏蔽用户；取消透传）"),
+    "video/ui/components/CelebrationAnimations.kt": ("Features/Detail/CelebrationAnimationsPolicy.swift", "点赞爆发等庆祝动画（未降低动效与动画门控才播放；皮肤动态资源不可用回退系统图标）"),
+    "dynamic/components/DynamicCommentInputHost.kt": ("Features/Dynamic/DynamicCommentInputHostPolicy.swift", "动态评论共享输入弹层宿主（草稿键前缀+会话；发送中禁用；与底部 Sheet 为兄弟节点）"),
+    "settings/HomeLayoutPreviewPolicy.kt": ("Features/Settings/HomeLayoutPreviewPolicy.swift", "首页布局预览窗口（当前/紧凑 390x844/竖屏 900x1200/横屏 1280x800 与列数作用域匹配）"),
+    "settings/SettingsCardMotionPreview.kt": ("Features/Settings/SettingsCardMotionPreviewPolicy.swift", "卡片动效预览（本地示意场景展示开关作用，不启动播放器、不改真实页面转场状态）"),
+    "video/ui/section/OwnerDecoratedAvatar.kt": ("Features/Detail/OwnerDecoratedAvatarPolicy.swift", "UP 头像（头像框挂件 + 大会员/认证角标，角标取自已在播详情用户卡片）"),
+    "settings/SettingsFunctionIcon.kt": ("Features/Settings/SettingsFunctionIconPolicy.swift", "设置分类图标配色索引（按根分类映射共享偏好图标调色板）"),
+    "live/LiveRoomTheme.kt": ("Features/Live/LiveRoomThemePolicy.swift", "直播间深色播放配色与用户主色；菜单材质跟随液态玻璃开关，关闭原生弹窗与顶/底栏模糊"),
+    "profile/ProfileAvatarEntrance.kt": ("Features/Profile/ProfileAvatarEntrancePolicy.swift", "头像入场缩放（一次性播放；组件动效开、未降低动效、页面活跃、生命周期恢复且窗口聚焦）"),
+    "home/HomePagerCoordinator.kt": ("Features/Home/HomePagerCoordinatorPolicy.swift", "首页 Tab 程序切页协调（点击同步占有切页状态、统计在途切页、保留标签身份与对齐状态）"),
 }
 
 FEATURE_AREA = {
