@@ -2107,6 +2107,18 @@ VERIFIED_PORTS = {
     "audio/viewmodel/ListenVideoViewModel.kt": ("Features/Audio/ListenVideoViewModelPolicy.swift", "听视频库 ViewModel（状态默认值与 PLAYLISTS 分区、后台/页面暂停门控、账号切换重载与重置、索引进度与黑名单过滤计数、详情与专辑预览门控）"),
     "video/ui/components/CommunityDanmakuPackDialog.kt": ("Features/Detail/CommunityDanmakuPackDialogPolicy.swift", "社区弹幕包弹层（紧凑阈值 520dp、高度 clamp(屏高-24,260,620)、14/8 与 20/12 间距、标签上限 24、默认排序 USAGE、分页与加载更多、预览与导入规则上限）"),
     "settings/ContentDisplayPreferences.kt": ("Features/Settings/ContentDisplayPreferencesPolicy.swift", "内容显示偏好（专注隐藏统计默认 false、四开关 id 与描述键、AI 白名单按行校验正数、引擎 HEURISTIC/展示 FOLD/下载源 OFFICIAL 默认值与锚点）"),
+    "bangumi/ui/player/BangumiPlayerOverlayHost.kt": ("Features/Bangumi/BangumiPlayerOverlayHostPolicy.swift", "番剧覆盖层宿主（约 60 项入参、快进目标钳制、画质标签取接受表、倍速列表、分P前进/后退边界、不喜欢动作显隐与不支持动作文案）"),
+    "video/ui/overlay/PlayerOverlayModels.kt": ("Features/Player/PlayerOverlayModelsPolicy.swift", "播放器覆盖层模型（26 字段调试信息、五分区与资源键、软件解码三形态判定、洞察等级 ATTENTION/UNAVAILABLE/LIVE、状态文案优先级、问题阈值 10s/5s/2s、HUD 门控）"),
+    "bangumi/BangumiScreen.kt": ("Features/Bangumi/BangumiScreenSpecPolicy.swift", "番剧频道入口（initialType 默认 1、卡片转场宿主回调集、backEnabled=hubVisible、顶栏玻璃/渐进/淡出三种渲染模式判定、导航栏与状态栏内边距、搜索与返回顶部）"),
+    "search/SearchVideoFilterSheet.kt": ("Features/Discover/SearchVideoFilterSheetPolicy.swift", "搜索视频筛选（排序条 12dp 水平内边距与 4dp 底部、Miuix 紧凑高度与 40dp 最小高、平板居中判定、排序/时长/日期三组选项与重置）"),
+    "home/HomeSleepReminderOverlay.kt": ("Features/Home/HomeSleepReminderOverlayPolicy.swift", "深夜睡眠提醒宿主（显示与设置弹窗门控、460dp 最大宽、减动效淡入淡出替代滑入滑出、玻璃/水波/普通三种底色、0.8 屏高弹窗与关闭持久化）"),
+    "video/ui/overlay/LiveDanmakuOverlay.kt": ("Features/Live/LiveDanmakuOverlayPolicy.swift", "直播弹幕覆盖层（100ms 批处理、表情正则 \\[(.*?)\\]、20s 历史窗、160/80/48 容量阈值、显示区域钳制、按 sessionKey+Surface 重建与被动覆盖）"),
+    "dynamic/components/DynamicUpUpdateWindowSheet.kt": ("Features/Dynamic/DynamicUpUpdateWindowSheetPolicy.swift", "UP 主更新窗口弹层（初始预设 LAST_24_HOURS、扫描页数与取消门控、分组与成员加载拦截、摘要与时间戳格式化、状态页签与内容范围键）"),
+    "aicu/AicuScreen.kt": ("Features/Aicu/AicuScreenSpecPolicy.swift", "AI 评论页（同意状态 ACCEPTED 才拉表情并修复 URL、初始化键 uid+分类、初始化同意门控与三分类、生命周期恢复刷新、目标类型路由映射）"),
+    "settings/screen/PlaybackNetworkSettingsScreen.kt": ("Features/Settings/PlaybackNetworkSettingsScreenPolicy.swift", "播放网络设置页（CDN 偏好默认与反解、弹性缓冲同步初值、弱网提示默认 true、DoH 端点校验、三并发预设与三代理模式键、高级区折叠与底部导航栏内边距）"),
+    "search/TopicDetailScreen.kt": ("Features/Discover/TopicDetailScreenSpecPolicy.swift", "话题详情页（骨架/错误/空/列表四态判定、加载更多门控、头图 16:9 与底部安全区叠加、液态 dock 门控、双页签 ALL/HOT 与关注/发布按钮门控）"),
+    "audio/bgm/BgmDetailScreen.kt": ("Features/Audio/BgmDetailScreenPolicy.swift", "BGM 详情页（评论 VM 键 bgm-comments-id、初始化键四元组、评论初始化四条件、表情包懒加载、草稿会话推进、分享文本、登录门控与三类页签）"),
+    "video/ui/components/PlayerEpisodeMenu.kt": ("Features/Video/PlayerEpisodeMenuSpecPolicy.swift", "播放器选集菜单（三放置策略 ANCHOR_END/END_BOTTOM/CENTER、两个来源项与 w9v_part_list、页签角色 SECONDARY、反向排序与选中态语义、Popup 定位与关闭行为）"),
 }
 
 FEATURE_AREA = {
