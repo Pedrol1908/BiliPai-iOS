@@ -128,16 +128,16 @@ struct DynamicScreen: View {
                     }
                 }
             }
-            .alert("要删除这条动态吗？", isPresented: Binding(
+            .alert(deleteAlertTitle, isPresented: Binding(
                 get: { deleteEntry != nil },
                 set: { if !$0 { deleteEntry = nil } }
             )) {
-                Button("删除", role: .destructive) {
+                Button(deleteConfirmLabel, role: .destructive) {
                     if let entry = deleteEntry { Task { await deleteDynamic(entry) } }
                 }
                 Button("取消", role: .cancel) { deleteEntry = nil }
             } message: {
-                Text("动态删除后将无法恢复，请谨慎操作")
+                Text(deleteAlertMessage)
             }
             .sheet(isPresented: $showComposer) {
                 DynamicComposerSheet(api: api, vault: vault, editingID: editingID, initialText: editingText) {
@@ -403,16 +403,40 @@ struct DynamicScreen: View {
         }
     }
 
+    /// 把网络层 `DynamicEntry` 适配为策略层 `DynamicItem`（补齐 THREE_POINT_DELETE 菜单项参数）。
+    private func dynamicDeleteItem(_ entry: DynamicEntry) -> DynamicItem {
+        let id = dynamicIDString(entry) ?? entry.id
+        let dynType = BiliAPI.dynamicReactionType(entry.type).map { Int($0) }
+        let params = DynamicThreePointParams(dyn_id_str: id, dyn_type: dynType, rid_str: entry.basic?.ridStr)
+        let deleteItem = DynamicThreePointItem(type: "THREE_POINT_DELETE", label: "删除", params: params, modal: nil)
+        return DynamicItem(id_str: id, type: dynType ?? 0, visible: true, modules: DynamicModules(module_more: DynamicMoreModule(three_point_items: [deleteItem])))
+    }
+
+    private func dynamicDeleteAction(for entry: DynamicEntry) -> DynamicDeleteAction? {
+        DynamicDeletePolicy.resolveDynamicDeleteAction(dynamicDeleteItem(entry))
+    }
+
+    private var deleteAlertTitle: String {
+        deleteEntry.flatMap { dynamicDeleteAction(for: $0)?.title } ?? "要删除这条动态吗？"
+    }
+
+    private var deleteAlertMessage: String {
+        deleteEntry.flatMap { dynamicDeleteAction(for: $0)?.content } ?? "动态删除后将无法恢复，请谨慎操作"
+    }
+
+    private var deleteConfirmLabel: String {
+        deleteEntry.flatMap { dynamicDeleteAction(for: $0)?.confirmText } ?? "删除"
+    }
+
     /// 删除自己的动态（适配上游 DynamicDeletePolicy：确认弹窗 → x/dynamic/feed/operate/remove → 重新加载）
     private func deleteDynamic(_ entry: DynamicEntry) async {
-        guard let id = dynamicIDString(entry) else {
+        guard let action = dynamicDeleteAction(for: entry) else {
             likeHint = "该动态缺少 ID，无法删除"
             deleteEntry = nil
             return
         }
-        let dynType = BiliAPI.dynamicReactionType(entry.type).map { Int($0) }
         do {
-            _ = try await api.deleteDynamic(dynamicID: id, dynType: dynType, ridStr: entry.basic?.ridStr)
+            _ = try await api.deleteDynamic(dynamicID: action.dynamicId, dynType: action.dynType, ridStr: action.rid)
             deleteEntry = nil
             likeHint = "已删除动态"
             await model.load()

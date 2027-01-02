@@ -6,7 +6,7 @@
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
 - 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**249**
-- 业务 App 中直接调用策略函数的文件：**143** 个策略文件有函数被 `name(...)` 调用
+- 业务 App 中直接调用策略函数的文件：**144** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -627,7 +627,7 @@
 | `list/HistoryMemoryPolicy.kt` | `Features/Profile/HistoryMemoryPolicy.swift` | 0 |
 | `list/HistoryNavigationPolicy.kt` | `Features/Profile/HistoryNavigationPolicy.swift` | 0 |
 | `list/HistoryPaginationPolicy.kt` | `Features/Profile/HistoryPaginationPolicy.swift` | 0 |
-| `list/HistoryPagingSource.kt` | `Features/Discover/HistoryPagingPolicy.swift` | 25 |
+| `list/HistoryPagingSource.kt` | `Features/Discover/HistoryPagingPolicy.swift` | 26 |
 | `list/HistoryPersonalCard.kt` | `Features/Discover/HistoryPersonalCardPolicy.swift` | 0 |
 | `list/HistoryPlaybackPolicy.kt` | `Features/Profile/HistoryPlaybackPolicy.swift` | 0 |
 | `list/HistoryRecapCard.kt` | `Features/Discover/HistoryRecapCardPolicy.swift` | 0 |

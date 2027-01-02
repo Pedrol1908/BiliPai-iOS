@@ -254,7 +254,7 @@ dynamic/DynamicCommentLoadPolicy.kt,Features/Dynamic/DynamicCommentLoadPolicy.sw
 dynamic/DynamicCommentReplyPolicy.kt,Features/Dynamic/DynamicCommentReplyPolicy.swift,27,yes,yes,0,,0,
 dynamic/DynamicContentFilterProjection.kt,Features/Dynamic/DynamicContentFilterProjection.swift,6,yes,no,0,,0,
 dynamic/DynamicDeferredStartupPolicy.kt,Features/Dynamic/DynamicDeferredStartupPolicy.swift,5,yes,no,0,,0,
-dynamic/DynamicDeletePolicy.kt,Features/Dynamic/DynamicDeletePolicy.swift,3,yes,yes,0,,2,Core/API/BiliAPI+Discovery.swift;Features/Dynamic/DynamicScreen.swift
+dynamic/DynamicDeletePolicy.kt,Features/Dynamic/DynamicDeletePolicy.swift,3,yes,yes,1,resolveDynamicDeleteAction,2,Core/API/BiliAPI+Discovery.swift;Features/Dynamic/DynamicScreen.swift
 dynamic/DynamicDetailScreen.kt,Features/Dynamic/DynamicDetailScreenPolicy.swift,55,yes,no,0,,0,
 dynamic/DynamicDetailViewModel.kt,Features/Dynamic/DynamicDetailStatePolicy.swift,5,yes,no,0,,0,
 dynamic/DynamicFeedFilterPolicy.kt,Features/Dynamic/DynamicFeedFilterPolicy.swift,8,yes,no,0,,0,
@@ -312,7 +312,7 @@ dynamic/components/DynamicSaveImage.kt,Features/Dynamic/DynamicSaveImagePolicy.s
 dynamic/components/DynamicShareToMessageDialog.kt,Features/Dynamic/DynamicShareToMessagePolicy.swift,11,yes,no,0,,0,
 dynamic/components/DynamicSidebar.kt,Features/Dynamic/DynamicSidebarPolicy.swift,8,yes,no,0,,0,
 dynamic/components/DynamicSubReplyPreviewHost.kt,Features/Dynamic/DynamicSubReplyPreviewHostPolicy.swift,4,yes,no,0,,0,
-dynamic/components/DynamicTimePolicy.kt,Features/Dynamic/DynamicTimePolicy.swift,3,yes,yes,1,resolveDynamicAuthorTimeText,1,Features/Dynamic/DynamicScreen.swift
+dynamic/components/DynamicTimePolicy.kt,Features/Dynamic/DynamicTimePolicy.swift,3,yes,yes,2,formatPublishTime;resolveDynamicAuthorTimeText,1,Features/Dynamic/DynamicScreen.swift
 dynamic/components/DynamicTopBar.kt,Features/Dynamic/DynamicTopBarPolicy.swift,8,yes,no,0,,0,
 dynamic/components/DynamicTranslationPolicy.kt,Features/Dynamic/DynamicTranslationPolicy.swift,3,yes,no,0,,0,
 dynamic/components/DynamicUpUpdateWindowSheet.kt,Features/Dynamic/DynamicUpUpdateWindowSheetPolicy.swift,25,yes,no,0,,0,
@@ -613,7 +613,7 @@ list/HistoryMemoryCard.kt,Features/Discover/HistoryMemoryCardPolicy.swift,3,yes,
 list/HistoryMemoryPolicy.kt,Features/Profile/HistoryMemoryPolicy.swift,6,yes,no,0,,0,
 list/HistoryNavigationPolicy.kt,Features/Profile/HistoryNavigationPolicy.swift,10,yes,no,0,,0,
 list/HistoryPaginationPolicy.kt,Features/Profile/HistoryPaginationPolicy.swift,3,yes,no,0,,0,
-list/HistoryPagingSource.kt,Features/Discover/HistoryPagingPolicy.swift,10,yes,yes,3,clear;hide;restore,25,Core/API/BiliAPI+Discovery.swift;Core/API/BiliAPI+Extended.swift;Core/Playback/LastPlaybackStore.swift;Core/Playback/ListenHistoryStore.swift;Core/Playback/PlaybackProgressStore.swift;Features/Aicu/AIChatView.swift;Features/Audio/ListenHistorySheet.swift;Features/Comment/CommentSection.swift;Features/Detail/VideoDetailView.swift;Features/Dynamic/DynamicFeedModels.swift;Features/Home/FeedDismissStore.swift;Features/Home/HomeFeedModel.swift;Features/Home/HomeFeedView.swift;Features/Player/VideoPlayerScreen.swift;Features/Settings/AppearanceRecipePreviewSheet.swift;Features/Settings/AppearanceSettings.swift;Features/Settings/BlockedUpStore.swift;Features/Settings/FilterHistoryStore.swift;Features/Settings/SettingsBackupManager.swift;Features/Settings/TabBarSettings.swift;Features/Settings/WebDavBackupView.swift;Features/Space/FavFolderScreen.swift;Features/Story/StoryFeedView.swift;Features/Video/PostcardStudio.swift;Features/Video/PrivateVideoNotesSheet.swift
+list/HistoryPagingSource.kt,Features/Discover/HistoryPagingPolicy.swift,10,yes,yes,3,clear;hide;restore,26,Core/API/BiliAPI+Discovery.swift;Core/API/BiliAPI+Extended.swift;Core/Playback/LastPlaybackStore.swift;Core/Playback/ListenHistoryStore.swift;Core/Playback/PlaybackProgressStore.swift;Features/Aicu/AIChatView.swift;Features/Audio/ListenHistorySheet.swift;Features/Comment/CommentSection.swift;Features/Detail/VideoDetailView.swift;Features/Dynamic/DynamicFeedModels.swift;Features/Dynamic/DynamicScreen.swift;Features/Home/FeedDismissStore.swift;Features/Home/HomeFeedModel.swift;Features/Home/HomeFeedView.swift;Features/Player/VideoPlayerScreen.swift;Features/Settings/AppearanceRecipePreviewSheet.swift;Features/Settings/AppearanceSettings.swift;Features/Settings/BlockedUpStore.swift;Features/Settings/FilterHistoryStore.swift;Features/Settings/SettingsBackupManager.swift;Features/Settings/TabBarSettings.swift;Features/Settings/WebDavBackupView.swift;Features/Space/FavFolderScreen.swift;Features/Story/StoryFeedView.swift;Features/Video/PostcardStudio.swift;Features/Video/PrivateVideoNotesSheet.swift
 list/HistoryPersonalCard.kt,Features/Discover/HistoryPersonalCardPolicy.swift,4,yes,no,0,,0,
 list/HistoryPlaybackPolicy.kt,Features/Profile/HistoryPlaybackPolicy.swift,4,yes,no,0,,0,
 list/HistoryRecapCard.kt,Features/Discover/HistoryRecapCardPolicy.swift,5,yes,no,0,,0,
