@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**1125**
+- 已核销（ported_verified）：**1137**
 - 同名/词干候选（name_match_candidate）：**178**
-- 未核销缺口（open + name_match_candidate）：**763**
+- 未核销缺口（open + name_match_candidate）：**751**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -26,11 +26,11 @@
 | `comment` | 11 | 6 | 0 | 5 | 3 | Features/Comment + BiliAPI+CommentTranslate |
 | `common` | 2 | 2 | 0 | 0 | 0 | Core/Models + Core/Transport（分散） |
 | `download` | 46 | 35 | 2 | 11 | 9 | Features/Download |
-| `dynamic` | 100 | 60 | 12 | 40 | 28 | Features/Dynamic |
+| `dynamic` | 100 | 61 | 12 | 39 | 28 | Features/Dynamic |
 | `following` | 11 | 6 | 2 | 5 | 4 | Features/Following + Features/Space/FollowListView |
 | `home` | 226 | 162 | 12 | 64 | 47 | Features/Home |
 | `list` | 48 | 32 | 5 | 16 | 13 | Features/Space/FavFolderScreen + Features/Profile |
-| `live` | 90 | 52 | 10 | 38 | 29 | Features/Live |
+| `live` | 90 | 55 | 10 | 35 | 29 | Features/Live |
 | `livesite` | 4 | 3 | 0 | 1 | 0 | 无（仅 B 站直播；外部直播站未迁移） |
 | `login` | 27 | 17 | 1 | 10 | 5 | Features/Login + Features/Profile/QRLoginSheet |
 | `matchinfo` | 2 | 1 | 1 | 1 | 1 | Features/Esports/SeasonDetailSheet |
@@ -41,15 +41,15 @@
 | `personal` | 10 | 5 | 2 | 5 | 5 | Features/Profile/PersonalRecapView |
 | `plugin` | 81 | 36 | 3 | 45 | 22 | Features/Plugin |
 | `privacy` | 2 | 1 | 1 | 1 | 0 | Features/Settings/PrivacyLockManager |
-| `profile` | 34 | 17 | 5 | 17 | 10 | Features/Profile |
+| `profile` | 34 | 18 | 5 | 16 | 10 | Features/Profile |
 | `screenshot` | 8 | 3 | 1 | 5 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
 | `search` | 32 | 19 | 5 | 13 | 6 | Features/Discover |
-| `settings` | 232 | 97 | 26 | 135 | 63 | Features/Settings |
+| `settings` | 232 | 101 | 26 | 131 | 63 | Features/Settings |
 | `share` | 10 | 4 | 0 | 6 | 4 | Features/Share |
 | `space` | 36 | 22 | 6 | 14 | 7 | Features/Space |
 | `story` | 4 | 1 | 2 | 3 | 1 | Features/Story |
 | `tile` | 3 | 2 | 0 | 1 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 388 | 38 | 192 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 391 | 38 | 189 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 2 | 1 | 1 | 1 | Features/WatchLater |
 | `wear` | 2 | 1 | 0 | 1 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 10 | 4 | 10 | 4 | Features/Web + Features/Plugin |
@@ -256,6 +256,7 @@
 | `dynamic/components/ImagePreviewSourceAnchor.kt` | `Features/Dynamic/ImagePreviewSourceAnchorPolicy.swift` | 图片预览落位锚点（窗口矩形、真实圆角、同组图库矩形与稳定身份键） |
 | `dynamic/components/ImageRegionPolicy.kt` | `Features/Dynamic/ImageRegionPolicy.swift` | 图片预览按视口区域解码、网格合并与单块最长边 2048 限制 |
 | `dynamic/components/ImageSaveLocationPolicy.kt` | `Features/Dynamic/ImageSaveLocationPolicy.swift` | 图片保存目标判定（SAF 树 URI/MediaStore）与默认相册相对路径 |
+| `dynamic/components/LivePhotoPlayback.kt` | `Features/Dynamic/LivePhotoPlaybackPolicy.swift` | 动态实况照片播放（点击切换、循环、生命周期暂停、错误恢复与封面占位） |
 | `dynamic/components/OriginalImageFile.kt` | `Features/Dynamic/OriginalImageFilePolicy.swift` | 原图字节先落盘再预览/分区解码/保存（复用磁盘缓存快照、临时文件结束或取消时删除） |
 | `dynamic/components/UltraHdrPreviewPolicy.kt` | `Features/Dynamic/UltraHdrPreviewPolicy.swift` | Ultra HDR 预览弹窗颜色模式与 Gainmap 门槛 |
 | `dynamic/components/ZoomableImageGesturePolicy.kt` | `Features/Dynamic/ZoomableImageGesturePolicy.swift` | 图片预览单指手势按轴锁定水平分页/垂直退出/图片交互 |
@@ -475,6 +476,7 @@
 | `live/LiveChromePalette.kt` | `Features/Live/LiveChromePalette.swift` | 直播间浅/深色界面调色板（强调色/背景/表面/气泡/边框/文字） |
 | `live/LiveContentFilterProjection.kt` | `Features/Live/LiveContentFilterProjection.swift` | 直播推荐可见房间计数、自动补页门控与直播屏蔽规则匹配 |
 | `live/LiveCoverSaveDialog.kt` | `Features/Live/LiveCoverSaveDialogPolicy.swift` | 直播封面保存确认弹窗（展示标题、保存中不可重复触发、结果提示后关闭） |
+| `live/LiveDanmakuAdvancedSettings.kt` | `Features/Live/LiveDanmakuAdvancedSettingsPolicy.swift` | 直播弹幕高级设置（样式与字号预览/保存分离、文字色、大量模式、静态转滚动、固定速度） |
 | `live/LiveDanmakuDraftPolicy.kt` | `Features/Live/LiveDanmakuDraftPolicy.swift` | 直播弹幕草稿选中文本替换为表情标记并重置光标/组合区 |
 | `live/LiveDanmakuFilterPolicy.kt` | `Features/Live/LiveDanmakuFilterPolicy.swift` | 直播弹幕屏蔽规则匹配、纯表情弹幕判定与命中原因 |
 | `live/LiveDanmakuInfoPolicy.kt` | `Features/Live/LiveDanmakuInfoPolicy.swift` | 直播弹幕完整 JSON 编码与勋章名称/等级/颜色解析 |
@@ -499,6 +501,7 @@
 | `live/LivePlayerGesturePolicy.kt` | `Features/Live/LivePlayerGesturePolicy.swift` | 直播手势策略与拖动切换全屏阈值判断 |
 | `live/LivePlayerPipPolicy.kt` | `Features/Live/LivePlayerPipPolicy.swift` | 直播画中画按钮显示与后台/画中画暂停判定 |
 | `live/LiveRichDraftPolicy.kt` | `Features/Live/LiveRichDraftPolicy.swift` | 直播富文本草稿编辑投影、回复前缀剥离与残缺表情标记清理 |
+| `live/LiveRoomChat.kt` | `Features/Live/LiveRoomChatPolicy.swift` | 直播间聊天区状态（消息/醒目留言双列表、标签选中、关注、收起、垂直优先翻页） |
 | `live/LiveRoomGridCells.kt` | `Features/Live/LiveRoomGridCells.swift` | 直播房间网格按可用宽度计算列数与列宽分配 |
 | `live/LiveRoomLayoutPolicy.kt` | `Features/Live/LiveRoomLayoutPolicy.swift` | 直播房间方向/布局模式、互动窗口尺寸、分栏宽度与开播时长 |
 | `live/LiveRoomMetadataPolicy.kt` | `Features/Live/LiveRoomMetadataPolicy.swift` | 实时标题/观看数/高能榜与视频方向合并，旧快照不覆盖 |
@@ -516,6 +519,7 @@
 | `live/components/LiveDanmakuControlIcon.kt` | `Features/Live/LiveDanmakuControlIconPolicy.swift` | 直播弹幕入口复用视频字形，保留独立开启/关闭状态（E803/E802、22dp） |
 | `live/components/LiveMedalBadge.kt` | `Features/Live/LiveMedalBadgePolicy.swift` | 直播粉丝勋章文案（名称 + 粗体等级）、10sp 字号与 6/3dp 内边距 |
 | `live/components/LivePlayerStatus.kt` | `Features/Live/LivePlayerStatusPolicy.swift` | 全屏控制栏电量百分比换算与文案 |
+| `live/components/LiveSendDanmakuSheet.kt` | `Features/Live/LiveSendDanmakuSheetPolicy.swift` | 直播弹幕发送底部栏（草稿与表情共享、权限门槛提示、发送中禁用、清空与返回处理） |
 | `live/components/LiveViewerAvatar.kt` | `Features/Live/LiveViewerAvatarPolicy.swift` | 直播间观众头像规范化、空值占位、圆形裁剪与裁剪填充 |
 | `live/components/LiveVotePanel.kt` | `Features/Live/LiveVotePanelPolicy.swift` | 直播投票面板（选项票数百分比取整、总票数 0 时全 0、结束状态、我的已投选项） |
 | `livesite/LiveSite.kt` | `Features/Live/LiveSite.swift` | 第三方直播站点抽象、分类/房间/详情/画质/流模型 |
@@ -619,6 +623,7 @@
 | `profile/AccountLedgerPolicy.kt` | `Features/Profile/AccountLedgerPolicy.swift` | 硬币/经验明细类型标题与增减量 Decimal 格式化 |
 | `profile/OfficialWallpaperSelectionPolicy.kt` | `Features/Profile/OfficialWallpaperSelectionPolicy.swift` | 官方壁纸缩略图/详情图 URL 选择与归一化 |
 | `profile/ProfileAccountHeader.kt` | `Features/Profile/ProfileAccountHeaderPolicy.swift` | 个人主页顶图解析（图片集合非空优先；否则日/夜间图按主题选择） |
+| `profile/ProfileAccountRepository.kt` | `Features/Profile/ProfileAccountRepositoryPolicy.swift` | 账号资料字段提交（昵称/性别/生日映射、账号切换与未登录校验、头像上传与错误提示） |
 | `profile/ProfileAvatarEntrance.kt` | `Features/Profile/ProfileAvatarEntrancePolicy.swift` | 头像入场缩放（一次性播放；组件动效开、未降低动效、页面活跃、生命周期恢复且窗口聚焦） |
 | `profile/ProfileBackgroundMotion.kt` | `Features/Profile/ProfileBackgroundMotion.swift` | 个人中心页头背景源高度/可见高度帧计算 |
 | `profile/ProfileChromePolicy.kt` | `Features/Profile/ProfileChromePolicy.swift` | 个人中心头图/内容区配色、不透明表面与头图顶栏图标颜色判定 |
@@ -674,6 +679,7 @@
 | `settings/CardTransitionMethodLabels.kt` | `Features/Settings/CardTransitionMethodLabels.swift` | 卡片转场方式枚举、设置 ID 与标签 |
 | `settings/DarkThemeSchedule.kt` | `Features/Settings/DarkThemeSchedule.swift` | 深色主题定时区间判断、时间格式化与区间归一化 |
 | `settings/DarkThemeStyle.kt` | `Features/Settings/DarkThemeStyle.swift` | 深色主题样式普通黑/AMOLED 纯黑枚举与 fromValue |
+| `settings/DonationPreviewContainer.kt` | `Features/Settings/DonationPreviewContainerPolicy.swift` | 赞赏码预览展开动画（紧凑/预览锚点插值、低模糊预算降级、降低动效直切、空白收起） |
 | `settings/DonationPreviewMotion.kt` | `Features/Settings/DonationPreviewMotion.swift` | 赞赏码预览容器尺寸按进度插值 |
 | `settings/DonationQrResource.kt` | `Features/Settings/DonationQrResource.swift` | 赞赏码渠道枚举与资源名映射 |
 | `settings/DonationQrSaver.kt` | `Features/Settings/DonationQrSaverPolicy.swift` | 赞赏码以原始 JPEG 字节写入相册 Pictures/BiliPai，失败清理、取消透传 |
@@ -703,6 +709,7 @@
 | `settings/SettingsRootCategoryPolicy.kt` | `Features/Settings/SettingsRootCategoryPolicy.swift` | 设置根分类规范化、导航/搜索目标映射与根分类属性 |
 | `settings/SettingsScreenPolicy.kt` | `Features/Settings/SettingsScreenPolicy.swift` | 设置页底栏滚动显隐、返回目标优先级与底栏预留高度 |
 | `settings/SettingsSearchFocusPolicy.kt` | `Features/Settings/SettingsSearchFocusPolicy.swift` | 设置搜索焦点 ID 常量、滚动定位键与场景详情焦点解析 |
+| `settings/SettingsSearchLocalization.kt` | `Features/Settings/SettingsSearchLocalizationPolicy.swift` | 设置搜索项标题本地化映射（settingId → 标题键；未知返回 nil；覆盖导航/助手/动画等条目） |
 | `settings/SettingsSearchNavigationPolicy.kt` | `Features/Settings/SettingsSearchNavigationPolicy.swift` | 设置搜索结果→导航目标解析（特殊入口、场景条目与根分类回退） |
 | `settings/SettingsSectionFocus.kt` | `Features/Settings/SettingsSectionFocusPolicy.swift` | 设置分组焦点定位与来源/目标页并存时的清除门控 |
 | `settings/SettingsSelectionComponents.kt` | `Features/Settings/SettingsSelectionComponentsPolicy.swift` | 设置单选偏好项标题截断全角冒号前部分、选项映射与共享前导内容槽 |
@@ -718,6 +725,7 @@
 | `settings/ThemePreviewCoverArt.kt` | `Features/Settings/ThemePreviewCoverArtPolicy.swift` | 主题配色预览封面插画参数（城市/声波变体、渐变色与柱高序列） |
 | `settings/ThemeStylePalettePreview.kt` | `Features/Settings/ThemeStylePalettePreviewPolicy.swift` | 色彩风格三色小样版式（22dp 圆形、主色/第三色/主色容器三区与描边） |
 | `settings/WallpaperCompatibilitySettings.kt` | `Features/Settings/WallpaperCompatibilitySettingsPolicy.swift` | 壁纸取色兼容性设置（壁纸生成调色板、手动色种、系统壁纸选择、软件解码与取消透传） |
+| `settings/WallpaperEffectSliderControls.kt` | `Features/Settings/WallpaperEffectSliderControlsPolicy.swift` | 壁纸模糊度与压暗滑杆（拖动只更新预览草稿、松手保存、范围钳制与恢复默认） |
 | `settings/WallpaperPaletteEditor.kt` | `Features/Settings/WallpaperPaletteEditorPolicy.swift` | 壁纸取色调色板编辑（按色彩角色覆盖、十六进制文本、亮度前景判定、恢复默认） |
 | `settings/diagnostics/PerformanceCaptureConsentContent.kt` | `Features/Settings/PerformanceCaptureConsentPolicy.swift` | 性能采集知情说明（采集时长/标记锁定/记录范围/隐私边界与排版规格） |
 | `settings/diagnostics/PerformanceReportPreviewDialog.kt` | `Features/Settings/PerformanceReportPreviewDialogPolicy.swift` | 性能报告预览弹窗（内容区滚动、标题与操作区由共用弹窗保留、复制/分享入口） |
@@ -728,6 +736,7 @@
 | `settings/policy/VisualEffectTogglePolicy.kt` | `Features/Settings/VisualEffectTogglePolicy.swift` | 顶栏模糊/渐进模糊与底栏模糊/液态玻璃开启时互斥、关闭保留对方状态 |
 | `settings/screen/BlockedListFileService.kt` | `Features/Settings/BlockedListFileService.swift` | 黑名单 JSON 文件导出/导入与 bilipai-blocked-ups-<epochMs>.json 文件名 |
 | `settings/screen/CommentArchivePolicy.kt` | `Features/Settings/CommentArchivePolicy.swift` | 由评论 oid/type 生成视频/专栏/动态原内容地址 |
+| `settings/screen/DarkThemeSchedulePreference.kt` | `Features/Settings/DarkThemeSchedulePreferencePolicy.swift` | 深色模式定时开关（起止时间、跨午夜区间判定、时间选择弹窗确认与 HH:mm 格式化） |
 | `settings/screen/LoginActivitySettingsScreen.kt` | `Features/Settings/LoginActivitySettingsScreenPolicy.swift` | 登录活动设置页（按账号身份加载、空态、当前设备标记、底部导航栏内边距与身份切换刷新） |
 | `settings/screen/SettingsCategoryBreadcrumb.kt` | `Features/Settings/SettingsCategoryBreadcrumbPolicy.swift` | Miuix 设置分类面包屑（设置 / 分类标题），仅 Miuix 风格显示 |
 | `settings/screen/SettingsCategoryScreen.kt` | `Features/Settings/SettingsCategoryScreenPolicy.swift` | 设置分类屏参数（根分类、返回、强制单栏内容、各分类入口回调路由） |
@@ -912,6 +921,7 @@
 | `video/screen/VideoDetailEntryTransitionObserver.kt` | `Features/Detail/VideoDetailEntryTransitionObserverPolicy.swift` | 详情入场转场完成判定（入口生命周期内锁存完成；兜底超时推导） |
 | `video/screen/VideoDetailEntryWorkHandoff.kt` | `Features/Detail/VideoDetailEntryWorkHandoffPolicy.swift` | 转场后按帧错峰放行播放/评论/推荐；评论与推荐不等待视频首帧 |
 | `video/screen/VideoDetailFavoriteFolderOverlayAdapter.kt` | `Features/Detail/VideoDetailFavoriteFolderOverlayPolicy.swift` | 详情收藏夹浮层仅可见时订阅并显示文件夹/加载/选中/保存状态 |
+| `video/screen/VideoDetailInlineCollapseMotion.kt` | `Features/Detail/VideoDetailInlineCollapseMotionPolicy.swift` | 详情内联播放器折叠高度（折叠进度、顶部安全区、剧场舞台高度、共享返回展开） |
 | `video/screen/VideoDetailInlineScrollRecovery.kt` | `Features/Detail/VideoDetailInlineScrollRecovery.swift` | 全屏退出停止残留滚动与空闲半页错位修正 |
 | `video/screen/VideoDetailParentUiSnapshot.kt` | `Features/Detail/VideoDetailParentUiSnapshotPolicy.swift` | 推荐行锚点重排恢复、父页 UI 快照与嵌套返回导航释放门控 |
 | `video/screen/VideoDetailPlaybackErrorNotice.kt` | `Features/Detail/VideoDetailPlaybackErrorNoticePolicy.swift` | 播放错误重试按钮可用性与文案选择 |
@@ -983,6 +993,7 @@
 | `video/ui/components/DanmakuSettingsPanelFrame.kt` | `Features/Detail/DanmakuSettingsPanelFramePolicy.swift` | 视频/直播共用弹幕面板外壳（12dp 圆角 + 玻璃圆角、低模糊预算强制降级） |
 | `video/ui/components/DanmakuSettingsSlider.kt` | `Features/Detail/DanmakuSettingsSliderPolicy.swift` | 弹幕参数滑杆（标题/当前值/恢复同排；拖动预览与松手保存独立；可选销毁时提交） |
 | `video/ui/components/DanmakuToolbarBubbleShape.kt` | `Features/Detail/DanmakuToolbarBubbleShapePolicy.swift` | 弹幕工具气泡箭头方向/圆角/半底宽与 X 坐标钳制 |
+| `video/ui/components/EmotePanelSheet.kt` | `Features/Detail/EmotePanelSheetPolicy.swift` | 表情面板底部 Sheet（按包切换、自适应列数、插入草稿、加载错误重试、选择后保持展开） |
 | `video/ui/components/EpisodeListNavigationActions.kt` | `Features/Detail/EpisodeListNavigationPolicy.swift` | 合集/分P 回顶回底预跳索引、边界回弹参数与按钮可用性 |
 | `video/ui/components/EpisodeSheetLayoutPolicy.kt` | `Features/Detail/EpisodeSheetLayoutPolicy.swift` | 选集弹层按横竖屏 0.85/0.6 比例与 480/560 上限计算高度 |
 | `video/ui/components/EpisodeSortTransition.kt` | `Features/Detail/EpisodeSortTransition.swift` | 分P/合集排序切换时的位移方向（倒序 -1，其余 1） |
@@ -1036,6 +1047,7 @@
 | `video/ui/components/VideoCommentLoadError.kt` | `Features/Detail/VideoCommentLoadErrorPolicy.swift` | 评论区加载错误居中排版规范（左右 24dp/上下 16dp/间距 12dp、错误色标题 + 重试按钮） |
 | `video/ui/components/VideoCommentSkeletonSlots.kt` | `Features/Detail/VideoCommentSkeletonSlotsPolicy.swift` | 评论骨架独立槽位常量、动画参数与最小槽位数 |
 | `video/ui/components/VideoCommentVoteCard.kt` | `Features/Detail/VideoCommentVoteCardPolicy.swift` | 评论投票卡（选项百分比取整、总票数、我的已投选项、截止状态与投票弹窗入口） |
+| `video/ui/components/VideoControlCenterMotion.kt` | `Features/Detail/VideoControlCenterMotionPolicy.swift` | 视频控制中心面板拖拽动效（位移映射进度、松手收起、变换原点、高度约束与动效开关） |
 | `video/ui/components/VideoScreenshotSharePrompt.kt` | `Features/Detail/VideoScreenshotSharePolicy.swift` | 截图进行中/待分享门控与保存后的回调/分享弹窗路由 |
 | `video/ui/components/VideoSettingsPanelActionPolicy.kt` | `Features/Player/VideoSettingsPanelActionPolicy.swift` | 按宽度档位返回设置面板按钮高度/最小宽度/内边距/图标尺寸 |
 | `video/ui/feedback/LikeBurstAnchor.kt` | `Features/Detail/LikeBurstAnchorPolicy.swift` | 按钮锚点槽位（代际号防竞态清除、3500ms 延迟）与动作锚点登记表 |
@@ -1271,7 +1283,7 @@
 - `download/DownloadWorker.kt`（13145 B）
 - …其余 3 个见 CSV
 
-### `dynamic`（未核销 40 / 共 100）
+### `dynamic`（未核销 39 / 共 100）
 
 - `dynamic/DynamicViewModel.kt`（195287 B）
 - `dynamic/components/ImagePreviewDialog.kt`（185959 B） [platform_hint: android_compose_ui]
@@ -1281,7 +1293,7 @@
 - `dynamic/components/DynamicPublishComposer.kt`（53134 B）
 - `dynamic/components/DynamicCommentSheet.kt`（50845 B） [platform_hint: android_compose_ui]
 - `dynamic/components/DynamicRichTextPolicy.kt`（49401 B）
-- …其余 32 个见 CSV
+- …其余 31 个见 CSV
 
 ### `following`（未核销 5 / 共 11）
 
@@ -1315,7 +1327,7 @@
 - `list/HistoryRecapCard.kt`（18322 B） [platform_hint: android_compose_ui]
 - …其余 8 个见 CSV
 
-### `live`（未核销 38 / 共 90）
+### `live`（未核销 35 / 共 90）
 
 - `live/LivePlayerScreen.kt`（175844 B） [platform_hint: android_compose_ui]
 - `live/LivePlayerViewModel.kt`（103426 B）
@@ -1325,7 +1337,7 @@
 - `live/components/LiveInteractionSheets.kt`（27412 B）
 - `live/LiveAreaDetailScreen.kt`（23785 B） [platform_hint: android_compose_ui]
 - `live/LiveAreaScreen.kt`（22868 B） [platform_hint: android_compose_ui]
-- …其余 30 个见 CSV
+- …其余 27 个见 CSV
 
 ### `livesite`（未核销 1 / 共 4）
 
@@ -1407,7 +1419,7 @@
 
 - `privacy/PrivacyAuthenticationPrompt.kt`（4722 B）
 
-### `profile`（未核销 17 / 共 34）
+### `profile`（未核销 16 / 共 34）
 
 - `profile/ProfileScreen.kt`（342465 B） [platform_hint: android_compose_ui]
 - `profile/ProfileViewModel.kt`（69196 B）
@@ -1417,7 +1429,7 @@
 - `profile/OfficialWallpaperSheet.kt`（22106 B） [platform_hint: android_compose_ui]
 - `profile/ProfileAvatarExpansion.kt`（15820 B）
 - `profile/ProfileIdentityHeader.kt`（12917 B）
-- …其余 9 个见 CSV
+- …其余 8 个见 CSV
 
 ### `screenshot`（未核销 5 / 共 8）
 
@@ -1439,7 +1451,7 @@
 - `search/SearchTopBar.kt`（24324 B） [platform_hint: android_compose_ui]
 - …其余 5 个见 CSV
 
-### `settings`（未核销 135 / 共 232）
+### `settings`（未核销 131 / 共 232）
 
 - `settings/screen/PlaybackSettingsScreen.kt`（300210 B） [platform_hint: android_compose_ui]
 - `settings/highlights/UpdateHighlightPolicy.kt`（220870 B）
@@ -1449,7 +1461,7 @@
 - `settings/SettingsAssistantScreen.kt`（135569 B） [platform_hint: android_compose_ui]
 - `settings/SettingsAdditionalDirectory.kt`（125586 B）
 - `settings/SettingsAssistantViewModel.kt`（105763 B）
-- …其余 127 个见 CSV
+- …其余 123 个见 CSV
 
 ### `share`（未核销 6 / 共 10）
 
@@ -1482,7 +1494,7 @@
 
 - `tile/BackgroundAudioTileService.kt`（10480 B） [platform_hint: android_service]
 
-### `video`（未核销 192 / 共 580）
+### `video`（未核销 189 / 共 580）
 
 - `video/viewmodel/VideoPlaybackViewModel.kt`（583839 B）
 - `video/ui/section/VideoPlayerSection.kt`（391531 B）
@@ -1492,7 +1504,7 @@
 - `video/player/MiniPlayerManager.kt`（229973 B）
 - `video/ui/components/ReplyComponents.kt`（203360 B） [platform_hint: android_compose_ui]
 - `video/danmaku/DanmakuManager.kt`（161343 B）
-- …其余 184 个见 CSV
+- …其余 181 个见 CSV
 
 ### `watchlater`（未核销 1 / 共 3）
 

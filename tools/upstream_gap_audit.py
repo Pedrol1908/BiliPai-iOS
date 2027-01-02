@@ -1423,6 +1423,18 @@ VERIFIED_PORTS = {
     "dynamic/components/DynamicFeedSkeletonCard.kt": ("Features/Dynamic/DynamicFeedSkeletonCardPolicy.swift", "动态首屏骨架卡（固定 6 张、扫光渐变、头像圆/昵称条/正文行/媒体区结构规格）"),
     "home/components/cards/VideoCardShellReturnChrome.kt": ("Features/Home/VideoCardShellReturnChromePolicy.swift", "源卡信息区返回 chrome（仅 chrome 透明度；快速返回跳过；横卡随主进度移动；绘制阶段读所有权）"),
     "video/ui/overlay/AspectRatioPanel.kt": ("Features/Detail/AspectRatioPanelPolicy.swift", "画面比例选择面板（左侧滑入、比例选项选中、纵向拖动收起、背景遮罩）"),
+    "profile/ProfileAccountRepository.kt": ("Features/Profile/ProfileAccountRepositoryPolicy.swift", "账号资料字段提交（昵称/性别/生日映射、账号切换与未登录校验、头像上传与错误提示）"),
+    "live/LiveRoomChat.kt": ("Features/Live/LiveRoomChatPolicy.swift", "直播间聊天区状态（消息/醒目留言双列表、标签选中、关注、收起、垂直优先翻页）"),
+    "settings/DonationPreviewContainer.kt": ("Features/Settings/DonationPreviewContainerPolicy.swift", "赞赏码预览展开动画（紧凑/预览锚点插值、低模糊预算降级、降低动效直切、空白收起）"),
+    "settings/WallpaperEffectSliderControls.kt": ("Features/Settings/WallpaperEffectSliderControlsPolicy.swift", "壁纸模糊度与压暗滑杆（拖动只更新预览草稿、松手保存、范围钳制与恢复默认）"),
+    "video/screen/VideoDetailInlineCollapseMotion.kt": ("Features/Detail/VideoDetailInlineCollapseMotionPolicy.swift", "详情内联播放器折叠高度（折叠进度、顶部安全区、剧场舞台高度、共享返回展开）"),
+    "video/ui/components/EmotePanelSheet.kt": ("Features/Detail/EmotePanelSheetPolicy.swift", "表情面板底部 Sheet（按包切换、自适应列数、插入草稿、加载错误重试、选择后保持展开）"),
+    "settings/SettingsSearchLocalization.kt": ("Features/Settings/SettingsSearchLocalizationPolicy.swift", "设置搜索项标题本地化映射（settingId → 标题键；未知返回 nil；覆盖导航/助手/动画等条目）"),
+    "live/LiveDanmakuAdvancedSettings.kt": ("Features/Live/LiveDanmakuAdvancedSettingsPolicy.swift", "直播弹幕高级设置（样式与字号预览/保存分离、文字色、大量模式、静态转滚动、固定速度）"),
+    "settings/screen/DarkThemeSchedulePreference.kt": ("Features/Settings/DarkThemeSchedulePreferencePolicy.swift", "深色模式定时开关（起止时间、跨午夜区间判定、时间选择弹窗确认与 HH:mm 格式化）"),
+    "live/components/LiveSendDanmakuSheet.kt": ("Features/Live/LiveSendDanmakuSheetPolicy.swift", "直播弹幕发送底部栏（草稿与表情共享、权限门槛提示、发送中禁用、清空与返回处理）"),
+    "dynamic/components/LivePhotoPlayback.kt": ("Features/Dynamic/LivePhotoPlaybackPolicy.swift", "动态实况照片播放（点击切换、循环、生命周期暂停、错误恢复与封面占位）"),
+    "video/ui/components/VideoControlCenterMotion.kt": ("Features/Detail/VideoControlCenterMotionPolicy.swift", "视频控制中心面板拖拽动效（位移映射进度、松手收起、变换原点、高度约束与动效开关）"),
 }
 
 FEATURE_AREA = {
