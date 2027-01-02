@@ -2011,6 +2011,18 @@ VERIFIED_PORTS = {
     "article/ArticleReadingStore.kt": ("Features/Article/ArticleReadingStorePolicy.swift", "文章阅读存储（article_reading 偏好、16/100 默认值、最近 100 篇/集合滚动与位置 -1/0 解析）"),
     "video/ui/components/VideoActionFeedbackHost.kt": ("Features/Detail/VideoActionFeedbackHostPolicy.swift", "操作反馈宿主（3 锚点对齐、强调/普通两套尺寸与底透明度、0.92/0.96 缩放与 0.98 文字 alpha）"),
     "message/MessageGlassSurface.kt": ("Features/Message/MessageGlassSurfaceMetricsPolicy.swift", "消息玻璃气泡（动态着色+壁纸门控、y 分数钳制 0.5、2% 屏高量化与暗亮 0.25/0.40 边框）"),
+    "dynamic/components/RepostDialog.kt": ("Features/Dynamic/RepostDialogPolicy.swift", "转发弹层（2000 字上限、0.85 屏高、发布中禁关闭/勾选、@ 追加长度校验、话题需文中含 #名称# 与失败恢复）"),
+    "settings/SpacePrivacyViewModel.kt": ("Features/Settings/SpacePrivacyViewModelPolicy.swift", "空间隐私（差异 changes、加载三门控与未登录提示、修改/保存门控、保存成功/失败保留草稿文案）"),
+    "live/components/LiveMatchBracket.kt": ("Features/Esports/LiveMatchBracketLogicPolicy.swift", "赛事对阵图（208x184/240/200 几何、比分显示 status∈2..3 或胜者、胜者加粗、待定/破折号与评分按钮门控）"),
+    "article/ArticleCollectionNavigation.kt": ("Features/Article/ArticleCollectionNavigationLogicPolicy.swift", "文章合集导航（≥400dp 横排否则纵排、五种提示态、位置文案与前后篇资源键）"),
+    "privacy/PrivacyAuthenticationPrompt.kt": ("Features/Settings/PrivacyAuthenticationPromptPolicy.swift", "隐私解锁（API 28..29 走系统凭据、取消类错误码统一文案、两种原因不可用提示与凭据确认结果）"),
+    "video/ui/overlay/BottomRightControls.kt": ("Features/Player/BottomRightControlsSpecPolicy.swift", "横屏右下控制组（倍速/画质/比例三按钮、菜单互斥与画质收起、TopStart/TopEnd 对齐与居中倍速菜单）"),
+    "dynamic/components/DynamicShareToMessageDialog.kt": ("Features/Dynamic/DynamicShareToMessagePolicy.swift", "动态分享到消息（卡片 JSON 字段、type17 源 11/否则 2、正文 120 字与标题回退、群聊/私聊展示名与成功文案键）"),
+    "home/HomePublishTimePrefetch.kt": ("Features/Home/HomePublishTimePrefetchLogicPolicy.swift", "发布时间预取（150ms 节流、跳步=列数×2、飞速滑过清空目标与五条跳过条件）"),
+    "dynamic/components/DynamicAuthorSearchDialog.kt": ("Features/Dynamic/DynamicAuthorSearchDialogPolicy.swift", "动态作者搜索弹窗（初始关键词重建状态、匹配重算与查询变化重置列表、标题/关闭资源键）"),
+    "profile/ProfileLayoutPolicy.kt": ("Features/Profile/ProfileLayoutSpecPolicy.swift", "个人页布局（9 布局 token 与 4 卡片 token、0.92 宽屏缩放、800/900/1000 参考屏高、头像/统计公式与平板视差/列数/侧栏宽）"),
+    "live/components/LiveRoomSheetHost.kt": ("Features/Live/LiveRoomSheetHostPolicy.swift", "直播间弹层宿主（横屏或屏宽≥600dp 走 SideSheet，否则底部弹层）"),
+    "plugin/googlecast/GoogleCastRouteManager.kt": ("Features/Plugin/GoogleCastRouteManagerPolicy.swift", "Google Cast 路由发现（8000ms 扫描窗、API≥37 局域网权限门控、路由映射与 A2DP/默认标记、routeId 去重）"),
 }
 
 FEATURE_AREA = {
