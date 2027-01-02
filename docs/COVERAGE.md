@@ -86,4 +86,14 @@
 - 修复编译错误 1 处：`RuleFilter.swift` 中 `upMid` 参数由 `Int` 转 `Int64`。
 - 第二批批量接入（提交 9a54cfc / 54dd4eb / d393db1）：新增 `App/PolicyIntegrationRegistry.swift`（37 个模块、1832 个策略文件入口，生成 `String(reflecting: ...)` 注册表；泛型类型以 `HomeStateProjection<Int, Int>`、`SettingsEditState<Int>`、`SpaceContributionPage<String>`、`DanmakuRenderPauseState<String>`、`PortraitPrefetchWindowExecutor<Int>`、`ReplyProjectionContent<String>` 特化，泛型函数 `withNearbySocket` 以 `NSObject`/`Int` 特化探针引用，`SearchTrendingPolicy` 改引用非泛型 `resolveSearchTrendingFailureMessage`）；`DiagnosticsView.swift` 新增「策略模块接入」区块与诊断文案读取 `PolicyIntegrationRegistry.moduleCount` / `totalSymbolCount`。
 - 验证：CI run 746（`d393db1`）全量成功；Release 二进制由 28,758,992 字节增至 **34,249,360 字节**，且 `PolicyIntegrationRegistry`、`PLAYBACK_MINI_PLAYER`、`PlayCircleOutline`、`AdFilterPluginSpecConfig`、`DownloadManagerPolicyPartialContent`、`VideoPlayerOverlaySpecCastSignature` 均出现在二进制中。
-- 说明：1832 个新增接入为「注册/运行时入口引用」级接线（类型元数据与符号进入二进制并可被诊断页读取），其中 6 个模块为业务逻辑调用级接线；后续可按模块继续把策略判定函数下沉到业务路径。
+- 说明：1832 个新增接入为「注册/运行时入口引用」级接线（类型元数据与符号进入二进制并可被诊断页读取），其中第一批 6 个模块为业务逻辑调用级接线；后续按模块继续把策略判定函数下沉到业务路径。
+
+### 业务调用深度审计与第二批（设置优先）
+
+- `tools/call_site_audit.py` 新增两列：`business_wired`（排除 `App/PolicyIntegrationRegistry.swift` 后从业务 App 文件可达的策略文件数）与 `called_function_count`（策略文件声明的函数在业务 App 文件中以 `name(...)` 被调用的数量）。当前 `business_wired = 64`（1888 中通过注册表接通 1888）。
+- 第二批设置模块业务接线（提交 `1f38716`）：
+  - `AppUpdateCheckerPolicy.swift` → `Features/Onboarding/AppUpdateModel.swift`：`APP_UPDATE_RELEASES_API`、`APP_UPDATE_CALL_TIMEOUT_MS`、`normalizeAppVersionTag`、`isAppPrereleaseVersion`、`isRemoteAppVersionNewer`。
+  - `HapticScenePreferencePolicy.swift` → `Features/Settings/HapticSettings.swift`：`resolveHapticScenePreferenceSpec`（场景有效开关）、`resolveHapticSceneToggle`（`setScene`）、`resolveHapticScenesEffective`（`effectiveScenes`）。
+  - `MessageNotificationSettingsStorePolicy.swift` / `MessageNotificationSettingsScreenPolicy.swift` → `Features/Settings/MessageNotificationSettings.swift`：`resolveMessageNotificationModeSpec`（`resolvedModeSpec`）、`shouldOpenSystemNotificationSettingsSpec`（跳转系统设置按钮门控）。
+  - `CommentBlockPreferencePolicy.swift` → `Features/Settings/CommentBlockSettingsView.swift`：`resolveCommentBlockLevelIncrease`、`resolveCommentBlockPreferenceSpec`（启用判定与规则统计）。
+- 目前 `called_function_count > 0` 的策略文件共 19 个（含上述与第一批 6 个模块）。
