@@ -1195,6 +1195,18 @@ VERIFIED_PORTS = {
     "profile/ProfileLedgerNavigation.kt": ("Features/Profile/ProfileLedgerNavigationPolicy.swift", "个人中心明细/评论入口菜单动作（按可用回调动态生成）"),
     "comment/dualengine/DualEngineRuntime.kt": ("Features/Comment/DualEngineRuntimePolicy.swift", "双引擎运行时安装契约（模型目录、批量评分闭包注入与就绪检查）"),
     "video/ui/components/VideoCommentLoadError.kt": ("Features/Detail/VideoCommentLoadErrorPolicy.swift", "评论区加载错误居中排版规范（左右 24dp/上下 16dp/间距 12dp、错误色标题 + 重试按钮）"),
+    "video/ui/components/CoinDialog.kt": ("Features/Detail/CoinDialogPolicy.swift", "投币数量合法性（1..剩余可投上限，不超过余额）、默认上限 2 与弹窗可见/内容键门控"),
+    "search/SearchActivity.kt": ("Features/Discover/SearchActivityPolicy.swift", "显式搜索入口（OCR/外部工具）转发 ACTION_SEARCH 查询并结束当前入口"),
+    "message/MessageAppScaffold.kt": ("Features/Message/MessageAppScaffoldPolicy.swift", "消息页复用根容器静态壁纸与内容合成，不在列表内创建第二套媒体渲染器"),
+    "video/screen/VideoDetailScreenContent.kt": ("Features/Detail/VideoDetailScreenContentPolicy.swift", "详情屏路由 sheet 宿主组合（过渡帧提供者、路由动效、全屏模式、背景透明度）"),
+    "settings/ui/SettingsPinnedChromeLayout.kt": ("Features/Settings/SettingsPinnedChromeLayoutPolicy.swift", "顶部固定区与列表分层；留白参与列表滚动，视口仍覆盖顶部供模糊采样"),
+    "video/ui/components/CommentSectionNotice.kt": ("Features/Detail/CommentSectionNoticePolicy.swift", "评论主体服务端提示作为列表内容项（key/固定内容类型、16/12dp 内边距、次要文字色）"),
+    "plugin/googlecast/CastOptionsProvider.kt": ("Features/Plugin/CastReceiverPolicy.swift", "Google Cast 默认媒体接收器 ID、OptionsProvider 类名与无额外会话提供者"),
+    "live/components/LiveViewerAvatar.kt": ("Features/Live/LiveViewerAvatarPolicy.swift", "直播间观众头像规范化、空值占位、圆形裁剪与裁剪填充"),
+    "video/ui/overlay/PlaybackButtonComponents.kt": ("Features/Detail/PlaybackButtonComponentsPolicy.swift", "播放/暂停覆盖按钮图标、无障碍描述与白色着色"),
+    "live/LiveFirstFrameIcon.kt": ("Features/Live/LiveFirstFrameIconPolicy.swift", "首帧模式使用 F 字标记，24dp 网格、EvenOdd 填充、与普通封面图片图标区分"),
+    "video/ui/components/VideoCardSkeleton.kt": ("Features/Detail/VideoCardSkeletonPolicy.swift", "BGM 推荐骨架复用首页骨架剪影；动效门控忽略组件动效开关、关闭壁纸取色并启用省流态"),
+    "profile/ProfilePageLoadEffect.kt": ("Features/Profile/ProfilePageLoadEffectPolicy.swift", "账号会话刷新世代只在活跃页消费一次；已处理世代跨重挂载保留"),
 }
 
 FEATURE_AREA = {
