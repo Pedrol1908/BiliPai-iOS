@@ -1687,6 +1687,18 @@ VERIFIED_PORTS = {
     "plugin/HomeFeedAnonymizerPlugin.kt": ("Features/Plugin/HomeFeedAnonymizerPluginPolicy.swift", "首页匿名化插件（隐藏 UP 主名称/头像、占位替换、开关与说明）"),
     "settings/screen/ContentFilterHistoryScreen.kt": ("Features/Settings/ContentFilterHistoryScreenPolicy.swift", "内容过滤历史页（命中记录列表、撤销/清空确认、分组标签、空态与导航栏内边距）"),
     "video/ui/overlay/PlayerSponsorSegmentsPanel.kt": ("Features/Detail/PlayerSponsorSegmentsPanelPolicy.swift", "播放器 SponsorBlock 片段面板（片段列表、当前段高亮、分类开关、提交进度与操作）"),
+    "video/screen/PlayerAutoRotateObserver.kt": ("Features/Detail/PlayerAutoRotateObserverPolicy.swift", "播放器自动旋转观察（系统自动旋转开关、传感器角度、方向策略与全屏模式门控）"),
+    "video/ui/components/PlayerSubtitleSettingsPanel.kt": ("Features/Detail/PlayerSubtitleSettingsPanelPolicy.swift", "字幕设置面板（显示模式、字号缩放、颜色、描边、背景透明度、底部偏移与恢复默认）"),
+    "video/screen/VideoDetailFeedbackOverlayAdapter.kt": ("Features/Detail/VideoDetailFeedbackOverlayAdapterPolicy.swift", "详情反馈浮层适配（可见性、IME 与安全区内边距、赞踩选择、提交禁用与错误提示）"),
+    "plugin/GamepadOverlayHost.kt": ("Features/Plugin/GamepadOverlayHostPolicy.swift", "手柄键位提示浮层（连接时显示、虚拟光标位置钳制、按键提示与导航栏内边距）"),
+    "web/PublicWebFallbackActivity.kt": ("Features/Web/PublicWebFallbackActivityPolicy.swift", "公开网页回退容器（仅 https 外链、进度条、复制链接、外部浏览器打开与返回）"),
+    "home/components/HomeTopTabChrome.kt": ("Features/Home/HomeTopTabChromePolicy.swift", "首页顶部标签栏（标签列表、选中态、指示器、角标与宽度上限、滚动与对比度）"),
+    "audio/lyrics/halcyon/AppleCoverFlowBackground.kt": ("Features/Audio/AppleCoverFlowBackgroundPolicy.swift", "歌词封面流背景（封面饱和度滤镜、倒影渐变、缩放裁剪与无封面渐变回退）"),
+    "settings/FeedSourcePreference.kt": ("Features/Settings/FeedSourcePreferencePolicy.swift", "首页来源偏好（来源列表、启用集合、至少保留一个来源、展开收起与重置）"),
+    "audio/viewmodel/MusicViewModel.kt": ("Features/Audio/MusicStatePolicy.swift", "音乐播放状态（当前曲目/队列/播放态、歌词加载与候选、错误、循环随机与下一曲）"),
+    "download/ResumableAssetDownloader.kt": ("Features/Download/ResumableAssetDownloaderPolicy.swift", "可续传资源下载（8MB 并行阈值、最多 4 分片、Range 续传、EOF 重试与 SHA-256）"),
+    "live/LiveRoomChromeDecorations.kt": ("Features/Live/LiveRoomChromeDecorationsPolicy.swift", "直播间顶栏装饰（礼物/榜单/关注/粉丝徽标、颜色过渡与可见性）"),
+    "dynamic/components/DynamicCommentEntryBar.kt": ("Features/Dynamic/DynamicCommentEntryBarPolicy.swift", "动态评论入口栏（点赞/收藏/分享计数与激活态、评论提示、禁评与写权门控）"),
 }
 
 FEATURE_AREA = {
