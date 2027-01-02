@@ -1313,7 +1313,7 @@
 | `video/clip/VideoClipStudioPolicy.kt` | `Features/Video/VideoClipStudioPolicy.swift` | 0 |
 | `video/clip/VideoClipStudioSheet.kt` | `Features/Video/VideoClipStudioSheetPolicy.swift` | 0 |
 | `video/clip/VideoClipTransformerEngine.kt` | `Features/Detail/VideoClipTransformerEnginePolicy.swift` | 0 |
-| `video/companion/ActiveDetailPlayerViewRegistry.kt` | `Features/Player/ActiveDetailPlayerViewRegistry.swift` | 18 |
+| `video/companion/ActiveDetailPlayerViewRegistry.kt` | `Features/Player/ActiveDetailPlayerViewRegistry.swift` | 19 |
 | `video/companion/AiVideoCompanionHost.kt` | `Features/Detail/AiVideoCompanionHostPolicy.swift` | 0 |
 | `video/companion/CompanionInsightLoader.kt` | `Features/Detail/CompanionInsightLoaderPolicy.swift` | 0 |
 | `video/companion/CompanionInsightPreview.kt` | `Features/Detail/CompanionInsightPreviewPolicy.swift` | 0 |

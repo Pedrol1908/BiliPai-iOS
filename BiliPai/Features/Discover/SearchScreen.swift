@@ -26,6 +26,7 @@ final class SearchModel: ObservableObject {
     private let api: BiliAPI
     private let historyKey = "bilipai.search.history"
     private var page = 1
+    private var sessionId: Int64 = SEARCH_SESSION_ID_INITIAL
 
     init(api: BiliAPI, initialKeyword: String = "") {
         self.api = api
@@ -41,6 +42,8 @@ final class SearchModel: ObservableObject {
         errorMessage = nil
         page = 1
         hasMore = true
+        sessionId = resolveSearchSessionIdNextSpec(current: sessionId)
+        let requestSession = sessionId
         if shouldRecordSearchHistorySpec(privacyMode: IncognitoSettings.shared.enabled, recordEnabled: true) {
             history = resolveSearchHistoryImport(candidates: [q], existing: history, maxEntries: 8)
             UserDefaults.standard.set(history, forKey: historyKey)
@@ -62,8 +65,10 @@ final class SearchModel: ObservableObject {
                 hasMore = live.hasMore
             default:
                 let raw = try await api.search(keyword: q, order: order, duration: duration, pubBegin: pubBegin, pubEnd: pubEnd)
-                results = FilterHistoryStore.shared.applyVideoFilters(raw)
-                hasMore = results.count >= 20
+                if shouldApplySearchResponseSpec(responseSessionId: requestSession, currentSessionId: sessionId) {
+                    results = FilterHistoryStore.shared.applyVideoFilters(raw)
+                    hasMore = results.count >= 20
+                }
             }
         } catch {
             errorMessage = error.localizedDescription

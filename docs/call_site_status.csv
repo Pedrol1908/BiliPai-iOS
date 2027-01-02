@@ -988,7 +988,7 @@ search/SearchTrendingViewModel.kt,Features/Discover/SearchTrendingPolicy.swift,5
 search/SearchUiModels.kt,Features/Discover/SearchUiModels.swift,10,yes,yes,0,,0,
 search/SearchVideoFilterPolicy.kt,Features/Discover/SearchVideoFilterPolicy.swift,27,yes,yes,0,,0,
 search/SearchVideoFilterSheet.kt,Features/Discover/SearchVideoFilterSheetPolicy.swift,23,yes,no,0,,0,
-search/SearchViewModel.kt,Features/Discover/SearchViewModelPolicy.swift,53,yes,yes,2,resolveSearchSubmittedQuerySpec;shouldRecordSearchHistorySpec,1,Features/Discover/SearchScreen.swift
+search/SearchViewModel.kt,Features/Discover/SearchViewModelPolicy.swift,53,yes,yes,4,resolveSearchSessionIdNextSpec;resolveSearchSubmittedQuerySpec;shouldApplySearchResponseSpec;shouldRecordSearchHistorySpec,1,Features/Discover/SearchScreen.swift
 search/TopicDetailScreen.kt,Features/Discover/TopicDetailScreenSpecPolicy.swift,29,yes,no,0,,0,
 search/TopicDetailViewModel.kt,Features/Discover/TopicDetailStatePolicy.swift,5,yes,no,0,,0,
 search/TopicDetailVisualPolicy.kt,Features/Discover/TopicDetailVisualPolicy.swift,5,yes,no,0,,0,
@@ -1299,7 +1299,7 @@ video/annotation/VideoFrameAnnotationSheet.kt,Features/Detail/VideoFrameAnnotati
 video/clip/VideoClipStudioPolicy.kt,Features/Video/VideoClipStudioPolicy.swift,7,yes,no,0,,0,
 video/clip/VideoClipStudioSheet.kt,Features/Video/VideoClipStudioSheetPolicy.swift,44,yes,no,0,,0,
 video/clip/VideoClipTransformerEngine.kt,Features/Detail/VideoClipTransformerEnginePolicy.swift,4,yes,no,0,,0,
-video/companion/ActiveDetailPlayerViewRegistry.kt,Features/Player/ActiveDetailPlayerViewRegistry.swift,4,yes,yes,1,current,18,Core/API/BiliAPI+LiveRedPocket.swift;Core/API/BiliAPI+LiveVote.swift;Core/Models/LiveVoteModels.swift;Features/Audio/ListenVideoMode.swift;Features/Audio/ListenVideoModel.swift;Features/Bangumi/BangumiScreen.swift;Features/Comment/CommentSection.swift;Features/Esports/MatchGradeSheet.swift;Features/Live/LiveScreen.swift;Features/Live/LiveVoteSheet.swift;Features/Message/MessageCenterSheet.swift;Features/Settings/AppearanceSettings.swift;Features/Settings/CommentBlockSettingsView.swift;Features/Settings/DiagnosticsView.swift;Features/Settings/HapticSettings.swift;Features/Settings/MessageNotificationSettings.swift;Features/Settings/PermissionSettingsView.swift;Features/Settings/SleepReminderSettings.swift
+video/companion/ActiveDetailPlayerViewRegistry.kt,Features/Player/ActiveDetailPlayerViewRegistry.swift,4,yes,yes,1,current,19,Core/API/BiliAPI+LiveRedPocket.swift;Core/API/BiliAPI+LiveVote.swift;Core/Models/LiveVoteModels.swift;Features/Audio/ListenVideoMode.swift;Features/Audio/ListenVideoModel.swift;Features/Bangumi/BangumiScreen.swift;Features/Comment/CommentSection.swift;Features/Discover/SearchScreen.swift;Features/Esports/MatchGradeSheet.swift;Features/Live/LiveScreen.swift;Features/Live/LiveVoteSheet.swift;Features/Message/MessageCenterSheet.swift;Features/Settings/AppearanceSettings.swift;Features/Settings/CommentBlockSettingsView.swift;Features/Settings/DiagnosticsView.swift;Features/Settings/HapticSettings.swift;Features/Settings/MessageNotificationSettings.swift;Features/Settings/PermissionSettingsView.swift;Features/Settings/SleepReminderSettings.swift
 video/companion/AiVideoCompanionHost.kt,Features/Detail/AiVideoCompanionHostPolicy.swift,4,yes,no,0,,0,
 video/companion/CompanionInsightLoader.kt,Features/Detail/CompanionInsightLoaderPolicy.swift,5,yes,no,0,,0,
 video/companion/CompanionInsightPreview.kt,Features/Detail/CompanionInsightPreviewPolicy.swift,3,yes,no,0,,0,
