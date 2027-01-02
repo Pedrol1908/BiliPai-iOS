@@ -1471,6 +1471,18 @@ VERIFIED_PORTS = {
     "dynamic/components/OriginalImageRegion.kt": ("Features/Dynamic/OriginalImageRegionPolicy.swift", "原图分区解码（按视口取瓦片、2048px 上限、EXIF 旋转归一、生命周期恢复才解码）"),
     "settings/AssistantVideoResults.kt": ("Features/Settings/AssistantVideoResultsPolicy.swift", "助手视频结果列表（标题/封面/时长/播放数、点击播放、折叠展开与空态）"),
     "dynamic/components/ActionButton.kt": ("Features/Dynamic/ActionButtonPolicy.swift", "动态操作按钮（点赞/投币/收藏/分享图标与激活态、万级计数、弹性按压与计数动画）"),
+    "dynamic/components/DynamicUserLiveBadge.kt": ("Features/Dynamic/DynamicUserLiveBadgePolicy.swift", "动态作者直播中徽标（脉搏圆点动画、直播中标签、最小高度、无直播不渲染）"),
+    "video/companion/CompanionInsights.kt": ("Features/Detail/CompanionInsightsPolicy.swift", "伴侣洞察类型（评论总结/观点对照/弹幕梗解释/弹幕高能）、目标身份与弹幕峰值结构"),
+    "nearby/NearbyHandoffRuntime.kt": ("Features/Discover/NearbyHandoffRuntimePolicy.swift", "附近设备接力运行时（Android 37+ 本地网络权限、应用级单会话、持久化开关与连接数状态）"),
+    "settings/SettingsDynamicDescriptionIndex.kt": ("Features/Settings/SettingsDynamicDescriptionIndexPolicy.swift", "设置动态描述索引（按 settingId 返回状态相关描述，搜索不依赖开关状态，含列表型说明）"),
+    "dynamic/components/DynamicCreateReserveDialog.kt": ("Features/Dynamic/DynamicCreateReserveDialogPolicy.swift", "动态创建直播预约弹窗（日期/时间选择、标题、开始时间约束、提交中禁用与校验）"),
+    "video/ui/section/VideoPlayerDanmakuSettingsCallbacks.kt": ("Features/Detail/VideoPlayerDanmakuSettingsCallbacksPolicy.swift", "播放器弹幕设置回调（切换取反并写作用域、关闭即清屏、事件日志、滑杆即时预览）"),
+    "web/BrowserWebView.kt": ("Features/Web/BrowserWebViewPolicy.swift", "内置 WebView（统一移动端 UA、深浅主题上下文、短评申诉 URL 识别与滚动边界回调）"),
+    "share/ShareRichTextTools.kt": ("Features/Share/ShareRichTextToolsPolicy.swift", "发布转发共用富文本工具（@ 提及与话题保留展示文字与资源身份、表情插入、启用门控与防抖）"),
+    "dynamic/components/DynamicImageCropDialog.kt": ("Features/Dynamic/DynamicImageCropDialogPolicy.swift", "动态图片裁剪弹窗（比例选择、裁剪框钳制与最小尺寸、输出尺寸计算、确认取消与安全区）"),
+    "settings/ThemeOptionPreviewThumb.kt": ("Features/Settings/ThemeOptionPreviewThumbPolicy.swift", "外观单选示意图（浅色/深色/纯黑类型、固定尺寸圆角缩略图与调色板参数）"),
+    "settings/ExpandableThemeHomePreview.kt": ("Features/Settings/ExpandableThemeHomePreviewPolicy.swift", "可展开主题首页预览（折叠/展开、点击或拖拽收起、返回拦截、内容裁切与高度约束）"),
+    "video/ui/components/DanmakuSettingsPanelHost.kt": ("Features/Detail/DanmakuSettingsPanelHostPolicy.swift", "弹幕设置弹窗宿主（玻璃/原生分支、背后模糊、降动效退出直接 snap、返回关闭与窗格语义）"),
 }
 
 FEATURE_AREA = {
