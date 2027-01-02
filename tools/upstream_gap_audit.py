@@ -1807,6 +1807,18 @@ VERIFIED_PORTS = {
     "message/feed/LikeMeScreen.kt": ("Features/Message/LikeMeScreenPolicy.swift", "赞我的消息流（双列表、按 id 去重合并、游标/isEnd 分页与刷新状态）"),
     "settings/AiAdvancedSettingsComponents.kt": ("Features/Settings/AiAdvancedSettingsComponentsPolicy.swift", "AI 高级参数（7 项覆盖计数与额外 JSON 对象校验）"),
     "video/ui/pager/PortraitVideoEngagementSession.kt": ("Features/Detail/PortraitVideoEngagementSessionPolicy.swift", "竖屏互动会话（BV/AV 身份校验、6 种动作、强制刷新清已知与收藏夹脏检测）"),
+    "video/ui/components/VideoAspectRatio.kt": ("Features/Detail/VideoAspectRatioViewportPolicy.swift", "播放器视口比例（半屏一律 FIT、宽高/原始/限制特殊布局、16:9/4:3 信箱与 SDK34 SurfaceView 同步修复）"),
+    "home/components/TopTabStylePolicy.kt": ("Features/Home/TopTabStylePolicy.swift", "顶部标签材质与指示器（PLAIN/BLUR/LIQUID_GLASS、重复点击滚到顶、30dp/9dp 紧凑指示器与调参默认值）"),
+    "home/HomeGlassVisualPolicy.kt": ("Features/Home/HomeWallpaperZonePolicy.swift", "全局壁纸路由域（main_host 回退 tab、路由分类集合、三档渲染范围、动态壁纸低预算半衰下限 10dp）"),
+    "cast/SsdpCastClient.kt": ("Features/Plugin/SsdpCastClientPolicy.swift", "SSDP/DLNA 投屏（前台 1s/后台 5s 轮询、30s 无传输无进度判结束、STOPPED 需连续 2 次采样）"),
+    "nearby/NearbyPlaybackBridge.kt": ("Features/Discover/NearbyPlaybackBridgePolicy.swift", "设备接力队列窗口（最多 24 条/前留 6 条历史、标题 120 与 UP 48 截断、番剧/视频匹配规则）"),
+    "plugin/CdnTransferRuntime.kt": ("Features/Plugin/CdnTransferRuntimePolicy.swift", "CDN 传输运行时快照（节点活跃/封禁/冷却统计、回退续传救援计数、并行与连接数聚合）"),
+    "plugin/SponsorBlockPlaybackSession.kt": ("Features/Plugin/SponsorBlockPlaybackSessionPolicy.swift", "空降播放会话（加载重置与跳过历史清空、LOCAL_ONLY 不请求远端、本地变更触发刷新）"),
+    "message/notification/MessageNotificationChecker.kt": ("Features/Message/MessageNotificationCheckerPolicy.swift", "消息通知轮询（动态类型/空 id 跳过、置顶不计、分页 offset 不推进报错与仅 IO 重试）"),
+    "video/ui/overlay/VideoPlayerOverlayContracts.kt": ("Features/Detail/VideoPlayerOverlayContractsPolicy.swift", "播放器浮层契约默认值（字幕原生获取/已知标记、选集分页索引钳制与顺序播放）"),
+    "settings/backup/AppBackupArchiveEngine.kt": ("Features/Settings/AppBackupArchiveEnginePolicy.swift", "应用备份归档（schema 2、manifest.json、16MiB 上限、三域分类与 js 插件包路径校验）"),
+    "home/components/BottomBarMatchedLiquidChrome.kt": ("Features/Home/BottomBarMatchedLiquidChromePolicy.swift", "底栏匹配液态玻璃（横/纵向判定、TOP/BOTTOM 捕获边与 BILIPAI_TUNED 默认配置）"),
+    "settings/UiSkinCompositionPreview.kt": ("Features/Settings/UiSkinCompositionPreviewPolicy.swift", "皮肤合成预览（首页/个人页 Tab、9 图层路径解析、颜色回退与深浅前景 0x1F2329/白）"),
 }
 
 FEATURE_AREA = {
