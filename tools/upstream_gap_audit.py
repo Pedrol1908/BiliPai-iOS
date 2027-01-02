@@ -1507,6 +1507,18 @@ VERIFIED_PORTS = {
     "video/ui/components/EpisodeSelectionSheet.kt": ("Features/Detail/EpisodeSelectionSheetPolicy.swift", "选集面板（剧集列表、当前集高亮、倒序开关、展开状态与选后关闭）"),
     "video/ui/components/InteractiveChoiceOverlay.kt": ("Features/Detail/InteractiveChoiceOverlayPolicy.swift", "互动选择浮层（选项列表、选中提交 edgeId/cid、倒计时关闭与折叠为结果态）"),
     "login/BiliPaiTransferSession.kt": ("Features/Login/BiliPaiTransferSessionPolicy.swift", "扫码迁移会话状态（接收/发送模式与 7 态机、信封分片非空校验、取消透传与确认超时）"),
+    "home/HomeVideoPreviewHost.kt": ("Features/Home/HomeVideoPreviewHostPolicy.swift", "首页视频预览宿主（预览/分享/封面保存动作留在独立宿主，导航只上交点击回调；屏蔽作者确认）"),
+    "video/ui/components/LandscapeSidePanel.kt": ("Features/Detail/LandscapeSidePanelPolicy.swift", "横屏侧边面板（面板宽度、展开/收起偏移、拖动进度、松手吸附与内容裁切）"),
+    "message/notification/MessageNotificationNotifier.kt": ("Features/Message/MessageNotificationNotifierPolicy.swift", "消息通知（仅注册消息/服务两条渠道；通知带跳转路由；去重通知 ID；无权限不发送）"),
+    "nearby/NearbyQrPairing.kt": ("Features/Discover/NearbyQrPairingPolicy.swift", "附近设备二维码配对（载荷名/类型/端口/主机/PIN 与有效期；复制、关闭与方形二维码）"),
+    "dynamic/components/DynamicFilterSheet.kt": ("Features/Dynamic/DynamicFilterSheetPolicy.swift", "动态筛选面板（类型选项、选中/应用/重置、导航栏内边距与空选项禁用）"),
+    "home/HomeFeedContentProcessor.kt": ("Features/Home/HomeFeedContentProcessorPolicy.swift", "首页 feed 内容处理（按 bvid 去重、加载更多/增量刷新过滤已有项、增量刷新裁成偶数条）"),
+    "settings/LineIconColorPreference.kt": ("Features/Settings/LineIconColorPreferencePolicy.swift", "线性图标颜色偏好（跟随主题或自定义颜色、十六进制显示、预览色块、恢复默认与 IME 适配）"),
+    "live/LiveMatchGradeDialog.kt": ("Features/Live/LiveMatchGradeDialogPolicy.swift", "赛事评分弹窗（未登录引导、直播/视频/评论跳转、评分条目加载与错误态）"),
+    "video/controller/QualityManager.kt": ("Features/Player/QualityManagerPolicy.swift", "清晰度选择与回退（13 档清晰度标签、由高到低回退链、最接近目标回退与未知档位占位）"),
+    "video/ui/overlay/InlineVideoStatusBarBackdrop.kt": ("Features/Detail/InlineVideoStatusBarBackdropPolicy.swift", "内联视频状态栏背景（SDK 31 模糊门槛、遮罩透明度、模糊幅度、裁切与颜色滤镜降级）"),
+    "search/TopicDetailViewModel.kt": ("Features/Discover/TopicDetailStatePolicy.swift", "话题详情状态（详情/条目/偏移/是否更多/排序切换/发布中与错误；切换排序重置偏移重载）"),
+    "video/ui/overlay/PiliSponsorMenuSession.kt": ("Features/Detail/PiliSponsorMenuSessionPolicy.swift", "Pili SponsorBlock 菜单会话（片段行为、数据源模式、跳过按钮显隐、进度标记提交与错误提示）"),
 }
 
 FEATURE_AREA = {
