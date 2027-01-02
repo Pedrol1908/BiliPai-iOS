@@ -38,11 +38,20 @@ final class WatchLaterModel: ObservableObject {
         var failedMessage: String?
         for item in targets {
             guard let bvid = item.bvid, !bvid.isEmpty else { continue }
-            do {
-                _ = try await api.watchLaterRemove(bvid: bvid)
-                removed.insert(bvid)
-            } catch {
-                failedMessage = error.localizedDescription
+            var attempt = 0
+            var succeeded = false
+            while !succeeded && attempt < WATCH_LATER_SCREEN_SPEC_DELETE_MAX_ATTEMPTS {
+                attempt += 1
+                do {
+                    _ = try await api.watchLaterRemove(bvid: bvid)
+                    succeeded = true
+                    removed.insert(bvid)
+                } catch {
+                    failedMessage = error.localizedDescription
+                    if attempt >= WATCH_LATER_SCREEN_SPEC_DELETE_MAX_ATTEMPTS || !isRetryableWatchLaterScreenSpecDeleteError(code: 0, message: error.localizedDescription) { break }
+                    let delayMs = resolveWatchLaterScreenSpecDeleteRetryDelayMs(attempt: attempt)
+                    try? await Task.sleep(nanoseconds: UInt64(max(0, delayMs)) * 1_000_000)
+                }
             }
         }
         if !removed.isEmpty {

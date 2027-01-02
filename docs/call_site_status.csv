@@ -1859,7 +1859,7 @@ video/viewmodel/VideoSubjectSnapshot.kt,Features/Detail/VideoSubjectSnapshot.swi
 video/viewmodel/VideoSupplementViewModel.kt,Features/Detail/VideoSupplementViewModelPolicy.swift,5,yes,no,0,,0,
 watchlater/WatchLaterLayoutPolicy.kt,Features/WatchLater/WatchLaterLayoutPolicy.swift,2,yes,yes,0,,1,Features/WatchLater/WatchLaterScreen.swift
 watchlater/WatchLaterPlaybackPolicy.kt,Features/WatchLater/WatchLaterPlaybackPolicy.swift,14,yes,yes,4,applyDisplaySort;filterItems;isViewed;managementConfirmText,1,Features/WatchLater/WatchLaterScreen.swift
-watchlater/WatchLaterScreen.kt,Features/WatchLater/WatchLaterScreenSpecPolicy.swift,15,yes,yes,2,resolveWatchLaterScreenSpecSortIconName;resolveWatchLaterScreenSpecTitle,1,Features/WatchLater/WatchLaterScreen.swift
+watchlater/WatchLaterScreen.kt,Features/WatchLater/WatchLaterScreenSpecPolicy.swift,15,yes,yes,4,isRetryableWatchLaterScreenSpecDeleteError;resolveWatchLaterScreenSpecDeleteRetryDelayMs;resolveWatchLaterScreenSpecSortIconName;resolveWatchLaterScreenSpecTitle,1,Features/WatchLater/WatchLaterScreen.swift
 wear/BiliPaiWearableListenerService.kt,Features/Player/BiliPaiWearableListenerPolicy.swift,5,yes,no,0,,0,
 wear/WearRemoteProtocol.kt,Features/Player/WearRemoteProtocol.swift,10,yes,no,0,,0,
 web/AnnualReportChild.kt,Features/Web/AnnualReportChildPolicy.swift,5,yes,no,0,,0,
