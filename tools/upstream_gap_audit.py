@@ -2035,6 +2035,18 @@ VERIFIED_PORTS = {
     "widget/KeepsakeMoodWidgetProvider.kt": ("Features/Profile/KeepsakeMoodWidgetProviderPolicy.swift", "纪念情绪小组件（prefs/偏移 10000 取模、shuffle 广播、5000ms 超时、问候拼接与请求码 201/202/203）"),
     "home/HomePagerSyncEffects.kt": ("Features/Home/HomePagerSyncEffectsPolicy.swift", "首页 Pager 同步（300ms 清切换标记、顶层活跃+已对齐反向同步、静止非切换回写、SWITCH_CATEGORY 与隐藏分类回退）"),
     "personal/CompletionKeepsakeSheet.kt": ("Features/Profile/CompletionKeepsakeSheetPolicy.swift", "完结留念弹层（16/10/12/8 间距、96x60 封面 16:10、140 字反思与 3 行、保存 trim 与编辑/结局文案资源键）"),
+    "space/SpaceUpowerRankViewModel.kt": ("Features/Space/SpaceUpowerRankViewModelPolicy.swift", "UP 主充电排行（等级页签与全部 null、切级清空重载、旧响应丢弃、elec 回退映射与请求参数/错误回退）"),
+    "settings/webdav/WebDavBackupPolicy.kt": ("Features/Settings/WebDavBackupPolicySpec.swift", "WebDAV 备份策略（快照名正则、PROPFIND 块解析、保留 5/7/15/30/0、目录探测 200/207/404、401/403 文案与 URL/目录/文件名归一）"),
+    "home/HomeFeedGrid.kt": ("Features/Home/HomeFeedGridSpecPolicy.swift", "首页网格契约（常规/瀑布共享 header 跨列与 key、fullLine/items、视频卡修饰默认值与 240ms 溶散/tween 放置）"),
+    "dynamic/components/DynamicReactionSheet.kt": ("Features/Dynamic/DynamicReactionSheetPolicy.swift", "互动用户弹层（mid+action 去重、hasMore 条件、-101/-352/-403 错误、近尾 4 项自动加载与 560dp/44dp/索引键）"),
+    "settings/update/AppUpdateDialogHost.kt": ("Features/Settings/AppUpdateDialogHostPolicy.swift", "更新弹窗（发布/测试 URL、5 状态主按钮与状态文本、进行中判定、主次按钮显隐、SHA-256 校验与未知来源/镜像提示）"),
+    "following/FansListScreen.kt": ("Features/Following/FansListScreenPolicy.swift", "粉丝列表页（ViewModel key fans_{mid}、身份不匹配回退 loading、首载/刷新/加载更多/移除映射）"),
+    "audio/local/LocalAudioViewModel.kt": ("Features/Audio/LocalAudioViewModelPolicy.swift", "本地音频 ViewModel（状态默认、页签切换、权限拒绝置位/清除、扫描互斥与重置、完成/失败消息与快照应用）"),
+    "login/OfficialQrAuthorizationService.kt": ("Features/Login/OfficialQrAuthorizationServicePolicy.swift", "官方扫码授权（会话仅比 sessData/csrf/mid、6 条错误、有效性/账号不一致/会话变化/缺 access_key/缺详情门控与 Web 码场景）"),
+    "settings/share/SettingsSharePolicy.kt": ("Features/Settings/SettingsSharePolicySpec.swift", "设置分享（主题新旧键导入归一与调试主题回退、5 分区扁平化/过滤/导入预览、预设值名映射与文件名前缀）"),
+    "message/notification/MessageNotificationService.kt": ("Features/Message/MessageNotificationServicePolicy.swift", "消息通知常驻服务（通知 5100/停止动作、前台失败回退、API34 特殊用途类型、轮询唤醒条件与停止门控）"),
+    "profile/AccountLedgerScreen.kt": ("Features/Profile/AccountLedgerScreenPolicy.swift", "账号明细页（选中项随 mid/generation/初始类型重建、身份不匹配回退空状态、身份一致自动加载与刷新按钮门控）"),
+    "video/danmaku/DanmakuExportCodec.kt": ("Features/Player/DanmakuExportCodecPolicy.swift", "弹幕导出（XML/ASS 格式、模式 4/5/6/1 与字号/颜色/时间戳、ASS 轨道分配/4s-8s/滚屏估宽与颜色重排、文件名清洗与转义）"),
 }
 
 FEATURE_AREA = {

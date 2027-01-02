@@ -60,11 +60,11 @@ audio,audio/library/ListenVideoLibraryPolicy.kt,9479,ported_verified,Features/Au
 audio,audio/local/LocalAudioArtworkCache.kt,10747,ported_verified,Features/Audio/LocalAudioArtworkCachePolicy.swift,Features/Audio,,本地音频封面按需提取（600px 上限、JPEG 86、48MB LRU、并发 2 与负缓存）
 audio,audio/local/LocalAudioLibraryPage.kt,42165,ported_verified,Features/Audio/LocalAudioLibraryPagePolicy.swift,Features/Audio,,本地音频库页（权限提示/引导卡/扫描横幅/空态与 4 子页签）
 audio,audio/local/LocalAudioPickerSheet.kt,14154,ported_verified,Features/Audio/LocalAudioPickerSheetPolicy.swift,Features/Audio,android_compose_ui,本地音频选择面板（本地曲目列表、搜索过滤、排序、选中播放、读文件权限与空态）
-audio,audio/local/LocalAudioPolicy.kt,14064,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
-audio,audio/local/LocalAudioRepository.kt,10021,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
+audio,audio/local/LocalAudioPolicy.kt,14064,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift;Features/Audio/LocalAudioViewModelPolicy.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
+audio,audio/local/LocalAudioRepository.kt,10021,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift;Features/Audio/LocalAudioViewModelPolicy.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/local/LocalAudioScanner.kt,22462,ported_verified,Features/Audio/LocalAudioScannerPolicy.swift,Features/Audio,,本地音频扫描（SAF 最大深度 12、并发 3、Android 13 起 READ_MEDIA_AUDIO 权限与扫描进度）
 audio,audio/local/LocalAudioTagReader.kt,25008,ported_verified,Features/Audio/LocalAudioTagReaderPolicy.swift,Features/Audio,,本地歌词读取（LRC 512KiB、标签头 4MiB、ATOM 256 步；LRC URI→同名 lrc→内嵌优先级）
-audio,audio/local/LocalAudioViewModel.kt,9260,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
+audio,audio/local/LocalAudioViewModel.kt,9260,ported_verified,Features/Audio/LocalAudioViewModelPolicy.swift,Features/Audio,,本地音频 ViewModel（状态默认、页签切换、权限拒绝置位/清除、扫描互斥与重置、完成/失败消息与快照应用）
 audio,audio/local/MixedPlaylistSheets.kt,22467,ported_verified,Features/Audio/MixedPlaylistSheetsPolicy.swift,Features/Audio,,混合歌单弹窗（新建名称 40 字上限与去空白确认、曲目操作面板可选动作与空态）
 audio,audio/lyrics/BiliSubtitleLyricsPolicy.kt,8107,ported_verified,Features/Audio/BiliSubtitleLyricsPolicy.swift,Features/Audio,,B站字幕转歌词文档、主副字幕对齐、歌词/字幕取舍与时间轴对齐评分
 audio,audio/lyrics/FileLyricsCache.kt,2574,ported_verified,Features/Audio/FileLyricsCache.swift,Features/Audio,,歌词文档内存 LRU（16 条）+ 磁盘 JSON 缓存与跨平台文件名
@@ -305,7 +305,7 @@ dynamic,dynamic/components/DynamicMajorCardPolicy.kt,8418,ported_verified,Featur
 dynamic,dynamic/components/DynamicMenuActionPolicy.kt,16317,ported_verified,Features/Dynamic/DynamicMenuActionPolicy.swift,Features/Dynamic,,动态更多菜单能力、举报原因、管理动作分发、编辑草稿与富文本 Token 恢复
 dynamic,dynamic/components/DynamicPublishComposer.kt,53134,ported_verified,Features/Dynamic/DynamicPublishComposerPolicy.swift,Features/Dynamic,,动态发布编辑器（18 图上限、token 追加与按编辑区间迁移、富文本问题区间同步）
 dynamic,dynamic/components/DynamicPublishPickers.kt,15908,ported_verified,Features/Dynamic/DynamicPublishPickersPolicy.swift,Features/Dynamic,,动态发布选择器（最多 9 图、选中移除、相册相机入口、重排与 IME 内边距）
-dynamic,dynamic/components/DynamicReactionSheet.kt,8851,name_match_candidate,Features/Dynamic/DynamicReactionSheet.swift,Features/Dynamic,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
+dynamic,dynamic/components/DynamicReactionSheet.kt,8851,ported_verified,Features/Dynamic/DynamicReactionSheetPolicy.swift,Features/Dynamic,android_compose_ui,互动用户弹层（mid+action 去重、hasMore 条件、-101/-352/-403 错误、近尾 4 项自动加载与 560dp/44dp/索引键）
 dynamic,dynamic/components/DynamicReserveCardSession.kt,2359,ported_verified,Features/Dynamic/DynamicReserveCardSession.swift,Features/Dynamic,,动态预约卡片提交会话与预约结果回写模型
 dynamic,dynamic/components/DynamicRichTextPolicy.kt,49401,ported_verified,Features/Dynamic/DynamicRichTextPolicy.swift,Features/Dynamic,,动态富文本（5 节点标签、6 链接前缀动作解析、#标签# 正则与 WEB/LINK/URL 话题判定）
 dynamic,dynamic/components/DynamicSaveImage.kt,2029,ported_verified,Features/Dynamic/DynamicSaveImagePolicy.swift,Features/Dynamic,,动态保存图片元数据规格（作者/标题/正文/链接/生成时间）
@@ -347,7 +347,7 @@ dynamic,dynamic/notification/LiveReserveReminderWorker.kt,4338,ported_verified,F
 dynamic,dynamic/visibility/DynamicVisibilityCheck.kt,5102,ported_verified,Features/Dynamic/DynamicVisibilityPolicy.swift,Features/Dynamic,,动态可见性状态判定、发布后检查门控与账号隔离反馈通知队列
 dynamic,dynamic/visibility/DynamicVisibilityNoticeHost.kt,3062,ported_verified,Features/Dynamic/DynamicVisibilityNoticeHostPolicy.swift,Features/Dynamic,,发布结果提示仅展示当前账号、前台 RESUMED 第一条通知，手动检查允许点外关闭
 following,following/FanManagementViewModel.kt,3201,ported_verified,Features/Profile/FanManagementStatePolicy.swift,Features/Following + Features/Space/FollowListView,,粉丝管理状态（当前账号身份、是否粉丝、移除中）与加载/移除门控
-following,following/FansListScreen.kt,9134,name_match_candidate,Features/Following/FansListStatePolicy.swift,Features/Following + Features/Space/FollowListView,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+following,following/FansListScreen.kt,9134,ported_verified,Features/Following/FansListScreenPolicy.swift,Features/Following + Features/Space/FollowListView,android_compose_ui,粉丝列表页（ViewModel key fans_{mid}、身份不匹配回退 loading、首载/刷新/加载更多/移除映射）
 following,following/FansListViewModel.kt,7716,ported_verified,Features/Following/FansListStatePolicy.swift,Features/Following + Features/Space/FollowListView,,粉丝列表状态（账号隔离、分页加载与更多、错误、总数、移除后计数与列表同步）
 following,following/FollowGroupOrderDialog.kt,13567,name_match_candidate,Features/Following/FollowGroupOrderPolicy.swift;Features/Following/FollowGroupOrderViewModelPolicy.swift,Features/Following + Features/Space/FollowListView,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 following,following/FollowGroupOrderPolicy.kt,1576,ported_verified,Features/Following/FollowGroupOrderPolicy.swift,Features/Following + Features/Space/FollowListView,,自定义关注分组移动、按顺序重排与保存替换
@@ -381,7 +381,7 @@ home,home/HomeFeedCardDensityPolicy.kt,1197,ported_verified,Features/Home/HomeFe
 home,home/HomeFeedCardStylePolicy.kt,3836,ported_verified,Features/Home/HomeFeedCardStylePolicy.swift,Features/Home,,首页卡片样式、封面比例、横排单列与布局参数
 home,home/HomeFeedContentProcessor.kt,9633,ported_verified,Features/Home/HomeFeedContentProcessorPolicy.swift,Features/Home,,首页 feed 内容处理（按 bvid 去重、加载更多/增量刷新过滤已有项、增量刷新裁成偶数条）
 home,home/HomeFeedCoverPreload.kt,12372,ported_verified,Features/Home/HomeFeedCoverPreloadPolicy.swift,Features/Home,,首页封面预加载（仅活跃页面预取后续项、高优先级动作锁定、预取数量与离开取消）
-home,home/HomeFeedGrid.kt,8073,name_match_candidate,Features/Home/HomeFeedGridPolicy.swift;Features/Home/HomeFeedGridStatePolicy.swift,Features/Home,,stem 文件名/词干匹配；仅作候选，未逐行核验
+home,home/HomeFeedGrid.kt,8073,ported_verified,Features/Home/HomeFeedGridSpecPolicy.swift,Features/Home,,首页网格契约（常规/瀑布共享 header 跨列与 key、fullLine/items、视频卡修饰默认值与 240ms 溶散/tween 放置）
 home,home/HomeFeedGridPolicy.kt,3693,ported_verified,Features/Home/HomeFeedGridPolicy.swift,Features/Home,,首页网格列数/宽屏分档/固定列记忆与卡片比例
 home,home/HomeFeedGridState.kt,6688,ported_verified,Features/Home/HomeFeedGridStatePolicy.swift,Features/Home,,首页网格状态（常规/瀑布双视口、home_video_ 首项 key、锚点 -y/density、顶部剩余滚动、可见项映射与布局分发）
 home,home/HomeFeedMergePolicy.kt,3571,ported_verified,Features/Home/HomeFeedMergePolicy.swift,Features/Home,,多源推荐流轮询交错合并、按 bvid/aid/owner 等身份去重与头像补全
@@ -746,7 +746,7 @@ login,login/LoginScreen.kt,77182,ported_verified,Features/Login/LoginScreenPolic
 login,login/LoginUtils.kt,981,ported_verified,Features/Login/LoginUtils.swift,Features/Login + Features/Profile/QRLoginSheet,,Web 登录页布局优化注入 JS 常量
 login,login/LoginViewModel.kt,52574,name_match_candidate,Features/Login/LoginComponentsPolicy.swift;Features/Login/LoginScreenPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,stem 文件名/词干匹配；仅作候选，未逐行核验
 login,login/OfficialQrAuthorizationContent.kt,7857,ported_verified,Features/Login/OfficialQrAuthorizationContentPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,官方扫码授权内容（状态分支、方形二维码比例、重试与取消、错误弹窗）
-login,login/OfficialQrAuthorizationService.kt,9282,name_match_candidate,Features/Login/OfficialQrAuthorizationStatePolicy.swift,Features/Login + Features/Profile/QRLoginSheet,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
+login,login/OfficialQrAuthorizationService.kt,9282,ported_verified,Features/Login/OfficialQrAuthorizationServicePolicy.swift,Features/Login + Features/Profile/QRLoginSheet,android_service,官方扫码授权（会话仅比 sessData/csrf/mid、6 条错误、有效性/账号不一致/会话变化/缺 access_key/缺详情门控与 Web 码场景）
 login,login/OfficialQrAuthorizationViewModel.kt,5283,ported_verified,Features/Login/OfficialQrAuthorizationStatePolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,官方扫码授权（授权他机绝不登录本机；检查/授权中/成功/失败状态；地点不同提示）
 login,login/PiliPlusLoginIdentityPolicy.kt,1914,ported_verified,Features/Settings/PiliPlusLoginIdentityPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,Android-HD 登录身份 buvid/deviceId 生成与随机串
 login,login/PiliPlusLoginIdentityStore.kt,1323,ported_verified,Features/Settings/PiliPlusLoginIdentityStore.swift,Features/Login + Features/Profile/QRLoginSheet,,buvid 本地持久化与 deviceId 进程级缓存
@@ -788,7 +788,7 @@ message,message/notification/MessageNotificationChecker.kt,28486,ported_verified
 message,message/notification/MessageNotificationNotifier.kt,9445,ported_verified,Features/Message/MessageNotificationNotifierPolicy.swift,Features/Message + Features/Share,android_service,消息通知（仅注册消息/服务两条渠道；通知带跳转路由；去重通知 ID；无权限不发送）
 message,message/notification/MessageNotificationPolicy.kt,6936,ported_verified,Features/Message/MessageNotificationPolicy.swift,Features/Message + Features/Share,android_service,通知轮询节奏、私信会话过滤、已见列表有界合并、动态 ID 比较与近期检查跳过
 message,message/notification/MessageNotificationProcess.kt,2010,ported_verified,Features/Message/MessageNotificationProcessPolicy.swift,Features/Message + Features/Share,android_service,应用私有进程后缀与轻量服务进程判定
-message,message/notification/MessageNotificationService.kt,9459,name_match_candidate,Features/Message/MessageNotificationPolicy.swift;Features/Message/MessageNotificationStateStore.swift,Features/Message + Features/Share,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
+message,message/notification/MessageNotificationService.kt,9459,ported_verified,Features/Message/MessageNotificationServicePolicy.swift,Features/Message + Features/Share,android_service,消息通知常驻服务（通知 5100/停止动作、前台失败回退、API34 特殊用途类型、轮询唤醒条件与停止门控）
 message,message/notification/MessageNotificationSettingsStore.kt,6147,ported_verified,Features/Settings/MessageNotificationSettingsStorePolicy.swift,Features/Message + Features/Share,android_service,消息通知设置（12 键与 11 默认值、旧 msg_center 一次性迁移到 5 细分类并删除、未知模式回退省电）
 message,message/notification/MessageNotificationStateStore.kt,4305,ported_verified,Features/Message/MessageNotificationStateStore.swift,Features/Message + Features/Share,android_service,账号通知基线模型与 JSON 持久化（UserDefaults 版等效 DataStore）
 message,message/notification/MessageNotificationSync.kt,1536,ported_verified,Features/Message/MessageNotificationSyncPolicy.swift,Features/Message + Features/Share,android_service,消息通知同步决策（关闭清空/仅常驻无权限停服务/启动前台服务）
@@ -919,7 +919,7 @@ plugin,plugin/js/ExternalMediaPlayerScreen.kt,18502,ported_verified,Features/Plu
 privacy,privacy/PrivacyAuthenticationPolicy.kt,2261,ported_verified,Features/Settings/PrivacyAuthenticationPolicy.swift,Features/Settings/PrivacyLockManager,,隐私认证原因/请求结果与受保护导航路由集合判定
 privacy,privacy/PrivacyAuthenticationPrompt.kt,4722,ported_verified,Features/Settings/PrivacyAuthenticationPromptPolicy.swift,Features/Settings/PrivacyLockManager,,隐私解锁（API 28..29 走系统凭据、取消类错误码统一文案、两种原因不可用提示与凭据确认结果）
 profile,profile/AccountLedgerPolicy.kt,1672,ported_verified,Features/Profile/AccountLedgerPolicy.swift,Features/Profile,,硬币/经验明细类型标题与增减量 Decimal 格式化
-profile,profile/AccountLedgerScreen.kt,9723,name_match_candidate,Features/Profile/AccountLedgerPolicy.swift;Features/Profile/AccountLedgerViewModelPolicy.swift,Features/Profile,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+profile,profile/AccountLedgerScreen.kt,9723,ported_verified,Features/Profile/AccountLedgerScreenPolicy.swift,Features/Profile,android_compose_ui,账号明细页（选中项随 mid/generation/初始类型重建、身份不匹配回退空状态、身份一致自动加载与刷新按钮门控）
 profile,profile/AccountLedgerViewModel.kt,2703,ported_verified,Features/Profile/AccountLedgerViewModelPolicy.swift,Features/Profile,,账号明细（分栏状态、按 kind section 读写、四条件加载门控、成功替换/失败回退文案）
 profile,profile/AccountPurposeGlassDialog.kt,7385,ported_verified,Features/Profile/AccountPurposeGlassDialogPolicy.swift,Features/Profile,android_compose_ui,账号入口玻璃弹层锚点（各入口发布自身触发器快照，不可用回退原生弹层）
 profile,profile/HomeWallpaperAdjustmentSheet.kt,12814,ported_verified,Features/Profile/HomeWallpaperAdjustmentSheetPolicy.swift,Features/Profile,android_compose_ui,首页壁纸调整面板（双指缩放平移、范围钳制、可读性采样与手势结束后应用）
@@ -1183,7 +1183,7 @@ settings,settings/screen/ThemeTimeWheelPicker.kt,10505,ported_verified,Features/
 settings,settings/screen/TipsSettingsScreen.kt,17917,name_match_candidate,Features/Settings/TipsSettingsView.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/share/MaterialSettingsTransferActions.kt,1795,ported_verified,Features/Settings/MaterialSettingsTransferActionsPolicy.swift,Features/Settings,,设置迁移四操作（导出/分享/导入/保存）共享忙碌状态与 8dp 间距
 settings,settings/share/SettingsShareModels.kt,3288,ported_verified,Features/Settings/SettingsShareModels.swift,Features/Settings,,设置分享/导入导出配置模型与预览/结果/会话结构
-settings,settings/share/SettingsSharePolicy.kt,9390,name_match_candidate,Features/Settings/SettingsShareModels.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
+settings,settings/share/SettingsSharePolicy.kt,9390,ported_verified,Features/Settings/SettingsSharePolicySpec.swift,Features/Settings,,设置分享（主题新旧键导入归一与调试主题回退、5 分区扁平化/过滤/导入预览、预设值名映射与文件名前缀）
 settings,settings/share/SettingsShareScreen.kt,22185,name_match_candidate,Features/Settings/SettingsShareModels.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/share/SettingsShareService.kt,22789,name_match_candidate,Features/Settings/SettingsShareModels.swift,Features/Settings,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/share/SettingsShareViewModel.kt,12120,name_match_candidate,Features/Settings/SettingsShareModels.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1204,7 +1204,7 @@ settings,settings/update/AppBuildVerificationPolicy.kt,14653,ported_verified,Fea
 settings,settings/update/AppBuildVerificationRuntime.kt,2395,ported_verified,Features/Settings/AppBuildVerificationRuntime.swift,Features/Settings,,构建溯源信息、安装包 SHA-256 流式计算与按源路径缓存
 settings,settings/update/AppUpdateAssetSelectionPolicy.kt,1090,ported_verified,Features/Settings/AppUpdateAssetSelectionPolicy.swift,Features/Settings,,APK 资产优先级选择与 SHA-256 期望值解析
 settings,settings/update/AppUpdateChecker.kt,19206,ported_verified,Features/Settings/AppUpdateCheckerPolicy.swift,Features/Settings,,应用更新检查（Release API、6/8/15s 超时、APK/元数据资产、版本号优先与预发布过滤）
-settings,settings/update/AppUpdateDialogHost.kt,8967,name_match_candidate,Features/Onboarding/AppUpdateModel.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
+settings,settings/update/AppUpdateDialogHost.kt,8967,ported_verified,Features/Settings/AppUpdateDialogHostPolicy.swift,Features/Settings,,更新弹窗（发布/测试 URL、5 状态主按钮与状态文本、进行中判定、主次按钮显隐、SHA-256 校验与未知来源/镜像提示）
 settings,settings/update/AppUpdateDialogVisualPolicy.kt,1118,ported_verified,Features/Settings/AppUpdateDialogVisualPolicy.swift,Features/Settings,,深色主题高对比文本与更新弹窗滚动区最大高度
 settings,settings/update/AppUpdateDownloadState.kt,2004,ported_verified,Features/Settings/AppUpdateDownloadState.swift,Features/Settings,,应用更新下载状态机与进度计算
 settings,settings/update/AppUpdateDownloadWorker.kt,17697,ported_verified,Features/Settings/AppUpdateDownloadWorkerPolicy.swift,Features/Settings,,应用更新下载 Worker（唯一任务名、联网约束、30s 退避重试、进度与取消停止）
@@ -1219,7 +1219,7 @@ settings,settings/update/Material3AppUpdateDialog.kt,12577,ported_verified,Featu
 settings,settings/update/MiuixAppUpdateDialog.kt,12861,ported_verified,Features/Settings/MiuixAppUpdateDialogPolicy.swift,Features/Settings,android_compose_ui,Miuix 更新弹窗兼容入口（收口统一 Material3 弹窗；按主题与弹窗玻璃开关分派 Miuix/玻璃/MD3）
 settings,settings/webdav/WebDavAutoBackupWorker.kt,2623,ported_verified,Features/Settings/WebDavAutoBackupPolicy.swift,Features/Settings,,WebDAV 自动备份跳过/成功/IO 重试/其他失败结果与唯一任务名、网络约束
 settings,settings/webdav/WebDavBackupAutoSchedulePolicy.kt,436,ported_verified,Features/Settings/WebDavBackupAutoSchedulePolicy.swift,Features/Settings,,WebDAV 自动备份 24h 间隔/2h 弹性与配置完整性判断
-settings,settings/webdav/WebDavBackupPolicy.kt,7979,name_match_candidate,Features/Settings/WebDavBackupStorePolicy.swift;Features/Settings/WebDavBackupView.swift,Features/Settings,,stem 文件名/词干匹配；仅作候选，未逐行核验
+settings,settings/webdav/WebDavBackupPolicy.kt,7979,ported_verified,Features/Settings/WebDavBackupPolicySpec.swift,Features/Settings,,WebDAV 备份策略（快照名正则、PROPFIND 块解析、保留 5/7/15/30/0、目录探测 200/207/404、401/403 文案与 URL/目录/文件名归一）
 settings,settings/webdav/WebDavBackupScreen.kt,35710,name_match_candidate,Features/Settings/WebDavBackupStorePolicy.swift;Features/Settings/WebDavBackupView.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/webdav/WebDavBackupService.kt,16790,name_match_candidate,Features/Settings/WebDavBackupStorePolicy.swift;Features/Settings/WebDavBackupView.swift,Features/Settings,android_service,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/webdav/WebDavBackupStore.kt,2914,ported_verified,Features/Settings/WebDavBackupStorePolicy.swift,Features/Settings,,WebDAV 备份存储（preferences 名与 6 键、默认值、用户名 trim、密码原样与 0..100 钳制）
@@ -1265,7 +1265,7 @@ space,space/SpaceShopCard.kt,2844,ported_verified,Features/Discover/SpaceShopCar
 space,space/SpaceSupporterPolicy.kt,1734,ported_verified,Features/Space/SpaceSupporterPolicy.swift,Features/Space,,空间头部充电/大航海支持者分组与前 3 头像展示数据
 space,space/SpaceSupporterScreens.kt,18738,ported_verified,Features/Discover/SpaceSupporterScreensPolicy.swift,Features/Space,,UP 主充电排行页（全部=-1 的档位标签、档位成员数、空/错态与初始总数）
 space,space/SpaceTabChromePolicy.kt,9498,ported_verified,Features/Discover/SpaceTabChromePolicy.swift,Features/Space,,空间主 Tab/投稿 Tab/次级切换段控样式、投稿工具栏自适应与拖动滚动增量
-space,space/SpaceUpowerRankViewModel.kt,7482,name_match_candidate,Features/Space/SpaceUpowerRankSheet.swift,Features/Space,,stem 文件名/词干匹配；仅作候选，未逐行核验
+space,space/SpaceUpowerRankViewModel.kt,7482,ported_verified,Features/Space/SpaceUpowerRankViewModelPolicy.swift,Features/Space,,UP 主充电排行（等级页签与全部 null、切级清空重载、旧响应丢弃、elec 回退映射与请求参数/错误回退）
 space,space/SpaceVideoPagingSource.kt,1475,ported_verified,Features/Discover/SpaceVideoPagingPolicy.swift,Features/Space,,空间视频分页键/页块、按 bvid（缺省 aid）去重与首屏种子接续
 space,space/SpaceViewModel.kt,145080,name_match_candidate,Features/Space/SpaceScreen.swift,Features/Space,,stem 文件名/词干匹配；仅作候选，未逐行核验
 space,space/SpaceWebVideosScreen.kt,10363,name_match_candidate,Features/Discover/SpaceWebVideosStatePolicy.swift,Features/Space,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1316,7 +1316,7 @@ video,video/danmaku/DanmakuClickPolicy.kt,536,ported_verified,Features/Player/Da
 video,video/danmaku/DanmakuCloudRuleSyncPolicy.kt,4992,ported_verified,Features/Detail/DanmakuCloudRuleSyncPolicy.swift,Features/Detail + Features/Player + Features/Video,,云端弹幕屏蔽规则类型/CRC32/本地规则互转与新增/删除计算
 video,video/danmaku/DanmakuConfig.kt,12552,ported_verified,Features/Detail/DanmakuConfigPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕配置默认值、渲染参数换算、显示区域/行数预算与滚动时长
 video,video/danmaku/DanmakuContentSegments.kt,1666,ported_verified,Features/Detail/DanmakuContentSegments.swift,Features/Detail + Features/Player + Features/Video,,弹幕文本与内嵌/房间表情标记分段匹配
-video,video/danmaku/DanmakuExportCodec.kt,9789,name_match_candidate,Features/Player/DanmakuExportCodec.swift,Features/Detail + Features/Player + Features/Video,,exact 文件名/词干匹配；仅作候选，未逐行核验
+video,video/danmaku/DanmakuExportCodec.kt,9789,ported_verified,Features/Player/DanmakuExportCodecPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕导出（XML/ASS 格式、模式 4/5/6/1 与字号/颜色/时间戳、ASS 轨道分配/4s-8s/滚屏估宽与颜色重排、文件名清洗与转义）
 video,video/danmaku/DanmakuKeywordFilterPolicy.kt,20318,ported_verified,Features/Detail/DanmakuKeywordFilterPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕屏蔽规则拆分（保留正则内逗号）、JSON/XML 导入、分区与关键词/正则/用户哈希匹配
 video,video/danmaku/DanmakuManager.kt,161343,name_match_candidate,Core/Danmaku/DanmakuLayout.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/danmaku/DanmakuMerger.kt,5166,ported_verified,Features/Detail/DanmakuMerger.swift,Features/Detail + Features/Player + Features/Video,,按内容分组与固定时间窗口聚类合并重复弹幕并标记 xN 计数
