@@ -1699,6 +1699,18 @@ VERIFIED_PORTS = {
     "download/ResumableAssetDownloader.kt": ("Features/Download/ResumableAssetDownloaderPolicy.swift", "可续传资源下载（8MB 并行阈值、最多 4 分片、Range 续传、EOF 重试与 SHA-256）"),
     "live/LiveRoomChromeDecorations.kt": ("Features/Live/LiveRoomChromeDecorationsPolicy.swift", "直播间顶栏装饰（礼物/榜单/关注/粉丝徽标、颜色过渡与可见性）"),
     "dynamic/components/DynamicCommentEntryBar.kt": ("Features/Dynamic/DynamicCommentEntryBarPolicy.swift", "动态评论入口栏（点赞/收藏/分享计数与激活态、评论提示、禁评与写权门控）"),
+    "screenshot/AppScreenshotWatermark.kt": ("Features/Screenshot/AppScreenshotWatermarkPolicy.swift", "截图水印与全局提示（品牌名 BiliPai、提示冷却 1800ms、水印缓存前缀与 24h TTL）"),
+    "video/screen/VideoDetailTransitionHost.kt": ("Features/Detail/VideoDetailTransitionHostPolicy.swift", "详情共享过渡宿主（共享边界启用、进度驱动圆角与缩放、背景填充与降动效直切）"),
+    "video/ui/pager/PortraitPagerZoomAndKeyPolicy.kt": ("Features/Detail/PortraitPagerZoomAndKeyPolicy.swift", "竖屏分页缩放与按键策略（双击缩放 1..2.5、重置、缩放指示与按键提示显隐）"),
+    "settings/update/AppUpdateDownloadWorker.kt": ("Features/Settings/AppUpdateDownloadWorkerPolicy.swift", "应用更新下载 Worker（唯一任务名、联网约束、30s 退避重试、进度与取消停止）"),
+    "video/ui/section/AiSummarySection.kt": ("Features/Detail/AiSummarySectionPolicy.swift", "AI 摘要区（存在才显示、默认折叠 3 行、展开收起、复制、重新生成与加载错误）"),
+    "bangumi/ui/detail/BangumiDetailEpisodePanels.kt": ("Features/Bangumi/BangumiDetailEpisodePanelsPolicy.swift", "番剧详情剧集面板（正片/SP 分组、当前集高亮、倒序、可播判定与空态）"),
+    "comment/dualengine/DualEngineModelStore.kt": ("Features/Comment/DualEngineModelStorePolicy.swift", "双引擎模型包存储（MISSING/DOWNLOADING/READY/FAILED、下载进度、来源切换与互斥写入）"),
+    "video/ui/components/SkeletonComponents.kt": ("Features/Detail/SkeletonComponentsPolicy.swift", "骨架组件（头像圆/文本行/卡片块规格、扫光、深色自适应与清语义）"),
+    "settings/SettingsSharedContainerSource.kt": ("Features/Settings/SettingsSharedContainerSourcePolicy.swift", "设置共享容器源（根坐标边界捕获、返回落地样式、同边界判定与会话键）"),
+    "video/screen/VideoDetailDownloadOverlayAdapter.kt": ("Features/Detail/VideoDetailDownloadOverlayAdapterPolicy.swift", "详情下载浮层适配（视频/音频/封面/字幕/弹幕下载项、登录门槛、清晰度与重复下载禁用）"),
+    "video/ui/components/CoinTossDialog.kt": ("Features/Detail/CoinTossDialogPolicy.swift", "投币对话框（1/2 枚选项、同时点赞勾选、余额与上限校验、确认载荷）"),
+    "share/ContentMessageShareSheet.kt": ("Features/Share/ContentMessageShareSheetPolicy.swift", "内容分享给消息好友面板（好友列表、搜索过滤、多选上限 10、发送与登录门槛）"),
 }
 
 FEATURE_AREA = {
