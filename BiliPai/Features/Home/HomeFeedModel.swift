@@ -37,7 +37,7 @@ final class HomeFeedModel: ObservableObject {
 
     func reload() async {
         page = 1
-        freshIndex = resolveRecommendFeedRequestIndex(isLoadMore: false, isManualRefresh: false, currentRefreshIndex: freshIndex)
+        freshIndex = HomeFeedVideoSourcePolicy.resolveRecommendFeedRequestIndex(isLoadMore: false, isManualRefresh: false, currentRefreshIndex: freshIndex)
         exhausted = false
         errorMessage = nil
         loading = true
@@ -53,7 +53,7 @@ final class HomeFeedModel: ObservableObject {
     func shuffle() async {
         guard channel == .recommend, !loading else { return }
         loading = true
-        freshIndex = resolveRecommendFeedRequestIndex(isLoadMore: false, isManualRefresh: true, currentRefreshIndex: freshIndex)
+        freshIndex = HomeFeedVideoSourcePolicy.resolveRecommendFeedRequestIndex(isLoadMore: false, isManualRefresh: true, currentRefreshIndex: freshIndex)
         exhausted = false
         errorMessage = nil
         do {
@@ -68,7 +68,7 @@ final class HomeFeedModel: ObservableObject {
         guard !loading, !exhausted, !items.isEmpty, shouldContinueHomeViewModelSpecFeedLoading(currentCount: items.count) else { return }
         loading = true
         page += 1
-        freshIndex = resolveRecommendFeedRequestIndex(isLoadMore: true, isManualRefresh: false, currentRefreshIndex: freshIndex)
+        freshIndex = HomeFeedVideoSourcePolicy.resolveRecommendFeedRequestIndex(isLoadMore: true, isManualRefresh: false, currentRefreshIndex: freshIndex)
         do {
             let more = applyFilters(try await fetch(page: page))
             if more.isEmpty { exhausted = true }
