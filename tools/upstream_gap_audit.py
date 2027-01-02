@@ -1483,6 +1483,18 @@ VERIFIED_PORTS = {
     "settings/ThemeOptionPreviewThumb.kt": ("Features/Settings/ThemeOptionPreviewThumbPolicy.swift", "外观单选示意图（浅色/深色/纯黑类型、固定尺寸圆角缩略图与调色板参数）"),
     "settings/ExpandableThemeHomePreview.kt": ("Features/Settings/ExpandableThemeHomePreviewPolicy.swift", "可展开主题首页预览（折叠/展开、点击或拖拽收起、返回拦截、内容裁切与高度约束）"),
     "video/ui/components/DanmakuSettingsPanelHost.kt": ("Features/Detail/DanmakuSettingsPanelHostPolicy.swift", "弹幕设置弹窗宿主（玻璃/原生分支、背后模糊、降动效退出直接 snap、返回关闭与窗格语义）"),
+    "video/playback/policy/NextContinuationPreheater.kt": ("Features/Player/NextContinuationPreheaterPolicy.swift", "下一集续播预热（结束前 25s 启动、时长至少 10s、留 1s 余量；按账号+源/目标去重）"),
+    "screenshot/AppScreenshotCapture.kt": ("Features/Screenshot/AppScreenshotCapturePolicy.swift", "应用内截图保存（固定相册相对路径、截图失败与保存失败区分、时间戳命名）"),
+    "video/share/VideoShareMoreTargetsSheet.kt": ("Features/Detail/VideoShareMoreTargetsSheetPolicy.swift", "视频分享更多目标面板（枚举可分享应用、排除自身、去重、导航栏内边距）"),
+    "video/ui/components/DanmakuActionToolbar.kt": ("Features/Detail/DanmakuActionToolbarPolicy.swift", "弹幕操作工具条（复制/举报/查看用户/屏蔽入口按条件显隐、横向滚动、弹窗锚点偏移）"),
+    "audio/screen/PlayHistorySheet.kt": ("Features/Audio/PlayHistorySheetPolicy.swift", "播放历史面板（列表当前播放标记、清空确认、空态与加载更多）"),
+    "home/components/cards/WallpaperPaletteStore.kt": ("Features/Home/WallpaperPaletteStorePolicy.swift", "壁纸取色调色板缓存（URI+可见区域+尺寸作键、亮度带分级、软件解码重试与取消透传）"),
+    "list/FavoriteDragSelection.kt": ("Features/Discover/FavoriteDragSelectionPolicy.swift", "收藏夹拖动选择（锚点区间并集上次选区、反向恢复、边缘自动滚动阈值）"),
+    "video/ui/section/SponsorVideoLinkDialog.kt": ("Features/Detail/SponsorVideoLinkDialogPolicy.swift", "SponsorBlock 视频链接提交弹窗（插件启用与数据源模式、载入提交成功失败状态、可复制链接）"),
+    "home/components/BottomBarSearchLayoutState.kt": ("Features/Home/BottomBarSearchLayoutStatePolicy.swift", "底栏搜索布局几何（停靠区/搜索宽高与间距、最小指示器宽、启动调整间距与动效降级）"),
+    "video/ui/components/CommentAvatarPush.kt": ("Features/Detail/CommentAvatarPushPolicy.swift", "评论头像上推（上推头像进入下一行顶部内边距、边界透明防遮挡、关闭时保留整行背景）"),
+    "message/ForegroundMessageSync.kt": ("Features/Message/ForegroundMessageSyncPolicy.swift", "前台消息同步（前台 RESUMED 且窗口聚焦才轮询、按会话键过滤新私信、超时与失败重试）"),
+    "video/ui/overlay/BiliTvBufferingIndicator.kt": ("Features/Detail/BiliTvBufferingIndicatorPolicy.swift", "缓冲指示器（缓冲中显示动画与网速文本、B/s 到 MB/s 格式化、播放即隐藏）"),
 }
 
 FEATURE_AREA = {
