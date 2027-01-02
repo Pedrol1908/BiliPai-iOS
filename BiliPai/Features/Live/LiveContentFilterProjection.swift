@@ -10,13 +10,15 @@ struct LiveFilterRoomItem: Equatable {
     let uname: String
     let areaName: String
     let parentAreaName: String
+    let uid: Int64
 
-    init(roomId: Int64 = 0, title: String = "", uname: String = "", areaName: String = "", parentAreaName: String = "") {
+    init(roomId: Int64 = 0, title: String = "", uname: String = "", areaName: String = "", parentAreaName: String = "", uid: Int64 = 0) {
         self.roomId = roomId
         self.title = title
         self.uname = uname
         self.areaName = areaName
         self.parentAreaName = parentAreaName
+        self.uid = uid
     }
 }
 

@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 settings/AppearanceRecipeStore.kt 的 Swift 对照：外观场景配方应用与撤销（仅恢复实际改变且当前值仍匹配的键）。
-enum AppearanceSceneRecipe: String, Equatable {
+enum AppearanceSceneRecipe: String, CaseIterable, Equatable {
     case nativeMd3 = "NATIVE_MD3"
     case fluidMiuix = "FLUID_MIUIX"
     case liquidGlass = "LIQUID_GLASS"

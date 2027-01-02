@@ -44,7 +44,7 @@ func shouldDenyAppFunctionCallerSpec(validCaller: Bool) -> Bool {
     !validCaller
 }
 
-func resolveAppFunctionParseOutcomeSpec(functionId: String, validAction: AppFunctionActionKindSpec?, unknownFunction: Bool, invalidReason: String?) -> String {
+func resolveAppFunctionParseOutcomeSpec(functionId: String, validAction: BiliPaiAppFunctionActionKindSpec?, unknownFunction: Bool, invalidReason: String?) -> String {
     if unknownFunction { return "unknownFunction" }
     if let _ = invalidReason { return "invalidArgument" }
     return validAction != nil ? "valid" : "invalidArgument"

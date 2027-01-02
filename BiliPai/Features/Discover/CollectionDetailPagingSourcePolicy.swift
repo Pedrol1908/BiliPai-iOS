@@ -3,6 +3,15 @@ import Foundation
 /// 上游 space/CollectionDetailPagingSource.kt 的 Swift 对照：收藏夹详情分页（最早优先先读总数再从末页向前翻；随机漫游洗牌后按 2 页批预加载并去重）。
 let FAVORITE_RANDOM_BATCH_PAGE_COUNT = 2
 
+struct CollectionDetailSpecSeededGenerator: RandomNumberGenerator {
+    var state: UInt64
+    init(seed: UInt64) { self.state = seed }
+    mutating func next() -> UInt64 {
+        state = state &* 6364136223846793005 &+ 1442695040888963407
+        return state >> 33
+    }
+}
+
 struct CollectionDetailServerPageSpec: Equatable {
     var items: [String]
     var hasMore: Bool
@@ -13,11 +22,8 @@ func resolveCollectionDetailPageOrder(totalPages: Int, oldestFirst: Bool, random
     guard totalPages > 0 else { return [] }
     let pages = Array(1...totalPages)
     if randomBrowse {
-        var rng = randomSeed
-        return pages.shuffled { 
-            rng = rng &* 6364136223846793005 &+ 1442695040888963407
-            return Int(truncatingIfNeeded: rng >> 33) % 2 == 0
-        }
+        var rng = CollectionDetailSpecSeededGenerator(seed: randomSeed)
+        return pages.shuffled(using: &rng)
     }
     return oldestFirst ? pages.reversed() : pages
 }

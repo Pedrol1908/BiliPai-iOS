@@ -12,11 +12,11 @@ func resolveSpaceWebSortIconKindSpec(order: String) -> String {
 }
 
 func resolveSpaceWebSortOrdersSpec(collectionType: String) -> [String] {
-    collectionType.isEmpty() ? ["pubdate", "click", "stow"] : ["desc", "asc"]
+    collectionType.isEmpty ? ["pubdate", "click", "stow"] : ["desc", "asc"]
 }
 
 func resolveSpaceWebSortOrderLabelsSpec(collectionType: String) -> [String] {
-    collectionType.isEmpty()
+    collectionType.isEmpty
         ? ["w14_spc_sort_newest_pub", "w14_spc_sort_most_played", "w14_spc_sort_most_fav"]
         : ["w14_default", "w14_spc_sort_reverse"]
 }
@@ -72,5 +72,5 @@ func resolveSpaceWebSortDescendingSpec(order: String) -> Bool {
 let SPACE_WEB_GRID_MIN_COLUMN_WIDTH_DP: Float = 360
 
 func isSpaceWebCollectionSortSpec(collectionType: String) -> Bool {
-    !collectionType.isEmpty()
+    !collectionType.isEmpty
 }

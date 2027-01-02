@@ -118,7 +118,7 @@ func shouldMatchSettingsSearchBySettingIdSpec(query: String, settingId: String) 
     settingId.lowercased().contains(resolveSettingsSearchQuerySpec(query))
 }
 func resolveSettingsSearchPinyinInitialsSpec(text: String) -> String {
-    text.map { String($0.prefix(1)) }.joined().lowercased()
+    text.lowercased()
 }
 func shouldOrderSettingsSearchByRankSpec() -> Bool {
     true

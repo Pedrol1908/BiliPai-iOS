@@ -15,7 +15,7 @@ enum LiveHomeAreaSelectionPolicy {
 
     static func resolveLiveHomeAreaEntries(feedEntries: [LiveFeedAreaEntry], areaParents: [LiveAreaParent]) -> [LiveFeedAreaEntry] {
         if !feedEntries.isEmpty { return feedEntries }
-        return areaParents.map { LiveFeedAreaEntry(title: $0.name, areaId: 0, parentAreaId: $0.id) }
+        return areaParents.map { LiveFeedAreaEntry(title: $0.name ?? "", areaId: 0, parentAreaId: $0.id) }
     }
 
     static func resolveLiveAreaRoomQuery(parentAreaId: Int, areaId: Int) -> LiveAreaRoomQuery? {

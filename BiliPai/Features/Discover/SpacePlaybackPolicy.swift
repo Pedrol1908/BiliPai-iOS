@@ -61,8 +61,9 @@ struct SpaceVideoItemInput: Equatable {
     var play: Int = 0
     var comment: Int = 0
     var created: Int64 = 0
+    var aid: Int64? = nil
 
-    init(bvid: String, title: String = "", pic: String = "", author: String = "", length: String = "", play: Int = 0, comment: Int = 0, created: Int64 = 0) {
+    init(bvid: String, title: String = "", pic: String = "", author: String = "", length: String = "", play: Int = 0, comment: Int = 0, created: Int64 = 0, aid: Int64? = nil) {
         self.bvid = bvid
         self.title = title
         self.pic = pic
@@ -71,6 +72,7 @@ struct SpaceVideoItemInput: Equatable {
         self.play = play
         self.comment = comment
         self.created = created
+        self.aid = aid
     }
 }
 

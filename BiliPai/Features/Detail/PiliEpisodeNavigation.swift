@@ -20,7 +20,7 @@ enum PiliEpisodeNavigation {
         if let result = candidate(pages, pageIndex, direction * (reversePages ? -1 : 1), loop && externalPlaylist == nil && outer.isEmpty) { return result }
         if let externalPlaylist {
             let exact = externalPlaylist.firstIndex(where: { $0.bvid == currentBvid && $0.cid == currentCid })
-            let index = exact >= 0 ? exact : (externalPlaylist.firstIndex(where: { $0.bvid == currentBvid }) ?? -1)
+            let index = exact ?? externalPlaylist.firstIndex(where: { $0.bvid == currentBvid }) ?? -1
             return candidate(externalPlaylist, index, direction, loop)
         }
         let exactOuter = outer.firstIndex(where: { $0.bvid == currentBvid && $0.cid == currentCid })

@@ -78,7 +78,10 @@ func filterHomeCategoryContent(content: HomeFilterContent, category: HomeFilterC
         return true
     }
     let filteredFollowedLiveRooms = content.followedLiveRooms.filter { !rules.blockedMids.contains($0.uid) }
-    let catRemoved = max(content.videos.count - filteredVideos.count, 0) + max(content.liveRooms.count - filteredLiveRooms.count, 0) + max(content.followedLiveRooms.count - filteredFollowedLiveRooms.count, 0)
+    let removedVideos = max(content.videos.count - filteredVideos.count, 0)
+    let removedLiveRooms = max(content.liveRooms.count - filteredLiveRooms.count, 0)
+    let removedFollowedLiveRooms = max(content.followedLiveRooms.count - filteredFollowedLiveRooms.count, 0)
+    let catRemoved = removedVideos + removedLiveRooms + removedFollowedLiveRooms
     var fingerprint = 1
     if catRemoved > 0 {
         fingerprint = 31 &* fingerprint &+ category.rawValue

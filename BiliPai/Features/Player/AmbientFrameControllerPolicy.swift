@@ -131,5 +131,5 @@ func shouldKeepAmbientFrameAfterCaptureSpec(captureSucceeded: Bool) -> Bool {
 }
 
 func resolveAmbientSourceNullBoundsSpec(attached: Bool, width: Int, height: Int) -> Bool {
-    !canCaptureAmbientFrameSpec(attached: attached, width: width, height: height)
+    !canCaptureAmbientFrameSpec(attachedToWindow: attached, width: width, height: height)
 }

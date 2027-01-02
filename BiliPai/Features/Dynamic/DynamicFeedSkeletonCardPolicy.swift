@@ -10,7 +10,7 @@ struct DynamicFeedSkeletonCardSpec: Equatable {
     var textLineCount: Int = 3
     var mediaAspectRatio: Float = 16.0 / 9.0
     var usesShimmerSweep: Bool = true
-    var usesTwoColumnWaterfall: Bool
+    var usesTwoColumnWaterfall: Bool = false
 }
 
 func resolveDynamicFeedSkeletonCardSpec(columns: Int) -> DynamicFeedSkeletonCardSpec {

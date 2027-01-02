@@ -2,7 +2,7 @@ import Foundation
 
 /// 上游 PlaybackCompletionPolicy.kt 的 Swift 对照：播放完成行为、自动续播判定与重复模式。
 enum PlaybackEndAction: Equatable { case stop, playNextInPlaylist, playNextInPlaylistLoop, repeatCurrent, autoContinue }
-struct PlaybackEndResult<Identity>: Equatable { let identity: Identity; let continued: Bool }
+struct PlaybackEndResult<Identity: Equatable>: Equatable { let identity: Identity; let continued: Bool }
 
 enum PlaybackCompletionPolicy {
     static let repeatModeOff = 0

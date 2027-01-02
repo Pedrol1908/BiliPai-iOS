@@ -57,8 +57,8 @@ enum BiliPaiTransferKeyStore {
         let status = SecItemCopyMatching(query as CFDictionary, &item)
         if status == errSecItemNotFound { return nil }
         guard status == errSecSuccess else { throw KeyStoreError.keychain(status) }
-        guard let key = item as? SecKey else { throw KeyStoreError.publicKeyUnavailable }
-        return key
+        guard let item = item, CFGetTypeID(item) == SecKeyGetTypeID() else { throw KeyStoreError.publicKeyUnavailable }
+        return unsafeBitCast(item, to: SecKey.self)
     }
 
     private static func derLength(_ length: Int) -> Data {

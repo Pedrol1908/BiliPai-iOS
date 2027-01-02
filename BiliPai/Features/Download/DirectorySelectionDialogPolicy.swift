@@ -19,7 +19,7 @@ struct DirectorySelectionDialogSpec: Equatable {
 func resolveDirectorySelectionDialogSpec(currentPath: String, entries: [(name: String, path: String, isDirectory: Bool)], writeAllowed: Bool) -> DirectorySelectionDialogSpec {
     let specs = entries.map { DirectorySelectionEntrySpec(name: $0.name, path: $0.path, isDirectory: $0.isDirectory) }
     let isRoot = currentPath.isEmpty || currentPath == "/"
-    return DirectorySelectionDialogSpec(currentPath: currentPath.isEmpty ? "/" : currentPath, entries: specs, canGoUp: !isRoot, canSelectCurrent: writeAllowed, canCreateFolder: writeAllowed)
+    return DirectorySelectionDialogSpec(currentPath: currentPath.isEmpty ? "/" : currentPath, entries: specs, canGoUp: !isRoot, canSelectCurrent: writeAllowed, canCreateFolder: writeAllowed, isRoot: isRoot)
 }
 
 func resolveDirectoryParentPath(_ path: String) -> String? {

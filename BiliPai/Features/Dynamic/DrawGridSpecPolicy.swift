@@ -89,7 +89,7 @@ func resolveDrawGridSingleTargetWidthPxSpec(availableWidthPx: Int, widthFraction
 
 func resolveDrawGridSingleTargetHeightPxSpec(targetWidthPx: Int, aspectRatio: Float) -> Int {
     guard targetWidthPx > 0, aspectRatio > 0 else { return 0 }
-    return max(Int(Float(targetWidthPx) / aspectRatio).rounded(), 1)
+    return max(Int((Float(targetWidthPx) / aspectRatio).rounded()), 1)
 }
 
 func resolveDrawGridImageRequestKeySpec(imageUrl: String) -> String {

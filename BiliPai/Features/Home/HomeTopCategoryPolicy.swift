@@ -61,8 +61,8 @@ enum HomeTopCategoryPolicy {
     static func resolveHomeTopTabEntries(customOrderIds: [String]? = nil, visibleIds: Set<String>? = nil) -> [HomePagerTabEntry] {
         if customOrderIds == nil && visibleIds == nil { return defaultHomeTopEntries }
         let normalizedVisibleIds = Set((visibleIds ?? []).map { $0.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() }.filter { !$0.isEmpty })
-        let resolvedVisible = Set(normalizedVisibleIds.compactMap(resolveHomeTopEntryById))
-        let effectiveVisible = resolvedVisible.isEmpty ? Set(defaultHomeTopEntries) : resolvedVisible
+        let resolvedVisible = normalizedVisibleIds.compactMap(resolveHomeTopEntryById)
+        let effectiveVisible = resolvedVisible.isEmpty ? defaultHomeTopEntries : resolvedVisible
         let normalizedOrderIds = (customOrderIds ?? []).map { $0.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() }.filter { !$0.isEmpty }
         let resolvedOrder = normalizedOrderIds.compactMap(resolveHomeTopEntryById)
         let customizableEntries = homeTopCustomizableCategories.map { HomePagerTabEntry.category($0) } + [.partition, .subscriptions]
