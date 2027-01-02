@@ -1855,6 +1855,18 @@ VERIFIED_PORTS = {
     "profile/SplashWallpaperPickerSheet.kt": ("Features/Profile/SplashWallpaperPickerSheetPolicy.swift", "开屏壁纸选择（SPLASH/HOME/HOME_DARK 三目标、主页目标判定与选中保存门控）"),
     "video/ui/pager/PortraitDetailSheet.kt": ("Features/Detail/PortraitDetailSheetPolicy.swift", "竖屏详情抽屉（合集芯片分组、选中 0.14 强调色透明度与空分组隐藏）"),
     "settings/screen/CommentFraudHistoryScreen.kt": ("Features/Settings/CommentFraudHistoryScreenPolicy.swift", "评论查重历史（7 状态标签与 bilibili:// 评论跳转 scheme 的 4 种参数拼接）"),
+    "space/SpaceLoadPolicy.kt": ("Features/Discover/SpaceLoadPolicy.swift", "空间加载策略（搜索范围、聚合卡视频 id 回退、最早/最新分页与反转、共享过渡键与 980/1280/720dp 宽度）"),
+    "settings/SettingsSemanticIconPolicy.kt": ("Features/Settings/SettingsSemanticIconRolesPolicy.swift", "设置语义图标角色（11 触感场景与 41 搜索目标映射、Telegram/Twitter 复用 OPEN_LINKS 与字形二选一）"),
+    "video/SystemVideoCardTransition.kt": ("Features/Detail/SystemVideoCardTransitionPolicy.swift", "系统卡片转场能力（STANDARD 不可用、系统窗口判定与 EXTRA_SESSION 协议键）"),
+    "settings/screen/CustomPushSettingsScreen.kt": ("Features/Settings/CustomPushSettingsPolicy.swift", "自定义推送设置（令牌长度 <=16 原样、否则前 8+…+后 6 脱敏与 https 端点校验）"),
+    "plugin/TodayWatchPlugin.kt": ("Features/Plugin/TodayWatchPluginPolicy.swift", "今日推荐插件配置（RELAX/LEARN、LOCAL/EXPANDED、BALANCED 与 5/20/6/80 上限、1.38 瀑布指数）"),
+    "web/PublicWebLinkPreviews.kt": ("Features/Web/PublicWebLinkPreviewsPolicy.swift", "公开网页链接预览（9 类徽标文案、直播中区分、即时阅读切换与 7 种图标语义）"),
+    "settings/screen/SkinCatalogScreen.kt": ("Features/Settings/SkinCatalogScreenPolicy.swift", "皮肤目录（5 筛选、动效 5 能力判定、名称/id 搜索与回退元数据 5 字段）"),
+    "onboarding/OnboardingBottomSheet.kt": ("Features/Onboarding/OnboardingBottomSheetPolicy.swift", "引导底部弹层（3 页轮播 欢迎/外观/播放、遮罩关闭与首末页标记）"),
+    "video/ui/section/VideoPlayerSectionSuccessOverlay.kt": ("Features/Detail/VideoPlayerSectionSuccessOverlayPolicy.swift", "播放成功态浮层（锁屏/手势/拖动/长按/缓冲抑制与启动加载门控）"),
+    "message/MessageAuxiliaryPages.kt": ("Features/Message/MessageAuxiliaryPagesPolicy.swift", "消息辅助页（4 类页标题、按 mid 去重合并、每页 50 条 hasMore 与默认错误文案）"),
+    "settings/DonateDialog.kt": ("Features/Settings/DonateDialogPolicy.swift", "捐赠弹窗弹簧（刚度 500、无回弹阻尼比 1.0、可见阈值 0.001）"),
+    "dynamic/components/DynamicSidebar.kt": ("Features/Dynamic/DynamicSidebarPolicy.swift", "动态侧栏（收起时长 80dp 基准 + 40ms/100dp 上限 480ms×sqrt、壁纸透明度 0.74/0.80）"),
 }
 
 FEATURE_AREA = {
