@@ -1747,6 +1747,18 @@ VERIFIED_PORTS = {
     "settings/screen/PluginCenterBottomDock.kt": ("Features/Settings/PluginCenterBottomDockPolicy.swift", "插件中心底部悬浮坞（两 Tab、12+28dp 余量、236 宽×字号钳制与玻璃/模糊/无三态）"),
     "video/ui/components/PortraitVideoEnhancementSurface.kt": ("Features/Detail/PortraitVideoEnhancementSurfacePolicy.swift", "竖屏视频增强输出会话（预期媒体 ID、首帧确认、GL 管线与原生截图门控）"),
     "video/screen/PortraitInWindowFullscreenMotion.kt": ("Features/Detail/PortraitInWindowFullscreenMotionPolicy.swift", "竖屏窗内全屏转场（12dp 圆角、进退场缩放、黑底/控件淡入曲线与宿主启用条件）"),
+    "settings/AssistantSheetsComponents.kt": ("Features/Settings/AssistantSheetsComponentsPolicy.swift", "AI 助手面板（刚刚/N 分钟前/N 小时前/昨天/MM-dd HH:mm 时间文案、历史与重生成模型选择）"),
+    "settings/diagnostics/PerformanceHistoryScreen.kt": ("Features/Settings/PerformanceHistoryScreenPolicy.swift", "性能历史对比（同条件/已完成/含 scope 的基线选择、video/home 优先 scope 与条件文案）"),
+    "login/BiliPaiTransferContent.kt": ("Features/Login/BiliPaiTransferContentPolicy.swift", "互传内容清单（六类选择、空选择校验、按 ID 排序导出与缺失项错误文案）"),
+    "video/ui/section/VideoPlayerSectionEffects.kt": ("Features/Detail/VideoPlayerSectionEffectsPolicy.swift", "播放器副作用规范（片尾倒计时五重门控、长按锁定倍速重施、0.001 阈值与锁屏清理）"),
+    "settings/AiImportExportDialogs.kt": ("Features/Settings/AiImportExportDialogsPolicy.swift", "AI 配置导入导出弹窗（通用导入可解析门控、批量导入确认与掩码 API Key）"),
+    "home/components/HomeTopTabFloatingDock.kt": ("Features/Home/HomeTopTabFloatingDockPolicy.swift", "首页顶部标签悬浮坞（玻璃启用与下划线排除、折痕单侧 160dp 阈值与 MD3/Miuix 工具栏判定）"),
+    "video/ui/components/DanmakuContextMenu.kt": ("Features/Detail/DanmakuContextMenuPolicy.swift", "弹幕长按菜单（15 字撤回预览、屏蔽反馈、13 项举报原因码与 mm:ss/h:mm:ss 时间戳解析）"),
+    "profile/OfficialWallpaperSheet.kt": ("Features/Profile/OfficialWallpaperSheetPolicy.swift", "官方壁纸面板（// 补 https:、http:// 升级 https:// 且不附加缩放后缀）"),
+    "video/ui/components/DanmakuSendDialog.kt": ("Features/Detail/DanmakuSendDialogPolicy.swift", "弹幕发送选择态（颜色回退白 16777215、模式 1、字号 25、VIP 渐变保留）"),
+    "video/ui/pager/PortraitPageGestureModifier.kt": ("Features/Detail/PortraitPageGestureModifierPolicy.swift", "竖屏单页点击结果（清屏优先、TOGGLE_PLAY_PAUSE 切播放并唤出控件、其余切控件）"),
+    "settings/diagnostics/ProcessMemoryScreen.kt": ("Features/Settings/ProcessMemoryScreenPolicy.swift", "实时内存占用页（diagnostics.process_memory、250dp 图例宽、7 色深浅色板与占比计算）"),
+    "live/LiveRealtimeMessagePolicy.kt": ("Features/Live/LiveRealtimeMessagePolicy.swift", "直播实时消息分发（cmd 到动作类型、在线人数/标题更新、开播阻断与大航海去重键）"),
 }
 
 FEATURE_AREA = {
