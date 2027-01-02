@@ -2167,6 +2167,18 @@ VERIFIED_PORTS = {
     "bangumi/ui/player/BangumiPlayerComponents.kt": ("Features/Bangumi/BangumiPlayerComponentsPolicy.swift", "番剧播放器组件（手势五态仲裁、画质选项与当前标签、迷你与细进度条比例含缓冲值、长按 2 倍速状态切换、封面占位与迷你进度条显隐）"),
     "watchlater/WatchLaterScreen.kt": ("Features/WatchLater/WatchLaterScreenSpecPolicy.swift", "稍后再看页（时长格式化、封面 URL 协议修复、排序图标映射、删除错误码与关键词重试、退避 850ms 指数、全部播放起点、目标回退 cid>=0、标题模板、UiState 全字段与激活重载、标题过滤）"),
     "bangumi/BangumiPlayerScreen.kt": ("Features/Bangumi/BangumiPlayerScreenPolicy.swift", "番剧播放页（入口槽按季:集复用判定、加载占位、提示浮层按 87009/-101 分流、进入播放自动全屏门控、课程下载弹层显隐与进度比例）"),
+    "settings/SettingsAssistantScreen.kt": ("Features/Settings/SettingsAssistantScreenPolicy.swift", "设置助手页（入口显隐含插件启用与容器判定、最小按钮 48dp、隐私锁同步与挂起入口消费、新会话确认门控、代数/配置/启用重置条件、配置目标 BuiltinPluginSettings、预览图索引与重生成轮次边界）"),
+    "dynamic/DynamicScreen.kt": ("Features/Dynamic/DynamicScreenPolicy.swift", "动态页（SIDEBAR/HORIZONTAL 两布局、六页签索引、选中 UP 时 0/1/3 页签切换专属瀑布流状态键、渠道目标计数、反馈空串过滤、待分享键与页面激活判定）"),
+    "home/HomeViewModel.kt": ("Features/Home/HomeViewModelPolicy.swift", "首页 ViewModel（撤销与预热超时 5000ms、BV 前缀启动候选、列表上限 500、今日观看 RELAX/LEARN 三向映射与运行时配置字段、后台裁剪非活跃分类、文案回退）"),
+    "space/SpaceViewModel.kt": ("Features/Space/SpaceViewModelPolicy.swift", "个人空间 ViewModel（九子页签、Success 状态 45+ 字段与默认值 selectedTid 0/PUBDATE/分页与加载标记、音频分页 30、加载更多门控、关注列表显隐、翻页与资料操作门控）"),
+    "video/screen/TabletVideoLayout.kt": ("Features/Detail/TabletVideoLayoutSpecPolicy.swift", "平板详情布局（六次级页签及文案键、默认页签按队列/合集回退、次级弹幕动作布局含尾边距与开关/图标尺寸、相关推荐显隐、发送按钮 40dp、玻璃激活色键、骨架项数）"),
+    "video/danmaku/DanmakuManager.kt": ("Core/Danmaku/DanmakuManagerPolicy.swift", "弹幕管理器（用户哈希 trim、本人判定 mid>0 且 hash 可转、加载门控 cid>0 且 cid/代际相等、会话键与身份隔离、本地发送键与去重合并、渲染层类型解析、加载超时 8s）"),
+    "dynamic/DynamicViewModel.kt": ("Features/Dynamic/DynamicViewModelPolicy.swift", "动态 ViewModel（关注页大小 50、启动加载计划与水合延迟 1200ms、更新基线推进条件、关注页数上限 1/3、加载完毕判定、SidebarUser/时间线分页态/UiState 字段、不感兴趣过滤、用户时间线刷新门控）"),
+    "search/SearchScreen.kt": ("Features/Discover/SearchScreenPolicy.swift", "搜索页布局样式（热门区与表头显隐、顶栏布局与 20sp 行高/4dp 内边距、行高与输入高公式、下划线省略前置图标、表头三态配色、模糊与纯色条件、间距 16/12 两套、提交词剪裁、初始词应用、网格判定与项键）"),
+    "settings/screen/AppearanceSettingsScreen.kt": ("Features/Settings/AppearanceSettingsScreenPolicy.swift", "外观设置页（APPEARANCE/HOME 两模式与标题键、液态玻璃需 SDK31、语言重启三文案、MD3 滑条布局与 72ms 触感节流、DPI 默认 100% 与百分比/副标题、六分段选项、底部内边距）"),
+    "video/player/MiniPlayerManager.kt": ("Features/Detail/MiniPlayerManagerPolicy.swift", "小窗管理器（通知 1002、防抖/提示/延迟 1500/1500/20000ms、应用内小窗与 PiP 门控、后台音频续播含听视频宿主与 PiP 过渡、导航按 bvid 判定、后台常量 5s/10s/120s、重优化与轨道/表面/缓存门控）"),
+    "home/HomeScreen.kt": ("Features/Home/HomeScreenPolicy.swift", "首页（滚动请求枚举、壁纸作用域与就绪判定、顶栏度量与滚动渐变 alpha、网格键、前台自动刷新门控、旧内容揭示、首卡绘制通知、抽屉返回关闭、dock feed 键、撤销刷新门控）"),
+    "video/ui/overlay/VideoPlayerOverlay.kt": ("Features/Player/VideoPlayerOverlayPolicy.swift", "播放器覆盖层（分集入口显隐、结束抽屉消费手势、投屏 URL 失败关闭与签名重载、DASH 时长回退、轮询 100/200/1000ms、播放按钮态、缓冲圈首帧与转场门控、全屏锁定视觉、底部进度条四态、自动隐藏与取消拖动、在线人数、续播宽限 350ms）"),
 }
 
 FEATURE_AREA = {
