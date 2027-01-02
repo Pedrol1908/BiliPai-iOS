@@ -63,7 +63,7 @@ audio,audio/local/LocalAudioPickerSheet.kt,14154,ported_verified,Features/Audio/
 audio,audio/local/LocalAudioPolicy.kt,14064,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/local/LocalAudioRepository.kt,10021,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/local/LocalAudioScanner.kt,22462,ported_verified,Features/Audio/LocalAudioScannerPolicy.swift,Features/Audio,,本地音频扫描（SAF 最大深度 12、并发 3、Android 13 起 READ_MEDIA_AUDIO 权限与扫描进度）
-audio,audio/local/LocalAudioTagReader.kt,25008,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/local/LocalAudioTagReader.kt,25008,ported_verified,Features/Audio/LocalAudioTagReaderPolicy.swift,Features/Audio,,本地歌词读取（LRC 512KiB、标签头 4MiB、ATOM 256 步；LRC URI→同名 lrc→内嵌优先级）
 audio,audio/local/LocalAudioViewModel.kt,9260,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/local/MixedPlaylistSheets.kt,22467,ported_verified,Features/Audio/MixedPlaylistSheetsPolicy.swift,Features/Audio,,混合歌单弹窗（新建名称 40 字上限与去空白确认、曲目操作面板可选动作与空态）
 audio,audio/lyrics/BiliSubtitleLyricsPolicy.kt,8107,ported_verified,Features/Audio/BiliSubtitleLyricsPolicy.swift,Features/Audio,,B站字幕转歌词文档、主副字幕对齐、歌词/字幕取舍与时间轴对齐评分
@@ -460,7 +460,7 @@ home,home/TodayWatchQueuePolicy.kt,1528,ported_verified,Features/Home/TodayWatch
 home,home/TodayWatchRecommendationBuilder.kt,2442,ported_verified,Features/Home/TodayWatchRecommendationBuilder.swift,Features/Home,,推荐插件结果到今日推荐计划（模式/UP 排行/队列/解释/分数/置信度）映射
 home,home/TodayWatchRefreshPolicy.kt,714,ported_verified,Features/Home/TodayWatchRefreshPolicy.swift,Features/Home,,今日推荐单自动重建条件与手动刷新收集已消费 bvid
 home,home/TodayWatchStartupRevealPolicy.kt,1294,ported_verified,Features/Home/TodayWatchStartupRevealPolicy.swift,Features/Home,,冷启动 20s 窗口内今日推荐单自动曝光等待/曝光/跳过判定
-home,home/TodayWatchTasteSheet.kt,24435,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/TodayWatchTasteSheet.kt,24435,ported_verified,Features/Home/TodayWatchTasteSheetPolicy.swift,Features/Home,android_compose_ui,今日推荐兴趣画像弹窗（常看 UP 计数、减少 UP/不感兴趣/屏蔽词三类撤销清理）
 home,home/WeeklySeriesScreen.kt,18425,name_match_candidate,Features/Home/WeeklySeriesView.swift,Features/Home,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 home,home/WeeklySeriesViewModel.kt,3773,name_match_candidate,Features/Home/WeeklySeriesView.swift,Features/Home,,stem 文件名/词干匹配；仅作候选，未逐行核验
 home,home/components/BottomBar.kt,287712,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -474,7 +474,7 @@ home,home/components/BottomBarSearchContentLayout.kt,1091,ported_verified,Featur
 home,home/components/BottomBarSearchLayoutState.kt,8829,ported_verified,Features/Home/BottomBarSearchLayoutStatePolicy.swift,Features/Home,,底栏搜索布局几何（停靠区/搜索宽高与间距、最小指示器宽、启动调整间距与动效降级）
 home,home/components/BottomBarSuggestionPolicy.kt,3649,ported_verified,Features/Home/BottomBarSuggestionPolicy.swift,Features/Home,,底栏联想数据源决策与配置模型
 home,home/components/BottomBarTypographySpec.kt,3965,ported_verified,Features/Home/BottomBarTypographySpec.swift,Features/Home,,Dock 标签字号/行高按 fontScale 封顶（1.15x 反比抵消）
-home,home/components/BottomBarUiSkin.kt,25346,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/BottomBarUiSkin.kt,25346,ported_verified,Features/Home/BottomBarUiSkinPolicy.swift,Features/Home,,底栏皮肤（插画底栏需背景+图标非平板、图标 slot-8 钳制 24..52dp 与 Dock 间距 Token）
 home,home/components/DrawerMotionBudgetPolicy.kt,659,ported_verified,Features/Home/DrawerMotionBudgetPolicy.swift,Features/Home,,抽屉过渡中降级运动预算、模糊开关与低预算强制关闭
 home,home/components/FeedRefreshDivider.kt,3342,ported_verified,Features/Home/FeedRefreshDividerPolicy.swift,Features/Home,,首页刷新分隔条（标题 + 摘要、Miuix 卡片容器形状、其余圆角容器、老内容容器底色）
 home,home/components/FloatingBottomBar.kt,130780,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -861,7 +861,7 @@ plugin,plugin/DanmakuEnhancePlugin.kt,14269,open,,Features/Plugin,,无直接同�
 plugin,plugin/EyeProtectionOverlay.kt,10303,name_match_candidate,Features/Plugin/EyeProtectionPolicy.swift,Features/Plugin,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 plugin,plugin/EyeProtectionPlugin.kt,15038,ported_verified,Features/Plugin/EyeProtectionPluginPolicy.swift,Features/Plugin,,护眼提醒内建插件（提醒开关、间隔 5..120 分钟、3s 冷却、效果提示与下次提醒延迟）
 plugin,plugin/EyeProtectionPolicy.kt,12973,ported_verified,Features/Plugin/EyeProtectionPolicy.swift,Features/Plugin,,护眼定时窗口（跨午夜）、渐变进度、休息提醒、视觉状态、遮罩透明度与状态文案
-plugin,plugin/EyeProtectionSettings.kt,25288,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/EyeProtectionSettings.kt,25288,ported_verified,Features/Plugin/EyeProtectionSettingsPolicy.swift,Features/Plugin,,护眼设置页快照（启用/夜间/强制/时段、亮度暖色百分比、使用分钟与下次提醒摘要）
 plugin,plugin/GamepadControlPlugin.kt,6318,ported_verified,Features/Plugin/GamepadControlPluginPolicy.swift,Features/Plugin,,多型号手柄全局操控插件（Xbox/PS/Switch/通用、隐藏键位显示、虚拟光标、自定义映射与配置互斥）
 plugin,plugin/GamepadControlSettings.kt,612,ported_verified,Features/Settings/GamepadControlSettingsPolicy.swift,Features/Plugin,,插件中心复用「设置 → 手柄控制」完整设置体，主开关由设置页统一管理
 plugin,plugin/GamepadOverlayHost.kt,16831,ported_verified,Features/Plugin/GamepadOverlayHostPolicy.swift,Features/Plugin,,手柄键位提示浮层（连接时显示、虚拟光标位置钳制、按键提示与导航栏内边距）
@@ -891,8 +891,8 @@ plugin,plugin/TodayWatchPlugin.kt,37665,open,,Features/Plugin,,无直接同名 S
 plugin,plugin/TodayWatchTasteInsightPolicy.kt,3433,ported_verified,Features/Home/TodayWatchTasteInsightPolicy.swift,Features/Plugin,,今日推荐口味洞察：偏好 UP Top5、负反馈关键词/UP 与最近不感兴趣视频
 plugin,plugin/VideoTagFilter.kt,13620,ported_verified,Features/Plugin/VideoTagFilterPolicy.swift,Features/Plugin,,视频标签关键词归一化/匹配、限流错误判定、缓存 TTL 与失败/限流退避冷却
 plugin,plugin/bpx/BpxActionMenus.kt,10480,ported_verified,Features/Plugin/BpxActionMenusPolicy.swift,Features/Plugin,,BPX 操作菜单（复制源码/链接、浏览器打开、查看日志、恢复前台刷新与复制提示）
-plugin,plugin/bpx/BpxComposerPanelContent.kt,25185,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/bpx/BpxDiagnosticsSheet.kt,25184,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/bpx/BpxComposerPanelContent.kt,25185,ported_verified,Features/Plugin/BpxComposerPanelContentPolicy.swift,Features/Plugin,,BPX 输入面板（预览>选项>贴纸错误>键盘优先级与加载贴纸时选项禁用）
+plugin,plugin/bpx/BpxDiagnosticsSheet.kt,25184,ported_verified,Features/Plugin/BpxDiagnosticsSheetPolicy.swift,Features/Plugin,android_compose_ui,BPX 诊断面板（执行记录/日志两 Tab、DEBUG..ERROR 筛选、86% 屏高与 HH:mm:ss.SSS）
 plugin,plugin/bpx/BpxInstallAuditSheet.kt,25560,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxManagedAiBlock.kt,20464,ported_verified,Features/Plugin/BpxManagedAiBlockPolicy.swift,Features/Plugin,,BPX 托管 AI 摘要块（默认 180s 区间、时间标签、9 种拒绝原因文案与授权校验）
 plugin,plugin/bpx/BpxPlayerControlHost.kt,6353,ported_verified,Features/Plugin/BpxPlayerControlHostPolicy.swift,Features/Plugin,,BPX 播放器控制宿主（仅启用中的 v2 js player.control 扩展；按扩展冷却、派发节流与结果消息）
@@ -999,7 +999,7 @@ settings,settings/AiModelConfigFormController.kt,32411,open,,Features/Settings,,
 settings,settings/AiModelNativeSpecComponents.kt,13617,ported_verified,Features/Settings/AiModelNativeSpecComponentsPolicy.swift,Features/Settings,android_compose_ui,AI 模型原生规格组件（量化/上下文窗口/能力标签、下载进度与端点能力缓存）
 settings,settings/AiModelSettingsSubPages.kt,19926,ported_verified,Features/Settings/AiModelSettingsSubPagesPolicy.swift,Features/Settings,,AI 模型设置子页（共享键、三种子页往返与 page|fromPicker|sourceKey 序列化恢复）
 settings,settings/AiProviderLogoBadge.kt,3484,ported_verified,Features/Settings/AiProviderLogoBadgePolicy.swift,Features/Settings,android_service,AI 厂商官方 Logo 徽章规格（圆角 0.28*size、品牌底色、暗色描边透明度）
-settings,settings/AiProviderSwitchboardComponents.kt,25391,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/AiProviderSwitchboardComponents.kt,25391,ported_verified,Features/Settings/AiProviderSwitchboardComponentsPolicy.swift,Features/Settings,android_compose_ui,AI 供应商切换面板（延迟四态排序键与设置助手/视频伴读/托管摘要短标签）
 settings,settings/AiSkillSettingsComponents.kt,15196,ported_verified,Features/Settings/AiSkillSettingsComponentsPolicy.swift,Features/Settings,android_compose_ui,AI 技能设置组件（技能列表、启停需已安装、安装卸载门控与错误刷新）
 settings,settings/AnimationSettingsPolicy.kt,1901,ported_verified,Features/Settings/AnimationSettingsPolicy.swift,Features/Settings,,液态玻璃通透/柔化/磨砂预览文案与百分比强度标签
 settings,settings/AppLanguage.kt,1380,ported_verified,Features/Settings/AppLanguage.swift,Features/Settings,,应用语言枚举、locale 标签、重启提示与启动应用条件
@@ -1045,7 +1045,7 @@ settings,settings/FullscreenActionCountPreference.kt,3065,ported_verified,Featur
 settings,settings/HapticScenePreference.kt,12344,ported_verified,Features/Settings/HapticScenePreferencePolicy.swift,Features/Settings,android_runtime,触感场景偏好（逐场景开关、全局联动、标签描述映射与有效场景解析）
 settings,settings/HomeCardSettingsPreview.kt,15722,ported_verified,Features/Settings/HomeCardSettingsPreviewPolicy.swift,Features/Settings,,首页卡片设置预览（时长样式、列数、标题行数、预览尺寸与无素材回退）
 settings,settings/HomeDarkWallpaperRow.kt,5738,ported_verified,Features/Settings/HomeDarkWallpaperRowPolicy.swift,Features/Settings,android_compose_ui,首页深色壁纸设置行（当前壁纸预览、变换方式归一、选择图片与恢复默认）
-settings,settings/HomeFeedSettingsSection.kt,24945,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/HomeFeedSettingsSection.kt,24945,ported_verified,Features/Settings/HomeFeedSettingsSectionPolicy.swift,Features/Settings,,首页与动态设置（搜索历史条数 0=不限制、去重次数 0..999=关闭、冷却天数与 10 个设置键）
 settings,settings/HomeLayoutPreviewPolicy.kt,3812,ported_verified,Features/Settings/HomeLayoutPreviewPolicy.swift,Features/Settings,,首页布局预览窗口（当前/紧凑 390x844/竖屏 900x1200/横屏 1280x800 与列数作用域匹配）
 settings,settings/HomePreviewVisuals.kt,9079,ported_verified,Features/Settings/HomePreviewVisualsPolicy.swift,Features/Settings,,首页预览视觉（壁纸模糊/压暗、省流降配、卡片圆角与预览宽度）
 settings,settings/LineIconColorPreference.kt,9638,ported_verified,Features/Settings/LineIconColorPreferencePolicy.swift,Features/Settings,,线性图标颜色偏好（跟随主题或自定义颜色、十六进制显示、预览色块、恢复默认与 IME 适配）
@@ -1193,7 +1193,7 @@ settings,settings/ui/AboutDevelopersHoneycomb.kt,79193,open,,Features/Settings,,
 settings,settings/ui/CacheClearAnimation.kt,46305,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ui/CacheClearDonut.kt,33615,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/ui/MaterialAboutContent.kt,6487,ported_verified,Features/Settings/MaterialAboutContentPolicy.swift,Features/Settings,,Material 关于页（版本号与复制、开源许可/项目主页入口、圆形图标与自适应宽度）
-settings,settings/ui/MiuixAboutContent.kt,24766,open,,Features/Settings,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/ui/MiuixAboutContent.kt,24766,ported_verified,Features/Settings/MiuixAboutContentPolicy.swift,Features/Settings,android_compat,Miuix 关于页（标题区 52% 屏高钳制 280..520dp、7 秒渐变循环与相位）
 settings,settings/ui/SettingsComponents.kt,1796,name_match_candidate,Features/Settings/SettingsScreenPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/ui/SettingsGlassChoicePopup.kt,1238,ported_verified,Features/Settings/SettingsGlassChoicePopupPolicy.swift,Features/Settings,,设置页玻璃选择弹窗宿主（不可用直出内容；独立底栏避让默认 0）
 settings,settings/ui/SettingsOpaqueSurfaceHost.kt,1612,ported_verified,Features/Settings/SettingsOpaqueSurfaceHostPolicy.swift,Features/Settings,,设置页不透明视觉衬底（动态壁纸不叠加；静态壁纸回放根录制）
@@ -1385,7 +1385,7 @@ video,video/playback/session/PlayerHistorySessions.kt,728,ported_verified,Featur
 video,video/player/AudioBarReturnPolicy.kt,572,ported_verified,Features/Player/AudioBarReturnPolicy.swift,Features/Detail + Features/Player + Features/Video,,退出视频时音频条激活条件
 video,video/player/AudioModePlaybackDiagnostics.kt,3291,ported_verified,Features/Player/AudioModePlaybackDiagnosticsPolicy.swift,Features/Detail + Features/Player + Features/Video,,音频模式播放诊断格式与事件日志字段拼装
 video,video/player/MiniPlayerManager.kt,229973,name_match_candidate,Features/Detail/MiniPlayerOverlayLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
-video,video/player/PiliVideoContentActions.kt,24283,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/player/PiliVideoContentActions.kt,24283,ported_verified,Features/Detail/PiliVideoContentActionsPolicy.swift,Features/Detail + Features/Player + Features/Video,,Pili 视频操作（稍后看/笔记/下载/封面门控与笔记时间戳 cid/分P索引/秒数）
 video,video/player/PlaybackMediaNotificationProvider.kt,3548,ported_verified,Features/Detail/PlaybackMediaNotificationPolicy.swift,Features/Detail + Features/Player + Features/Video,android_service,复用标准媒体通知与动作，保留应用外观和下一曲/播放/上一曲顺序
 video,video/player/PlaybackNotificationColorPolicy.kt,7939,ported_verified,Features/Player/PlaybackNotificationColorPolicy.swift,Features/Detail + Features/Player + Features/Video,android_service,播放通知 colorized 门控、深色判定与通知主色来源选择
 video,video/player/PlaybackPageOwnership.kt,1158,ported_verified,Features/Player/PlaybackPageOwnership.swift,Features/Detail + Features/Player + Features/Video,,播放器身份引用计数与页面回收判定
@@ -1466,7 +1466,7 @@ video,video/screen/VideoDetailPlatformPolicy.kt,52877,name_match_candidate,Featu
 video,video/screen/VideoDetailPlaybackErrorNotice.kt,2459,ported_verified,Features/Detail/VideoDetailPlaybackErrorNoticePolicy.swift,Features/Detail + Features/Player + Features/Video,,播放错误重试按钮可用性与文案选择
 video,video/screen/VideoDetailPlaybackSessionEffects.kt,4803,ported_verified,Features/Detail/VideoDetailPlaybackEventPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器 Toast 路由（恢复提示/点赞公告/2 秒弹窗）与本地弹幕回执校验
 video,video/screen/VideoDetailPlayerSettingsOverlayAdapter.kt,5049,ported_verified,Features/Detail/VideoDetailPlayerSettingsOverlayPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情播放设置浮层适配（画质失败弹窗开关、诊断日志、全屏/竖屏/平板弹幕样式作用域）
-video,video/screen/VideoDetailPlayerTransitionHost.kt,24586,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailPlayerTransitionHost.kt,24586,ported_verified,Features/Detail/VideoDetailPlayerTransitionHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情播放器连续转场（16dp 视口量化、退出横屏 GPU 帧 1..1.24 缩放与 0.18 控件淡出、内联高度取 min）
 video,video/screen/VideoDetailPortraitOverlayAdapter.kt,10045,ported_verified,Features/Detail/VideoDetailPortraitOverlayAdapterPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏详情浮层适配（封面待播放层、首帧淡出、全屏状态与暗色滤镜、覆盖层动画）
 video,video/screen/VideoDetailPresentationState.kt,4578,ported_verified,Features/Detail/VideoDetailPresentationState.swift,Features/Detail + Features/Player + Features/Video,,详情页返回相位、内容初始页解析与视频/分P/页签/全屏/PiP/导航标志状态
 video,video/screen/VideoDetailRenderContracts.kt,6355,ported_verified,Features/Detail/VideoDetailRenderContractsPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情渲染动作契约（清晰度、重载、CDN 切换/探测、音频模式、睡眠定时、切集意图与续播提示）
@@ -1710,7 +1710,7 @@ video,video/ui/overlay/PiliEpisodeNavigation.kt,2350,ported_verified,Features/De
 video,video/ui/overlay/PiliHeaderTriplePressState.kt,6618,ported_verified,Features/Detail/PiliHeaderTriplePressPolicy.swift,Features/Detail + Features/Player + Features/Video,,顶栏长按三连 200ms 延迟、1200ms 蓄力、400ms 回退与点赞判定
 video,video/ui/overlay/PiliPlaybackInformationDialog.kt,11292,ported_verified,Features/Detail/PiliPlaybackInformationDialogPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,播放信息弹窗（清晰度/编码/分辨率/码率/CDN/丢帧条目、复制全部、刷新与关闭）
 video,video/ui/overlay/PiliPlayerMenuPolicy.kt,1506,ported_verified,Features/Player/PiliPlayerMenuPolicy.swift,Features/Detail + Features/Player + Features/Video,,编码族偏好选项、音量放大 1–3 归一化与毫贝转换、可编辑 URL 与播放身份匹配
-video,video/ui/overlay/PiliPlayerMenuSession.kt,25427,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/PiliPlayerMenuSession.kt,25427,ported_verified,Features/Detail/PiliPlayerMenuSessionPolicy.swift,Features/Detail + Features/Player + Features/Video,,Pili 播放菜单会话（首清晰度编码去重、H264/H265/AV1/DV 回退与音效回调身份校验）
 video,video/ui/overlay/PiliPlayerSleepTimer.kt,7084,ported_verified,Features/Detail/PiliPlayerSleepTimerPolicy.swift,Features/Detail + Features/Player + Features/Video,,定时睡眠状态机、播完当前视频结束条件与自动换集/错误结束
 video,video/ui/overlay/PiliSponsorMenuSession.kt,9768,ported_verified,Features/Detail/PiliSponsorMenuSessionPolicy.swift,Features/Detail + Features/Player + Features/Video,,Pili SponsorBlock 菜单会话（片段行为、数据源模式、跳过按钮显隐、进度标记提交与错误提示）
 video,video/ui/overlay/PlaybackButtonComponents.kt,1202,ported_verified,Features/Detail/PlaybackButtonComponentsPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,播放/暂停覆盖按钮图标、无障碍描述与白色着色

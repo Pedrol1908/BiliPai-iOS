@@ -1783,6 +1783,18 @@ VERIFIED_PORTS = {
     "live/LiveAreaDetailScreen.kt": ("Features/Live/LiveAreaDetailScreenPolicy.swift", "直播分区详情（分区 Tab 选择、房间分页 1 起始与加载/更多/错误状态）"),
     "video/ui/components/CommentEmoteTextField.kt": ("Features/Detail/CommentEmoteTextFieldPolicy.swift", "评论表情输入框（颜色回退、字号 16sp 回退、选区钳制与缓冲文本保留）"),
     "video/ambient/PlayerAmbientGlow.kt": ("Features/Detail/PlayerAmbientGlowPolicy.swift", "播放器氛围光（33.3ms 帧步进、200ms 失败淡出、0.16 全屏采样与 8 边几何）"),
+    "video/player/PiliVideoContentActions.kt": ("Features/Detail/PiliVideoContentActionsPolicy.swift", "Pili 视频操作（稍后看/笔记/下载/封面门控与笔记时间戳 cid/分P索引/秒数）"),
+    "home/TodayWatchTasteSheet.kt": ("Features/Home/TodayWatchTasteSheetPolicy.swift", "今日推荐兴趣画像弹窗（常看 UP 计数、减少 UP/不感兴趣/屏蔽词三类撤销清理）"),
+    "video/screen/VideoDetailPlayerTransitionHost.kt": ("Features/Detail/VideoDetailPlayerTransitionHostPolicy.swift", "详情播放器连续转场（16dp 视口量化、退出横屏 GPU 帧 1..1.24 缩放与 0.18 控件淡出、内联高度取 min）"),
+    "settings/ui/MiuixAboutContent.kt": ("Features/Settings/MiuixAboutContentPolicy.swift", "Miuix 关于页（标题区 52% 屏高钳制 280..520dp、7 秒渐变循环与相位）"),
+    "settings/HomeFeedSettingsSection.kt": ("Features/Settings/HomeFeedSettingsSectionPolicy.swift", "首页与动态设置（搜索历史条数 0=不限制、去重次数 0..999=关闭、冷却天数与 10 个设置键）"),
+    "audio/local/LocalAudioTagReader.kt": ("Features/Audio/LocalAudioTagReaderPolicy.swift", "本地歌词读取（LRC 512KiB、标签头 4MiB、ATOM 256 步；LRC URI→同名 lrc→内嵌优先级）"),
+    "plugin/bpx/BpxDiagnosticsSheet.kt": ("Features/Plugin/BpxDiagnosticsSheetPolicy.swift", "BPX 诊断面板（执行记录/日志两 Tab、DEBUG..ERROR 筛选、86% 屏高与 HH:mm:ss.SSS）"),
+    "plugin/bpx/BpxComposerPanelContent.kt": ("Features/Plugin/BpxComposerPanelContentPolicy.swift", "BPX 输入面板（预览>选项>贴纸错误>键盘优先级与加载贴纸时选项禁用）"),
+    "plugin/EyeProtectionSettings.kt": ("Features/Plugin/EyeProtectionSettingsPolicy.swift", "护眼设置页快照（启用/夜间/强制/时段、亮度暖色百分比、使用分钟与下次提醒摘要）"),
+    "home/components/BottomBarUiSkin.kt": ("Features/Home/BottomBarUiSkinPolicy.swift", "底栏皮肤（插画底栏需背景+图标非平板、图标 slot-8 钳制 24..52dp 与 Dock 间距 Token）"),
+    "settings/AiProviderSwitchboardComponents.kt": ("Features/Settings/AiProviderSwitchboardComponentsPolicy.swift", "AI 供应商切换面板（延迟四态排序键与设置助手/视频伴读/托管摘要短标签）"),
+    "video/ui/overlay/PiliPlayerMenuSession.kt": ("Features/Detail/PiliPlayerMenuSessionPolicy.swift", "Pili 播放菜单会话（首清晰度编码去重、H264/H265/AV1/DV 回退与音效回调身份校验）"),
 }
 
 FEATURE_AREA = {
