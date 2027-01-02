@@ -1567,6 +1567,18 @@ VERIFIED_PORTS = {
     "search/SearchHistoryTransfer.kt": ("Features/Discover/SearchHistoryTransferPolicy.swift", "搜索历史导入导出（剪贴板复制读取、合并去重与上限、确认覆盖与最后错误）"),
     "settings/DonationDialogContainer.kt": ("Features/Settings/DonationDialogContainerPolicy.swift", "赞赏弹窗容器（按锚点缩放平移、圆角裁切、弹出层表面类型与指针拦截）"),
     "share/ShareImageRenderer.kt": ("Features/Share/ShareImageRendererPolicy.swift", "分享图片分页导出（按页高分页不截断正文、预览保存分享共用文件、页脚深色主题与临时目录）"),
+    "web/ExternalWebFallback.kt": ("Features/Web/ExternalWebFallbackPolicy.swift", "外部浏览器回退（Custom Tabs 常量与配色/分享项、通用浏览器探测、B 站域名判定内外部打开）"),
+    "comment/dualengine/DualEngineLocalOnnx.kt": ("Features/Comment/DualEngineLocalOnnxPolicy.swift", "本地 ONNX 打分（最大序列 192、分块批 24、空闲 60 秒卸载模型、mtime 变化触发重载）"),
+    "home/components/HomeRefreshIndicator.kt": ("Features/Home/HomeRefreshIndicatorPolicy.swift", "首页刷新指示器（下拉进度驱动缩放透明度、刷新中旋转动画、文案与动效降级）"),
+    "profile/ProfileLoadingSkeleton.kt": ("Features/Profile/ProfileLoadingSkeletonPolicy.swift", "个人页加载骨架（状态栏/导航栏内边距、头像圆、昵称条、标签行与投稿网格占位）"),
+    "search/BottomBarSearchPanel.kt": ("Features/Discover/BottomBarSearchPanelPolicy.swift", "底栏搜索面板（IME 内边距、打开自动聚焦拉键盘、面板高度约束与提交回调）"),
+    "home/components/LiquidGlassTuning.kt": ("Features/Home/LiquidGlassTuningPolicy.swift", "液态玻璃调校参数（进度强度归一、预设与可读性、旧版迁移、渐进模糊起止与曲线）"),
+    "settings/CommentBlockPreference.kt": ("Features/Settings/CommentBlockPreferencePolicy.swift", "评论屏蔽偏好（等级 0/1..10 增减钳制、@ 提及模式、规则类型、保存确认与状态提示）"),
+    "video/ui/overlay/PiliPlaybackInformationDialog.kt": ("Features/Detail/PiliPlaybackInformationDialogPolicy.swift", "播放信息弹窗（清晰度/编码/分辨率/码率/CDN/丢帧条目、复制全部、刷新与关闭）"),
+    "home/HomeHeaderScrollConnection.kt": ("Features/Home/HomeHeaderScrollConnectionPolicy.swift", "首页头图滚动连接（下拉预滚动消费、头图折叠、底栏隐藏类型、列表索引联动与到顶显现）"),
+    "video/ui/overlay/PlayerControlGlass.kt": ("Features/Detail/PlayerControlGlassPolicy.swift", "播放器控制玻璃（胶囊尺寸/圆角、拖动位移、动效与降动效、低模糊预算降级与透明度）"),
+    "settings/update/AppUpdateMirrorUi.kt": ("Features/Settings/AppUpdateMirrorUiPolicy.swift", "更新镜像设置（镜像列表、选中项、自定义地址 http(s) 校验、测速与保存）"),
+    "home/components/OfficialProgressiveTopBlur.kt": ("Features/Home/OfficialProgressiveTopBlurPolicy.swift", "官方渐进顶部模糊（Android 31+ RuntimeShader 门槛、起止比例与曲线、低性能降级为遮罩）"),
 }
 
 FEATURE_AREA = {
