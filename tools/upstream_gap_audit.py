@@ -1315,6 +1315,18 @@ VERIFIED_PORTS = {
     "video/screen/VideoDetailEntryTransitionObserver.kt": ("Features/Detail/VideoDetailEntryTransitionObserverPolicy.swift", "详情入场转场完成判定（入口生命周期内锁存完成；兜底超时推导）"),
     "dynamic/components/DynamicSubReplyPreviewHost.kt": ("Features/Dynamic/DynamicSubReplyPreviewHostPolicy.swift", "动态楼中楼预览宿主（置顶回复、当前账号可删、被覆盖模糊进度透传）"),
     "video/screen/PortraitPagerEntryMotion.kt": ("Features/Detail/PortraitPagerEntryMotionPolicy.swift", "竖屏分页入场运动（起点取进入前窗口坐标；按进度在源矩形与视口目标矩形间插值）"),
+    "video/ui/overlay/PlayerActionCountBadge.kt": ("Features/Detail/PlayerActionCountBadgePolicy.swift", "播放器操作计数角标（溢出钳制、设置开关显隐、等宽数字与阴影文字）"),
+    "live/LiveFeedbackDialog.kt": ("Features/Live/LiveFeedbackDialogPolicy.swift", "直播间反馈弹窗（提交中防重复；成功关闭提示；失败转可读文案；按房间隔离状态）"),
+    "video/viewmodel/VideoSupplementViewModel.kt": ("Features/Detail/VideoSupplementViewModelPolicy.swift", "详情补充信息按视频主体快照隔离加载，主体切换取消旧任务"),
+    "home/HomeComponents.kt": ("Features/Home/HomeComponentsPolicy.swift", "首页通用弹窗与错误态（欢迎弹窗打开 GitHub、错误提示 + 重试、分段选项映射）"),
+    "home/HomePullRefreshMotion.kt": ("Features/Home/HomePullRefreshMotionPolicy.swift", "首页下拉刷新位移（协程采样距离、图层读取位移避免逐帧重组 Pager 页面）"),
+    "settings/SettingsConfiguration.kt": ("Features/Settings/SettingsConfigurationPolicy.swift", "设置配置常量与图标字形选项（Phosphor/Phosphor Global/Original 的标题与描述映射）"),
+    "live/LiveHomeSkeleton.kt": ("Features/Live/LiveHomeSkeletonPolicy.swift", "直播首页骨架卡数（按实际可用宽高、列数与封面比例铺满视口）"),
+    "space/SpaceMemberGuardViewModel.kt": ("Features/Discover/SpaceMemberGuardStatePolicy.swift", "UP 主大航海列表状态（刷新重置分页、领奖台取前三、加载更多门控、失败文案）"),
+    "audio/player/AudioMediaLibrary.kt": ("Features/Audio/AudioMediaLibraryPolicy.swift", "系统媒体目录只暴露内容身份；隐私保护或账号不匹配返回空；目录 ID 校验"),
+    "home/components/HomeTopReadabilityProtection.kt": ("Features/Home/HomeTopReadabilityProtectionPolicy.swift", "非玻璃首页顶栏渐进可读性遮罩（0.52/0.84/0.64，底部 S 曲线归零）"),
+    "audio/screen/MusicDetailScreen.kt": ("Features/Audio/MusicDetailScreenPolicy.swift", "AU 音频入口（按 sid 加载、页面活跃才订阅；离开页面播放器继续播放）"),
+    "settings/AppSegmentedControl.kt": ("Features/Settings/AppSegmentedControlPolicy.swift", "设置分段控件（空选项不渲染；底栏液态玻璃规格；拖动选择默认关闭；选中索引解析）"),
 }
 
 FEATURE_AREA = {
