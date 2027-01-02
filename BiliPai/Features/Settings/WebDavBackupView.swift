@@ -147,7 +147,7 @@ struct WebDavBackupView: View {
                         Label(testing ? "测试中…" : "测试 WebDAV 连接", systemImage: "antenna.radiowaves.left.and.right")
                     }
                 }
-                .disabled(testing || store.baseUrl.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .disabled(testing || !shouldEnableWebDavScreenReadySpec(isComplete: !store.baseUrl.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
             }
             Section("备份操作") {
                 if let status {
@@ -158,13 +158,13 @@ struct WebDavBackupView: View {
                 } label: {
                     Label("上传当前设置备份", systemImage: "icloud.and.arrow.up")
                 }
-                .disabled(working)
+                .disabled(!shouldEnableWebDavBackupNowSpec(ready: shouldEnableWebDavScreenReadySpec(isComplete: !store.baseUrl.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty), isBusy: working))
                 Button {
                     Task { await downloadAndRestore() }
                 } label: {
                     Label("下载并恢复设置备份", systemImage: "icloud.and.arrow.down")
                 }
-                .disabled(working)
+                .disabled(!shouldEnableWebDavBackupNowSpec(ready: shouldEnableWebDavScreenReadySpec(isComplete: !store.baseUrl.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty), isBusy: working))
                 if working { ProgressView().tint(BiliPalette.rose) }
                 if let status {
                     Text(status).font(.caption).foregroundStyle(.secondary)
