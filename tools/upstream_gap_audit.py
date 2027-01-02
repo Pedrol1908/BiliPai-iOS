@@ -1073,6 +1073,16 @@ VERIFIED_PORTS = {
     "space/SpaceDynamicLoadPolicy.kt": ("Features/Discover/SpaceDynamicLoadPolicy.swift", "空间动态展示态、搜索补拉、分页去重合并与可搜索纯文本构造"),
     "video/ui/pager/PortraitPagerSwitchPolicy.kt": ("Features/Detail/PortraitPagerSwitchPolicy.swift", "竖屏分页提交/加载结果应用、媒体 ID、封面与暂停图标、锁定/滚动门控、进度与推荐预取合并"),
     "video/screen/PortraitDetailPresentationPolicy.kt": ("Features/Detail/PortraitDetailPresentationPolicy.swift", "竖屏内联详情/独立分页/全屏展示条件、动画规格、评论与折叠播放器交互门控"),
+    "audio/player/SystemMediaPreferences.kt": ("Features/Audio/SystemMediaPreferences.swift", "后台音频效果偏好、进程镜像快照与归一化决策"),
+    "bangumi/policy/BangumiHubPolicy.kt": ("Features/Bangumi/BangumiHubPolicy.swift", "番剧频道/索引筛选、搜索分类过滤、返回动作、时间表合并与分页去重"),
+    "home/HomeRecommendDedupeStore.kt": ("Features/Home/HomeRecommendDedupeEngine.swift", "按统一 av 号计数与冷却的推荐去重引擎、回填与次数角标"),
+    "home/components/cards/VideoCardScrollLiteVisualPolicy.kt": ("Features/Home/VideoCardScrollLiteVisualPolicy.swift", "滚动精简模式视觉、返回上下文判定、来源卡可见透明度与横卡 chrome 位移"),
+    "settings/SettingsEntryVisualPolicy.kt": ("Features/Settings/SettingsEntryVisualPolicy.swift", "设置入口图标语义样式与配色（Miuix 七彩 / Material 3 中性）"),
+    "settings/SettingsDiscoveryPolicy.kt": ("Features/Settings/SettingsDiscoveryPolicy.swift", "外观/播放场景配方定义、隐藏亮点配置与发现入口"),
+    "settings/screen/SettingsNavigationIconPreviewPolicy.kt": ("Features/Settings/SettingsNavigationIconPreviewPolicy.swift", "底部/顶部分区导航图标角色与 Material/Phosphor/Miuix 资源名映射"),
+    "video/danmaku/DanmakuKeywordFilterPolicy.kt": ("Features/Detail/DanmakuKeywordFilterPolicy.swift", "弹幕屏蔽规则拆分（保留正则内逗号）、JSON/XML 导入、分区与关键词/正则/用户哈希匹配"),
+    "settings/SettingsSearchFocusPolicy.kt": ("Features/Settings/SettingsSearchFocusPolicy.swift", "设置搜索焦点 ID 常量、滚动定位键与场景详情焦点解析"),
+    "video/ui/pager/PortraitCollectionPolicy.kt": ("Features/Detail/PortraitCollectionPolicy.swift", "竖屏沉浸式合集/分 P 邻项解析、入口合集激活判定与播放信息匹配"),
 }
 
 FEATURE_AREA = {
