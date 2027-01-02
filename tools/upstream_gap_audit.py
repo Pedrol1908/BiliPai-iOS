@@ -1267,6 +1267,18 @@ VERIFIED_PORTS = {
     "video/ui/overlay/NativePlayerSideControls.kt": ("Features/Detail/NativePlayerSideControlsPolicy.swift", "MD3/Miuix 非玻璃播放器侧边按钮（34dp、圆角 8dp/图标 20dp、半透明黑底）"),
     "video/ui/components/DanmakuSettingsPanelFrame.kt": ("Features/Detail/DanmakuSettingsPanelFramePolicy.swift", "视频/直播共用弹幕面板外壳（12dp 圆角 + 玻璃圆角、低模糊预算强制降级）"),
     "video/ui/components/VideoCommentFloatingHeader.kt": ("Features/Detail/VideoCommentFloatingHeaderPolicy.swift", "普通视频与番剧共用评论操作栏（标题随滚动折叠、排序控件不跟随）"),
+    "home/components/FeedRefreshDivider.kt": ("Features/Home/FeedRefreshDividerPolicy.swift", "首页刷新分隔条（标题 + 摘要、Miuix 卡片容器形状、其余圆角容器、老内容容器底色）"),
+    "video/share/VideoShareCoverService.kt": ("Features/Detail/VideoShareCoverServicePolicy.swift", "分享封面准备（低画质关闭、空白封面跳过、按扩展名判 MIME、缓存文件经 FileProvider 分享）"),
+    "home/components/miuix/DragGestureInspector.kt": ("Features/Home/DragGestureInspectorPolicy.swift", "主 pass 手势检查（首 down 立即回调起点与零位移，抬起结束、取消回调取消）"),
+    "bangumi/BangumiDetailHeroBackdrop.kt": ("Features/Bangumi/BangumiDetailHeroBackdropPolicy.swift", "番剧详情头图折叠比例（首项之后恒为 1）与动效开关组合"),
+    "home/components/HomeOverlayPillButton.kt": ("Features/Home/HomeOverlayPillButtonPolicy.swift", "首页浮层胶囊玻璃门控（系统版本 + 低模糊预算降级；backdrop 只接独立录制层防自采样）"),
+    "profile/ProfileSpaceTabsHost.kt": ("Features/Profile/ProfileSpaceTabsHostPolicy.swift", "个人页 Tab 锚点同轮测量复用（标签先测量、分页后测量、布局变化触发玻璃主栏重放）"),
+    "tile/IncognitoModeTileService.kt": ("Features/Settings/IncognitoModeTilePolicy.swift", "无痕模式快捷磁贴（一键切换不记历史、同步独立音频进程、锁屏需解锁、重复点击取消旧任务）"),
+    "article/ArticleUnavailableContentDialog.kt": ("Features/Article/ArticleUnavailableContentDialogPolicy.swift", "文章内容失效弹窗（解析内容 ID 与可跳转目标、复制原链接、外部打开）"),
+    "video/RoundedVideoCardTransition.kt": ("Features/Detail/RoundedVideoCardTransitionPolicy.swift", "圆角窗口协议适配（仅用已确认接口签名、不绕过系统准入、缺失协议时回退）"),
+    "video/player/PlaybackMediaNotificationProvider.kt": ("Features/Detail/PlaybackMediaNotificationPolicy.swift", "复用标准媒体通知与动作，保留应用外观和下一曲/播放/上一曲顺序"),
+    "audio/lyrics/halcyon/PlayerFlowBackground.kt": ("Features/Audio/PlayerFlowBackgroundPolicy.swift", "沉浸歌词下流动背景层（动画门控与播放器活跃时漂移、14s 线性循环）"),
+    "home/HomeHeroCarouselDrawerGesture.kt": ("Features/Home/HomeHeroCarouselDrawerGesturePolicy.swift", "首页头图轮播抽屉手势（RTL 反向、开启距离 touchSlop + 16dp、主 pass 首 down 检测）"),
 }
 
 FEATURE_AREA = {
