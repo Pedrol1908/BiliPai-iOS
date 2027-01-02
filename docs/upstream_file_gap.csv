@@ -13,7 +13,7 @@ anime4k,anime4k/Anime4KOutputPolicy.kt,1905,ported_verified,Features/Player/Anim
 anime4k,anime4k/VideoEnhancementConfigLoadGuard.kt,567,ported_verified,Features/Player/VideoEnhancementConfigLoadGuard.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,本地修改后拒绝旧配置覆盖
 anime4k,anime4k/VideoEnhancementSessionPolicy.kt,1424,ported_verified,Features/Player/VideoEnhancementSessionPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,画质增强跨视频记忆初始值/切换/开关确认策略
 anime4k,anime4k/gl/Anime4KDisplayPolicy.kt,2138,ported_verified,Features/Player/Anime4KDisplayPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,Anime4K FIT/CROP/STRETCH 显示缩放变换与非法尺寸回退
-anime4k,anime4k/gl/Anime4KGLSurfaceView.kt,2945,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
+anime4k,anime4k/gl/Anime4KGLSurfaceView.kt,2945,ported_verified,Features/Player/Anime4KGLSurfaceViewPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,GLES 3.0 输出 Surface 配置（RGBA8、透明像素格式、媒体覆盖 Z 序、仅按需渲染）
 anime4k,anime4k/gl/Anime4KInputSurface.kt,895,ported_verified,Features/Player/Anime4KInputSurfacePolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,解码器输入 SurfaceTexture 缓冲尺寸门控与 GL 线程释放顺序
 anime4k,anime4k/gl/Anime4KPipelineRenderer.kt,40863,open,,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,无直接同名 Swift 文件，需按功能缺口逐项核销
 anime4k,anime4k/gl/Anime4KShaderRepository.kt,1914,ported_verified,Features/Player/Anime4KShaderRepositoryPolicy.swift,无（GPU 着色器，需 Metal/AVFoundation 评估）,gl_renderer,Kazumi 效率档/质量档 shader 文件清单与资源路径解析
@@ -323,7 +323,7 @@ dynamic,dynamic/components/ForwardedContent.kt,22549,open,,Features/Dynamic,,无
 dynamic,dynamic/components/ImagePreviewDecodePolicy.kt,2538,ported_verified,Features/Dynamic/ImagePreviewDecodePolicy.swift,Features/Dynamic,,预览/评论/九宫格/原图解码像素上限与 ARGB8888 字节估算
 dynamic,dynamic/components/ImagePreviewDialog.kt,185959,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ImagePreviewFeedbackPolicy.kt,364,ported_verified,Features/Dynamic/ImagePreviewFeedbackPolicy.swift,Features/Dynamic,,图片预览保存开始/成功/失败触感等级
-dynamic,dynamic/components/ImagePreviewPageMotion.kt,2630,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/ImagePreviewPageMotion.kt,2630,ported_verified,Features/Dynamic/ImagePreviewPageMotionPolicy.swift,Features/Dynamic,android_compose_ui,图片预览翻页缩放（最大 +0.1、随下拉距离线性衰减、视口半高为拖拽范围）
 dynamic,dynamic/components/ImagePreviewPlaceholder.kt,2367,ported_verified,Features/Dynamic/ImagePreviewPlaceholderPolicy.swift,Features/Dynamic,,预览占位图缓存键候选：来源宽度桶优先、无尺寸键、其余宽度桶按高到低回退
 dynamic,dynamic/components/ImagePreviewSourceAnchor.kt,2888,ported_verified,Features/Dynamic/ImagePreviewSourceAnchorPolicy.swift,Features/Dynamic,,图片预览落位锚点（窗口矩形、真实圆角、同组图库矩形与稳定身份键）
 dynamic,dynamic/components/ImagePreviewThumbnailScrubber.kt,15493,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -657,7 +657,7 @@ live,live/LiveFollowingScreen.kt,13107,open,,Features/Live,android_compose_ui,�
 live,live/LiveGridPagination.kt,1009,ported_verified,Features/Live/LiveGridPaginationPolicy.swift,Features/Live,,直播网格分页触发阈值（最后可见项进入末尾 4 项内）
 live,live/LiveHomeAreaSelectionPolicy.kt,2516,ported_verified,Features/Live/LiveHomeAreaSelectionPolicy.swift,Features/Live,,直播首页推荐/关注/分区索引映射、分区条目回退与房间查询参数
 live,live/LiveHomeCategoryIndicatorPolicy.kt,2767,ported_verified,Features/Live/LiveHomeCategoryIndicatorPolicy.swift,Features/Live,,直播分区选中索引、分段控件规格与跟随滚动目标
-live,live/LiveHomeSelectableChip.kt,3015,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveHomeSelectableChip.kt,3015,ported_verified,Features/Live/LiveHomeSelectableChipPolicy.swift,Features/Live,,直播首页分区 Chip（Miuix 非玻璃走筛选 Chip；原生 Material3 未开玻璃走原生样式）
 live,live/LiveHomeSkeleton.kt,4726,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveListScreen.kt,79112,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveListTabColorPolicy.kt,970,ported_verified,Features/Live/LiveListTabColorPolicy.swift,Features/Live,,直播列表 Tab 配色完全由主题色派生（选中/未选中容器与内容色）
@@ -705,7 +705,7 @@ live,live/components/LiveDanmakuControlIcon.kt,885,ported_verified,Features/Live
 live,live/components/LiveInteractionSheets.kt,27412,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveLandscapeInteractionWindow.kt,13102,open,,Features/Live,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/components/LiveMatchBracket.kt,4613,name_match_candidate,Features/Esports/LiveMatchBracketPolicy.swift,Features/Live,,stem 文件名/词干匹配；仅作候选，未逐行核验
-live,live/components/LiveMedalBadge.kt,2663,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/components/LiveMedalBadge.kt,2663,ported_verified,Features/Live/LiveMedalBadgePolicy.swift,Features/Live,,直播粉丝勋章文案（名称 + 粗体等级）、10sp 字号与 6/3dp 内边距
 live,live/components/LiveMoreRoomsSheet.kt,12354,name_match_candidate,Features/Live/LiveMoreRoomsSheet.swift,Features/Live,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
 live,live/components/LivePlaybackPreferencesDialog.kt,16501,name_match_candidate,Features/Live/LivePlaybackPreferencesPolicy.swift,Features/Live,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 live,live/components/LivePlayerControls.kt,75259,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -734,7 +734,7 @@ login,login/BiliPaiTransferScanner.kt,22537,open,,Features/Login + Features/Prof
 login,login/BiliPaiTransferSession.kt,9317,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BilibiliLoginQr.kt,2191,ported_verified,Features/Login/BilibiliLoginQr.swift,Features/Login + Features/Profile/QRLoginSheet,,解析网页/TV 登录二维码链接、校验 32 位 hex key 与生成确认页/来源地址
 login,login/CaptchaManager.kt,18495,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
-login,login/CaptchaWebActivity.kt,3175,open,,Features/Login + Features/Profile/QRLoginSheet,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/CaptchaWebActivity.kt,3175,ported_verified,Features/Login/CaptchaWebActivityPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,android_runtime,极验 Captcha 透明宿主参数与结果键（gt/challenge 为空直接失败；NO_USER_ACTION 标记）
 login,login/GeetestConfigPolicy.kt,1451,ported_verified,Features/Login/GeetestConfigPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析极验配置 JSON、错误原因与补全 gt/challenge/offline/product 等字段
 login,login/LoginAppAuthPolicy.kt,3652,ported_verified,Features/Settings/LoginAppAuthPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,Android-HD 短信/密码登录参数构建（appkey/设备/预编码字段）
 login,login/LoginCaptchaRetryPolicy.kt,1465,ported_verified,Features/Login/LoginCaptchaRetryPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析 -105 重试 URL 中 recaptcha_token/gee_gt/gee_challenge 并解码
@@ -1037,7 +1037,7 @@ settings,settings/DonationDialogContainer.kt,11044,open,,Features/Settings,,无�
 settings,settings/DonationPreviewContainer.kt,6837,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/DonationPreviewMotion.kt,848,ported_verified,Features/Settings/DonationPreviewMotion.swift,Features/Settings,android_compose_ui,赞赏码预览容器尺寸按进度插值
 settings,settings/DonationQrResource.kt,686,ported_verified,Features/Settings/DonationQrResource.swift,Features/Settings,,赞赏码渠道枚举与资源名映射
-settings,settings/DonationQrSaver.kt,2969,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/DonationQrSaver.kt,2969,ported_verified,Features/Settings/DonationQrSaverPolicy.swift,Features/Settings,,赞赏码以原始 JPEG 字节写入相册 Pictures/BiliPai，失败清理、取消透传
 settings,settings/EffectPreviewActions.kt,2735,ported_verified,Features/Settings/EffectPreviewActionsPolicy.swift,Features/Settings,,玻璃/渐进模糊效果预览选择、对话框宽度与最大高度比例
 settings,settings/ExpandableThemeHomePreview.kt,8358,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/FeedSourcePreference.kt,17328,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1131,7 +1131,7 @@ settings,settings/diagnostics/PerformanceCaptureConsentContent.kt,3593,ported_ve
 settings,settings/diagnostics/PerformanceCaptureSection.kt,12886,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/diagnostics/PerformanceHistoryChart.kt,10614,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/diagnostics/PerformanceHistoryScreen.kt,21131,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-settings,settings/diagnostics/PerformanceReportPreviewDialog.kt,3120,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/diagnostics/PerformanceReportPreviewDialog.kt,3120,ported_verified,Features/Settings/PerformanceReportPreviewDialogPolicy.swift,Features/Settings,android_compose_ui,性能报告预览弹窗（内容区滚动、标题与操作区由共用弹窗保留、复制/分享入口）
 settings,settings/diagnostics/ProcessMemoryScreen.kt,22331,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/diagnostics/StartupRecoveryActivity.kt,6113,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/highlights/UpdateHighlightPolicy.kt,220870,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1168,7 +1168,7 @@ settings,settings/screen/PlaybackSettingsScreen.kt,300210,name_match_candidate,F
 settings,settings/screen/PluginCenterBottomDock.kt,20642,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/PluginsScreen.kt,160549,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/screen/SettingsCategoryBreadcrumb.kt,1090,ported_verified,Features/Settings/SettingsCategoryBreadcrumbPolicy.swift,Features/Settings,,Miuix 设置分类面包屑（设置 / 分类标题），仅 Miuix 风格显示
-settings,settings/screen/SettingsCategoryScreen.kt,2903,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/screen/SettingsCategoryScreen.kt,2903,ported_verified,Features/Settings/SettingsCategoryScreenPolicy.swift,Features/Settings,android_compose_ui,设置分类屏参数（根分类、返回、强制单栏内容、各分类入口回调路由）
 settings,settings/screen/SettingsNavigationIconPreviewPolicy.kt,9547,ported_verified,Features/Settings/SettingsNavigationIconPreviewPolicy.swift,Features/Settings,,底部/顶部分区导航图标角色与 Material/Phosphor/Miuix 资源名映射
 settings,settings/screen/SettingsScreen.kt,69317,name_match_candidate,Features/Settings/SettingsScreenPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/screen/SettingsSearchHistorySection.kt,5384,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1565,7 +1565,7 @@ video,video/ui/components/DanmakuSendDialog.kt,22120,open,,Features/Detail + Fea
 video,video/ui/components/DanmakuSettingsPanel.kt,115758,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/DanmakuSettingsPanelAppearance.kt,377,ported_verified,Features/Detail/DanmakuSettingsPanelAppearancePolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕设置面板表面/文字/强调色 token 解析
 video,video/ui/components/DanmakuSettingsPanelBody.kt,4153,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/DanmakuSettingsPanelFrame.kt,3282,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/DanmakuSettingsPanelFrame.kt,3282,ported_verified,Features/Detail/DanmakuSettingsPanelFramePolicy.swift,Features/Detail + Features/Player + Features/Video,,视频/直播共用弹幕面板外壳（12dp 圆角 + 玻璃圆角、低模糊预算强制降级）
 video,video/ui/components/DanmakuSettingsPanelHost.kt,8373,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/DanmakuSettingsSlider.kt,4216,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/DanmakuToolbarBubbleShape.kt,2001,ported_verified,Features/Detail/DanmakuToolbarBubbleShapePolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕工具气泡箭头方向/圆角/半底宽与 X 坐标钳制
@@ -1646,7 +1646,7 @@ video,video/ui/components/VideoAspectRatioPreferenceMapper.kt,1568,ported_verifi
 video,video/ui/components/VideoCardSkeleton.kt,1241,ported_verified,Features/Detail/VideoCardSkeletonPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,BGM 推荐骨架复用首页骨架剪影；动效门控忽略组件动效开关、关闭壁纸取色并启用省流态
 video,video/ui/components/VideoCommentAppearance.kt,6066,ported_verified,Features/Detail/VideoCommentAppearancePolicy.swift,Features/Detail + Features/Player + Features/Video,,评论区配色派生、文字角色字号解析与阅读倍率
 video,video/ui/components/VideoCommentBackToTopPolicy.kt,335,ported_verified,Features/Comment/VideoCommentBackToTopPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频评论区回到顶部按钮阈值
-video,video/ui/components/VideoCommentFloatingHeader.kt,3309,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/VideoCommentFloatingHeader.kt,3309,ported_verified,Features/Detail/VideoCommentFloatingHeaderPolicy.swift,Features/Detail + Features/Player + Features/Video,,普通视频与番剧共用评论操作栏（标题随滚动折叠、排序控件不跟随）
 video,video/ui/components/VideoCommentLoadError.kt,1519,ported_verified,Features/Detail/VideoCommentLoadErrorPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论区加载错误居中排版规范（左右 24dp/上下 16dp/间距 12dp、错误色标题 + 重试按钮）
 video,video/ui/components/VideoCommentSheetHost.kt,70946,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/VideoCommentSkeletonSlots.kt,3003,ported_verified,Features/Detail/VideoCommentSkeletonSlotsPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论骨架独立槽位常量、动画参数与最小槽位数
@@ -1690,7 +1690,7 @@ video,video/ui/overlay/HotDanmakuBar.kt,11634,open,,Features/Detail + Features/P
 video,video/ui/overlay/ImmersiveStatusBarBackdrop.kt,9174,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/InlineVideoStatusBarBackdrop.kt,9719,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/InlineVideoStatusBarIcons.kt,4473,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/overlay/LandscapeDanmakuInput.kt,2946,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/LandscapeDanmakuInput.kt,2946,ported_verified,Features/Detail/LandscapeDanmakuInputPolicy.swift,Features/Detail + Features/Player + Features/Video,,横屏弹幕输入框（卡片容器裁切、白色 15% 底、最小高度 48dp、占位文案）
 video,video/ui/overlay/LandscapeEndDrawerLayoutPolicy.kt,3692,ported_verified,Features/Detail/LandscapeEndDrawerLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,横屏结束抽屉按窗口宽度尺寸规格与预留宽度
 video,video/ui/overlay/LandscapeUpInfo.kt,3627,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/LiveDanmakuOverlay.kt,28639,name_match_candidate,Core/Models/LiveDanmakuModels.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1701,7 +1701,7 @@ video,video/ui/overlay/MiniPlayerOverlayLayoutPolicy.kt,8958,ported_verified,Fea
 video,video/ui/overlay/MiniPlayerOverlayPollingPolicy.kt,530,ported_verified,Features/Player/MiniPlayerOverlayPollingPolicy.swift,Features/Detail + Features/Player + Features/Video,,迷你播放器进度轮询条件与播放/暂停间隔
 video,video/ui/overlay/MiniPlayerOverlayPositionPolicy.kt,12396,ported_verified,Features/Detail/MiniPlayerOverlayPositionPolicy.swift,Features/Detail + Features/Player + Features/Video,,迷你播放器边界钳制、铰链安全区、尺寸变更、甩动藏边与松手落点
 video,video/ui/overlay/MiniPlayerOverlayShellPolicy.kt,1853,ported_verified,Features/Player/MiniPlayerOverlayShellPolicy.swift,Features/Detail + Features/Player + Features/Video,,悬浮迷你播放器外壳圆角/阴影/主题色适配
-video,video/ui/overlay/NativePlayerSideControls.kt,3265,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/overlay/NativePlayerSideControls.kt,3265,ported_verified,Features/Detail/NativePlayerSideControlsPolicy.swift,Features/Detail + Features/Player + Features/Video,,MD3/Miuix 非玻璃播放器侧边按钮（34dp、圆角 8dp/图标 20dp、半透明黑底）
 video,video/ui/overlay/NextWatchOverlay.kt,10684,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/overlay/PersistentProgressBar.kt,2759,ported_verified,Features/Detail/PersistentProgressBarPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,常驻底部进度条进度比例（时长无效归零、钳制 0...1）
 video,video/ui/overlay/PiliCdnService.kt,487,ported_verified,Features/Detail/PiliCdnServicePolicy.swift,Features/Detail + Features/Player + Features/Video,android_service,CDN 线路选择统一委托给播放 CDN 偏好，不维护第二套枚举与重写逻辑

@@ -1255,6 +1255,18 @@ VERIFIED_PORTS = {
     "video/ui/components/CommentThreadNavigationBlur.kt": ("Features/Detail/CommentThreadNavigationBlurPolicy.swift", "楼中楼导航返回只模糊被覆盖评论内容，深浅主题 scrim 上限 0.22/0.12"),
     "video/ui/components/CompatibleVideoSurface.kt": ("Features/Detail/CompatibleVideoSurfacePolicy.swift", "HDR 输出由画质与 colorTransfer 决定；翻转时按 HDR/普通输出选择 Surface 类型"),
     "settings/webdav/WebDavAutoBackupWorker.kt": ("Features/Settings/WebDavAutoBackupPolicy.swift", "WebDAV 自动备份跳过/成功/IO 重试/其他失败结果与唯一任务名、网络约束"),
+    "dynamic/components/ImagePreviewPageMotion.kt": ("Features/Dynamic/ImagePreviewPageMotionPolicy.swift", "图片预览翻页缩放（最大 +0.1、随下拉距离线性衰减、视口半高为拖拽范围）"),
+    "live/components/LiveMedalBadge.kt": ("Features/Live/LiveMedalBadgePolicy.swift", "直播粉丝勋章文案（名称 + 粗体等级）、10sp 字号与 6/3dp 内边距"),
+    "settings/screen/SettingsCategoryScreen.kt": ("Features/Settings/SettingsCategoryScreenPolicy.swift", "设置分类屏参数（根分类、返回、强制单栏内容、各分类入口回调路由）"),
+    "anime4k/gl/Anime4KGLSurfaceView.kt": ("Features/Player/Anime4KGLSurfaceViewPolicy.swift", "GLES 3.0 输出 Surface 配置（RGBA8、透明像素格式、媒体覆盖 Z 序、仅按需渲染）"),
+    "video/ui/overlay/LandscapeDanmakuInput.kt": ("Features/Detail/LandscapeDanmakuInputPolicy.swift", "横屏弹幕输入框（卡片容器裁切、白色 15% 底、最小高度 48dp、占位文案）"),
+    "settings/DonationQrSaver.kt": ("Features/Settings/DonationQrSaverPolicy.swift", "赞赏码以原始 JPEG 字节写入相册 Pictures/BiliPai，失败清理、取消透传"),
+    "live/LiveHomeSelectableChip.kt": ("Features/Live/LiveHomeSelectableChipPolicy.swift", "直播首页分区 Chip（Miuix 非玻璃走筛选 Chip；原生 Material3 未开玻璃走原生样式）"),
+    "settings/diagnostics/PerformanceReportPreviewDialog.kt": ("Features/Settings/PerformanceReportPreviewDialogPolicy.swift", "性能报告预览弹窗（内容区滚动、标题与操作区由共用弹窗保留、复制/分享入口）"),
+    "login/CaptchaWebActivity.kt": ("Features/Login/CaptchaWebActivityPolicy.swift", "极验 Captcha 透明宿主参数与结果键（gt/challenge 为空直接失败；NO_USER_ACTION 标记）"),
+    "video/ui/overlay/NativePlayerSideControls.kt": ("Features/Detail/NativePlayerSideControlsPolicy.swift", "MD3/Miuix 非玻璃播放器侧边按钮（34dp、圆角 8dp/图标 20dp、半透明黑底）"),
+    "video/ui/components/DanmakuSettingsPanelFrame.kt": ("Features/Detail/DanmakuSettingsPanelFramePolicy.swift", "视频/直播共用弹幕面板外壳（12dp 圆角 + 玻璃圆角、低模糊预算强制降级）"),
+    "video/ui/components/VideoCommentFloatingHeader.kt": ("Features/Detail/VideoCommentFloatingHeaderPolicy.swift", "普通视频与番剧共用评论操作栏（标题随滚动折叠、排序控件不跟随）"),
 }
 
 FEATURE_AREA = {
