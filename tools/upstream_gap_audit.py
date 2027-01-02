@@ -1053,6 +1053,16 @@ VERIFIED_PORTS = {
     "video/danmaku/WebMaskSvgGeometry.kt": ("Features/Detail/WebMaskSvgGeometry.swift", "SVG 矩阵变换、viewBox 适配、形状轮廓解析与几何装配"),
     "video/ambient/AmbientGpuBlurPolicy.kt": ("Features/Detail/AmbientGpuBlurPolicy.swift", "氛围光晕 GPU 模糊 API 门控、裁剪钳制、全帧判定与边缘延伸参数"),
     "list/FavoriteCollectionPolicy.kt": ("Features/Discover/FavoriteCollectionPolicy.swift", "收藏夹路由/媒体 ID/预览封面/标签、订阅夹合并去重、查询过滤与重试请求"),
+    "dynamic/DynamicUpUpdateWindowPolicy.kt": ("Features/Dynamic/DynamicUpUpdateWindowPolicy.swift", "关注 UP 更新时间窗（今天/24 小时/3 天/7 天/自定义）与更新摘要统计"),
+    "dynamic/components/DynamicMenuActionPolicy.kt": ("Features/Dynamic/DynamicMenuActionPolicy.swift", "动态更多菜单能力、举报原因、管理动作分发、编辑草稿与富文本 Token 恢复"),
+    "home/components/HomeInteractionMotionBudgetPolicy.kt": ("Features/Home/HomeInteractionMotionBudgetPolicy.swift", "交互动效预算、顶栏视口同步、指示条位置与弹性下划线"),
+    "home/components/cards/VideoCardAdaptiveTintPolicy.kt": ("Features/Home/VideoCardAdaptiveTintPolicy.swift", "封面取色区域、壁纸联动卡片着色与自适应文字颜色"),
+    "live/LivePlaybackPolicy.kt": ("Features/Live/LivePlaybackPolicy.swift", "直播画质档映射、源候选排序、错误恢复、切源与首帧超时/小窗/最快线路选择"),
+    "video/ui/components/PlayerEpisodeMenuPolicy.kt": ("Features/Video/PlayerEpisodeMenuPolicy.swift", "详情/音频/播放器选集菜单投影、分组、元数据文案与浮窗定位"),
+    "video/ui/overlay/MiniPlayerOverlayPositionPolicy.kt": ("Features/Detail/MiniPlayerOverlayPositionPolicy.swift", "迷你播放器边界钳制、铰链安全区、尺寸变更、甩动藏边与松手落点"),
+    "live/LiveRoomLayoutPolicy.kt": ("Features/Live/LiveRoomLayoutPolicy.swift", "直播房间方向/布局模式、互动窗口尺寸、分栏宽度与开播时长"),
+    "video/danmaku/DanmakuConfig.kt": ("Features/Detail/DanmakuConfigPolicy.swift", "弹幕配置默认值、渲染参数换算、显示区域/行数预算与滚动时长"),
+    "dynamic/DynamicBottomBarScrollPolicy.kt": ("Features/Discover/DynamicBottomBarScrollPolicy.swift", "列表底栏向下滚动隐藏、近顶显示与方向反转重新累计"),
 }
 
 FEATURE_AREA = {
