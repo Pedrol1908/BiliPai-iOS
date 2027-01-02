@@ -1435,6 +1435,18 @@ VERIFIED_PORTS = {
     "live/components/LiveSendDanmakuSheet.kt": ("Features/Live/LiveSendDanmakuSheetPolicy.swift", "直播弹幕发送底部栏（草稿与表情共享、权限门槛提示、发送中禁用、清空与返回处理）"),
     "dynamic/components/LivePhotoPlayback.kt": ("Features/Dynamic/LivePhotoPlaybackPolicy.swift", "动态实况照片播放（点击切换、循环、生命周期暂停、错误恢复与封面占位）"),
     "video/ui/components/VideoControlCenterMotion.kt": ("Features/Detail/VideoControlCenterMotionPolicy.swift", "视频控制中心面板拖拽动效（位移映射进度、松手收起、变换原点、高度约束与动效开关）"),
+    "video/ui/pager/PortraitVideoCoverLayer.kt": ("Features/Detail/PortraitVideoCoverLayerPolicy.swift", "竖屏视频封面层（首帧前显示封面、裁切填充、淡出、加载门控与暗色滤镜）"),
+    "anime4k/gl/GlProgramBinaryCache.kt": ("Features/Player/GlProgramBinaryCachePolicy.swift", "GL 程序二进制缓存键（驱动签名 SHA-256 覆盖源码、4 字节大端格式头序列化与大小校验）"),
+    "settings/SettingsNavigationContainerOrigin.kt": ("Features/Settings/SettingsNavigationContainerOriginPolicy.swift", "设置导航容器形变源（点击时捕获源坐标与圆角、返回落地样式、壁纸背板可见透明表面）"),
+    "live/LiveMatchViewModel.kt": ("Features/Live/LiveMatchViewModelPolicy.swift", "直播赛事页状态（日期/游戏筛选、赛季与赛程分页、加载更多错误、URL 提取 BV 号）"),
+    "live/components/LiveSuperChatFlashOverlay.kt": ("Features/Live/LiveSuperChatFlashOverlayPolicy.swift", "醒目留言全屏浮层（自动消失时长、点击关闭、上下滑入淡出、最大宽度与队列）"),
+    "share/ContentShareSheet.kt": ("Features/Share/ContentShareSheetPolicy.swift", "内容分享面板（标题/链接/摘要载荷、复制提示、系统分享、外部文本拖拽、锚点形变与回退）"),
+    "message/feed/LikeDetailScreen.kt": ("Features/Message/LikeDetailScreenPolicy.swift", "点赞详情页（按账号作用域加载、下拉刷新、列表空态、错误重试与返回）"),
+    "live/LiveBlockEditor.kt": ("Features/Live/LiveBlockEditorPolicy.swift", "直播屏蔽词编辑器（标题/昵称/内容字段、空白与重复校验、写入过滤规则、取消透传）"),
+    "dynamic/components/DynamicDateTimeDialog.kt": ("Features/Dynamic/DynamicDateTimeDialogPolicy.swift", "动态发布时间选择弹窗（日期与时间输入校验、IME 适配、确认/取消与格式化）"),
+    "screenshot/AppScreenshotGestureDetector.kt": ("Features/Screenshot/AppScreenshotGestureDetectorPolicy.swift", "应用内截图手势（右上双指长按/三指下滑、96dp 热区与间距、每手势仅触发一次）"),
+    "dynamic/components/DynamicEmoteCatalog.kt": ("Features/Dynamic/DynamicEmoteCatalogPolicy.swift", "动态表情目录（按账号会话缓存短码映射、dynamic 先于 reply 合并、互斥加载与重试间隔）"),
+    "profile/AccountPurposeGlassDialog.kt": ("Features/Profile/AccountPurposeGlassDialogPolicy.swift", "账号入口玻璃弹层锚点（各入口发布自身触发器快照，不可用回退原生弹层）"),
 }
 
 FEATURE_AREA = {
