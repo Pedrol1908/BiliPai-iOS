@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**69**
-- 业务 App 中直接调用策略函数的文件：**99** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**72**
+- 业务 App 中直接调用策略函数的文件：**100** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -1002,7 +1002,7 @@
 | `search/SearchUiModels.kt` | `Features/Discover/SearchUiModels.swift` | 0 |
 | `search/SearchVideoFilterPolicy.kt` | `Features/Discover/SearchVideoFilterPolicy.swift` | 0 |
 | `search/SearchVideoFilterSheet.kt` | `Features/Discover/SearchVideoFilterSheetPolicy.swift` | 0 |
-| `search/SearchViewModel.kt` | `Features/Discover/SearchViewModelPolicy.swift` | 0 |
+| `search/SearchViewModel.kt` | `Features/Discover/SearchViewModelPolicy.swift` | 1 |
 | `search/TopicDetailScreen.kt` | `Features/Discover/TopicDetailScreenSpecPolicy.swift` | 0 |
 | `search/TopicDetailViewModel.kt` | `Features/Discover/TopicDetailStatePolicy.swift` | 0 |
 | `search/TopicDetailVisualPolicy.kt` | `Features/Discover/TopicDetailVisualPolicy.swift` | 0 |

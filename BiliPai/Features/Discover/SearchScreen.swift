@@ -34,14 +34,14 @@ final class SearchModel: ObservableObject {
     }
 
     func submit(_ text: String? = nil) async {
-        let q = (text ?? keyword).trimmingCharacters(in: .whitespacesAndNewlines)
+        let q = resolveSearchSubmittedQuerySpec(query: text ?? keyword)
         guard !q.isEmpty else { return }
         keyword = q
         loading = true
         errorMessage = nil
         page = 1
         hasMore = true
-        if !IncognitoSettings.shared.enabled {
+        if shouldRecordSearchHistorySpec(privacyMode: IncognitoSettings.shared.enabled, recordEnabled: true) {
             history = ([q] + history.filter { $0 != q }).prefix(8).map { $0 }
             UserDefaults.standard.set(history, forKey: historyKey)
         }
