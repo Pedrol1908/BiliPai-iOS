@@ -32,6 +32,7 @@ struct DiagnosticsView: View {
         评论屏蔽关键词：\(CommentBlockStore.shared.keywords.count)
         弹幕屏蔽词：\(DanmakuFilterStore.shared.keywords.count)
         搜索历史：\(searchHistoryCount)
+        策略注册：\(PolicyIntegrationRegistry.moduleCount) 个模块 / \(PolicyIntegrationRegistry.totalSymbolCount) 项
         """
     }
 
@@ -53,6 +54,9 @@ struct DiagnosticsView: View {
                 LabeledContent("评论屏蔽关键词", value: "\(CommentBlockStore.shared.keywords.count)")
                 LabeledContent("弹幕屏蔽词", value: "\(DanmakuFilterStore.shared.keywords.count)")
                 LabeledContent("搜索历史", value: "\(searchHistoryCount)")
+            }
+                Section("策略模块接入") {
+                LabeledContent("策略注册表", value: "\(PolicyIntegrationRegistry.moduleCount) 个模块 / \(PolicyIntegrationRegistry.totalSymbolCount) 项")
             }
             Section("操作") {
                 Button {
