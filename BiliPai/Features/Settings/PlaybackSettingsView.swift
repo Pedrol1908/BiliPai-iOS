@@ -74,7 +74,8 @@ struct PlaybackSettingsView: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("播放设置")
+        .navigationTitle(resolvePlaybackSettingsScreenSpecPageInfo(.playback).defaultTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier(resolvePlaybackSettingsScreenSpecMiniPlayerGroupItemKey(.background))
     }
 }

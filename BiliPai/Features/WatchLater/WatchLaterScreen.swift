@@ -109,6 +109,15 @@ struct WatchLaterScreen: View {
         _model = StateObject(wrappedValue: WatchLaterModel(api: api, vault: vault))
     }
 
+    private var watchLaterSortSymbolName: String {
+        switch resolveWatchLaterScreenSpecSortIconName(order: sortOrder.rawValue) {
+        case "History": return "clock.arrow.circlepath"
+        case "Timer": return "timer"
+        case "PlayCircleOutline": return "play.circle"
+        default: return "arrow.up.arrow.down"
+        }
+    }
+
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 12) {
@@ -137,7 +146,7 @@ struct WatchLaterScreen: View {
                                 }
                             }
                         } label: {
-                            Label(sortOrder.label, systemImage: "arrow.up.arrow.down")
+                            Label(sortOrder.label, systemImage: watchLaterSortSymbolName)
                                 .font(.caption.weight(.semibold))
                         }
                     }
@@ -159,7 +168,7 @@ struct WatchLaterScreen: View {
             .frame(maxWidth: WatchLaterLayoutPolicy.listMaxWidth)
             .frame(maxWidth: .infinity)
         }
-        .navigationTitle("稍后再看")
+        .navigationTitle(resolveWatchLaterScreenSpecTitle(itemCount: model.items.count))
         .searchable(text: $query, prompt: "搜索稍后再看")
         .refreshable { await model.load() }
         .task { await model.load() }

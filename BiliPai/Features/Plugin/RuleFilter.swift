@@ -52,9 +52,20 @@ final class FeedFilterStore: ObservableObject {
         }
     }
 
+    private var adFilterPolicyConfig: AdFilterPluginSpecConfig {
+        var config = AdFilterPluginSpecConfig()
+        let enabledRules = rules.filter { $0.enabled }
+        config.blockedUpNames = enabledRules.flatMap { $0.blockedAuthors }
+        config.filterSponsored = enabledRules.contains { rule in rule.keywords.contains { $0.localizedCaseInsensitiveContains("广告") || $0.localizedCaseInsensitiveContains("推广") } }
+        config.filterClickbait = enabledRules.contains { rule in rule.keywords.contains { $0.localizedCaseInsensitiveContains("标题党") } }
+        return config
+    }
+
     func apply(to items: [FeedItem]) -> [FeedItem] {
-        items.filter { item in
-            !rules.contains { $0.matches(item) } && !JSPluginRuntime.shared.shouldHide(item)
+        let adConfig = adFilterPolicyConfig
+        return items.filter { item in
+            if shouldBlockAdFilterPluginSpecUp(config: adConfig, upName: item.owner?.name ?? "", upMid: item.owner?.mid?.value ?? 0) { return false }
+            return !rules.contains { $0.matches(item) } && !JSPluginRuntime.shared.shouldHide(item)
         }
     }
 

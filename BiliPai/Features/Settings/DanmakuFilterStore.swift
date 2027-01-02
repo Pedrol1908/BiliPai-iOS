@@ -7,6 +7,8 @@ final class DanmakuFilterStore: ObservableObject {
 
     @Published var enabled: Bool { didSet { save() } }
     @Published var keywords: [String] { didSet { save() } }
+    @Published var blockedUserIds: String { didSet { save() } }
+    @Published var highlightKeywords: String { didSet { save() } }
 
     private let defaults = UserDefaults.standard
     private let prefix = "bilipai.danmakuFilter."
@@ -14,6 +16,8 @@ final class DanmakuFilterStore: ObservableObject {
     private init() {
         enabled = defaults.object(forKey: prefix + "enabled") as? Bool ?? true
         keywords = defaults.stringArray(forKey: prefix + "keywords") ?? []
+        blockedUserIds = defaults.string(forKey: prefix + "blockedUserIds") ?? ""
+        highlightKeywords = defaults.string(forKey: prefix + "highlightKeywords") ?? ""
         _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
             self?.reload()
         }
@@ -23,11 +27,15 @@ final class DanmakuFilterStore: ObservableObject {
     func reload() {
         enabled = defaults.object(forKey: prefix + "enabled") as? Bool ?? true
         keywords = defaults.stringArray(forKey: prefix + "keywords") ?? []
+        blockedUserIds = defaults.string(forKey: prefix + "blockedUserIds") ?? ""
+        highlightKeywords = defaults.string(forKey: prefix + "highlightKeywords") ?? ""
     }
 
     private func save() {
         defaults.set(enabled, forKey: prefix + "enabled")
         defaults.set(keywords, forKey: prefix + "keywords")
+        defaults.set(blockedUserIds, forKey: prefix + "blockedUserIds")
+        defaults.set(highlightKeywords, forKey: prefix + "highlightKeywords")
     }
 
     @discardableResult
@@ -41,6 +49,21 @@ final class DanmakuFilterStore: ObservableObject {
 
     func remove(_ value: String) {
         keywords.removeAll { $0 == value }
+    }
+
+    /// 弹幕增强：按用户 ID 屏蔽（复用 `DanmakuEnhancePluginPolicy` 的 相等/前缀/包含 规则）
+    func blocksUser(_ userId: String) -> Bool {
+        isDanmakuEnhancePluginSpecUserBlocked(userId: userId, blockedUsersCache: splitDanmakuEnhancePluginSpecKeywords(blockedUserIds))
+    }
+
+    /// 弹幕增强：同传/高亮关键词样式（复用 `DanmakuEnhancePluginPolicy` 的金色高亮样式）
+    func highlightStyle(for text: String) -> DanmakuEnhancePluginSpecStyle? {
+        let config = DanmakuEnhancePluginSpecConfig(enableFilter: enabled, enableHighlight: true, blockedKeywords: "", blockedUserIds: blockedUserIds, highlightKeywords: highlightKeywords)
+        return resolveDanmakuEnhancePluginSpecStyle(config: config, content: text, highlightKeywordsCache: splitDanmakuEnhancePluginSpecKeywords(highlightKeywords))
+    }
+
+    var blockedUserCount: Int {
+        resolveDanmakuEnhancePluginSpecBlockedUserCount(blockedUserIds: blockedUserIds)
     }
 
     func blocks(_ text: String) -> Bool {

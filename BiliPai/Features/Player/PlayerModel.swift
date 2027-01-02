@@ -24,6 +24,8 @@ final class PlayerModel: ObservableObject {
     @Published var danmakuColor: UInt32 = 0xFFFFFF
     @Published var danmakuMode: Int = 1
     @Published var danmakuToast: String?
+    @Published private(set) var highlightedDanmakuCount = 0
+    private var danmakuLoadGeneration: Int64 = 0
     @Published var resumeNotice: String?
     @Published private(set) var onlineCount: Int?
     @Published private(set) var videoSourceURL: String?
@@ -145,19 +147,27 @@ final class PlayerModel: ObservableObject {
             currentRate = vault.defaultRate
             engine.setRate(Float(currentRate))
             startProgressTimer()
+            danmakuLoadGeneration += 1
+            let expectedDanmakuGeneration = danmakuLoadGeneration
             let fetchedDanmaku = await api.danmakuAll(cid: cid, aid: aid)
-            for item in fetchedDanmaku {
-                let blocked = DanmakuFilterStore.shared.blocks(item.content)
-                let jsBlocked = JSPluginRuntime.shared.shouldHideDanmaku(item.content)
-                if blocked || jsBlocked {
-                    let lowered = item.content.lowercased()
-                    let keyword = blocked ? DanmakuFilterStore.shared.keywords.first { !$0.isEmpty && lowered.contains($0) } : nil
-                    FilterHistoryStore.shared.record(kind: "弹幕", reason: blocked ? "弹幕关键词屏蔽" : "JS 过滤器", text: item.content, keyword: keyword)
+            if shouldApplyDanmakuManagerSpecLoadResult(expectedCid: Int64(cid), expectedGeneration: expectedDanmakuGeneration, currentCid: Int64(cid), currentGeneration: danmakuLoadGeneration) {
+                var highlightCount = 0
+                for item in fetchedDanmaku {
+                    let blocked = DanmakuFilterStore.shared.blocks(item.content)
+                    let jsBlocked = JSPluginRuntime.shared.shouldHideDanmaku(item.content)
+                    if blocked || jsBlocked {
+                        let lowered = item.content.lowercased()
+                        let keyword = blocked ? DanmakuFilterStore.shared.keywords.first { !$0.isEmpty && lowered.contains($0) } : nil
+                        FilterHistoryStore.shared.record(kind: "弹幕", reason: blocked ? "弹幕关键词屏蔽" : "JS 过滤器", text: item.content, keyword: keyword)
+                    } else if DanmakuFilterStore.shared.highlightStyle(for: item.content) != nil {
+                        highlightCount += 1
+                    }
                 }
-            }
-            rawDanmaku = fetchedDanmaku.filter {
-                !DanmakuFilterStore.shared.blocks($0.content)
-                    && !JSPluginRuntime.shared.shouldHideDanmaku($0.content)
+                highlightedDanmakuCount = highlightCount
+                rawDanmaku = fetchedDanmaku.filter {
+                    !DanmakuFilterStore.shared.blocks($0.content)
+                        && !JSPluginRuntime.shared.shouldHideDanmaku($0.content)
+                }
             }
             rawDanmaku = DanmakuFilterPolicy.apply(rawDanmaku, options: DanmakuFilterPolicy.Options(
                 allowScroll: vault.danmakuAllowScroll,

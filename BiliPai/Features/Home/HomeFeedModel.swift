@@ -65,7 +65,7 @@ final class HomeFeedModel: ObservableObject {
     }
 
     func loadMore() async {
-        guard !loading, !exhausted, !items.isEmpty else { return }
+        guard !loading, !exhausted, !items.isEmpty, shouldContinueHomeViewModelSpecFeedLoading(currentCount: items.count) else { return }
         loading = true
         page += 1
         freshIndex += 1
@@ -122,6 +122,10 @@ final class HomeFeedModel: ObservableObject {
         for item in newItems {
             guard let bvid = item.bvid else { continue }
             if seen.insert(bvid).inserted { items.append(item) }
+        }
+        if items.count >= HOME_VIEW_MODEL_SPEC_FEED_MAX_CARDS {
+            items = Array(items.prefix(HOME_VIEW_MODEL_SPEC_FEED_MAX_CARDS))
+            exhausted = true
         }
     }
 }
