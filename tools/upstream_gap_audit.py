@@ -1639,6 +1639,18 @@ VERIFIED_PORTS = {
     "settings/AiModelNativeSpecComponents.kt": ("Features/Settings/AiModelNativeSpecComponentsPolicy.swift", "AI 模型原生规格组件（量化/上下文窗口/能力标签、下载进度与端点能力缓存）"),
     "home/components/LiquidGlassAdaptiveReadability.kt": ("Features/Home/LiquidGlassAdaptiveReadabilityPolicy.swift", "液态玻璃自适应可读性（采样亮度判前景明暗、500ms 节流、窗口范围采样与颜色过渡）"),
     "live/LiveRoomCard.kt": ("Features/Live/LiveRoomCardPolicy.swift", "直播房间卡（封面比例、标题两行省略、UP 名、人气徽标、系统手势排除与点击长按）"),
+    "live/LiveRoomControlLayer.kt": ("Features/Live/LiveRoomControlLayerPolicy.swift", "直播间控制层（控制显隐、画面比例切换、状态栏内边距、玻璃表面与自动隐藏）"),
+    "live/components/LiveStreamSourceSheet.kt": ("Features/Live/LiveStreamSourceSheetPolicy.swift", "直播清晰度/线路源面板（源列表、当前选中、切换中禁用、清晰度标签与不可用提示）"),
+    "video/ui/components/SleepTimerWindDownComponents.kt": ("Features/Detail/SleepTimerWindDownComponentsPolicy.swift", "睡眠定时渐弱组件（剩余倒计时、渐弱阶段、提前提示、自定义分钟校验与取消）"),
+    "video/ui/overlay/BasScenePainter.kt": ("Features/Detail/BasScenePainterPolicy.swift", "BAS 场景绘制器（时间轴状态、按层级排序绘制、透视投影、缩放字重透明度与命中测试）"),
+    "home/subscription/ArticleNoteEditorSheet.kt": ("Features/Discover/ArticleNoteEditorSheetPolicy.swift", "文章笔记编辑面板（草稿文本、撤销重做栈、AI 助手、删除确认、保存门控与 IME 内边距）"),
+    "web/AnnualReportWindow.kt": ("Features/Web/AnnualReportWindowPolicy.swift", "年度报告子窗口（返回回调拦截、进度条、加载错误提示、渲染进程丢失关闭与生命周期暂停）"),
+    "cast/DeviceListDialog.kt": ("Features/Plugin/DeviceListDialogPolicy.swift", "投屏设备列表弹窗（多插件路由汇总、发现权限门槛、刷新空态、跳过已连接与选择设备）"),
+    "message/InboxViewModel.kt": ("Features/Message/InboxViewModelPolicy.swift", "消息收件箱状态（私信会话列表、未读汇总、IM 菜单项、账号隔离与已读本地扣减）"),
+    "video/screen/LargeScreenInWindowFullscreenMotion.kt": ("Features/Detail/LargeScreenInWindowFullscreenMotionPolicy.swift", "大屏窗口内全屏动效（内联槽位直角、进出弹簧进度、变换原点与圆角保持 0）"),
+    "settings/screen/SettingsSearchScreen.kt": ("Features/Settings/SettingsSearchScreenPolicy.swift", "设置搜索页（查询状态、结果/历史/快捷主题分支、清空按钮、导航栏内边距与结果点击）"),
+    "audio/local/LocalAudioPickerSheet.kt": ("Features/Audio/LocalAudioPickerSheetPolicy.swift", "本地音频选择面板（本地曲目列表、搜索过滤、排序、选中播放、读文件权限与空态）"),
+    "settings/AssistantVideoTools.kt": ("Features/Settings/AssistantVideoToolsPolicy.swift", "助手视频工具（工具描述符、参数校验、敏感密钥拦截、时长排序筛选、账号缓存与结果脱敏）"),
 }
 
 FEATURE_AREA = {
