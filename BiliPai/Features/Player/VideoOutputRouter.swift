@@ -51,7 +51,7 @@ final class VideoOutputRouterState {
         if released { return [] }
         released = true
         var actions: [VideoOutputRouterAction] = []
-        if boundAnime4KSurface != nil { actions.append(.clearAnime4kSurface) }
+        if boundAnime4kSurface != nil { actions.append(.clearAnime4kSurface) }
         usingAnime4K = false
         boundAnime4kSurface = nil
         inputSurface = nil
@@ -64,7 +64,7 @@ final class VideoOutputRouterState {
             if usingAnime4K && boundAnime4kSurface == surface { return [] }
             var actions: [VideoOutputRouterAction] = []
             if directViewAvailable { actions.append(.detachDirectPlayer) }
-            if boundAnime4KSurface != nil { actions.append(.clearAnime4kSurface) }
+            if boundAnime4kSurface != nil { actions.append(.clearAnime4kSurface) }
             actions.append(.bindAnime4kSurface(surface))
             usingAnime4K = true
             boundAnime4kSurface = surface

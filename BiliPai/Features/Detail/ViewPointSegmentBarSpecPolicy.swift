@@ -32,7 +32,7 @@ func resolveViewPointSegmentTapMsSpec(tapX: Float, width: Float, durationMs: Int
 func resolveViewPointSegmentSpanXSpec(fromMs: Int64, toMs: Int64, previousEndX: Float, durationMs: Int64, width: Float) -> (startX: Float, endX: Float) {
     guard durationMs > 0, width > 0 else { return (0, 0) }
     let d = Double(durationMs)
-    let startX = max(previousEndX, min(max(Double(fromMs) / d, 0), 1) * Double(width))
+    let startX = max(Double(previousEndX), min(max(Double(fromMs) / d, 0), 1) * Double(width))
     let endX = min(max(Double(toMs) / d, 0), 1) * Double(width)
     return (Float(startX), Float(endX))
 }

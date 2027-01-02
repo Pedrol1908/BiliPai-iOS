@@ -16,6 +16,6 @@ func resolveVideoPlayerKeyDispatchSpec(actionName: String?, isScreenLocked: Bool
     return VideoPlayerKeyDispatchSpec(shouldDispatch: false, blockedReason: "NO_ACTION", resolvedAction: nil)
 }
 
-func resolveVideoPlayerSuccessPostOverlayVisibleSpec(showsSuccessState: Boolean, isScreenLocked: Boolean, isInPipMode: Boolean) -> Bool {
+func resolveVideoPlayerSuccessPostOverlayVisibleSpec(showsSuccessState: Bool, isScreenLocked: Bool, isInPipMode: Bool) -> Bool {
     showsSuccessState && !isScreenLocked && !isInPipMode
 }

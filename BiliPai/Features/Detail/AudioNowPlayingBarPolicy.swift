@@ -17,4 +17,4 @@ func audioNowPlayingCoverCacheKeySpec(bvid: String, url: String, sizePx: Int) ->
     "\(bvid)|\(url)|\(sizePx)"
 }
 
-func resolveAudioNowPlayingBarPresenceSpec(isVisible: Boolean, hasCurrentTrack: Bool) -> Bool { isVisible && hasCurrentTrack }
+func resolveAudioNowPlayingBarPresenceSpec(isVisible: Bool, hasCurrentTrack: Bool) -> Bool { isVisible && hasCurrentTrack }

@@ -8,7 +8,7 @@ struct WallpaperBackdropColorBounds: Equatable {
 
 private let wallpaperToneCacheMaxEntries = 16
 
-private struct NeutralFrostedToneKey: Equatable {
+private struct NeutralFrostedToneKey: Hashable {
     var defaultContainerHex: String
     var titleHex: String
     var subtitleHex: String
