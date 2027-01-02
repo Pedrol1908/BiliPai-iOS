@@ -1987,6 +1987,18 @@ VERIFIED_PORTS = {
     "video/companion/VideoFreeAiChatSheet.kt": ("Features/Detail/VideoFreeAiChatSheetPolicy.swift", "伴读聊天面板（防剧透 PEAKS、0.85 屏高、可见回合过滤倒序、发送门控与最近 6 回合 token 估算）"),
     "video/viewmodel/VideoCommentViewModel.kt": ("Features/Detail/VideoCommentViewModelPolicy.swift", "评论 ViewModel 策略（最热/最新 api 3/2、20 每页、主题键有效性、三类结果应用门控与根回复路由）"),
     "login/LoginScreen.kt": ("Features/Login/LoginScreenPolicy.swift", "登录页（6 登录方式与传输开关、TV 扫码推荐理由与 Sms/Password 验证码请求类型）"),
+    "live/components/LiveShareToMessageSheet.kt": ("Features/Share/LiveShareToMessageSheetPolicy.swift", "直播分享到消息（payload 字段与默认值、成功文案资源 w12_live_shared_to_count_fmt）"),
+    "audio/library/ListenVideoLibraryModels.kt": ("Features/Audio/ListenVideoLibraryModelsPolicy.swift", "听视频库模型（曲目/歌单/专辑/UP 主/播放选择、4 分区枚举与隐藏/可见/默认分区偏好）"),
+    "bangumi/BangumiPlayerFactory.kt": ("Features/Bangumi/BangumiPlayerFactoryPolicy.swift", "番剧播放器工厂（主线程 Looper、扩展渲染 ON、音频渲染器/解码偏好/诊断、动态调度与主线程绑定）"),
+    "audio/lyrics/LyricsModels.kt": ("Features/Audio/LyricsModelsPolicy.swift", "歌词模型（±10000ms 偏移钳制、6 来源、Span/Line/Document 默认值与查询/候选模型）"),
+    "settings/ui/SettingsComponents.kt": ("Features/Settings/SettingsComponentsPolicy.swift", "设置模糊强度组件（三档选项顺序与三档副标题文案）"),
+    "video/ui/overlay/PlaybackOrderSelectionSheet.kt": ("Features/Player/PlaybackOrderSelectionDefaultsPolicy.swift", "播放顺序弹层（全屏 END/居中、无标题、当前项禁用、LIGHT 触感与选择后收起）"),
+    "story/StoryViewModel.kt": ("Features/Story/StoryViewModelPolicy.swift", "刷视频 ViewModel（状态默认值、账号作用域键、竖屏过滤注入与清理停止语义）"),
+    "video/ui/section/DanmakuViewportHost.kt": ("Features/Detail/DanmakuViewportHostPolicy.swift", "弹幕视口宿主（平板样式布局注入、约束+系统密度+fillDisplayArea 参数与 px→dp 换算）"),
+    "video/ocr/VideoFrameOcrPolicy.kt": ("Features/Video/VideoFrameOcrPolicy.swift", "画面 OCR（块 CRLF 归一/trim/去空行/换行拼接与 id 递增、双换行连接、三类失败文案）"),
+    "profile/AccountLedgerViewModel.kt": ("Features/Profile/AccountLedgerViewModelPolicy.swift", "账号明细（分栏状态、按 kind section 读写、四条件加载门控、成功替换/失败回退文案）"),
+    "settings/webdav/WebDavBackupStore.kt": ("Features/Settings/WebDavBackupStorePolicy.swift", "WebDAV 备份存储（preferences 名与 6 键、默认值、用户名 trim、密码原样与 0..100 钳制）"),
+    "video/note/VideoNoteModels.kt": ("Features/Video/VideoNoteModelsPolicy.swift", "视频笔记模型（三块类型、4 加载状态、撤销/UI/公开预览默认值与 mm:ss 时间戳格式化）"),
 }
 
 FEATURE_AREA = {
