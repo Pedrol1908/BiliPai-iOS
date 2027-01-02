@@ -26,10 +26,10 @@ func ambientSampleEdge(glass: Bool, glow: Bool, saving: Bool) -> Int {
     (!glass || saving) ? AMBIENT_ANALYSIS_LONG_EDGE : 160
 }
 
-func ambientIntervalMs(glow: Bool, saving: Bool, static: Bool, glass: Bool = false, sampleCostMs: Int64 = 0) -> Int64 {
-    if glass && !saving && !static { return max(64, sampleCostMs * 2) }
-    if !glow { return (saving || static) ? 250 : 125 }
-    if `static` { return saving ? 500 : 250 }
+func ambientIntervalMs(glow: Bool, saving: Bool, isStatic: Bool, glass: Bool = false, sampleCostMs: Int64 = 0) -> Int64 {
+    if glass && !saving && !isStatic { return max(64, sampleCostMs * 2) }
+    if !glow { return (saving || isStatic) ? 250 : 125 }
+    if isStatic { return saving ? 500 : 250 }
     if saving { return 250 }
     return 125
 }

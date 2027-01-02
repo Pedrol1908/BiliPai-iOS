@@ -154,7 +154,7 @@ func durationComfortScore(durationSeconds: Int, preferredMinutes: Double) -> Dou
 
 func modeFitScore(video: TodayWatchVideoInput, mode: TodayWatchMode, eyeCareNightActive: Bool) -> Double {
     let isLong = video.duration > 1500
-    let isShort = video.duration in 1...600
+    let isShort = (1...600).contains(video.duration)
     if mode == .learn { return isLong ? 0.9 : (video.duration > 600 ? 0.7 : 0.35) }
     if eyeCareNightActive { return isShort ? 1.0 : 0.3 }
     return isShort ? 0.8 : 0.5
