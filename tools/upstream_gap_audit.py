@@ -1363,6 +1363,18 @@ VERIFIED_PORTS = {
     "nearby/NearbyDuplexConnection.kt": ("Features/Discover/NearbyDuplexConnectionPolicy.swift", "附近设备双工连接（单一 TLS 流双向请求、读循环不等待确认、写互斥、超时与关闭清理）"),
     "home/components/cards/VideoRecommendationBadge.kt": ("Features/Home/VideoRecommendationBadgePolicy.swift", "视频卡内联强调标签（浅底圆角、单行省略、最大宽度；统一点赞/推荐理由与已关注形态）"),
     "home/HomeFeedReturnEffects.kt": ("Features/Home/HomeFeedReturnEffectsPolicy.swift", "首页 feed 返回效果（离开顶层冻结锚点且不覆盖已同步快照；返回后重新对齐 Pager 与锚点）"),
+    "audio/screen/ListenVideoCollectionPlayer.kt": ("Features/Audio/ListenVideoCollectionPlayerPolicy.swift", "听视频合集播放页面状态（加载中/错误重试、当前曲目索引回退与返回）"),
+    "video/ui/components/QualityMenu.kt": ("Features/Detail/QualityMenuPolicy.swift", "清晰度选择菜单（是否可切换、登录/VIP 解锁提示、选中项、居中弹出与关闭）"),
+    "video/screen/PlayerCollapseFlingConnection.kt": ("Features/Detail/PlayerCollapseFlingConnectionPolicy.swift", "播放器折叠抛掷连接（未启用/范围无效返回原连接；400dp 阈值；降低动效不做空间动画）"),
+    "home/HomeAlignedVideoRow.kt": ("Features/Home/HomeAlignedVideoRowPolicy.swift", "首页对齐视频行（等高才测量固有尺寸；槽宽按列数/条目数分配，余数从前往后 +1px）"),
+    "bangumi/ui/player/BangumiCollapsedPlayerBar.kt": ("Features/Bangumi/BangumiCollapsedPlayerBarPolicy.swift", "番剧折叠播放条（返回、标题、播放/暂停、展开；56dp 高度与 96dp 缩略图）"),
+    "settings/screen/SettingsTabletRouteShell.kt": ("Features/Settings/SettingsTabletRouteShellPolicy.swift", "设置平板双栏壳（宽度 840dp/折叠姿态分栏、分类同层替换、搜索/子树路由键判定）"),
+    "plugin/PluginEffectHintHost.kt": ("Features/Plugin/PluginEffectHintHostPolicy.swift", "插件生效提示条（效果类型图标映射、自动消失、上下滑入淡出、安全区与最大宽度）"),
+    "video/ui/components/SubReplyThreadRows.kt": ("Features/Detail/SubReplyThreadRowsPolicy.swift", "楼中楼线程缩进与连线（宽度 ≥840/680/520 对应 5/4/3 层；最大深度 30；回复前缀识别）"),
+    "settings/HomeDarkWallpaperRow.kt": ("Features/Settings/HomeDarkWallpaperRowPolicy.swift", "首页深色壁纸设置行（当前壁纸预览、变换方式归一、选择图片与恢复默认）"),
+    "home/HomeBatchDownload.kt": ("Features/Home/HomeBatchDownloadPolicy.swift", "首页批量下载（选择模式、已选计数、开始下载门控、报告对话框与撤销提示、返回退出选择）"),
+    "nearby/NearbyGlassSurface.kt": ("Features/Discover/NearbyGlassSurfacePolicy.swift", "附近设备接力浮层玻璃材质（严格跟随弹窗玻璃开关而非全局液态玻璃；低预算与降动效降级）"),
+    "video/ui/components/PlaybackCdnDiagnostics.kt": ("Features/Detail/PlaybackCdnDiagnosticsPolicy.swift", "播放 CDN 诊断（插件启用才显示；刷新防重入；失败保留上次结果；取消透传）"),
 }
 
 FEATURE_AREA = {
