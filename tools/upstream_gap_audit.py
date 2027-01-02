@@ -1627,6 +1627,18 @@ VERIFIED_PORTS = {
     "live/components/LiveLandscapeInteractionWindow.kt": ("Features/Live/LiveLandscapeInteractionWindowPolicy.swift", "横屏直播互动窗口（展开收起、拖动位置钳制、全屏切换、设置与关闭入口）"),
     "live/LiveFollowingScreen.kt": ("Features/Live/LiveFollowingScreenPolicy.swift", "直播关注页（网格列数、刷新空态、登录门槛、开播状态与排序）"),
     "share/ContentDynamicShareSheet.kt": ("Features/Share/ContentDynamicShareSheetPolicy.swift", "内容转发到动态面板（@ 提及编辑、字数上限 1000、发送中禁用与草稿清理）"),
+    "download/DownloadWorker.kt": ("Features/Download/DownloadWorkerPolicy.swift", "后台下载 Worker（任务 ID 入参、video_download 标签、按任务通知 ID、IO/超时重试与其他失败）"),
+    "video/ui/overlay/SoftwareDecodeOverloadBanner.kt": ("Features/Detail/SoftwareDecodeOverloadBannerPolicy.swift", "软解过载提示条（显示条件、建议降画质/切硬解、关闭、最大宽度与自动隐藏）"),
+    "personal/CompletionKeepsakeCardRenderer.kt": ("Features/Profile/CompletionKeepsakeCardRendererPolicy.swift", "完赛纪念卡渲染（1080 宽、Pictures/BiliPai 保存、yyyy.MM.dd 日期、保存分享复用与取消透传）"),
+    "video/ui/section/PlayerPageBackdrop.kt": ("Features/Detail/PlayerPageBackdropPolicy.swift", "播放页背板（仅玻璃录制允许时捕获、折叠屏暂停、窗口坐标对齐与来源绑定）"),
+    "bangumi/ui/player/BangumiPlayerForegroundRecovery.kt": ("Features/Bangumi/BangumiPlayerForegroundRecoveryPolicy.swift", "番剧播放器回前台恢复（延迟重建 Surface、1.5s 超时、尝试次数与播放位置保持）"),
+    "video/ui/section/LandscapeUpVideosDrawerContent.kt": ("Features/Detail/LandscapeUpVideosDrawerContentPolicy.swift", "横屏 UP 主投稿抽屉（分页加载、当前播放高亮、加载更多与空态）"),
+    "video/ui/components/VideoPlayerMenuEntries.kt": ("Features/Detail/VideoPlayerMenuEntriesPolicy.swift", "全屏更多菜单条目（附近接力/稍后再看/笔记/缓存/封面/定时/A-B/播放地址/章节按状态显隐）"),
+    "list/PersonalRecapCardRenderer.kt": ("Features/Discover/PersonalRecapCardRendererPolicy.swift", "年度回顾分享卡渲染（1080 宽、Pictures/BiliPai/Recap 路径、yyyy.MM.dd 日期与文件复用）"),
+    "screenshot/GlobalScreenshotPromptOverlay.kt": ("Features/Screenshot/GlobalScreenshotPromptOverlayPolicy.swift", "全局截图提示浮层（缩略图、分享/保存/关闭、4s 自动消失与安全区）"),
+    "settings/AiModelNativeSpecComponents.kt": ("Features/Settings/AiModelNativeSpecComponentsPolicy.swift", "AI 模型原生规格组件（量化/上下文窗口/能力标签、下载进度与端点能力缓存）"),
+    "home/components/LiquidGlassAdaptiveReadability.kt": ("Features/Home/LiquidGlassAdaptiveReadabilityPolicy.swift", "液态玻璃自适应可读性（采样亮度判前景明暗、500ms 节流、窗口范围采样与颜色过渡）"),
+    "live/LiveRoomCard.kt": ("Features/Live/LiveRoomCardPolicy.swift", "直播房间卡（封面比例、标题两行省略、UP 名、人气徽标、系统手势排除与点击长按）"),
 }
 
 FEATURE_AREA = {
