@@ -1183,6 +1183,18 @@ VERIFIED_PORTS = {
     "live/LiveRoomPanels.kt": ("Features/Live/LiveRoomPanelsPolicy.swift", "直播间面板开关状态、超聊/聊天菜单窗口焦点跟踪与播放器输入屏蔽判定"),
     "video/ui/pager/PortraitAudioPlaybackController.kt": ("Features/Detail/PortraitAudioPlaybackControllerPolicy.swift", "竖屏播放器仅替换音频轨、保留视频轨/进度/播放状态，附音质选择与 CDN 偏好"),
     "video/screen/TabletOwnerUploadsViewModel.kt": ("Features/Detail/TabletOwnerUploadsPolicy.swift", "平板 UP 主投稿列表加载状态、账号切换取消与每页 30 条分页去重"),
+    "video/ui/components/GlassComponents.kt": ("Features/Detail/GlassComponentsPolicy.swift", "玻璃封面时长标签与首页阴影文字样式一致，不使用黑底胶囊"),
+    "video/ui/overlay/PiliCdnService.kt": ("Features/Detail/PiliCdnServicePolicy.swift", "CDN 线路选择统一委托给播放 CDN 偏好，不维护第二套枚举与重写逻辑"),
+    "search/SearchResultPageHost.kt": ("Features/Discover/SearchResultPageHostPolicy.swift", "搜索结果切换加载/空态/列表时保留 Pager 测量用的同一个页面根节点"),
+    "video/share/VideoShareToDynamicDialog.kt": ("Features/Detail/VideoShareToDynamicDialogPolicy.swift", "视频分享到动态时的内容分享载荷映射、呈现覆盖与反馈事件"),
+    "video/share/VideoShareToFollowingDialog.kt": ("Features/Detail/VideoShareToFollowingDialogPolicy.swift", "视频分享给关注的人/私信好友的呈现覆盖与成功回调"),
+    "live/components/LiveDanmakuControlIcon.kt": ("Features/Live/LiveDanmakuControlIconPolicy.swift", "直播弹幕入口复用视频字形，保留独立开启/关闭状态（E803/E802、22dp）"),
+    "anime4k/gl/Anime4KInputSurface.kt": ("Features/Player/Anime4KInputSurfacePolicy.swift", "解码器输入 SurfaceTexture 缓冲尺寸门控与 GL 线程释放顺序"),
+    "settings/SettingsLocalBackHandler.kt": ("Features/Settings/SettingsLocalBackHandlerPolicy.swift", "设置内局部返回受全局预测性返回开关控制，关闭后仍可边缘返回并直接完成"),
+    "following/RemoveFanConfirmDialog.kt": ("Features/Profile/RemoveFanConfirmDialogPolicy.swift", "移除粉丝确认弹窗标题/正文（空名回退“该用户”）与确认/取消按钮文案"),
+    "profile/ProfileLedgerNavigation.kt": ("Features/Profile/ProfileLedgerNavigationPolicy.swift", "个人中心明细/评论入口菜单动作（按可用回调动态生成）"),
+    "comment/dualengine/DualEngineRuntime.kt": ("Features/Comment/DualEngineRuntimePolicy.swift", "双引擎运行时安装契约（模型目录、批量评分闭包注入与就绪检查）"),
+    "video/ui/components/VideoCommentLoadError.kt": ("Features/Detail/VideoCommentLoadErrorPolicy.swift", "评论区加载错误居中排版规范（左右 24dp/上下 16dp/间距 12dp、错误色标题 + 重试按钮）"),
 }
 
 FEATURE_AREA = {
