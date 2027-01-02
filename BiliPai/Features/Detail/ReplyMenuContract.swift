@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 video/ui/components/ReplyMenuContract.kt 的 Swift 对照：评论更多菜单绑定解析（举报始终可用、仅本人可查欺诈、UP/作者判定可置顶）。
-struct ReplyMenuCallbacks: Equatable {
+struct ReplyMenuCallbacks {
     var onReport: (Int64, Int) -> Void
     var onCheckFraud: (Int64) -> Void
     var onToggleTop: (Int64) -> Void

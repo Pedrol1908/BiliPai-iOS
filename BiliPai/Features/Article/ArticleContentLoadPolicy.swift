@@ -14,13 +14,19 @@ enum ArticleContentBlockModel: Equatable {
     case image(url: String, width: Int, height: Int)
 }
 
+struct OpusContentBlockDividerPicSpec: Equatable {
+    let url: String
+    let width: Int
+    let height: Int
+}
+
 enum OpusContentBlockModel: Equatable {
     case text(String)
     case heading(String)
     case quote(String)
     case list(items: [String], ordered: Bool)
     case code(text: String, language: String)
-    case divider(pic: (url: String, width: Int, height: Int)?)
+    case divider(pic: OpusContentBlockDividerPicSpec?)
     case image(url: String, width: Int, height: Int)
     case linkCard(title: String, description: String)
 }

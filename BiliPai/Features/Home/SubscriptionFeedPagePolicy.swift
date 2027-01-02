@@ -3,9 +3,14 @@ import Foundation
 /// 上游 home/subscription/SubscriptionFeedPage.kt 的 Swift 对照：订阅源页面（8dp 卡片纵向间距、工具栏状态模型、文章内容解析结果模型与网格/双指缩放默认参数）。
 let SUBSCRIPTION_FEED_VERTICAL_SPACING_DP: Float = 8
 
+struct SubscriptionFeedRefreshProgressSpec: Equatable {
+    var current: Int = 0
+    var total: Int = 0
+}
+
 struct SubscriptionFeedToolbarStateSpec: Equatable {
     var loading: Bool = false
-    var refreshProgress: (Int, Int)? = nil
+    var refreshProgress: SubscriptionFeedRefreshProgressSpec? = nil
     var visibleUnreadCount: Int = 0
     var savedNotesCount: Int = 0
 }
