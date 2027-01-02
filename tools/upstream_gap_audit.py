@@ -1459,6 +1459,18 @@ VERIFIED_PORTS = {
     "settings/screen/JsonSourceCodeField.kt": ("Features/Settings/JsonSourceCodeFieldPolicy.swift", "JSON 源码输入框（语法高亮区间、括号匹配、错误语义、行列统计、禁自动大写与水平滚动）"),
     "list/HistoryMemoryCard.kt": ("Features/Discover/HistoryMemoryCardPolicy.swift", "历史记忆卡（标题/封面/观看进度、移除、趋势图与 AI 摘要入口、进入完整历史）"),
     "comment/dualengine/DualEngineOrtLoader.kt": ("Features/Comment/DualEngineOrtLoaderPolicy.swift", "双引擎 ONNX Runtime 本地加载（runtime 目录两个 .so 存在且 >1KB、互斥加载、失败不崩溃）"),
+    "following/FansListViewModel.kt": ("Features/Following/FansListStatePolicy.swift", "粉丝列表状态（账号隔离、分页加载与更多、错误、总数、移除后计数与列表同步）"),
+    "home/components/HomeNotInterestedReasonSheet.kt": ("Features/Home/HomeNotInterestedReasonSheetPolicy.swift", "首页不感兴趣原因面板（原因列表、选择后提交反馈并关闭、反馈类型判定、导航栏内边距）"),
+    "video/screen/VideoDetailEntryReveal.kt": ("Features/Detail/VideoDetailEntryRevealPolicy.swift", "详情入场展开时长（常规 150ms / 降动效 100ms；高度重定向从上次可见高度起步）"),
+    "login/OfficialQrAuthorizationContent.kt": ("Features/Login/OfficialQrAuthorizationContentPolicy.swift", "官方扫码授权内容（状态分支、方形二维码比例、重试与取消、错误弹窗）"),
+    "list/PersonalRecapCharts.kt": ("Features/Discover/PersonalRecapChartsPolicy.swift", "年度回顾活跃分桶（小时桶统计、越界丢弃、峰值归一与无障碍描述）"),
+    "video/ui/components/BluetoothAvSyncCalibratorDialog.kt": ("Features/Detail/BluetoothAvSyncCalibratorDialogPolicy.swift", "蓝牙音画同步校准（偏移 -500..500ms 步进 10ms 钳制、节拍周期、重置）"),
+    "login/BiliPaiTransferCrypto.kt": ("Features/Login/BiliPaiTransferCryptoPolicy.swift", "扫码迁移加密信封（RSA-OAEP-SHA256 包裹 AES 密钥、AES-GCM、GZIP、SHA256withRSA 与有效期校验）"),
+    "space/CollectionDetailPagingSource.kt": ("Features/Discover/CollectionDetailPagingSourcePolicy.swift", "收藏夹详情分页（最早优先从末页向前；随机漫游洗牌 2 页批预加载并去重）"),
+    "audio/screen/ListenVideoSectionsDialog.kt": ("Features/Audio/ListenVideoSectionsDialogPolicy.swift", "听视频分段对话框（分段列表、当前段定位、时长格式化、屏蔽入口与空态）"),
+    "dynamic/components/OriginalImageRegion.kt": ("Features/Dynamic/OriginalImageRegionPolicy.swift", "原图分区解码（按视口取瓦片、2048px 上限、EXIF 旋转归一、生命周期恢复才解码）"),
+    "settings/AssistantVideoResults.kt": ("Features/Settings/AssistantVideoResultsPolicy.swift", "助手视频结果列表（标题/封面/时长/播放数、点击播放、折叠展开与空态）"),
+    "dynamic/components/ActionButton.kt": ("Features/Dynamic/ActionButtonPolicy.swift", "动态操作按钮（点赞/投币/收藏/分享图标与激活态、万级计数、弹性按压与计数动画）"),
 }
 
 FEATURE_AREA = {
