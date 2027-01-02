@@ -2,7 +2,7 @@
 
 上游 `jay3-yy/BiliPai` 共 8171 个条目、5477 个 Kotlin 文件、18 个 Gradle 模块、40 个 feature 包。本文件仅记录**功能归并覆盖**，不能作为“全量迁移完成”的证明。文件级逐项核销请以 `docs/UPSTREAM_GAP.md` 与 `docs/upstream_file_gap.csv` 为准。
 
-最近一次完整构建验证：2026-12-31，提交 `a572c64`，GitHub Actions run `52922828863`（job `163846815395`）——Swift 全量编译（222 个 Swift 文件约 29477 行，含 agreement/download/common/watchlater/story/web/comment/dynamic/appfunctions 新增策略）、模拟器 smoke test 与未签名 IPA 打包流程全部通过。
+- 构建验证状态：最近一次完整成功构建为 2026-12-31 的 run 536（提交 `c005682`，222 个 Swift 文件 / 29477 行）——**已严重过期**；2026-01-02 起 1888 个文件清理后的构建仍未通过（详见文末「编译清理与当前编译状态」）。
 
 ## 核心模块
 
@@ -62,5 +62,16 @@
 
 - **撤回此前“全部写完”的结论**：本表是功能归并台账，不是上游文件级迁移证明。
 - 上游 `feature/` 下 40 个包共有 **1888 个 main Kotlin 文件**；当前审计结果：**已核销 1888 个（agreement 4 + download 46 + common 2 + watchlater 3 + story 4 + web 20 + comment 11 + dynamic 100 + appfunctions 2 + bangumi 48 + aicu 4 + settings 232 + live 90 + list 48 + profile 34 + personal 10 + home 226 + search 32 + onboarding 10 + login 27 + matchinfo 2 + video 580 + following 11 + audio 79 + plugin 81 + article 25 + space 36 + screenshot 8 + anime4k 16 + message 40 + cast 9 + share 10 + livesite 4 + nearby 20 + privacy 2 + widget 5 + tile 3 + wear 2 + partition 1 + category 1）**、同名/词干候选 **0 个**、其余 **0 个 open**，**未核销合计 0 个**。逐文件明细见 `docs/upstream_file_gap.csv`。
-- 当前 iOS 工程 **2093 个 Swift 文件、约 122696 行**（含上述 1888 个已核销策略文件）；此后每次新增/核销都需同步更新 `UPSTREAM_GAP.md`，不能再以粗粒度 ◐ 宣称完成。
+- 当前 iOS 工程 **2093 个 Swift 文件、约 122712 行**（含上述 1888 个已核销策略文件）；此后每次新增/核销都需同步更新 `UPSTREAM_GAP.md`，不能再以粗粒度 ◐ 宣称完成。
 - 剩余按缺口优先级推进：先处理与用户路径直接相关的功能文件（download/live/dynamic/video/settings/home/profile 等），再处理平台专属等效或明确标注“不迁移”的依据。
+
+## 编译清理与当前编译状态（2026-01-02）
+
+- 清理提交：`f5fffb7`（同名文件合并 `VideoNoteModels.swift` → `VideoNoteEditorModels.swift`，编辑器类型改名 `VideoNoteEditorBlock`/`VideoNoteEditorContentCodec`/`EncodedVideoNoteEditorContent` 并与 `Core/Models/VideoNoteModels.swift` 的 `VideoNoteBlock`/`VideoNoteContentCodec` 分离；批量重命名 60 个重复顶层符号（97 个受影响文件中 49 个改写）；`PlaybackSettingsScreenPolicy` 补全全屏 `forSetting` 65 项映射；统一 `VideoNoteSharePolicy` 头注释）、`dc3a09f`（`AmbientFramePolicy` 保留字参数 `static` 改名 `isStatic`、`TodayWatchPolicy` 非法 `in 1...600` 改 `(1...600).contains`）、`0f62e85`（`VideoOutputRouter` 大小写拼写、`Boolean`→`Bool`、`ViewPointSegmentBar` 数值类型、`NeutralFrostedToneKey: Hashable`、移除误提交的 `tools/__pycache__`）、`42c4d74`（`SystemNoticeContentSegment` 增加带默认值 init）、`46220bb`（`SubscriptionFeedRefreshProgressSpec` 替代元组、`OpusContentBlockDividerPicSpec` 替代元组、`ReplyMenuCallbacks` 移除 Equatable）。
+- 静态复检：**2093 个 Swift 文件 / 122712 行 / Delimiter NONE；顶层符号重名 0；同名 Swift 文件 0**；审计仍 1888 verified / 0 candidate / 0 open。
+- 最近一次完整成功构建仍是 run 536（`c005682`，2026-12-31，222 文件 / 29477 行），已过期；清理后 CI run 740（`46220bb`）在 step 6 `Build for device (unsigned)` 失败，完整 `build.log` 给出的剩余编译错误（27 行、约 20 个文件）分类如下：
+  - 标签/参数不匹配：`AmbientFrameControllerPolicy.swift:134`（`attached:` vs `attachedToWindow:`）、`DirectorySelectionDialogPolicy.swift:22`（缺 `isRoot`）、`DynamicFeedSkeletonCardPolicy.swift:17`（缺 `usesTwoColumnWaterfall`）
+  - 缺失/错误类型或成员：`BiliPaiAppFunctionServicePolicy.swift:47`（`AppFunctionActionKindSpec` 未定义）、`SettingsDiscoveryPolicy.swift:85`（`AppearanceSceneRecipe.allCases` 不存在）、`HomeFeedVideoSource.swift:19` 与 `HomeUiStateModels.swift:71-72`（`PopularSubCategory` 缺少 `ranking/weekly/precious`）、`HomeContentFilterProjection.swift:76,80`（`LiveFilterRoomItem` 无 `uid`）、`SpaceVideoPagingPolicy.swift:19`（`SpaceVideoItemInput` 无 `aid`）、`SpaceWebVideosScreenPolicy.swift:15,19,75`（对 `Bool` 调值）
+  - 重复声明/常量冲突：`DanmakuPlaybackSyncPolicy.swift:16`（`PLAYER_STATE_ENDED`）、`PlaybackSeekController.swift:9`（`PLAYER_STATE_IDLE`）
+  - 类型系统/语法：`CollectionDetailPagingSourcePolicy.swift:17`（闭包传 inout/RNG）、`DrawGridSpecPolicy.swift:92`（`Int.rounded` 不存在）、`HomeTopCategoryPolicy.swift:64-65`（`HomePagerTabEntry` 需 `Hashable`）、`LiveHomeAreaSelectionPolicy.swift:18`（`String?` 需解包）、`PiliEpisodeNavigation.swift:23`（`Index?` 需解包）、`PlaybackCompletionPolicy.swift:5`（`PlaybackEndResult<Identity>` Equatable 合成失败）、`SettingsSearchSpecPolicy.swift:121`（`Character.prefix` 误用）、`Login/BiliPaiTransferKeyStore.swift:60`（`SecKey` 条件向下转换告警升级为错误）
+- 下一步：按上述清单逐文件修复并推送触发 CI，直到 step 6 `Build for device (unsigned)` 通过；在此之前不宣称可构建。
