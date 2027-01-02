@@ -1147,6 +1147,18 @@ VERIFIED_PORTS = {
     "video/ui/VideoDetailShapes.kt": ("Features/Detail/VideoDetailShapesPolicy.swift", "详情语义形状 token（Material 3 原生尺度 / Miuix 容器 token）"),
     "video/ambient/PlayerAmbientLayout.kt": ("Features/Detail/PlayerAmbientLayoutPolicy.swift", "环境光宿主复用、全屏不绘制内联光晕、内联播放器窗口坐标与无底部空白"),
     "settings/ThemePreviewCoverArt.kt": ("Features/Settings/ThemePreviewCoverArtPolicy.swift", "主题配色预览封面插画参数（城市/声波变体、渐变色与柱高序列）"),
+    "video/ambient/PortraitAmbientLight.kt": ("Features/Detail/PortraitAmbientLightPolicy.swift", "竖屏/直播无外部采样宿主；玻璃可独立请求底图，不开启额外氛围光"),
+    "video/screen/VideoUiWorkVisibility.kt": ("Features/Detail/VideoUiWorkVisibilityPolicy.swift", "UI 工作消费者只传播当前内容身份与需求回调；面板在自身窗口判断焦点"),
+    "video/ui/components/FavoriteFolderMenuSource.kt": ("Features/Detail/FavoriteFolderMenuSourcePolicy.swift", "收藏夹菜单来源锚点（播放器/详情两个来源随页面保留，仅记录实际触碰入口）"),
+    "settings/EffectPreviewActions.kt": ("Features/Settings/EffectPreviewActionsPolicy.swift", "玻璃/渐进模糊效果预览选择、对话框宽度与最大高度比例"),
+    "dynamic/components/ImagePreviewSourceAnchor.kt": ("Features/Dynamic/ImagePreviewSourceAnchorPolicy.swift", "图片预览落位锚点（窗口矩形、真实圆角、同组图库矩形与稳定身份键）"),
+    "article/ArticleReadingPositionEffect.kt": ("Features/Article/ArticleReadingPositionPolicy.swift", "文章阅读位置保存/恢复（仅滚动停止、后台或离开时落盘，不记录评论定位入口）"),
+    "settings/FullscreenActionCountPreference.kt": ("Features/Settings/FullscreenActionCountPreferencePolicy.swift", "全屏互动计数显示开关摘要（全部关闭/顿号拼接）与默认副标题"),
+    "video/ui/overlay/PlayerProgressGlassHighlight.kt": ("Features/Detail/PlayerProgressGlassHighlightPolicy.swift", "玻璃播放器轨道高光（不增加背景采样，不改变轨道尺寸和触摸区域）"),
+    "video/ui/components/InputPanelMotion.kt": ("Features/Detail/InputPanelMotionPolicy.swift", "输入面板动效状态（可见度 * (1-返回进度)、挂载/打开状态与关闭回调）"),
+    "nearby/NearbyConnectionFailure.kt": ("Features/Live/NearbyConnectionFailurePolicy.swift", "附近设备连接失败分类文案（只输出已知分类，不回显异常文本/配对码/令牌/证书）"),
+    "settings/ThemePresentationQuickBar.kt": ("Features/Settings/ThemePresentationQuickBarPolicy.swift", "界面风格（Material 3 / Miuix）选项、当前激活映射与切换目标"),
+    "home/components/LinkedDockBehavior.kt": ("Features/Home/LinkedDockBehaviorPolicy.swift", "听视频小横条与底栏联动滚动累计、播放存在态动画状态与槽位保留"),
 }
 
 FEATURE_AREA = {
