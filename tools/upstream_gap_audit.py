@@ -2071,6 +2071,18 @@ VERIFIED_PORTS = {
     "audio/local/LocalAudioPolicy.kt": ("Features/Audio/LocalAudioPolicySpec.swift", "本地音频通用策略（扩展名/MIME/封面/系统目录/未知标签集合、两类 ID、格式标签回退、标签清洗与乱码修复、文件名拆歌手歌名、元数据合并纠偏）"),
     "live/LiveMatchGradeViewModel.kt": ("Features/Live/LiveMatchGradeViewModelPolicy.swift", "赛事评分 ViewModel（身份三元校验、局数 1..99 合并、评论分页去重与到底判定、提交门控与 -101/84088 文案、评论提交版本号与刷新回退）"),
     "web/WebViewScreen.kt": ("Features/Web/WebViewScreenPolicy.swift", "Web 外壳（路由参数默认值、外链节流门与失败 toast w15_web_no_app、sheet 宿主条件、生命周期停启重载计数、保存态初值）"),
+    "space/FavoriteResourceOrderDialog.kt": ("Features/Space/FavoriteResourceOrderDialogPolicy.swift", "收藏夹排序弹窗（VM 键与身份门控、保存回传、列表高 clamp(h-360,64,420)、orderKey 键、拖动 4dp 阴影、上下移与无障碍动作门控）"),
+    "dynamic/components/DrawGrid.kt": ("Features/Dynamic/DrawGridSpecPolicy.swift", "动态九宫格（列数 1/2/3、间距 5dp 圆角 10dp、单图宽度占比/比例与尺寸公式、单元格宽、+N 角标与长图阈值 100/2.2、URL 补全 https 与 GIF 检测）"),
+    "live/LiveMatchSeasonSheet.kt": ("Features/Live/LiveMatchSeasonSheetPolicy.swift", "赛事赛季弹层（0.85 屏高上限、阶段可见过滤与回退、榜单列宽 44/144/56 与按需增减列、赛程键与占位、页脚四分支与卡片内容态）"),
+    "appfunctions/BiliPaiAppFunctionService.kt": ("Features/Intents/BiliPaiAppFunctionServicePolicy.swift", "AppFunctions 入口（调用方核验、请求解析与错误码、10s 超时、双隐私复核与账号一致性、4 个动作文案与结果文档字段、单次回调与取消补发）"),
+    "live/components/LivePlaybackPreferencesDialog.kt": ("Features/Live/LivePlaybackPreferencesDialogPolicy.swift", "直播播放偏好弹层（四页状态机、默认值 10000/250/开/开/关、0.78 屏高与侧栏、保存门控、画质切换按网络触发刷新、CDN 归一保存）"),
+    "video/clip/VideoClipStudioSheet.kt": ("Features/Video/VideoClipStudioSheetPolicy.swift", "片段剪辑弹层（有效时长/源判定、起终点拖拽互斥与最长最短牵引、秒级触感、进度 0..100、导出按钮门控、系统分享与取消/失败文案）"),
+    "settings/webdav/WebDavBackupService.kt": ("Features/Settings/WebDavBackupServicePolicy.swift", "WebDAV 备份服务（15/20/20s 超时、上传 200/201/204 与删除 200/202/204/404、本地与远端恢复项数为 0 的报错、读取 8192 缓冲超限、清理无视失败）"),
+    "bangumi/ui/detail/BangumiDetailComponents.kt": ("Features/Bangumi/BangumiDetailComponentsPolicy.swift", "番剧详情组件（每集进度 0..1 与空值条件、头部 320dp 与 0.3→0.8 渐变、封面 120dp 0.75、评分与统计文案、追番按钮两态、季度选择器条件与不重复点击）"),
+    "settings/webdav/WebDavBackupViewModel.kt": ("Features/Settings/WebDavBackupViewModelPolicy.swift", "WebDAV 备份 ViewModel（状态默认值、sameRemote 四字段比较与快照清空、范围至少 1 项、忙碌与不限保留份数文案、导出/校验/恢复文案与重启标记复位）"),
+    "settings/screen/PermissionSettingsScreen.kt": ("Features/Settings/PermissionSettingsScreenPolicy.swift", "权限管理页（必要/自动授予分组、API37 本地网络文案与自定义检查、存储 scoped_storage 恒授予、授权状态计算式、三类设置跳转与状态文案键）"),
+    "settings/screen/TipsSettingsScreen.kt": ("Features/Settings/TipsSettingsScreenPolicy.swift", "使用小贴士页（基础 4/隐藏 6/进阶 4 条目与动作资源键、动作搜索焦点与目标映射表、底部安全区 +32dp、配方引导默认开启）"),
+    "home/WeeklySeriesScreen.kt": ("Features/Home/WeeklySeriesScreenPolicy.swift", "每周必看页（期号文案切换与按钮门控、滚回顶部、内容宽与列数、卡片宽公式下限 120dp、行对齐、模糊/渐进/淡出三开关与卡片关闭动效玻璃）"),
 }
 
 FEATURE_AREA = {
