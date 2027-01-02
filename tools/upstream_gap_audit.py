@@ -1951,6 +1951,18 @@ VERIFIED_PORTS = {
     "bangumi/ui/player/BangumiPlayerContent.kt": ("Features/Bangumi/BangumiPlayerContentPolicy.swift", "番剧播放内容（4 展示模式、默认配置、下载进度 -1 哨兵与回复分享上下文）"),
     "live/LiveListScreen.kt": ("Features/Live/LiveListScreenPolicy.swift", "直播列表（封面三级回退、systemCover 空回退 keyframe、分区下标映射与排序标签选项/回退）"),
     "following/FollowingListScreen.kt": ("Features/Following/FollowingListScreenPolicy.swift", "关注列表（全选切换、批量取关文案、跳过重载、可重试错误词、分组初选与 50/320ms/3/900ms 常量）"),
+    "audio/player/BackgroundAudioService.kt": ("Features/Audio/BackgroundAudioServicePolicy.swift", "后台音频服务（通知 5101/通道、UA、7 个 IPC 动作、30s 自停与 10 分钟回退窗口、关闭检查点与 bvid:0 mediaId）"),
+    "settings/screen/BottomBarSettingsScreen.kt": ("Features/Settings/BottomBarSettingsScreenPolicy.swift", "导航设置（13 个底栏项默认可删标记、10 个顶栏项与默认 5 项）"),
+    "list/ListViewModel.kt": ("Features/Profile/ListViewModelPolicy.swift", "通用列表（20/1 分页、加载清错、历史渲染/查找 key 与 unknown 回退、all→nil 与 3 次/300ms 删除退避）"),
+    "plugin/SponsorBlockPlugin.kt": ("Features/Plugin/SponsorBlockPluginPolicy.swift", "空降助手（片段规范化、标记过滤、源优先级合并与 4s/3s·40% 重叠仲裁、回看重置与配置规范化）"),
+    "video/ui/section/VideoInfoSection.kt": ("Features/Detail/VideoInfoSectionPolicy.swift", "视频简介（URL/BV/话题/@ 四正则、descV2 UP 主链接与初始展开门控）"),
+    "video/ui/components/VideoSettingsPanel.kt": ("Features/Detail/VideoSettingsPanelPolicy.swift", "播放器设置面板（编解码标签与 MIUIX/色调/默认三套视觉规格）"),
+    "video/ui/components/CommentInputDialog.kt": ("Features/Detail/CommentInputDialogPolicy.swift", "评论输入弹层（7 尺寸常量、24 颜文字、页签优先级、四套尺寸策略与发送/提及 saver）"),
+    "live/LivePlayerViewModel.kt": ("Features/Live/LivePlayerViewModelPolicy.swift", "直播播放器状态（动态统计默认、成功态默认开关、4 事件与本地屏蔽位覆盖 rank/verify）"),
+    "partition/PartitionScreen.kt": ("Features/Category/PartitionScreenPolicy.swift", "分区页（21 分区/21 页签、番剧类型映射、侧栏 48/4/3/28/3/20dp 常量与 24 图标映射）"),
+    "video/ui/overlay/FullscreenPlayerOverlay.kt": ("Features/Detail/FullscreenPlayerOverlayPolicy.swift", "全屏覆盖层（96/90dp 手势排除、0.12 退出阈值、快捷键映射、拖动门控与 450ms 旋转等待）"),
+    "home/HomeCategoryPage.kt": ("Features/Home/HomeCategoryPagePolicy.swift", "首页分类页（网格/防重键、Java 标题哈希、对齐行切分、懒加载映射、预加载 4 项与游客横幅门控）"),
+    "download/DownloadListScreen.kt": ("Features/Download/DownloadListScreenPolicy.swift", "下载列表存储字节格式化（B/KB/MB/GB 与 0/0/1/2 位小数）"),
 }
 
 FEATURE_AREA = {
