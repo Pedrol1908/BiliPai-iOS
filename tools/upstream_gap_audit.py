@@ -1207,6 +1207,18 @@ VERIFIED_PORTS = {
     "live/LiveFirstFrameIcon.kt": ("Features/Live/LiveFirstFrameIconPolicy.swift", "首帧模式使用 F 字标记，24dp 网格、EvenOdd 填充、与普通封面图片图标区分"),
     "video/ui/components/VideoCardSkeleton.kt": ("Features/Detail/VideoCardSkeletonPolicy.swift", "BGM 推荐骨架复用首页骨架剪影；动效门控忽略组件动效开关、关闭壁纸取色并启用省流态"),
     "profile/ProfilePageLoadEffect.kt": ("Features/Profile/ProfilePageLoadEffectPolicy.swift", "账号会话刷新世代只在活跃页消费一次；已处理世代跨重挂载保留"),
+    "video/screen/VideoDetailCommentFraudOverlayAdapter.kt": ("Features/Detail/VideoDetailCommentFraudOverlayPolicy.swift", "外部评论发送事件转发至评论 ViewModel（aid 为空不订阅）并挂载欺诈反馈宿主"),
+    "home/components/liquid/Lens.kt": ("Features/Home/LensPolicy.swift", "首页液态玻璃 lens 透传参数（与设计系统控件共用同一 Kyant lens）"),
+    "home/components/MaterialBackdropBlur.kt": ("Features/Home/MaterialBackdropBlurPolicy.swift", "经典磨砂固定分辨率采样（sigma=radius*0.45、padding≥3*sigma、downscale=1、noise=0）"),
+    "settings/ui/SettingsGlassChoicePopup.kt": ("Features/Settings/SettingsGlassChoicePopupPolicy.swift", "设置页玻璃选择弹窗宿主（不可用直出内容；独立底栏避让默认 0）"),
+    "video/screen/VideoDetailFavoriteFolderOverlayAdapter.kt": ("Features/Detail/VideoDetailFavoriteFolderOverlayPolicy.swift", "详情收藏夹浮层仅可见时订阅并显示文件夹/加载/选中/保存状态"),
+    "video/ui/section/VideoDetailSecondaryButton.kt": ("Features/Detail/VideoDetailSecondaryButtonPolicy.swift", "视频笔记与 AI 摘要共用次级按钮样式（M3 描边 / Miuix 最小高度 48dp）"),
+    "live/LiveRoomUpdates.kt": ("Features/Live/LiveRoomUpdatesPolicy.swift", "高频列表在自身内容边界订阅；隐藏页取快照；计数只在数量变化时更新"),
+    "video/ui/components/NativeDanmakuToggleButton.kt": ("Features/Detail/NativeDanmakuToggleButtonPolicy.swift", "弹幕开关按钮状态（E803/E802 字形、开关态描述、激活/未激活着色、默认 22dp）"),
+    "anime4k/gl/Anime4KShaders.kt": ("Features/Player/Anime4KShadersPolicy.swift", "GLES 3.0 输入转换/显示复制 shader 源码与 UV 翻转/纹理矩阵约定"),
+    "home/HomeFeedPullToRefreshBox.kt": ("Features/Home/HomeFeedPullToRefreshPolicy.swift", "顶部间距只在刷新容器重启作用域读取；指示器与 Miuix 容器共用间距，列表内容稳定插槽"),
+    "video/ui/components/ModalChildScroll.kt": ("Features/Detail/ModalChildScrollPolicy.swift", "弹窗子列表先消费手势，仅截断到达边界后的剩余位移，避免详情页跟随滚动"),
+    "profile/ProfileAccountHeader.kt": ("Features/Profile/ProfileAccountHeaderPolicy.swift", "个人主页顶图解析（图片集合非空优先；否则日/夜间图按主题选择）"),
 }
 
 FEATURE_AREA = {
