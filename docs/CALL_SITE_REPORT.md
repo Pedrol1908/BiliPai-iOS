@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**249**
-- 业务 App 中直接调用策略函数的文件：**144** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**252**
+- 业务 App 中直接调用策略函数的文件：**146** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -975,7 +975,7 @@
 | `screenshot/AppScreenshotWatermark.kt` | `Features/Screenshot/AppScreenshotWatermarkPolicy.swift` | 0 |
 | `screenshot/GlobalScreenshotPromptOverlay.kt` | `Features/Screenshot/GlobalScreenshotPromptOverlayPolicy.swift` | 0 |
 | `search/BottomBarSearchPanel.kt` | `Features/Discover/BottomBarSearchPanelPolicy.swift` | 0 |
-| `search/SearchActivity.kt` | `Features/Discover/SearchActivityPolicy.swift` | 0 |
+| `search/SearchActivity.kt` | `Features/Discover/SearchActivityPolicy.swift` | 1 |
 | `search/SearchArticleNavigationPolicy.kt` | `Features/Discover/SearchArticleNavigationPolicy.swift` | 0 |
 | `search/SearchContentFilterProjection.kt` | `Features/Discover/SearchContentFilterProjection.swift` | 0 |
 | `search/SearchContentStatePolicy.kt` | `Features/Discover/SearchContentStatePolicy.swift` | 0 |
@@ -1336,7 +1336,7 @@
 | `video/danmaku/DanmakuMerger.kt` | `Features/Detail/DanmakuMerger.swift` | 0 |
 | `video/danmaku/DanmakuNativePrototypePolicy.kt` | `Features/Player/DanmakuNativePrototypePolicy.swift` | 0 |
 | `video/danmaku/DanmakuOverlayViewPolicy.kt` | `Features/Player/DanmakuOverlayViewPolicySpec.swift` | 0 |
-| `video/danmaku/DanmakuPlaybackSyncPolicy.kt` | `Features/Detail/DanmakuPlaybackSyncPolicy.swift` | 0 |
+| `video/danmaku/DanmakuPlaybackSyncPolicy.kt` | `Features/Detail/DanmakuPlaybackSyncPolicy.swift` | 1 |
 | `video/danmaku/DanmakuRenderPauseState.kt` | `Features/Player/DanmakuRenderPauseState.swift` | 20 |
 | `video/danmaku/DanmakuSegmentWindowPolicy.kt` | `Features/Detail/DanmakuSegmentWindowPolicy.swift` | 0 |
 | `video/danmaku/DanmakuSessionFactory.kt` | `Features/Detail/DanmakuSessionFactoryPolicy.swift` | 21 |

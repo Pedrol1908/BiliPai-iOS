@@ -144,7 +144,7 @@ final class PlayerModel: ObservableObject {
             if vault.autoPlayOnOpen {
                 engine.play()
             }
-            currentRate = vault.defaultRate
+            currentRate = Double(normalizeDanmakuPlaybackSpeed(Float(vault.defaultRate)))
             engine.setRate(Float(currentRate))
             startProgressTimer()
             danmakuLoadGeneration += 1
@@ -198,9 +198,10 @@ final class PlayerModel: ObservableObject {
 
     /// 播放器内切换倍速；开启「记住上次倍速」时同步写入默认倍速
     func setRate(_ rate: Float) {
-        engine.setRate(rate)
-        currentRate = Double(rate)
-        if vault.rememberLastRate { vault.defaultRate = Double(rate) }
+        let clamped = normalizeDanmakuPlaybackSpeed(rate)
+        engine.setRate(clamped)
+        currentRate = Double(clamped)
+        if vault.rememberLastRate { vault.defaultRate = Double(clamped) }
     }
 
     /// 长按画面临时 2 倍速（不写入「记住上次倍速」的默认值）

@@ -961,7 +961,7 @@ screenshot/AppScreenshotRegionPolicy.kt,Features/Screenshot/AppScreenshotRegionP
 screenshot/AppScreenshotWatermark.kt,Features/Screenshot/AppScreenshotWatermarkPolicy.swift,8,yes,no,0,,0,
 screenshot/GlobalScreenshotPromptOverlay.kt,Features/Screenshot/GlobalScreenshotPromptOverlayPolicy.swift,3,yes,no,0,,0,
 search/BottomBarSearchPanel.kt,Features/Discover/BottomBarSearchPanelPolicy.swift,3,yes,no,0,,0,
-search/SearchActivity.kt,Features/Discover/SearchActivityPolicy.swift,3,yes,no,0,,0,
+search/SearchActivity.kt,Features/Discover/SearchActivityPolicy.swift,3,yes,yes,1,resolveForwardedSearchQuery,1,Features/Intents/BiliPaiIntents.swift
 search/SearchArticleNavigationPolicy.kt,Features/Discover/SearchArticleNavigationPolicy.swift,7,yes,no,0,,0,
 search/SearchContentFilterProjection.kt,Features/Discover/SearchContentFilterProjection.swift,11,yes,no,0,,0,
 search/SearchContentStatePolicy.kt,Features/Discover/SearchContentStatePolicy.swift,9,yes,no,0,,0,
@@ -1322,7 +1322,7 @@ video/danmaku/DanmakuManager.kt,Core/Danmaku/DanmakuManagerPolicy.swift,11,yes,y
 video/danmaku/DanmakuMerger.kt,Features/Detail/DanmakuMerger.swift,4,yes,yes,0,,0,
 video/danmaku/DanmakuNativePrototypePolicy.kt,Features/Player/DanmakuNativePrototypePolicy.swift,3,yes,no,0,,0,
 video/danmaku/DanmakuOverlayViewPolicy.kt,Features/Player/DanmakuOverlayViewPolicySpec.swift,27,yes,no,0,,0,
-video/danmaku/DanmakuPlaybackSyncPolicy.kt,Features/Detail/DanmakuPlaybackSyncPolicy.swift,26,yes,no,0,,0,
+video/danmaku/DanmakuPlaybackSyncPolicy.kt,Features/Detail/DanmakuPlaybackSyncPolicy.swift,26,yes,yes,1,normalizeDanmakuPlaybackSpeed,1,Features/Player/PlayerModel.swift
 video/danmaku/DanmakuRenderPauseState.kt,Features/Player/DanmakuRenderPauseState.swift,5,yes,yes,1,clear,20,Core/API/BiliAPI+Discovery.swift;Core/API/BiliAPI+Extended.swift;Core/Playback/LastPlaybackStore.swift;Core/Playback/ListenHistoryStore.swift;Core/Playback/PlaybackProgressStore.swift;Features/Aicu/AIChatView.swift;Features/Audio/ListenHistorySheet.swift;Features/Comment/CommentSection.swift;Features/Detail/VideoDetailView.swift;Features/Home/FeedDismissStore.swift;Features/Home/HomeFeedView.swift;Features/Player/VideoPlayerScreen.swift;Features/Settings/AppearanceRecipePreviewSheet.swift;Features/Settings/AppearanceSettings.swift;Features/Settings/BlockedUpStore.swift;Features/Settings/FilterHistoryStore.swift;Features/Space/FavFolderScreen.swift;Features/Story/StoryFeedView.swift;Features/Video/PostcardStudio.swift;Features/Video/PrivateVideoNotesSheet.swift
 video/danmaku/DanmakuSegmentWindowPolicy.kt,Features/Detail/DanmakuSegmentWindowPolicy.swift,6,yes,no,0,,0,
 video/danmaku/DanmakuSessionFactory.kt,Features/Detail/DanmakuSessionFactoryPolicy.swift,10,yes,yes,2,clear;release,21,Core/API/BiliAPI+Discovery.swift;Core/API/BiliAPI+Extended.swift;Core/Playback/LastPlaybackStore.swift;Core/Playback/ListenHistoryStore.swift;Core/Playback/PlaybackProgressStore.swift;Features/Aicu/AIChatView.swift;Features/Audio/ListenHistorySheet.swift;Features/Comment/CommentSection.swift;Features/Detail/VideoDetailView.swift;Features/Home/FeedDismissStore.swift;Features/Home/HomeFeedView.swift;Features/Player/VideoPlayerScreen.swift;Features/Settings/AppearanceRecipePreviewSheet.swift;Features/Settings/AppearanceSettings.swift;Features/Settings/BlockedUpStore.swift;Features/Settings/FilterHistoryStore.swift;Features/Space/FavFolderScreen.swift;Features/Story/StoryFeedView.swift;Features/Video/PostcardStudio.swift;Features/Video/PrivateVideoNotesSheet.swift;Features/Web/WebScreen.swift
@@ -1407,7 +1407,7 @@ video/screen/AudioModeMusicPlayer.kt,Features/Detail/AudioModeMusicPlayerPolicy.
 video/screen/AudioModeRenderPolicy.kt,Features/Player/AudioModeRenderPolicy.swift,3,yes,no,0,,0,
 video/screen/AudioModeScreen.kt,Features/Detail/AudioModeScreenPolicy.swift,37,yes,no,0,,0,
 video/screen/AudioModeSourcePolicy.kt,Features/Detail/AudioModeSourcePolicy.swift,4,yes,no,0,,0,
-video/screen/CollapsedPlayerControls.kt,Features/Detail/CollapsedPlayerControlsPolicy.swift,6,yes,no,0,,0,
+video/screen/CollapsedPlayerControls.kt,Features/Detail/CollapsedPlayerControlsPolicy.swift,6,yes,yes,0,,0,
 video/screen/ContinuousPlayerTransitionPolicy.kt,Features/Detail/ContinuousPlayerTransitionPolicy.swift,8,yes,no,0,,0,
 video/screen/DetailRelatedVisibility.kt,Features/Detail/DetailRelatedVisibility.swift,3,yes,no,0,,0,
 video/screen/IntroReadingPosition.kt,Features/Detail/IntroReadingPositionState.swift,8,yes,no,0,,0,

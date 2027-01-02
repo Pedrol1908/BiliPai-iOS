@@ -23,7 +23,7 @@ struct SearchBiliPaiIntent: AppIntent {
         guard case .valid(.searchContent(let query)) = result else {
             throw BiliPaiAppFunctionError.invalidArgument
         }
-        await MainActor.run { DeepLinkRouter.shared.searchKeyword = query }
+        await MainActor.run { DeepLinkRouter.shared.searchKeyword = resolveForwardedSearchQuery(query) }
         return .result()
     }
 }
