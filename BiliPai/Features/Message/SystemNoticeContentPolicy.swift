@@ -3,7 +3,12 @@ import Foundation
 /// 上游 SystemNoticeContentPolicy.kt 的 Swift 对照：系统通知内容 `#{label}{link}` 标记与纯文本链接分段解析。
 struct SystemNoticeContentSegment: Equatable {
     let text: String
-    let link: String? = nil
+    let link: String?
+
+    init(text: String, link: String? = nil) {
+        self.text = text
+        self.link = link
+    }
 }
 
 enum SystemNoticeContentPolicy {
