@@ -1519,6 +1519,18 @@ VERIFIED_PORTS = {
     "video/ui/overlay/InlineVideoStatusBarBackdrop.kt": ("Features/Detail/InlineVideoStatusBarBackdropPolicy.swift", "内联视频状态栏背景（SDK 31 模糊门槛、遮罩透明度、模糊幅度、裁切与颜色滤镜降级）"),
     "search/TopicDetailViewModel.kt": ("Features/Discover/TopicDetailStatePolicy.swift", "话题详情状态（详情/条目/偏移/是否更多/排序切换/发布中与错误；切换排序重置偏移重载）"),
     "video/ui/overlay/PiliSponsorMenuSession.kt": ("Features/Detail/PiliSponsorMenuSessionPolicy.swift", "Pili SponsorBlock 菜单会话（片段行为、数据源模式、跳过按钮显隐、进度标记提交与错误提示）"),
+    "bangumi/ui/player/BangumiPortraitIntroduction.kt": ("Features/Bangumi/BangumiPortraitIntroductionPolicy.swift", "番剧竖屏简介区（紧凑 68dp/竖屏 115dp 海报、剧集横向列表、当前集高亮与点击跳转）"),
+    "video/share/VideoShareCardService.kt": ("Features/Detail/VideoShareCardServicePolicy.swift", "视频分享卡片排版（1080 宽、56 内边距、28 圆角、标题最多 3 行、136 二维码与高度计算）"),
+    "list/PersonalRecapShareSheet.kt": ("Features/Discover/PersonalRecapShareSheetPolicy.swift", "年度回顾分享面板（预览图、保存图片、系统分享、复制链接、触感与导航栏内边距）"),
+    "video/ui/components/SubReplySheet.kt": ("Features/Detail/SubReplySheetPolicy.swift", "楼中楼面板（安全区绘制内边距、最大高度 85%、返回手势处理、材质样式与裁切）"),
+    "personal/CompletionKeepsakeShareSheet.kt": ("Features/Profile/CompletionKeepsakeShareSheetPolicy.swift", "完赛纪念品分享面板（预览图、保存分享、复制文本、触感与导航栏内边距）"),
+    "download/DownloadSubtitleAssetService.kt": ("Features/Download/DownloadSubtitleAssetServicePolicy.swift", "下载字幕资产（词级时间戳与字幕条记录、轨道条目 trackKey/id/idStr/lan、取消透传）"),
+    "home/components/LastPositionPill.kt": ("Features/Home/LastPositionPillPolicy.swift", "上次观看位置悬浮药丸（拖动存位置、贴边吸附、关闭隐藏、淡入缩放与位置保存）"),
+    "video/screen/VideoDetailPortraitOverlayAdapter.kt": ("Features/Detail/VideoDetailPortraitOverlayAdapterPolicy.swift", "竖屏详情浮层适配（封面待播放层、首帧淡出、全屏状态与暗色滤镜、覆盖层动画）"),
+    "home/components/cards/VideoCardCoverColorStore.kt": ("Features/Home/VideoCardCoverColorStorePolicy.swift", "封面代表色提取（2 路并发信号量、LRU 缓存、HCT 取色、RGB565 禁用与取消透传）"),
+    "live/LiveMatchPlayerGradeSheet.kt": ("Features/Live/LiveMatchPlayerGradeSheetPolicy.swift", "赛事选手评分面板（初始评分、评语、提交条件、评论加载与登录引导）"),
+    "plugin/dlna/DlnaCastPlugin.kt": ("Features/Plugin/DlnaCastPluginPolicy.swift", "DLNA 投屏内建插件（SSDP 发现、广告优先级、可见设备过滤、Android 37+ 本地网络要求）"),
+    "dynamic/components/DynamicVoteDialog.kt": ("Features/Dynamic/DynamicVoteDialogPolicy.swift", "动态投票弹窗（单选/多选选项、选中集合、提交禁用、提交中与错误提示）"),
 }
 
 FEATURE_AREA = {
