@@ -2095,6 +2095,18 @@ VERIFIED_PORTS = {
     "video/postcard/VideoPostcardSheet.kt": ("Features/Video/VideoPostcardSheetPolicy.swift", "明信片提示胶囊与编辑弹层（4500ms 自动消失、0.96 底色与 6dp 抬升、52x34 预览、三动作与 34/30 按钮、渲染防抖 160ms、0.88 屏高弹层、保存门控与成功/失败提示键）"),
     "video/annotation/VideoFrameAnnotationSheet.kt": ("Features/Detail/VideoFrameAnnotationSheetPolicy.swift", "画面批注弹层（默认线宽比 0.011、图片变更清笔画与回收位图、撤销/清空、保存与写入笔记门控、笔压线宽公式、橡皮擦与手写笔侧键切换）"),
     "video/ui/overlay/PortraitProgressBar.kt": ("Features/Detail/PortraitProgressBarSpecPolicy.swift", "竖屏进度条（触摸高与底部内边距按全屏缩放、空闲 2dp 拖动 8dp、轨道 0.3/0.55/0.9、提交进度钳 0..1、点击换算毫秒、duration<=0 禁手势、拖动禁用精细与吸附）"),
+    "settings/share/SettingsShareScreen.kt": ("Features/Settings/SettingsShareScreenPolicy.swift", "设置分享页（导出 CreateDocument JSON 与导入 OpenDocument 触发、备份动作标记、标题/导入确认/跳过查看/失败文案键、进入加载已保存配置）"),
+    "plugin/QuickContentFilterOverlay.kt": ("Features/Plugin/QuickContentFilterOverlayPolicy.swift", "快速内容屏蔽（5000ms 反馈胶囊与公告分支、460dp 卡片与 4/6/6/6 内边距、三匹配模式关键词格式化（= 与 regex: 与 + 前缀）、去重与可执行条件）"),
+    "list/FavoriteFolderEditorDialog.kt": ("Features/Profile/FavoriteFolderEditorDialogPolicy.swift", "收藏夹编辑弹层（0.55 屏高、保存中禁输入/返回/点外、名称/封面/简介 2~4 行/私有开关文案、确认需标题非空、裁剪解码 2560 上限与读图失败文案）"),
+    "settings/share/SettingsShareService.kt": ("Features/Settings/SettingsShareServicePolicy.swift", "设置分享服务（默认与液态玻璃配置名、内置资产与 bundled_default_applied_v1 标记、私有键 home_wallpaper_uri、JSON 三选项、配置目录 settings-profiles、三不可用错误文案）"),
+    "live/LiveAreaScreen.kt": ("Features/Live/LiveAreaScreenSpecPolicy.swift", "直播分区索引页（收藏标签可同步条件 mid+token、reload+账号加载键、并发取分区与本地标签、远端失败/分区失败文案、结束编辑防重入与仅本地提交分支）"),
+    "category/CategoryScreen.kt": ("Features/Category/CategoryScreenSpecPolicy.swift", "分区视频页（LRU 4 分类缓存、同 tid 跳过门控、刷新页码重置、请求拦截组合条件、generation 递增、空态与错误判定、骨架条件）"),
+    "home/components/MineSideDrawer.kt": ("Features/Home/MineSideDrawerSpecPolicy.swift", "首页侧边抽屉（宽度按窗口与布局策略上限、底部占位叠加遮挡高、条目顺序与隐藏过滤、排序弹窗与保存回调、haze/miuix/液态玻璃与皮肤背景门控）"),
+    "download/BatchDownloadDialog.kt": ("Features/Download/BatchDownloadDialogSpecPolicy.swift", "批量下载弹层（可选画质追加音频项、偏好初始化失败不渲染、展开失败重试条件、VIP 画质判定、候选加载与提示分支、确认载荷与选中摘要）"),
+    "video/danmaku/DanmakuOverlayViewPolicy.kt": ("Features/Player/DanmakuOverlayViewPolicySpec.swift", "弹幕覆盖策略（被动覆盖六项配置、黑边比例差 >0.02 判定、独立 Surface 需 API30..35 且排除六类条件、LTPO 帧率 0/30/60 与热档对齐规则）"),
+    "audio/viewmodel/ListenVideoViewModel.kt": ("Features/Audio/ListenVideoViewModelPolicy.swift", "听视频库 ViewModel（状态默认值与 PLAYLISTS 分区、后台/页面暂停门控、账号切换重载与重置、索引进度与黑名单过滤计数、详情与专辑预览门控）"),
+    "video/ui/components/CommunityDanmakuPackDialog.kt": ("Features/Detail/CommunityDanmakuPackDialogPolicy.swift", "社区弹幕包弹层（紧凑阈值 520dp、高度 clamp(屏高-24,260,620)、14/8 与 20/12 间距、标签上限 24、默认排序 USAGE、分页与加载更多、预览与导入规则上限）"),
+    "settings/ContentDisplayPreferences.kt": ("Features/Settings/ContentDisplayPreferencesPolicy.swift", "内容显示偏好（专注隐藏统计默认 false、四开关 id 与描述键、AI 白名单按行校验正数、引擎 HEURISTIC/展示 FOLD/下载源 OFFICIAL 默认值与锚点）"),
 }
 
 FEATURE_AREA = {
