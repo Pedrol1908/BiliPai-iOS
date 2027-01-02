@@ -1411,6 +1411,18 @@ VERIFIED_PORTS = {
     "video/ui/components/TwoFingerSpeedFeedbackOverlay.kt": ("Features/Detail/TwoFingerSpeedFeedbackOverlayPolicy.swift", "双指倍速手势反馈浮层（目标倍速标签、快进/快退方向、缩放淡入淡出、玻璃圆角与最大宽度）"),
     "settings/WallpaperPaletteEditor.kt": ("Features/Settings/WallpaperPaletteEditorPolicy.swift", "壁纸取色调色板编辑（按色彩角色覆盖、十六进制文本、亮度前景判定、恢复默认）"),
     "settings/ui/MaterialAboutContent.kt": ("Features/Settings/MaterialAboutContentPolicy.swift", "Material 关于页（版本号与复制、开源许可/项目主页入口、圆形图标与自适应宽度）"),
+    "video/ui/components/SubReplyThreadRowContent.kt": ("Features/Detail/SubReplyThreadRowContentPolicy.swift", "楼中楼行内容（1.5dp 连线、缩进肘部、折叠/展开发回复箭头、子孙数文案）"),
+    "video/screen/VideoCommentRefreshContainer.kt": ("Features/Detail/VideoCommentRefreshContainerPolicy.swift", "评论区下拉刷新容器（下拉位移累积与阈值、松手触发刷新、回弹、指示器透明度与裁切）"),
+    "settings/screen/LoginActivitySettingsScreen.kt": ("Features/Settings/LoginActivitySettingsScreenPolicy.swift", "登录活动设置页（按账号身份加载、空态、当前设备标记、底部导航栏内边距与身份切换刷新）"),
+    "video/ui/components/PlayerSleepTimerSettings.kt": ("Features/Detail/PlayerSleepTimerSettingsPolicy.swift", "播放器睡眠定时设置（预设档位、播放完当前视频停、深夜建议、关闭定时）"),
+    "space/SpaceWebVideosViewModel.kt": ("Features/Discover/SpaceWebVideosStatePolicy.swift", "空间网页投稿列表状态（每页 30 条、总页数与是否有更多、标签排序、加载错误与修订号）"),
+    "settings/WallpaperCompatibilitySettings.kt": ("Features/Settings/WallpaperCompatibilitySettingsPolicy.swift", "壁纸取色兼容性设置（壁纸生成调色板、手动色种、系统壁纸选择、软件解码与取消透传）"),
+    "video/ui/components/VideoCommentVoteCard.kt": ("Features/Detail/VideoCommentVoteCardPolicy.swift", "评论投票卡（选项百分比取整、总票数、我的已投选项、截止状态与投票弹窗入口）"),
+    "home/components/cards/WallpaperCardBlur.kt": ("Features/Home/WallpaperCardBlurPolicy.swift", "壁纸卡片背景模糊（0.5 采样缩放、36dp 半径、根坐标对齐、裁切卡片范围与图层复用）"),
+    "home/HomeSleepReminderMotion.kt": ("Features/Home/HomeSleepReminderMotionPolicy.swift", "首页睡眠提醒动效（纵向拖动关闭阈值与速度判定、回弹、降低动效与自动收起）"),
+    "dynamic/components/DynamicFeedSkeletonCard.kt": ("Features/Dynamic/DynamicFeedSkeletonCardPolicy.swift", "动态首屏骨架卡（固定 6 张、扫光渐变、头像圆/昵称条/正文行/媒体区结构规格）"),
+    "home/components/cards/VideoCardShellReturnChrome.kt": ("Features/Home/VideoCardShellReturnChromePolicy.swift", "源卡信息区返回 chrome（仅 chrome 透明度；快速返回跳过；横卡随主进度移动；绘制阶段读所有权）"),
+    "video/ui/overlay/AspectRatioPanel.kt": ("Features/Detail/AspectRatioPanelPolicy.swift", "画面比例选择面板（左侧滑入、比例选项选中、纵向拖动收起、背景遮罩）"),
 }
 
 FEATURE_AREA = {
