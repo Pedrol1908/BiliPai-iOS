@@ -1143,11 +1143,11 @@ settings/policy/VisualEffectTogglePolicy.kt,Features/Settings/VisualEffectToggle
 settings/screen/AnimationSettingsScreen.kt,Features/Settings/AnimationSettingsScreenPolicy.swift,30,yes,no,0,,0,
 settings/screen/AppearanceSettingsScreen.kt,Features/Settings/AppearanceSettingsScreenPolicy.swift,15,yes,no,0,,0,
 settings/screen/BlockedListFileService.kt,Features/Settings/BlockedListFileService.swift,5,yes,yes,1,exportJSON,3,Features/Aicu/AIChatSettings.swift;Features/Aicu/AIChatView.swift;Features/Settings/BlockedUpStore.swift
-settings/screen/BlockedListScreen.kt,Features/Settings/BlockedListScreenPolicy.swift,3,yes,no,0,,0,
+settings/screen/BlockedListScreen.kt,Features/Settings/BlockedListScreenPolicy.swift,3,yes,yes,1,resolveBlockedListEmptyState,1,Features/Settings/BlockedUpStore.swift
 settings/screen/BottomBarSettingsScreen.kt,Features/Settings/BottomBarSettingsScreenPolicy.swift,8,yes,no,0,,0,
 settings/screen/CommentArchivePolicy.kt,Features/Settings/CommentArchivePolicy.swift,2,yes,no,0,,0,
 settings/screen/CommentFraudHistoryScreen.kt,Features/Settings/CommentFraudHistoryScreenPolicy.swift,2,yes,no,0,,0,
-settings/screen/ContentFilterHistoryScreen.kt,Features/Settings/ContentFilterHistoryScreenPolicy.swift,4,yes,no,0,,0,
+settings/screen/ContentFilterHistoryScreen.kt,Features/Settings/ContentFilterHistoryScreenPolicy.swift,4,yes,yes,2,resolveContentFilterHistoryAfterUndo;resolveContentFilterHistoryScreenSpec,1,Features/Settings/FilterHistoryStore.swift
 settings/screen/CustomPushQrSheets.kt,Features/Settings/CustomPushQrSheetsPolicy.swift,3,yes,no,0,,0,
 settings/screen/CustomPushSettingsScreen.kt,Features/Settings/CustomPushSettingsPolicy.swift,3,yes,no,0,,0,
 settings/screen/DarkThemeSchedulePreference.kt,Features/Settings/DarkThemeSchedulePreferencePolicy.swift,5,yes,no,0,,0,

@@ -24,6 +24,11 @@ final class BlockedUpStore: ObservableObject {
 
     func reload() { load() }
 
+    /// 本地黑名单空态判定（复用 BlockedListScreenPolicy 的本地 Tab 空态规则）
+    var showsEmptyState: Bool {
+        resolveBlockedListEmptyState(tab: .local, localCount: items.count, remoteCount: 0, loading: false)
+    }
+
     func isBlocked(_ mid: Int?) -> Bool {
         guard let mid, mid > 0 else { return false }
         return items.contains { $0.mid == mid }
@@ -104,7 +109,7 @@ struct BlockedListView: View {
 
     var body: some View {
         Group {
-            if store.items.isEmpty {
+            if store.showsEmptyState {
                 FeedStateView(message: "黑名单为空，可在视频详情页 UP 主处或此处导入名单", retry: nil)
             } else {
                 List {

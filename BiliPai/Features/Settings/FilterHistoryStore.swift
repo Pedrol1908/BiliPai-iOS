@@ -82,6 +82,24 @@ final class FilterHistoryStore: ObservableObject {
         return filtered
     }
 
+    /// 过滤历史页面规格（空态 / 可清空 / 可撤销 由 `ContentFilterHistoryScreenPolicy` 统一判定）
+    var screenSpec: ContentFilterHistoryScreenSpec {
+        let entries = records.map { record in
+            ContentFilterHistoryEntrySpec(id: record.id.uuidString, source: record.kind, ruleLabel: record.reason, matchedAtMillis: Int64(record.date.timeIntervalSince1970 * 1000))
+        }
+        return resolveContentFilterHistoryScreenSpec(entries: entries, isLoading: false)
+    }
+
+    /// 撤销最后一条（保留除指定 id 外的条目）
+    func undoEntry(id: UUID) {
+        let entries = records.map { record in
+            ContentFilterHistoryEntrySpec(id: record.id.uuidString, source: record.kind, ruleLabel: record.reason, matchedAtMillis: Int64(record.date.timeIntervalSince1970 * 1000))
+        }
+        let remainingIDs = Set(resolveContentFilterHistoryAfterUndo(entries: entries, removingId: id.uuidString).map { $0.id })
+        records.removeAll { remainingIDs.contains($0.id.uuidString) }
+        save()
+    }
+
     func clear(kind: String? = nil) {
         if let kind { records.removeAll { $0.kind == kind } } else { records.removeAll() }
         save()
@@ -170,6 +188,7 @@ struct FilterHistoryView: View {
                     } label: {
                         Label(kind == "全部" ? "清空全部记录" : "清空\(kind)记录", systemImage: "trash")
                     }
+                    .disabled(!store.screenSpec.canClearAll)
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }

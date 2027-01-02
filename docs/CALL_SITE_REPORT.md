@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**252**
-- 业务 App 中直接调用策略函数的文件：**146** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**254**
+- 业务 App 中直接调用策略函数的文件：**148** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -1157,11 +1157,11 @@
 | `settings/screen/AnimationSettingsScreen.kt` | `Features/Settings/AnimationSettingsScreenPolicy.swift` | 0 |
 | `settings/screen/AppearanceSettingsScreen.kt` | `Features/Settings/AppearanceSettingsScreenPolicy.swift` | 0 |
 | `settings/screen/BlockedListFileService.kt` | `Features/Settings/BlockedListFileService.swift` | 3 |
-| `settings/screen/BlockedListScreen.kt` | `Features/Settings/BlockedListScreenPolicy.swift` | 0 |
+| `settings/screen/BlockedListScreen.kt` | `Features/Settings/BlockedListScreenPolicy.swift` | 1 |
 | `settings/screen/BottomBarSettingsScreen.kt` | `Features/Settings/BottomBarSettingsScreenPolicy.swift` | 0 |
 | `settings/screen/CommentArchivePolicy.kt` | `Features/Settings/CommentArchivePolicy.swift` | 0 |
 | `settings/screen/CommentFraudHistoryScreen.kt` | `Features/Settings/CommentFraudHistoryScreenPolicy.swift` | 0 |
-| `settings/screen/ContentFilterHistoryScreen.kt` | `Features/Settings/ContentFilterHistoryScreenPolicy.swift` | 0 |
+| `settings/screen/ContentFilterHistoryScreen.kt` | `Features/Settings/ContentFilterHistoryScreenPolicy.swift` | 1 |
 | `settings/screen/CustomPushQrSheets.kt` | `Features/Settings/CustomPushQrSheetsPolicy.swift` | 0 |
 | `settings/screen/CustomPushSettingsScreen.kt` | `Features/Settings/CustomPushSettingsPolicy.swift` | 0 |
 | `settings/screen/DarkThemeSchedulePreference.kt` | `Features/Settings/DarkThemeSchedulePreferencePolicy.swift` | 0 |
