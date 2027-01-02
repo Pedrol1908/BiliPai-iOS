@@ -46,8 +46,10 @@ enum PolicyIntegrationRegistry {
     static var totalSymbolCount: Int { cachedSymbolSnapshot.count }
 
     private static func specializedNearbySocketReference() -> Any {
-        let fn: (NSObject, (NSObject) -> Void, () async throws -> Int) async throws -> Int = withNearbySocket
-        return fn
+        func probe(_ resource: NSObject) async {
+            _ = try? await withNearbySocket(resource: resource, close: { _ in }) { () -> Int in 0 }
+        }
+        return probe
     }
 
     static func allSymbols() -> [String] {
