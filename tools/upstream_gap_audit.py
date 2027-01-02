@@ -1891,6 +1891,18 @@ VERIFIED_PORTS = {
     "anime4k/gl/Anime4KPipelineRenderer.kt": ("Features/Player/Anime4KPipelineRendererPolicy.swift", "Anime4K GL 渲染管线计划（9 属性程序句柄、FBO 步骤链尺寸与程序缓存键）"),
     "settings/screen/FoldableUnfoldDiagnosticsSheet.kt": ("Features/Settings/FoldableUnfoldDiagnosticsSheetPolicy.swift", "折叠屏诊断（cont/onChange/oneShot/special 模式、传感器摘要格式与探针结论判定）"),
     "home/components/LiquidGlassSideBar.kt": ("Features/Home/LiquidGlassSideBarPolicy.swift", "液态玻璃侧栏（选中索引钳制、横纵向判定与指示器中心比例）"),
+    "video/viewmodel/VideoPlaybackPolicies.kt": ("Features/Detail/VideoPlaybackPoliciesPolicy.swift", "播放策略（2.5/10/5s 超时、5s 看完与 -2 哨兵、CDN 故障切换轮转、空降跳过保播与听视频队列）"),
+    "dynamic/components/DynamicRichTextPolicy.kt": ("Features/Dynamic/DynamicRichTextPolicy.swift", "动态富文本（5 节点标签、6 链接前缀动作解析、#标签# 正则与 WEB/LINK/URL 话题判定）"),
+    "settings/SettingsAssistantToolPolicy.kt": ("Features/Settings/SettingsAssistantToolPolicy.swift", "设置助手原生工具（12 个内部 id/adapter 名映射、4 提案计划与 16 变更上限与结果结构）"),
+    "settings/SettingsDescriptionIndex.kt": ("Features/Settings/SettingsDescriptionIndexPolicy.swift", "设置静态描述索引（settingId 查找与缺失回退、覆盖率统计）"),
+    "plugin/BiliPaiFeedFilterPlugin.kt": ("Features/Plugin/BiliPaiFeedFilterPluginPolicy.swift", "内容过滤插件（30 广告词/29 标题党词、19 项默认配置、弹幕分词去重与分区屏蔽词合并移除）"),
+    "plugin/CdnRegionPlugin.kt": ("Features/Plugin/CdnRegionPluginPolicy.swift", "CDN 区域插件（32KiB 探测、64 健康主机上限、10min 会话 TTL、目录过滤去重与缓存字段）"),
+    "plugin/CdnPlaybackDataSource.kt": ("Features/Plugin/CdnPlaybackDataSourcePolicy.swift", "CDN 播放数据源（有限/增强探测走并行、失败回退上游、Akamai 顺序 Range 与后台/蜂窝门控）"),
+    "download/DownloadMultiPartGroupItem.kt": ("Features/Download/DownloadMultiPartGroupItemPolicy.swift", "多 P/合集下载行（合集 标题·集标签 拼接、P序号·标题 与补全三条件）"),
+    "nearby/NearbyReceiveStageOverlay.kt": ("Features/Discover/NearbyReceiveStageOverlayPolicy.swift", "接力接收舞台（仅上滑推回拒绝触发门控与三态退出枚举）"),
+    "login/LoginComponents.kt": ("Features/Login/LoginComponentsPolicy.swift", "登录页调色板（深浅 0.28/0.16 遮罩、0.46/0.58 叠加、三色光球与 0.42 禁用透明度）"),
+    "video/screen/VideoDetailStateHolderSections.kt": ("Features/Detail/VideoDetailStateHolderSectionsPolicy.swift", "详情状态宿主分段（自动旋转/横屏评论面板/平板双栏与错误重试可见性）"),
+    "audio/local/LocalAudioLibraryPage.kt": ("Features/Audio/LocalAudioLibraryPagePolicy.swift", "本地音频库页（权限提示/引导卡/扫描横幅/空态与 4 子页签）"),
 }
 
 FEATURE_AREA = {
