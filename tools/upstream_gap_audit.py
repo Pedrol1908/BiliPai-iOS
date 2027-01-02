@@ -1831,6 +1831,18 @@ VERIFIED_PORTS = {
     "message/ChatViewModel.kt": ("Features/Message/ChatViewModelPolicy.swift", "私信会话状态（图片 15MiB 上限、视频预览缓存 128 条、最小 seqno 与错误字段清洗）"),
     "space/SeasonSeriesDetailViewModel.kt": ("Features/Discover/SeasonSeriesDetailViewModelPolicy.swift", "合集/系列详情（4 类收藏判定、collection:type:id 分组键与下载/复制/管理门控）"),
     "settings/ThemeCustomColorPickerDialog.kt": ("Features/Settings/ThemeCustomColorPickerDialogPolicy.swift", "主题取色（HSV 钳制、6 位 HEX 校验与百分比/角度取整）"),
+    "home/HomeFeedPinchZoomPolicy.kt": ("Features/Home/HomeFeedPinchZoomPolicy.swift", "首页双指缩放（1.25/0.80 换档、0.05 激活、预热模糊 3.5dp、跨档 14/11dp 交接、列数边界与橡皮筋阻尼）"),
+    "settings/PlaybackCdnPreferenceMenu.kt": ("Features/Settings/PlaybackCdnPreferenceMenuPolicy.swift", "CDN 测速弹窗（0..1000 九档刻度等角插值与 %.1f Mbps 文案）"),
+    "settings/ui/CacheClearDonut.kt": ("Features/Settings/CacheClearDonutPolicy.swift", "缓存清理环形图（浅/深 9 色分类色板、完成渐变与着色轮换重排）"),
+    "settings/ui/SettingsPageScaffold.kt": ("Features/Settings/SettingsPageScaffoldPolicy.swift", "设置页脚手架（滚动内边距合成、24dp/32dp 阈值与二级页返回不含父级文字胶囊）"),
+    "video/ui/components/SeekPreviewBubble.kt": ("Features/Detail/SeekPreviewBubblePolicy.swift", "进度预览气泡（9:16 比例、140dp 边距、<72dp 隐藏、偏移钳制与等比目标矩形）"),
+    "video/ui/components/SeekPreviewFilmstrip.kt": ("Features/Detail/SeekPreviewFilmstripPolicy.swift", "精准拖动胶片带（雪碧图缓存 6 张、4 个主题色与 // 补 https:）"),
+    "settings/SettingsSceneRecipesSection.kt": ("Features/Settings/SettingsSceneRecipesSectionPolicy.swift", "场景配方栏（外观 4 配方/播放 3 配方、图标语义与撤销/聚焦卡片状态）"),
+    "video/ui/components/BottomInputBar.kt": ("Features/Detail/BottomInputBarPolicy.swift", "评论输入栏（4.5:1 占位对比度回退、底部内边距分档、>=380dp 才显示操作按钮与 0.9/1.1 权重）"),
+    "video/ui/components/CollectionSheet.kt": ("Features/Detail/CollectionSheetPolicy.swift", "合集选集面板（发布时间 yyyy-MM-dd HH:mm 与缺省集标题）"),
+    "settings/screen/IconSettingsScreen.kt": ("Features/Settings/IconSettingsScreenPolicy.swift", "应用图标设置（9 图标键、容器色 30% 混色、主题图标与明暗 3D/雪未来变体资源）"),
+    "plugin/bpx/BpxWorkshopComponents.kt": ("Features/Plugin/BpxWorkshopComponentsPolicy.swift", "BPX 扩展工坊（14 槽位筛选中文标签、去重以 · 连接与安全模式横幅门控）"),
+    "plugin/SponsorBlockServerDialog.kt": ("Features/Plugin/SponsorBlockServerDialogPolicy.swift", "空降服务器选择（主备自定义判定、官方节点合并、镜像过滤、延迟排序取前 3 与节点元信息）"),
 }
 
 FEATURE_AREA = {
