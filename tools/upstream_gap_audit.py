@@ -1447,6 +1447,18 @@ VERIFIED_PORTS = {
     "screenshot/AppScreenshotGestureDetector.kt": ("Features/Screenshot/AppScreenshotGestureDetectorPolicy.swift", "应用内截图手势（右上双指长按/三指下滑、96dp 热区与间距、每手势仅触发一次）"),
     "dynamic/components/DynamicEmoteCatalog.kt": ("Features/Dynamic/DynamicEmoteCatalogPolicy.swift", "动态表情目录（按账号会话缓存短码映射、dynamic 先于 reply 合并、互斥加载与重试间隔）"),
     "profile/AccountPurposeGlassDialog.kt": ("Features/Profile/AccountPurposeGlassDialogPolicy.swift", "账号入口玻璃弹层锚点（各入口发布自身触发器快照，不可用回退原生弹层）"),
+    "bangumi/BangumiReviewCard.kt": ("Features/Bangumi/BangumiReviewCardPolicy.swift", "番剧剧评卡（星级填充/描边、赞踩选中态、剧透折叠展开、可选中文本与长按复制）"),
+    "home/FeedGridColumnPreference.kt": ("Features/Home/FeedGridColumnPreferencePolicy.swift", "首页网格列数偏好（自定义开关生效、紧凑/宽竖屏/宽横屏作用域判定、按作用域给列数）"),
+    "video/ui/components/CommentThreadDrag.kt": ("Features/Detail/CommentThreadDragPolicy.swift", "楼中楼面板拖动关闭（位移/高度阈值、速度判定、静止回弹 0.5px、嵌套滚动交接）"),
+    "anime4k/gl/MpvAnime4KShader.kt": ("Features/Player/MpvAnime4KShaderPolicy.swift", "Anime4K mpv shader_hook 多 Pass 解析（//!DESC 分段与 HOOK/BIND/SAVE/WIDTH/HEIGHT/WHEN/COMPONENTS 指令）"),
+    "article/ArticleComments.kt": ("Features/Article/ArticleCommentsPolicy.swift", "文章评论区（排序、计数、点赞点踩、反诈弹窗挂载、链接与图片点击、加载与空态）"),
+    "wear/BiliPaiWearableListenerService.kt": ("Features/Player/BiliPaiWearableListenerPolicy.swift", "Wear OS 腕上遥控手机端（优先活跃视频播放器，否则后台听视频；隐私锁与主线程访问约束）"),
+    "video/ui/components/CommentFraudDialog.kt": ("Features/Detail/CommentFraudDialogPolicy.swift", "评论反诈结果弹窗（按状态分级文案、删除评论/申诉入口、点击外部关闭与加载态）"),
+    "video/ui/components/CollectionSubscriptionButton.kt": ("Features/Detail/CollectionSubscriptionButtonPolicy.swift", "合集订阅按钮（已订阅/未订阅图标切换、登录门槛、操作中禁用、失败回滚与触感）"),
+    "audio/lyrics/halcyon/PlayerMiniLyrics.kt": ("Features/Audio/PlayerMiniLyricsPolicy.swift", "封面区迷你歌词预览（当前/下一行、卡拉 OK 进度插值、单行省略居中、播放且可见才刷新）"),
+    "settings/screen/JsonSourceCodeField.kt": ("Features/Settings/JsonSourceCodeFieldPolicy.swift", "JSON 源码输入框（语法高亮区间、括号匹配、错误语义、行列统计、禁自动大写与水平滚动）"),
+    "list/HistoryMemoryCard.kt": ("Features/Discover/HistoryMemoryCardPolicy.swift", "历史记忆卡（标题/封面/观看进度、移除、趋势图与 AI 摘要入口、进入完整历史）"),
+    "comment/dualengine/DualEngineOrtLoader.kt": ("Features/Comment/DualEngineOrtLoaderPolicy.swift", "双引擎 ONNX Runtime 本地加载（runtime 目录两个 .so 存在且 >1KB、互斥加载、失败不崩溃）"),
 }
 
 FEATURE_AREA = {
