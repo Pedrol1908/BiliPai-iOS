@@ -1531,6 +1531,18 @@ VERIFIED_PORTS = {
     "live/LiveMatchPlayerGradeSheet.kt": ("Features/Live/LiveMatchPlayerGradeSheetPolicy.swift", "赛事选手评分面板（初始评分、评语、提交条件、评论加载与登录引导）"),
     "plugin/dlna/DlnaCastPlugin.kt": ("Features/Plugin/DlnaCastPluginPolicy.swift", "DLNA 投屏内建插件（SSDP 发现、广告优先级、可见设备过滤、Android 37+ 本地网络要求）"),
     "dynamic/components/DynamicVoteDialog.kt": ("Features/Dynamic/DynamicVoteDialogPolicy.swift", "动态投票弹窗（单选/多选选项、选中集合、提交禁用、提交中与错误提示）"),
+    "video/VideoActivityLauncher.kt": ("Features/Player/VideoActivityLauncherPolicy.swift", "独立视频窗口启动（相邻窗口参数、父会话键、每 Activity 在途任务取消、转场与方向应用）"),
+    "plugin/bpx/BpxSourceAuditSheet.kt": ("Features/Plugin/BpxSourceAuditSheetPolicy.swift", "BPX 源码审计面板（源码行展示、高亮行校验、复制源码、横向滚动与可见行范围）"),
+    "video/ui/section/VideoPlayerSectionContracts.kt": ("Features/Detail/VideoPlayerSectionContractsPolicy.swift", "详情播放器分区契约（关联视频/分段/合集/高能看点/CDN 诊断/字幕模式与就绪判定）"),
+    "download/DirectorySelectionDialog.kt": ("Features/Download/DirectorySelectionDialogPolicy.swift", "下载目录选择弹窗（当前路径/上级/子目录列表、进入返回、当前目录可选与新目录按钮可用）"),
+    "home/components/cards/HorizontalVideoCardFrame.kt": ("Features/Home/HorizontalVideoCardFramePolicy.swift", "横向视频卡并排几何（封面宽高、16:9、标题行数、内边距与间距、按宽度切布局）"),
+    "bangumi/BangumiHubSkeletons.kt": ("Features/Bangumi/BangumiHubSkeletonsPolicy.swift", "番剧中心骨架（横幅、标签行、网格卡片数与标题行、静态占位块）"),
+    "video/subtitle/PiliSubtitleSession.kt": ("Features/Detail/PiliSubtitleSessionPolicy.swift", "Pili 字幕会话（按位置取当前字幕、双语/仅主/仅副/关闭、字号缩放、描边阴影与底部偏移）"),
+    "video/screen/VideoDetailEntryHost.kt": ("Features/Detail/VideoDetailEntryHostPolicy.swift", "详情入场宿主（状态栏与刘海安全区、封面入场位移缩放、共享转场与全屏门控）"),
+    "plugin/bpx/BpxActionMenus.kt": ("Features/Plugin/BpxActionMenusPolicy.swift", "BPX 操作菜单（复制源码/链接、浏览器打开、查看日志、恢复前台刷新与复制提示）"),
+    "tile/BackgroundAudioTileService.kt": ("Features/Audio/BackgroundAudioTilePolicy.swift", "后台听视频快捷磁贴（播放态图标切换、点击播放暂停、隐私锁拦截、超时提示与取消透传）"),
+    "settings/screen/ThemeTimeWheelPicker.kt": ("Features/Settings/ThemeTimeWheelPickerPolicy.swift", "主题定时时间滚轮（小时 0..23、分钟 5 分钟步进取整、选中吸附与分钟回算）"),
+    "settings/SettingsDetailNavigation.kt": ("Features/Settings/SettingsDetailNavigationPolicy.swift", "设置详情导航条目（配色/字体/播放/网络/隐私的标题、图标角色与设置键归属；分节下推）"),
 }
 
 FEATURE_AREA = {
