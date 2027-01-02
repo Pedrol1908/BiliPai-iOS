@@ -1327,6 +1327,18 @@ VERIFIED_PORTS = {
     "home/components/HomeTopReadabilityProtection.kt": ("Features/Home/HomeTopReadabilityProtectionPolicy.swift", "非玻璃首页顶栏渐进可读性遮罩（0.52/0.84/0.64，底部 S 曲线归零）"),
     "audio/screen/MusicDetailScreen.kt": ("Features/Audio/MusicDetailScreenPolicy.swift", "AU 音频入口（按 sid 加载、页面活跃才订阅；离开页面播放器继续播放）"),
     "settings/AppSegmentedControl.kt": ("Features/Settings/AppSegmentedControlPolicy.swift", "设置分段控件（空选项不渲染；底栏液态玻璃规格；拖动选择默认关闭；选中索引解析）"),
+    "plugin/googlecast/GoogleCastMediaLoader.kt": ("Features/Plugin/GoogleCastMediaLoaderPolicy.swift", "投屏媒体元数据与加载请求（默认标题 BiliPai Video、会话等待 10s 100ms 轮询、默认 video/mp4）"),
+    "download/DownloadTask.kt": ("Features/Download/DownloadTaskModelPolicy.swift", "下载任务生命周期状态（排队/等待/下载/合并/完成/失败/暂停）与选项默认值、进度和迁移校验"),
+    "settings/SettingsItemAnchor.kt": ("Features/Settings/SettingsItemAnchorPolicy.swift", "设置项搜索定位高亮（命中搜索词滚动到该项并闪烁边框，固定时长，离屏不触发）"),
+    "search/SearchResultContainerTransition.kt": ("Features/Discover/SearchResultContainerTransitionPolicy.swift", "搜索结果卡片共享容器键与可恢复目标（UP/番剧/专栏/动态，序列化字段顺序固定）"),
+    "video/ui/components/PiliPlusDanmakuSendIcon.kt": ("Features/Detail/PiliPlusDanmakuSendIconPolicy.swift", "PiliPlus 弹幕发送图标（电视 + 弹幕与发送箭头组合，固定内容描述与尺寸）"),
+    "download/DownloadPreferenceControls.kt": ("Features/Download/DownloadPreferenceStatePolicy.swift", "下载偏好状态（画质选择、弹幕/字幕勾选默认取上次记忆值，未记忆默认开启）"),
+    "video/screen/VideoDetailPlayerSettingsOverlayAdapter.kt": ("Features/Detail/VideoDetailPlayerSettingsOverlayPolicy.swift", "详情播放设置浮层适配（画质失败弹窗开关、诊断日志、全屏/竖屏/平板弹幕样式作用域）"),
+    "live/LiveMatchSeasonViewModel.kt": ("Features/Live/LiveMatchSeasonStatePolicy.swift", "直播赛事赛季状态（同 seasonId 不重启；切换重置分页；积分榜分组回退；赛程分页与错误）"),
+    "comment/visibility/PostedCommentVisibility.kt": ("Features/Comment/PostedCommentVisibilityPolicy.swift", "已发布评论可见性检测（按账号/内容/评论 ID 隔离；轮询欺诈状态；切账号不复用）"),
+    "audio/viewmodel/ListenVideoCollectionViewModel.kt": ("Features/Audio/ListenVideoCollectionStatePolicy.swift", "听视频合集状态（黑名单过滤、播放选中解析、后台队列每批 10 条刷新、切换合集取消旧任务）"),
+    "plugin/SponsorBlockDailySummaryWorker.kt": ("Features/Plugin/SponsorBlockDailySummaryPolicy.swift", "SponsorBlock 每日摘要后台任务（配置缺失直接成功；记录为空不通知；唯一周期任务名与通知 ID）"),
+    "video/usecase/SponsorBlockUseCase.kt": ("Features/Detail/SponsorBlockUseCasePolicy.swift", "SponsorBlock 片段状态机（片段匹配、自动跳过 UUID 去重、否则显示跳过按钮）"),
 }
 
 FEATURE_AREA = {

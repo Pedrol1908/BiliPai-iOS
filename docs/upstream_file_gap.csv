@@ -126,7 +126,7 @@ audio,audio/screen/MusicWavySlider.kt,10783,open,,Features/Audio,,无直接同�
 audio,audio/screen/PlayHistorySheet.kt,8732,open,,Features/Audio,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/screen/PodcastListenLayoutPolicy.kt,7943,ported_verified,Features/Audio/PodcastListenLayoutPolicy.swift,Features/Audio,android_media,播客进度跳转/速度标签/播放模式/封面与卡片尺寸/竖滑同步
 audio,audio/screen/PodcastListenPlayerPage.kt,76232,open,,Features/Audio,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
-audio,audio/viewmodel/ListenVideoCollectionViewModel.kt,5113,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/viewmodel/ListenVideoCollectionViewModel.kt,5113,ported_verified,Features/Audio/ListenVideoCollectionStatePolicy.swift,Features/Audio,,听视频合集状态（黑名单过滤、播放选中解析、后台队列每批 10 条刷新、切换合集取消旧任务）
 audio,audio/viewmodel/ListenVideoViewModel.kt,25183,name_match_candidate,Features/Audio/ListenVideoLayoutPolicy.swift;Features/Audio/ListenVideoModel.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/viewmodel/MusicViewModel.kt,17339,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 bangumi,bangumi/BangumiCardTransition.kt,1982,ported_verified,Features/Bangumi/BangumiCardTransitionPolicy.swift,Features/Bangumi,android_compose_ui,番剧卡片/剧集封面打开播放页的来源快照目标与非玻璃列表回调保留
@@ -197,7 +197,7 @@ comment,comment/dualengine/DualEngineLocalOnnx.kt,11107,open,,Features/Comment +
 comment,comment/dualengine/DualEngineModelStore.kt,17929,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/dualengine/DualEngineOrtLoader.kt,7699,open,,Features/Comment + BiliAPI+CommentTranslate,android_runtime,无直接同名 Swift 文件，需按功能缺口逐项核销
 comment,comment/dualengine/DualEngineRuntime.kt,1060,ported_verified,Features/Comment/DualEngineRuntimePolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,双引擎运行时安装契约（模型目录、批量评分闭包注入与就绪检查）
-comment,comment/visibility/PostedCommentVisibility.kt,5080,open,,Features/Comment + BiliAPI+CommentTranslate,,无直接同名 Swift 文件，需按功能缺口逐项核销
+comment,comment/visibility/PostedCommentVisibility.kt,5080,ported_verified,Features/Comment/PostedCommentVisibilityPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,已发布评论可见性检测（按账号/内容/评论 ID 隔离；轮询欺诈状态；切账号不复用）
 common,common/ListLoadError.kt,1304,ported_verified,Design/Palette.swift,Core/Models + Core/Transport（分散）,,iOS 等效为 FeedStateView（错误消息 + 重试按钮），已在首页/搜索/下载等列表复用
 common,common/VideoLazyKeyPolicy.kt,580,ported_verified,Features/Common/VideoLazyKeyPolicy.swift,Core/Models + Core/Transport（分散）,,按 bvid/id/aid/cid 身份 + 位置索引生成唯一懒加载 key；已接入 HomeFeedView 推荐视频网格
 download,download/BatchDownloadCandidateLoader.kt,2383,ported_verified,Features/Download/BatchDownloadCandidateLoaderPolicy.swift,Features/Download,,仅补取缺少分 P 的稿件详情、最多 4 并发、失败集合与详情合并
@@ -218,7 +218,7 @@ download,download/DownloadListScreen.kt,124053,open,,Features/Download,android_c
 download,download/DownloadManager.kt,95615,name_match_candidate,Features/Download/DownloadManager.swift,Features/Download,android_runtime,exact 文件名/词干匹配；仅作候选，未逐行核验
 download,download/DownloadMultiPartGroupItem.kt,46471,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
 download,download/DownloadPersistencePolicy.kt,2469,ported_verified,Features/Download/DownloadPersistencePolicy.swift,Features/Download,,恢复任务状态归一化（活跃状态回 queued、完成态修正、进度清洗）与关键字段变更判定；已接入 DownloadManager 初始化恢复
-download,download/DownloadPreferenceControls.kt,5047,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadPreferenceControls.kt,5047,ported_verified,Features/Download/DownloadPreferenceStatePolicy.swift,Features/Download,,下载偏好状态（画质选择、弹幕/字幕勾选默认取上次记忆值，未记忆默认开启）
 download,download/DownloadPreferencePolicy.kt,1391,ported_verified,Features/Download/DownloadPreferencePolicy.swift,Features/Download,,纯音频 quality=0 选项追加与按偏好画质解析
 download,download/DownloadProgressUpdateGate.kt,1065,ported_verified,Features/Download/DownloadProgressUpdateGate.swift,Features/Download,,进度单调递增、相同值去重、200ms 最小更新间隔（完成/总量变化除外）；已接入 ResumableFileDownloader 进度回调
 download,download/DownloadQualityDialog.kt,5357,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -230,7 +230,7 @@ download,download/DownloadSplitArchive.kt,972,ported_verified,Features/Download/
 download,download/DownloadSponsorSnapshot.kt,1718,ported_verified,Features/Download/DownloadSponsorSnapshot.swift,Features/Download,,空降片段缓存快照模型与本地来源/已同源快照时跳过下载判定
 download,download/DownloadStoragePolicy.kt,5633,ported_verified,Features/Download/DownloadStoragePolicy.swift,Features/Download,,下载/导出文件名清洗、结构化命名、目录与展示路径
 download,download/DownloadSubtitleAssetService.kt,9916,open,,Features/Download,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
-download,download/DownloadTask.kt,4899,open,,Features/Download,,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/DownloadTask.kt,4899,ported_verified,Features/Download/DownloadTaskModelPolicy.swift,Features/Download,,下载任务生命周期状态（排队/等待/下载/合并/完成/失败/暂停）与选项默认值、进度和迁移校验
 download,download/DownloadTaskPresentationPolicy.kt,366,ported_verified,Features/Download/DownloadTaskPresentationPolicy.swift,Features/Download,,剧集标签为空或与标题重复时返回 nil 的次级文案解析
 download,download/DownloadTaskProgressPolicy.kt,1172,ported_verified,Features/Download/DownloadProgressPolicy.swift,Features/Download,,进度值 finite/0..1 清洗与向下取整百分比；已接入下载回调与任务进度更新
 download,download/DownloadTelemetry.kt,2971,ported_verified,Features/Download/DownloadTelemetry.swift,Features/Download,,下载阶段/结果/失败原因分类与采集代际记录
@@ -667,8 +667,8 @@ live,live/LiveMatchGradeInteractionPolicy.kt,2159,ported_verified,Features/Espor
 live,live/LiveMatchGradeViewModel.kt,14217,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveMatchPlayerGradeSheet.kt,10052,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveMatchScreen.kt,20449,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveMatchSeasonSheet.kt,14995,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-live,live/LiveMatchSeasonViewModel.kt,5052,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
+live,live/LiveMatchSeasonSheet.kt,14995,name_match_candidate,Features/Live/LiveMatchSeasonStatePolicy.swift,Features/Live,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+live,live/LiveMatchSeasonViewModel.kt,5052,ported_verified,Features/Live/LiveMatchSeasonStatePolicy.swift,Features/Live,,直播赛事赛季状态（同 seasonId 不重启；切换重置分页；积分榜分组回退；赛程分页与错误）
 live,live/LiveMatchViewModel.kt,7198,open,,Features/Live,,无直接同名 Swift 文件，需按功能缺口逐项核销
 live,live/LiveMessageEmoteResourcePolicy.kt,2324,ported_verified,Features/Live/LiveMessageEmoteResourcePolicy.swift,Features/Live,,直播间表情包转消息表情资源与解析器（聊天/画面弹幕共用）
 live,live/LivePlaybackPolicy.kt,13508,ported_verified,Features/Live/LivePlaybackPolicy.swift,Features/Live,,直播画质档映射、源候选排序、错误恢复、切源与首帧超时/小窗/最快线路选择
@@ -877,7 +877,7 @@ plugin,plugin/SponsorBlockCidReplacement.kt,7789,ported_verified,Features/Plugin
 plugin,plugin/SponsorBlockCommunityPolicy.kt,9521,ported_verified,Features/Plugin/SponsorBlockCommunityPolicy.swift,Features/Plugin,,分类行为/说明/颜色/允许动作、服务器 URL 规范化、用户 ID 校验与数据源模式（配合 SponsorBlockModels.swift）
 plugin,plugin/SponsorBlockCommunityUserDialog.kt,15036,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockConfigStore.kt,3236,ported_verified,Features/Plugin/SponsorBlockConfigPolicy.swift,Features/Plugin,,播放/Feed 徽标配置启用门控、加载归一化与身份合并决策
-plugin,plugin/SponsorBlockDailySummaryWorker.kt,5127,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/SponsorBlockDailySummaryWorker.kt,5127,ported_verified,Features/Plugin/SponsorBlockDailySummaryPolicy.swift,Features/Plugin,,SponsorBlock 每日摘要后台任务（配置缺失直接成功；记录为空不通知；唯一周期任务名与通知 ID）
 plugin,plugin/SponsorBlockInsightPolicy.kt,13515,ported_verified,Features/Plugin/SponsorBlockInsightPolicy.swift,Features/Plugin,,空降助手跳过记录/统计摘要/时段排行/分享文本/时间与节省时长格式化
 plugin,plugin/SponsorBlockInsightSection.kt,31996,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/SponsorBlockPlaybackSession.kt,28320,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -906,7 +906,7 @@ plugin,plugin/bpx/PluginActivitySheet.kt,3656,ported_verified,Features/Plugin/Pl
 plugin,plugin/dlna/DlnaCastPlugin.kt,10084,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/dlna/DlnaCastRoutePolicy.kt,1576,ported_verified,Features/Plugin/DlnaCastRoutePolicy.swift,Features/Plugin,android_media,DLNA SSDP 设备转路由、路由快照与 ssdp: 选择解析
 plugin,plugin/googlecast/CastOptionsProvider.kt,1195,ported_verified,Features/Plugin/CastReceiverPolicy.swift,Features/Plugin,android_service,Google Cast 默认媒体接收器 ID、OptionsProvider 类名与无额外会话提供者
-plugin,plugin/googlecast/GoogleCastMediaLoader.kt,4889,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/googlecast/GoogleCastMediaLoader.kt,4889,ported_verified,Features/Plugin/GoogleCastMediaLoaderPolicy.swift,Features/Plugin,android_media,投屏媒体元数据与加载请求（默认标题 BiliPai Video、会话等待 10s 100ms 轮询、默认 video/mp4）
 plugin,plugin/googlecast/GoogleCastPlaybackController.kt,5467,open,,Features/Plugin,android_media,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/googlecast/GoogleCastPlugin.kt,4482,ported_verified,Features/Plugin/GoogleCastPluginPolicy.swift,Features/Plugin,android_media,Google Cast 内建插件（Android 37+ 本地网络发现要求；能力清单与投屏描述）
 plugin,plugin/googlecast/GoogleCastRouteManager.kt,5785,name_match_candidate,Features/Plugin/GoogleCastRoutePolicy.swift,Features/Plugin,android_media,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -972,7 +972,7 @@ search,search/SearchLandingUi.kt,61263,open,,Features/Discover,,无直接同名 
 search,search/SearchMotionBudgetPolicy.kt,4075,ported_verified,Features/Discover/SearchMotionBudgetPolicy.swift,Features/Discover,,搜索动效预算、Haze 源/卡片过渡、返回动作与落地页点击保护
 search,search/SearchPagingSession.kt,2286,ported_verified,Features/Discover/SearchPagingPolicy.swift,Features/Discover,,搜索分页键（页码+游标）、下一页推进判定与加载结果构造
 search,search/SearchResultCardAppearancePolicy.kt,2537,ported_verified,Features/Discover/SearchResultCardAppearancePolicy.swift,Features/Discover,,搜索卡片模糊开关、视频卡片与结果卡片玻璃/普通外观参数
-search,search/SearchResultContainerTransition.kt,5027,open,,Features/Discover,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+search,search/SearchResultContainerTransition.kt,5027,ported_verified,Features/Discover/SearchResultContainerTransitionPolicy.swift,Features/Discover,android_compose_ui,搜索结果卡片共享容器键与可恢复目标（UP/番剧/专栏/动态，序列化字段顺序固定）
 search,search/SearchResultNavigationPolicy.kt,3575,ported_verified,Features/Discover/SearchResultNavigationPolicy.swift,Features/Discover,,视频/直播/课程/网页/空间搜索目标解析与课程 URL 解析
 search,search/SearchResultPageContent.kt,79885,open,,Features/Discover,,无直接同名 Swift 文件，需按功能缺口逐项核销
 search,search/SearchResultPageHost.kt,498,ported_verified,Features/Discover/SearchResultPageHostPolicy.swift,Features/Discover,,搜索结果切换加载/空态/列表时保留 Pager 测量用的同一个页面根节点
@@ -1085,7 +1085,7 @@ settings,settings/SettingsEntranceMotionPolicy.kt,592,ported_verified,Features/S
 settings,settings/SettingsEntryVisualPolicy.kt,6431,ported_verified,Features/Settings/SettingsEntryVisualPolicy.swift,Features/Settings,,设置入口图标语义样式与配色（Miuix 七彩 / Material 3 中性）
 settings,settings/SettingsFeaturePreview.kt,19006,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/SettingsFunctionIcon.kt,3845,ported_verified,Features/Settings/SettingsFunctionIconPolicy.swift,Features/Settings,android_compose_ui,设置分类图标配色索引（按根分类映射共享偏好图标调色板）
-settings,settings/SettingsItemAnchor.kt,4971,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsItemAnchor.kt,4971,ported_verified,Features/Settings/SettingsItemAnchorPolicy.swift,Features/Settings,,设置项搜索定位高亮（命中搜索词滚动到该项并闪烁边框，固定时长，离屏不触发）
 settings,settings/SettingsItemPath.kt,3326,ported_verified,Features/Settings/SettingsItemPathPolicy.swift,Features/Settings,,设置项搜索路径（设置 / 根分类 / 页面 / 分组）用于搜索与深链定位
 settings,settings/SettingsLegacyCurrentValuePolicy.kt,3889,ported_verified,Features/Settings/SettingsLegacyCurrentValuePolicy.swift,Features/Settings,,历史设置搜索条目当前值推导
 settings,settings/SettingsLocalBackHandler.kt,927,ported_verified,Features/Settings/SettingsLocalBackHandlerPolicy.swift,Features/Settings,,设置内局部返回受全局预测性返回开关控制，关闭后仍可边缘返回并直接完成
@@ -1465,7 +1465,7 @@ video,video/screen/VideoDetailPlatformEffectsHost.kt,12672,open,,Features/Detail
 video,video/screen/VideoDetailPlatformPolicy.kt,52877,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailPlaybackErrorNotice.kt,2459,ported_verified,Features/Detail/VideoDetailPlaybackErrorNoticePolicy.swift,Features/Detail + Features/Player + Features/Video,,播放错误重试按钮可用性与文案选择
 video,video/screen/VideoDetailPlaybackSessionEffects.kt,4803,ported_verified,Features/Detail/VideoDetailPlaybackEventPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器 Toast 路由（恢复提示/点赞公告/2 秒弹窗）与本地弹幕回执校验
-video,video/screen/VideoDetailPlayerSettingsOverlayAdapter.kt,5049,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoDetailPlayerSettingsOverlayAdapter.kt,5049,ported_verified,Features/Detail/VideoDetailPlayerSettingsOverlayPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情播放设置浮层适配（画质失败弹窗开关、诊断日志、全屏/竖屏/平板弹幕样式作用域）
 video,video/screen/VideoDetailPlayerTransitionHost.kt,24586,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailPortraitOverlayAdapter.kt,10045,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/screen/VideoDetailPresentationState.kt,4578,ported_verified,Features/Detail/VideoDetailPresentationState.swift,Features/Detail + Features/Player + Features/Video,,详情页返回相位、内容初始页解析与视频/分P/页签/全屏/PiP/导航标志状态
@@ -1587,7 +1587,7 @@ video,video/ui/components/NagramChatAvatarPlacement.kt,668,ported_verified,Featu
 video,video/ui/components/NativeDanmakuToggleButton.kt,1374,ported_verified,Features/Detail/NativeDanmakuToggleButtonPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕开关按钮状态（E803/E802 字形、开关态描述、激活/未激活着色、默认 22dp）
 video,video/ui/components/PagesSelector.kt,12240,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/PiliDanmakuReportActions.kt,3715,ported_verified,Features/Detail/PiliDanmakuReportActionsPolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕举报提交（ID 非法直接提示；说明文本去空白；成功后按需屏蔽用户；取消透传）
-video,video/ui/components/PiliPlusDanmakuSendIcon.kt,5046,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/PiliPlusDanmakuSendIcon.kt,5046,ported_verified,Features/Detail/PiliPlusDanmakuSendIconPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,PiliPlus 弹幕发送图标（电视 + 弹幕与发送箭头组合，固定内容描述与尺寸）
 video,video/ui/components/PlainLandscapeDanmakuComposer.kt,4291,ported_verified,Features/Detail/PlainLandscapeDanmakuComposerPolicy.swift,Features/Detail + Features/Player + Features/Video,,横屏弹幕普通发送弹窗（初始颜色/模式/字号/文本/高能命令；发送中禁用；安全区与 IME）
 video,video/ui/components/PlaybackCdnDiagnostics.kt,5828,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/PlaybackHttp3Notice.kt,3336,ported_verified,Features/Detail/PlaybackHttp3NoticePolicy.swift,Features/Detail + Features/Player + Features/Video,,HTTP/3 首次提示的焦点门控、700ms 延迟与 1800ms 展示时长
@@ -1814,7 +1814,7 @@ video,video/ui/section/VideoPlayerUiLayoutPolicy.kt,3604,ported_verified,Feature
 video,video/ui/section/VideoPlayerZoomGestureModifier.kt,20570,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/section/VideoSupplementSection.kt,19530,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/usecase/ConfirmedPlaybackData.kt,2850,ported_verified,Features/Player/ConfirmedPlaybackDataPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情确认分 P 后观看进度与取流并行、起播前仍等待进度确认
-video,video/usecase/SponsorBlockUseCase.kt,5188,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/usecase/SponsorBlockUseCase.kt,5188,ported_verified,Features/Detail/SponsorBlockUseCasePolicy.swift,Features/Detail + Features/Player + Features/Video,,SponsorBlock 片段状态机（片段匹配、自动跳过 UUID 去重、否则显示跳过按钮）
 video,video/usecase/VideoEngagementRelationship.kt,465,ported_verified,Features/Detail/VideoEngagementRelationshipPolicy.swift,Features/Detail + Features/Player + Features/Video,,互动关系查询失败不再伪装成未投币/未收藏/未关注
 video,video/usecase/VideoInteractionUseCase.kt,7262,ported_verified,Features/Detail/VideoInteractionModels.swift,Features/Detail + Features/Player + Features/Video,,互动状态模型、三连结果摘要与点赞/收藏/关注/稍后再看切换规则
 video,video/usecase/VideoPlaybackUseCase.kt,61981,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
