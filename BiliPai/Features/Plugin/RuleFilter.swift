@@ -64,7 +64,7 @@ final class FeedFilterStore: ObservableObject {
     func apply(to items: [FeedItem]) -> [FeedItem] {
         let adConfig = adFilterPolicyConfig
         return items.filter { item in
-            if shouldBlockAdFilterPluginSpecUp(config: adConfig, upName: item.owner?.name ?? "", upMid: item.owner?.mid?.value ?? 0) { return false }
+            if shouldBlockAdFilterPluginSpecUp(config: adConfig, upName: item.owner?.name ?? "", upMid: Int64(item.owner?.mid?.value ?? 0)) { return false }
             return !rules.contains { $0.matches(item) } && !JSPluginRuntime.shared.shouldHide(item)
         }
     }
