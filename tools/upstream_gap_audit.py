@@ -1771,6 +1771,18 @@ VERIFIED_PORTS = {
     "video/ui/gesture/PlayerGestureHandler.kt": ("Features/Detail/PlayerGestureHandlerPolicy.swift", "播放器手势（左/右 30% 亮度音量、纵向 0..1 钳制、进度预览与 20px 提交阈值）"),
     "video/ui/components/PlayerMenuEditor.kt": ("Features/Detail/PlayerMenuEditorPolicy.swift", "播放器自定义菜单（三种放置文案、顺序合并去重、可见性判定与退出拦截）"),
     "home/RecommendationBlockEditor.kt": ("Features/Home/RecommendationBlockEditorPolicy.swift", "推荐屏蔽编辑器（标题/UP 预填清洗、按行去空配词集合与撤销/失败提示）"),
+    "settings/SettingsAssistantProtocol.kt": ("Features/Settings/SettingsAssistantProtocolPolicy.swift", "设置助手协议（4 态回复、错误分类映射、10 轮保留 4 条裁剪与 12000 字符预算）"),
+    "dynamic/components/ImagePreviewTransitionPolicy.kt": ("Features/Dynamic/ImagePreviewTransitionPolicy.swift", "图片预览转场（260/180ms 时长、0.96 起始缩放、18% 竖滑、1250px/s 快挥与 ±3000 钳制）"),
+    "dynamic/components/DynamicCardClickPolicy.kt": ("Features/Dynamic/DynamicCardClickPolicy.swift", "动态卡片点击（BV/av 解析、图片身份去重、非详情 9 图预览与缩略/大图切换）"),
+    "search/SearchTopBar.kt": ("Features/Discover/SearchTopBarPolicy.swift", "搜索顶栏输入框（清除按钮端距至少 2dp、4dp 尾部间隙与省略号覆盖层条件）"),
+    "search/SearchSuggestPage.kt": ("Features/Discover/SearchSuggestPagePolicy.swift", "搜索建议页（关键词/UP/PGC 行类型、徽标与 #RRGGBB/#AARRGGBB 颜色解析）"),
+    "profile/ProfileSpacePolicy.kt": ("Features/Profile/ProfileSpaceTabPolicy.swift", "用户空间页签（5 页签、0.24/0.18/0.72 玻璃透明度、12/28/14/24/40dp 面板、70 字签名与 IP 属地清洗）"),
+    "video/ui/section/VideoPlayerSectionOutputStage.kt": ("Features/Detail/VideoPlayerSectionOutputStagePolicy.swift", "播放器输出舞台（直连/内联绑定条件、首帧与封面保持、音频与画中画判定）"),
+    "settings/screen/KeyboardShortcutsSettingsScreen.kt": ("Features/Settings/KeyboardShortcutsSettingsScreenPolicy.swift", "键盘快捷键设置（15 槽位标题、键位标签行与自定义标记）"),
+    "list/HistoryPersonalCard.kt": ("Features/Discover/HistoryPersonalCardPolicy.swift", "历史记录个人卡（6 类业务标签、HIDDEN/INFO/COVER 位置与仅 ARCHIVE 可加稍后看）"),
+    "live/LiveAreaDetailScreen.kt": ("Features/Live/LiveAreaDetailScreenPolicy.swift", "直播分区详情（分区 Tab 选择、房间分页 1 起始与加载/更多/错误状态）"),
+    "video/ui/components/CommentEmoteTextField.kt": ("Features/Detail/CommentEmoteTextFieldPolicy.swift", "评论表情输入框（颜色回退、字号 16sp 回退、选区钳制与缓冲文本保留）"),
+    "video/ambient/PlayerAmbientGlow.kt": ("Features/Detail/PlayerAmbientGlowPolicy.swift", "播放器氛围光（33.3ms 帧步进、200ms 失败淡出、0.16 全屏采样与 8 边几何）"),
 }
 
 FEATURE_AREA = {
