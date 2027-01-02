@@ -2143,6 +2143,18 @@ VERIFIED_PORTS = {
     "settings/screen/GamepadControlSettingsScreen.kt": ("Features/Settings/GamepadControlSettingsScreenPolicy.swift", "手柄控制设置页（三模式与光标预览 64dp、冲突槽取首个与确认、自定义清除与全部重置、按键显示优先级与触发器组合、5s 捕获超时、四品牌配置档与作用域键）"),
     "login/LoginViewModel.kt": ("Features/Login/LoginViewModelPolicy.swift", "登录 ViewModel（13 种 LoginState、默认 Loading、默认 TV 二维码以取 access_token、轮询门控与扫码转态、密码登录 status=2 风险分流、验证码请求键与错误文案、512px 二维码与 1500ms 轮询间隔）"),
     "video/screen/VideoDetailPlatformPolicy.kt": ("Features/Detail/VideoDetailPlatformPolicy.swift", "视频详情平台策略（共享元素形态 Book/Tabletop 排除与进入折叠后不再挂载、全屏保留播放位置 READY/BUFFERING、系统栏快照缺省回退与隐藏策略三态、方向请求与 API29 边到边）"),
+    "video/screen/LargeScreenVideoLayout.kt": ("Features/Detail/LargeScreenVideoLayoutSpecPolicy.swift", "大屏视频详情布局（两栏阈值与播放器宽度、播放器高度比例、铰链回退与折叠侧栏、共享元素转场速度/圆角、共享元素直播门控、第二栏默认页签与分享宿主）"),
+    "dynamic/DynamicDetailScreen.kt": ("Features/Dynamic/DynamicDetailScreenPolicy.swift", "动态详情页（分栏/单栏判定、评论文本模糊、加载更多门控、删除动作、图片预览锚点、评论计数增减、回复确认与布局最大宽、非本人菜单 report/hide）"),
+    "article/ArticleDetailScreen.kt": ("Features/Article/ArticleDetailScreenPolicy.swift", "专栏详情页（骨架/错误/空/正文四态、文本缩放 clamp 0.8..1.6、目录跳转与阅读进度 blockIndex:offset 解析、顶栏渐变透明、评论坞与底部栏显隐、合集导航与选集）"),
+    "video/ui/overlay/TopControlBar.kt": ("Features/Player/TopControlBarPolicy.swift", "播放器顶栏（高度 48/56、标题跑马灯宽度判定、电量百分比与充电判定/低电告警、在线人数与画中画入口显隐、图标 22/20dp、竖屏/横屏布局与渐隐）"),
+    "settings/AssistantPersonalContextComponents.kt": ("Features/Settings/AssistantPersonalContextComponentsPolicy.swift", "个人上下文设置组件（四来源键与两套图标资源、选择全选与计数、确认可用与忙碌禁用、危险动作 tone、FlowRow 与 LiveRegion、卡片 16dp 与图标 24dp）"),
+    "settings/SettingsViewModel.kt": ("Features/Settings/SettingsViewModelPolicy.swift", "设置 ViewModel（诊断三态与启动条件、默认 MATERIAL3 与硬解 true、液态玻璃模式/强度/可读性、图标键别名与 12 个预设、缓存目标与错误回退、锁串行写）"),
+    "profile/ProfileViewModel.kt": ("Features/Profile/ProfileViewModelPolicy.swift", "个人空间 ViewModel（并发限制 3、未知主机/超时错误映射、账号切换刷新与加载键、追番收藏夹联动、动态删除、壁纸目录与变换、五类页签与计数增减）"),
+    "settings/screen/SettingsScreen.kt": ("Features/Settings/SettingsScreenSpecPolicy.swift", "设置主页（入场/退场转场与 ready 门控、分析与崩溃默认 true、动态页签可见性切换、三类权限跳转映射、缓存清理四目标分块、分节顺序与搜索入口）"),
+    "video/ui/gesture/GestureLevelOverlay.kt": ("Features/Detail/GestureLevelOverlaySpecPolicy.swift", "手势等级浮层（900ms 自动隐藏、亮度/音量/全屏类型推断、百分比取整、方向图标与全屏图标、安全区并集、缩放淡入淡出与触摸穿透、圆弧角度）"),
+    "video/ui/overlay/MiniPlayerOverlay.kt": ("Features/Detail/MiniPlayerOverlayPolicy.swift", "小窗播放器（160x90 与 16:9、缩放 0.7..1.4、左右边缘吸附与纵向边界、惯性目标、拖拽暂停、铰链约束、上下集边界、PiP 门控与位置保存键）"),
+    "settings/SettingsSearchPolicy.kt": ("Features/Settings/SettingsSearchSpecPolicy.swift", "设置搜索策略（41 项 SearchTarget、结果与条目结构、settingId 小写与 path 回退、查询归一与匹配/排序分档、主题别名 40+ 关键词、settingId legacy.001 与最大 50 条）"),
+    "bangumi/BangumiDetailScreen.kt": ("Features/Bangumi/BangumiDetailScreenSpecPolicy.swift", "番剧详情页（剧集列数按最小 104dp、排序 ASC/DESC、选中高亮与关键词过滤、四态分支、追番动作、进度条显隐、头部 320dp 与封面 120dp/0.75、片头遮罩 0.3..0.8）"),
 }
 
 FEATURE_AREA = {
