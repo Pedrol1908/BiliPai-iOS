@@ -1975,6 +1975,18 @@ VERIFIED_PORTS = {
     "dynamic/components/DynamicCard.kt": ("Features/Dynamic/DynamicCardPolicy.swift", "动态卡（6 行正文上限、展示状态默认与 Opus 块正文拼接 1./• 列表）"),
     "home/components/HomeHeader.kt": ("Features/Home/HomeHeaderPolicy.swift", "首页头部（0.10 玻璃 alpha、材质/渲染/表面决策、搜索位移、折叠布局与未读描述）"),
     "dynamic/components/ImagePreviewDialog.kt": ("Features/Dynamic/ImagePreviewDialogPolicy.swift", "图片预览（5 标签、24h 缓存、URL 规范化与 MIME、实况四级匹配、8px 外扩隐藏与 Pager 键）"),
+    "video/ui/components/ReplyComponents.kt": ("Features/Detail/ReplyComponentsPolicy.swift", "回复组件（5 链接前缀解析、5 条正则、5 徽章 id、4 标签前缀、3 预览上限与 512 标题缓存阈值）"),
+    "settings/highlights/UpdateHighlightPolicy.kt": ("Features/Settings/UpdateHighlightCatalogPolicy.swift", "更新亮点（9 条上限、18 动作/27 图标、水位与首装基线、自动弹出/保持/首页路由门控与纪念版标签）"),
+    "home/components/BottomBar.kt": ("Features/Home/BottomBarPolicy.swift", "底栏（13 导航项与别名查找键、MD3 浮动 chrome、浮宽/槽宽/中心 X、搜索布局与 52dp/96ms/-1 常量）"),
+    "list/CommonListScreen.kt": ("Features/Profile/CommonListScreenPolicy.swift", "通用列表（收藏三模式、全播回退过滤与详情键→资源 aid 集合）"),
+    "video/ui/pager/PortraitVideoPager.kt": ("Features/Detail/PortraitVideoPagerPolicy.swift", "竖屏 Pager（初始页 0/idx+1、交互门控、活动 aid 保底、悬浮层显隐/点击翻转与收藏动作）"),
+    "video/screen/VideoDetailScreenStateHolder.kt": ("Features/Detail/VideoDetailScreenStateHolderPolicy.swift", "详情状态宿主（连续播放器形变 240ms 常量、按剩余进度缩放与 11 项效果编排）"),
+    "audio/screen/MusicPlayerContent.kt": ("Features/Audio/MusicPlayerContentPolicy.swift", "音乐播放材质（3 材质、0.45 亮度阈值、主题 token 互换、容器/边框/强调色对比与封面罩 0.18/0.34/0.50）"),
+    "video/viewmodel/VideoPlaybackViewModel.kt": ("Features/Detail/VideoPlaybackViewModelPolicy.swift", "播放 ViewModel 策略（当前索引回退、续播下一分 P 跳过剧集/循环、前后可用性三层与下一个推荐抑制门控）"),
+    "live/LivePlayerScreen.kt": ("Features/Live/LivePlayerScreenPolicy.swift", "直播播放页（30s 时钟、7 画面比例资源键、副标题回退与播放信号默认值）"),
+    "video/companion/VideoFreeAiChatSheet.kt": ("Features/Detail/VideoFreeAiChatSheetPolicy.swift", "伴读聊天面板（防剧透 PEAKS、0.85 屏高、可见回合过滤倒序、发送门控与最近 6 回合 token 估算）"),
+    "video/viewmodel/VideoCommentViewModel.kt": ("Features/Detail/VideoCommentViewModelPolicy.swift", "评论 ViewModel 策略（最热/最新 api 3/2、20 每页、主题键有效性、三类结果应用门控与根回复路由）"),
+    "login/LoginScreen.kt": ("Features/Login/LoginScreenPolicy.swift", "登录页（6 登录方式与传输开关、TV 扫码推荐理由与 Sms/Password 验证码请求类型）"),
 }
 
 FEATURE_AREA = {
