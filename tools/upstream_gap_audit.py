@@ -1663,6 +1663,18 @@ VERIFIED_PORTS = {
     "plugin/SponsorBlockCommunityUserDialog.kt": ("Features/Plugin/SponsorBlockCommunityUserDialogPolicy.swift", "SponsorBlock 社区用户弹窗（用户名与分段、复制用户名、投票加载提交与错误态）"),
     "plugin/EyeProtectionPlugin.kt": ("Features/Plugin/EyeProtectionPluginPolicy.swift", "护眼提醒内建插件（提醒开关、间隔 5..120 分钟、3s 冷却、效果提示与下次提醒延迟）"),
     "message/feed/MessageFeedCommon.kt": ("Features/Message/MessageFeedCommonPolicy.swift", "消息动态流公共组件（头像/标题/时间/摘要、骨架与空态、未读标记与相对时间文案）"),
+    "home/components/ProgressiveTopChrome.kt": ("Features/Home/ProgressiveTopChromePolicy.swift", "渐进顶部浏览器条（10dp 模糊半径、低模糊预算降级、壁纸保护透明度与混色叠加）"),
+    "livesite/huya/HuyaLiveSite.kt": ("Features/Live/HuyaLiveSitePolicy.swift", "虎牙直播站点（平台标识、清晰度映射 ORIGIN/HIGH/LOW、房间解析与可用线路）"),
+    "settings/PluginCapabilityUiPolicy.kt": ("Features/Settings/PluginCapabilityUiPolicy.swift", "插件能力 UI 模型（能力标签与显式授权要求、皮肤包预览字段与已安装皮肤可删条件）"),
+    "settings/AiSkillSettingsComponents.kt": ("Features/Settings/AiSkillSettingsComponentsPolicy.swift", "AI 技能设置组件（技能列表、启停需已安装、安装卸载门控与错误刷新）"),
+    "video/ui/overlay/PlayerControlRows.kt": ("Features/Detail/PlayerControlRowsPolicy.swift", "播放器控制行（主/次行布局、44dp 控件与触控、选中与状态语义、手势排除）"),
+    "live/components/LiveRichDanmakuEditor.kt": ("Features/Live/LiveRichDanmakuEditorPolicy.swift", "直播富文本弹幕编辑器（表情 span、@ 提及、30 字上限、选区替换与 IME 输入）"),
+    "bangumi/ui/list/BangumiListComponents.kt": ("Features/Bangumi/BangumiListComponentsPolicy.swift", "番剧列表组件（网格 3/4/5 列、卡片封面比例、评分/更新信息、空态与骨架）"),
+    "video/clip/VideoClipTransformerEngine.kt": ("Features/Detail/VideoClipTransformerEnginePolicy.swift", "视频片段导出引擎（起止区间 >=1s 校验、进度、取消、保存相册与失败原因）"),
+    "cast/LocalProxyServer.kt": ("Features/Plugin/LocalProxyServerPolicy.swift", "投屏本地代理（默认端口 8901、局域网 IPv4、/proxy?url= 编码、B 站域名白名单与 Range）"),
+    "video/screen/VideoDetailInputOverlayAdapter.kt": ("Features/Detail/VideoDetailInputOverlayAdapterPolicy.swift", "详情输入浮层适配（状态栏内边距含隐藏场景、横竖屏、草稿发送与 IME 联动）"),
+    "dynamic/components/ImagePreviewThumbnailScrubber.kt": ("Features/Dynamic/ImagePreviewThumbnailScrubberPolicy.swift", "图片预览缩略图拖动条（当前索引随机拖动、选中描边、触感与自动滚动定位）"),
+    "bangumi/BangumiTimelineScreen.kt": ("Features/Bangumi/BangumiTimelineScreenPolicy.swift", "番剧时间表页（按星期筛选、时间排序、回到今天、可播状态、空态与骨架）"),
 }
 
 FEATURE_AREA = {
