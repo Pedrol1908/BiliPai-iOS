@@ -1303,6 +1303,18 @@ VERIFIED_PORTS = {
     "video/ui/components/CommentCascadingContent.kt": ("Features/Detail/CommentCascadingContentPolicy.swift", "评论层叠菜单转场（近临界阻尼展开 0.45s、收起更快 0.30s；焦点语义随切换清理）"),
     "video/ui/components/PlainLandscapeDanmakuComposer.kt": ("Features/Detail/PlainLandscapeDanmakuComposerPolicy.swift", "横屏弹幕普通发送弹窗（初始颜色/模式/字号/文本/高能命令；发送中禁用；安全区与 IME）"),
     "audio/screen/MusicAtmosphereBackground.kt": ("Features/Audio/MusicAtmosphereBackgroundPolicy.swift", "音乐氛围背景能量平滑（上升 400ms、下降 900ms，非有限值归零防整屏闪烁）"),
+    "dynamic/notification/LiveReserveReminderWorker.kt": ("Features/Dynamic/LiveReserveReminderWorkerPolicy.swift", "直播预约提醒后台任务（输入校验失败；到时发通知带预约路由；已开播/过期不发）"),
+    "live/components/LiveDanmakuActionToolbar.kt": ("Features/Live/LiveDanmakuActionToolbarPolicy.swift", "直播弹幕操作条（复制/查看用户/举报；横向滚动、弹窗按锚点定位并翻转）"),
+    "article/ArticleCollectionScreen.kt": ("Features/Article/ArticleCollectionScreenPolicy.swift", "文章合集页（合集 web 地址、标题解析、当前篇目标记、复制链接与菜单开关）"),
+    "search/SearchStateHosts.kt": ("Features/Discover/SearchStateHostsPolicy.swift", "搜索页结构状态（仅结构变化驱动外壳重组；每个 Pager 页只读自身结果）"),
+    "plugin/CdnDashSegmentPrefetcher.kt": ("Features/Plugin/CdnDashSegmentPrefetcherPolicy.swift", "DASH 分片预取（无状态、调用方持有；目标片数随缓冲时长；空候选/0 片跳过）"),
+    "bangumi/ui/player/BangumiPlayerSkeleton.kt": ("Features/Bangumi/BangumiPlayerSkeletonPolicy.swift", "番剧播放页加载骨架（静态占位、评论模式判定、16dp 边距 20dp 间距、禁滚动清理语义）"),
+    "video/ui/overlay/InlineVideoStatusBarIcons.kt": ("Features/Detail/InlineVideoStatusBarIconsPolicy.swift", "内联视频状态栏图标明暗（0.34 遮罩透明度；环境帧/封面条带亮度判定；180ms 防抖）"),
+    "plugin/googlecast/GoogleCastPlugin.kt": ("Features/Plugin/GoogleCastPluginPolicy.swift", "Google Cast 内建插件（Android 37+ 本地网络发现要求；能力清单与投屏描述）"),
+    "home/HomeTodayWatchHost.kt": ("Features/Home/HomeTodayWatchHostPolicy.swift", "今日推荐内容宿主（仅推荐分类订阅；非推荐页返回默认态；不允许更新时只读快照）"),
+    "video/screen/VideoDetailEntryTransitionObserver.kt": ("Features/Detail/VideoDetailEntryTransitionObserverPolicy.swift", "详情入场转场完成判定（入口生命周期内锁存完成；兜底超时推导）"),
+    "dynamic/components/DynamicSubReplyPreviewHost.kt": ("Features/Dynamic/DynamicSubReplyPreviewHostPolicy.swift", "动态楼中楼预览宿主（置顶回复、当前账号可删、被覆盖模糊进度透传）"),
+    "video/screen/PortraitPagerEntryMotion.kt": ("Features/Detail/PortraitPagerEntryMotionPolicy.swift", "竖屏分页入场运动（起点取进入前窗口坐标；按进度在源矩形与视口目标矩形间插值）"),
 }
 
 FEATURE_AREA = {
