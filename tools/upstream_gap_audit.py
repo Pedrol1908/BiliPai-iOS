@@ -1103,6 +1103,16 @@ VERIFIED_PORTS = {
     "plugin/LocalSponsorStore.kt": ("Features/Plugin/LocalSponsorStorePolicy.swift", "本地 SponsorBlock 片段指纹、UP 规则生成片头/片尾段与库容量归一化"),
     "plugin/CdnMirrorPoolPolicy.kt": ("Features/Plugin/CdnMirrorPoolPolicy.swift", "CDN 加速模式/并行镜像池/并发预设枚举与存储值解析、线程上限"),
     "video/haptics/OfficialVibrationTrackParser.kt": ("Features/Detail/OfficialVibrationTrackParser.swift", "官方 .ahap / RichTap .he 振动轨道解析、包络/波形构建与时间线游标推进"),
+    "video/usecase/VideoEngagementRelationship.kt": ("Features/Detail/VideoEngagementRelationshipPolicy.swift", "互动关系查询失败不再伪装成未投币/未收藏/未关注"),
+    "bangumi/BangumiEntryNavigation.kt": ("Features/Bangumi/BangumiEntryNavigationPolicy.swift", "点击即导航：详情路由转播放路由并保留 seasonId/epId/mediaId"),
+    "profile/ProfileFusionImageRequest.kt": ("Features/Profile/ProfileFusionImageRequestPolicy.swift", "头像融合图片请求全程禁用硬件位图（allowHardware=false）"),
+    "home/HomeCardReturnFlags.kt": ("Features/Home/HomeCardReturnFlagsPolicy.swift", "仅匹配来源的卡片参与封面与文字交接，整页返回许可不作为每卡视觉参数"),
+    "video/ui/components/ReplyMenuContract.kt": ("Features/Detail/ReplyMenuContract.swift", "评论更多菜单绑定解析（举报/仅本人查欺诈/UP与作者可置顶）"),
+    "video/usecase/ConfirmedPlaybackData.kt": ("Features/Player/ConfirmedPlaybackDataPolicy.swift", "详情确认分 P 后观看进度与取流并行、起播前仍等待进度确认"),
+    "dynamic/components/DynamicSaveImage.kt": ("Features/Dynamic/DynamicSaveImagePolicy.swift", "动态保存图片元数据规格（作者/标题/正文/链接/生成时间）"),
+    "settings/SettingsItemPath.kt": ("Features/Settings/SettingsItemPathPolicy.swift", "设置项搜索路径（设置 / 根分类 / 页面 / 分组）用于搜索与深链定位"),
+    "dynamic/visibility/DynamicVisibilityCheck.kt": ("Features/Dynamic/DynamicVisibilityPolicy.swift", "动态可见性状态判定、发布后检查门控与账号隔离反馈通知队列"),
+    "plugin/CdnRangeRequest.kt": ("Features/Plugin/CdnRangeRequestPolicy.swift", "CDN Range 样本模型、范围合法性/响应校验、超时解析与失败恢复决策"),
 }
 
 FEATURE_AREA = {
