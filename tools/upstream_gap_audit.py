@@ -1675,6 +1675,18 @@ VERIFIED_PORTS = {
     "video/screen/VideoDetailInputOverlayAdapter.kt": ("Features/Detail/VideoDetailInputOverlayAdapterPolicy.swift", "详情输入浮层适配（状态栏内边距含隐藏场景、横竖屏、草稿发送与 IME 联动）"),
     "dynamic/components/ImagePreviewThumbnailScrubber.kt": ("Features/Dynamic/ImagePreviewThumbnailScrubberPolicy.swift", "图片预览缩略图拖动条（当前索引随机拖动、选中描边、触感与自动滚动定位）"),
     "bangumi/BangumiTimelineScreen.kt": ("Features/Bangumi/BangumiTimelineScreenPolicy.swift", "番剧时间表页（按星期筛选、时间排序、回到今天、可播状态、空态与骨架）"),
+    "cast/BiliPaiMediaRoute2ProviderService.kt": ("Features/Plugin/MediaRoute2ProviderServicePolicy.swift", "系统媒体路由提供者（附近设备映射 MediaRoute2 路由、发现偏好、会话创建与 SDK 30+ 门槛）"),
+    "settings/HomeCardSettingsPreview.kt": ("Features/Settings/HomeCardSettingsPreviewPolicy.swift", "首页卡片设置预览（时长样式、列数、标题行数、预览尺寸与无素材回退）"),
+    "profile/ProfileAvatarExpansion.kt": ("Features/Profile/ProfileAvatarExpansionPolicy.swift", "头像下拉展开（嵌套滚动下拉进度、松手弹簧复位、触顶阈值与动效降级）"),
+    "dynamic/components/DynamicPublishPickers.kt": ("Features/Dynamic/DynamicPublishPickersPolicy.swift", "动态发布选择器（最多 9 图、选中移除、相册相机入口、重排与 IME 内边距）"),
+    "nearby/NearbyProtocol.kt": ("Features/Discover/NearbyProtocolPolicy.swift", "设备接力协议常量（_bilipai._tcp.、端口 39327、版本 3、媒体类型与设备形态）"),
+    "dynamic/components/DynamicDetailImageLayoutTransition.kt": ("Features/Dynamic/DynamicDetailImageLayoutTransitionPolicy.swift", "动态详情图片布局切换（单图/多图网格缩放淡入淡出、进度、圆角与降动效）"),
+    "video/ui/overlay/PortraitPlayerChrome.kt": ("Features/Detail/PortraitPlayerChromePolicy.swift", "竖屏播放器控件（播放暂停、字幕开关、选集、退出全屏、顶部渐变遮罩与自动隐藏）"),
+    "nearby/NearbyFlightMotion.kt": ("Features/Discover/NearbyFlightMotionPolicy.swift", "附近接力飞行过渡（起终点矩形插值、飞行进度、SDK 31 模糊与玻璃圆角）"),
+    "video/player/PlaybackService.kt": ("Features/Detail/PlaybackServicePolicy.swift", "播放服务前台通知（通知缺失回退、START/MEDIA_CONTROL 触发刷新、旧 startId 停止与频道 ID）"),
+    "plugin/HomeFeedAnonymizerPlugin.kt": ("Features/Plugin/HomeFeedAnonymizerPluginPolicy.swift", "首页匿名化插件（隐藏 UP 主名称/头像、占位替换、开关与说明）"),
+    "settings/screen/ContentFilterHistoryScreen.kt": ("Features/Settings/ContentFilterHistoryScreenPolicy.swift", "内容过滤历史页（命中记录列表、撤销/清空确认、分组标签、空态与导航栏内边距）"),
+    "video/ui/overlay/PlayerSponsorSegmentsPanel.kt": ("Features/Detail/PlayerSponsorSegmentsPanelPolicy.swift", "播放器 SponsorBlock 片段面板（片段列表、当前段高亮、分类开关、提交进度与操作）"),
 }
 
 FEATURE_AREA = {
