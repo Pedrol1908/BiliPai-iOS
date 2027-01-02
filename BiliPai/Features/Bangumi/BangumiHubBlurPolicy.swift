@@ -35,12 +35,12 @@ struct BangumiHubSearchState: Equatable {
     var results: BangumiHubSectionState = BangumiHubSectionState()
 }
 
-enum BangumiHubPage: Equatable {
+enum BangumiHubBlurPage: Equatable {
     case home, index, follow, search
 }
 
 struct BangumiHubUiState: Equatable {
-    var page: BangumiHubPage = .home
+    var page: BangumiHubBlurPage = .home
     var channel: String = ""
     var homeStates: [String: BangumiHubHomeState] = [:]
     var isLoggedIn: Bool = false

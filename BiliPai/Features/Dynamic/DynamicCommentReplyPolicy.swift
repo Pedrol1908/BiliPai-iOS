@@ -27,7 +27,7 @@ struct DynamicCommentTarget: Equatable {
     var type: Int = 0
 }
 
-struct SubReplyUiState: Equatable {
+struct DynamicCommentReplyUiState: Equatable {
     var rootReply: DynamicReplyItem? = nil
     var items: [DynamicReplyItem] = []
 }
@@ -69,7 +69,7 @@ enum DynamicCommentReplyPolicy {
         }
     }
     static func isDynamicCommentLiked(_ reply: DynamicReplyItem) -> Bool { reply.action == 1 }
-    static func resolveDynamicThreadReactionIds(state: SubReplyUiState, action: Int) -> Set<Int64> {
+    static func resolveDynamicThreadReactionIds(state: DynamicCommentReplyUiState, action: Int) -> Set<Int64> {
         var result = Set<Int64>()
         if let root = state.rootReply, root.action == action { result.insert(root.rpid) }
         for item in state.items where item.action == action { result.insert(item.rpid) }

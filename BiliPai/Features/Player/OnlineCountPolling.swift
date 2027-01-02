@@ -1,13 +1,13 @@
 import Foundation
 
 /// 上游 OnlineCountPolling.kt 的 Swift 对照：在线人数请求可见性过滤与 30 秒轮询。
-struct OnlineCountMediaKey: Equatable, Hashable { let bvid: String; let cid: Int64 }
-struct OnlineCountRequest: Equatable { let media: OnlineCountMediaKey; let requestToken: Int64 }
+struct OnlineCountPollingMediaKey: Equatable, Hashable { let bvid: String; let cid: Int64 }
+struct OnlineCountRequest: Equatable { let media: OnlineCountPollingMediaKey; let requestToken: Int64 }
 
 enum OnlineCountPolling {
     static let pollIntervalMs: Int64 = 30_000
 
-    static func visibleOnlineCountRequest(request: OnlineCountRequest?, currentSession: OnlineCountRequest, visibleMedia: [OnlineCountMediaKey], isInBackground: Bool) -> OnlineCountRequest? {
+    static func visibleOnlineCountRequest(request: OnlineCountRequest?, currentSession: OnlineCountRequest, visibleMedia: [OnlineCountPollingMediaKey], isInBackground: Bool) -> OnlineCountRequest? {
         guard let request, request == currentSession, visibleMedia.contains(request.media), !isInBackground, !request.media.bvid.isEmpty, request.media.cid > 0 else { return nil }
         return request
     }

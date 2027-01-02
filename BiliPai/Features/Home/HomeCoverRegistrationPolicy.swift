@@ -9,12 +9,12 @@ struct HomeCoverPreloadEntry: Equatable {
     var heightPx: Int
 }
 
-struct HomeCoverRequestSpec: Equatable {
+struct HomeCoverRegistrationRequestSpec: Equatable {
     var widthPx: Int = 0
     var heightPx: Int = 0
 }
 
-func resolveRegisteredCoverEntry(allowed: Bool, bvid: String, url: String, cacheKey: String, spec: HomeCoverRequestSpec?, measuredWidthPx: Int, measuredHeightPx: Int) -> HomeCoverPreloadEntry? {
+func resolveRegisteredCoverEntry(allowed: Bool, bvid: String, url: String, cacheKey: String, spec: HomeCoverRegistrationRequestSpec?, measuredWidthPx: Int, measuredHeightPx: Int) -> HomeCoverPreloadEntry? {
     if !allowed { return nil }
     let width = spec?.widthPx ?? measuredWidthPx
     let height = spec?.heightPx ?? measuredHeightPx
@@ -30,7 +30,7 @@ struct PinnedHomeVideoCardCover: Equatable {
 }
 
 /// 父详情恢复后不能使用子详情最后一次点击的快照：必须来源实例匹配、仍为活跃像素所有者且为共享返回目标。
-func resolvePinnedHomeVideoCardCover(isSharedReturnTarget: Bool, sourceInstanceId: Int64, lastClickedSourceInstanceId: Int64?, isActivePixelOwner: Bool, url: String, cacheKey: String, spec: HomeCoverRequestSpec?) -> PinnedHomeVideoCardCover? {
+func resolvePinnedHomeVideoCardCover(isSharedReturnTarget: Bool, sourceInstanceId: Int64, lastClickedSourceInstanceId: Int64?, isActivePixelOwner: Bool, url: String, cacheKey: String, spec: HomeCoverRegistrationRequestSpec?) -> PinnedHomeVideoCardCover? {
     if !isSharedReturnTarget { return nil }
     if lastClickedSourceInstanceId != sourceInstanceId || !isActivePixelOwner { return nil }
     return PinnedHomeVideoCardCover(url: url, cacheKey: cacheKey, widthPx: spec?.widthPx, heightPx: spec?.heightPx)

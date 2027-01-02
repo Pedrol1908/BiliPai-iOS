@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 dynamic/components/DynamicCardClickPolicy.kt 的 Swift 对照：动态卡片点击与展示（BV/av 解析、图文正文块去重、非详情最多 9 图预览、详情缩略/大图切换与 watchLater aid 提取）。
-let DYNAMIC_FEED_PREVIEW_MAX_IMAGES = 9
+let DYNAMIC_CARD_CLICK_PREVIEW_MAX_IMAGES = 9
 
 enum DynamicCardPrimaryActionSpec: Equatable {
     case openVideo(bvid: String)
@@ -45,7 +45,7 @@ func resolveDynamicImageIdentityDedup(_ urls: [String]) -> [String] {
     return result
 }
 
-func resolveDynamicOpusPreviewImageLimit(isDetail: Bool) -> Int? { isDetail ? nil : DYNAMIC_FEED_PREVIEW_MAX_IMAGES }
+func resolveDynamicOpusPreviewImageLimit(isDetail: Bool) -> Int? { isDetail ? nil : DYNAMIC_CARD_CLICK_PREVIEW_MAX_IMAGES }
 
 func shouldRenderDynamicOpusBlocksAsFullBody(presentationBlockCount: Int, hasImageOrDividerImage: Bool, opusPicsCount: Int) -> Bool {
     presentationBlockCount > 0 && (hasImageOrDividerImage || opusPicsCount == 0)

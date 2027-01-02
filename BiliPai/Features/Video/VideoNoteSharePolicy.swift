@@ -1,6 +1,6 @@
 import Foundation
 
-/// 视频笔记分享文本（适配上游 VideoNoteSharePolicy）
+/// 上游 video/note/VideoNoteSharePolicy.kt 的 Swift 对照：视频笔记分享文本（标题/草稿头/正文/来源视频/链接拼接）。
 enum VideoNoteSharePolicy {
     static func buildText(title: String, document: VideoNoteDocument, bvid: String? = nil, videoTitle: String? = nil, isDraft: Bool = false) -> String {
         var lines: [String] = []

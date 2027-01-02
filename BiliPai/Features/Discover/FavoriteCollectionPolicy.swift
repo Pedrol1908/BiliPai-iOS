@@ -25,7 +25,7 @@ func normalizeFavoriteResourcePageSize(_ ps: Int) -> Int {
     min(max(ps, 1), FAVORITE_RESOURCE_PAGE_SIZE_MAX)
 }
 
-enum FavFolderSource: String, Equatable {
+enum FavoriteCollectionFolderSource: String, Equatable {
     case owned, subscribed
 }
 
@@ -36,7 +36,7 @@ struct FavoriteFolderInput: Equatable {
     var type: Int = 0
     var title: String = ""
     var cover: String = ""
-    var source: FavFolderSource = .owned
+    var source: FavoriteCollectionFolderSource = .owned
     var ownerName: String = ""
     var upperName: String = ""
 }
@@ -94,7 +94,7 @@ func resolveFavoriteFolderTabLabel(_ folder: FavoriteFolderInput) -> String {
     folder.source == .subscribed ? "\(folder.title) · 订阅" : folder.title
 }
 
-func resolveFavoriteFolderMediaId(_ folder: FavoriteFolderInput) -> Int64 {
+func resolveFavoriteCollectionMediaId(_ folder: FavoriteFolderInput) -> Int64 {
     if folder.source != .subscribed {
         return folder.id > 0 ? folder.id : folder.fid
     }
@@ -120,7 +120,7 @@ func resolveSubscribedFavoriteCollectionRoute(_ folder: FavoriteFolderInput) -> 
 func resolveSubscribedFavoriteFolderRoute(_ folder: FavoriteFolderInput) -> FavoriteCollectionRoute? {
     if let collectionRoute = resolveSubscribedFavoriteCollectionRoute(folder) { return collectionRoute }
     if folder.source != .subscribed { return nil }
-    let mediaId = resolveFavoriteFolderMediaId(folder)
+    let mediaId = resolveFavoriteCollectionMediaId(folder)
     if mediaId <= 0 || folder.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return nil }
     return FavoriteCollectionRoute(type: "favorite", id: mediaId, mid: folder.mid, title: folder.title, ownerName: folder.upperName, sharedElementTransition: true)
 }

@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 video/danmaku/BasDanmakuFilterPolicy.kt 的 Swift 对照：BAS 弹幕显示判定（特殊弹幕开关、权重过滤、彩色过滤与屏蔽规则）。
-struct DanmakuTypeFilterSettings: Equatable {
+struct BasDanmakuTypeFilterSettings: Equatable {
     var allowSpecial: Bool = true
     var allowColorful: Bool = true
 }
@@ -84,7 +84,7 @@ func isColorfulBasDanmaku(_ item: BasDanmakuItem) -> Bool {
     return false
 }
 
-func shouldDisplayBasDanmaku(_ item: BasDanmakuItem, settings: DanmakuTypeFilterSettings, blockedMatchers: [DanmakuBlockRuleMatcher], weightFilterLevel: Int) -> Bool {
+func shouldDisplayBasDanmaku(_ item: BasDanmakuItem, settings: BasDanmakuTypeFilterSettings, blockedMatchers: [DanmakuBlockRuleMatcher], weightFilterLevel: Int) -> Bool {
     if !settings.allowSpecial { return false }
     if weightFilterLevel > 0 && !item.isSelf && item.weight < Double(weightFilterLevel) { return false }
     if !settings.allowColorful && isColorfulBasDanmaku(item) { return false }

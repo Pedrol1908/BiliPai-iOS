@@ -8,7 +8,7 @@ enum SpacePrivacyGroup: Equatable {
     }
 }
 
-enum SpacePrivacyOption: String, CaseIterable {
+enum SpacePrivacyPolicyOption: String, CaseIterable {
     case favorites, bangumi, comics, coins, likes, games, dress, following, fans, medal, medalWall, school, liveReplay, charge, lesson
 
     var field: String {
@@ -76,7 +76,7 @@ enum SpacePrivacyOption: String, CaseIterable {
 enum SpacePrivacyPolicy {
     static func spacePrivacyChanges(original: [String: Int]?, draft: [String: Int]) -> [String: Int] {
         var changes: [String: Int] = [:]
-        for option in SpacePrivacyOption.allCases {
+        for option in SpacePrivacyPolicyOption.allCases {
             guard let before = original?[option.field], (0...1).contains(before), let after = draft[option.field], (0...1).contains(after), before != after else { continue }
             changes[option.field] = after
         }

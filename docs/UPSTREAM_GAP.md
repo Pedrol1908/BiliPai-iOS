@@ -1224,7 +1224,7 @@
 | `settings/screen/OpenSourceLicensesScreen.kt` | `Features/Settings/OpenSourceLicensesScreenPolicy.swift` | 开源许可证页（14 项核心库清单与许可证/URL/16b 描述键、GPL/BSD/MIT/Apache 分类、按名查询与计数、点击外部打开） |
 | `settings/screen/PermissionSettingsScreen.kt` | `Features/Settings/PermissionSettingsScreenPolicy.swift` | 权限管理页（必要/自动授予分组、API37 本地网络文案与自定义检查、存储 scoped_storage 恒授予、授权状态计算式、三类设置跳转与状态文案键） |
 | `settings/screen/PlaybackNetworkSettingsScreen.kt` | `Features/Settings/PlaybackNetworkSettingsScreenPolicy.swift` | 播放网络设置页（CDN 偏好默认与反解、弹性缓冲同步初值、弱网提示默认 true、DoH 端点校验、三并发预设与三代理模式键、高级区折叠与底部导航栏内边距） |
-| `settings/screen/PlaybackSettingsScreen.kt` | `Features/Settings/PlaybackSettingsScreenPolicy.swift` | 播放设置页（五分页与文案键、Network 子页提前返回、导航标题回退、外部滚动宿主与顶栏模糊、小窗五组与全屏十一组枚举及 itemKey/回退、小窗四模式标签与说明、蓝牙媒体键三行为、九种音乐主题色、弧形歌词倾斜与方向、省流三模式、画质 126 杜比视界映射、系统设置写权限判定） |
+| `settings/screen/PlaybackSettingsScreen.kt` | `Features/Settings/PlaybackSettingsScreenPolicy.swift` | 播放设置页（五分页与文案键、Network 子页提前返回、导航标题回退、外部滚动宿主与顶栏模糊、小窗五组与全屏十组枚举、itemKey/回退及全屏 forSetting 61 项映射、小窗四模式标签与说明、蓝牙媒体键三行为、九种音乐主题色、弧形歌词倾斜与方向、省流三模式、画质 126 杜比视界映射、系统设置写权限判定） |
 | `settings/screen/PluginCenterBottomDock.kt` | `Features/Settings/PluginCenterBottomDockPolicy.swift` | 插件中心底部悬浮坞（两 Tab、12+28dp 余量、236 宽×字号钳制与玻璃/模糊/无三态） |
 | `settings/screen/PluginsScreen.kt` | `Features/Settings/PluginsScreenPolicy.swift` | 插件中心（皮肤导入错误归一、33554432 上限、HTTP 码解析、8KiB 块与常用入口顺序） |
 | `settings/screen/SettingsCategoryBreadcrumb.kt` | `Features/Settings/SettingsCategoryBreadcrumbPolicy.swift` | Miuix 设置分类面包屑（设置 / 分类标题），仅 Miuix 风格显示 |

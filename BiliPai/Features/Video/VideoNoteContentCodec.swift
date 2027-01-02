@@ -1,7 +1,7 @@
 import Foundation
 
-/// 上游 video/note/VideoNoteContentCodec.kt 的 Swift 对照：视频笔记编辑器文档与 Delta JSON 编解码、纯文本/摘要/标签生成。
-struct EncodedVideoNoteContent: Equatable {
+/// 上游 video/note/VideoNoteEditorContentCodec.kt 的 Swift 对照：视频笔记编辑器文档与 Delta JSON 编解码、纯文本/摘要/标签生成。
+struct EncodedVideoNoteEditorContent: Equatable {
     let content: String
     let tags: String
     let summary: String
@@ -19,9 +19,9 @@ func formatVideoNoteTimestamp(_ seconds: Int64) -> String {
     return String(format: "%02lld:%02lld", minutes, secs)
 }
 
-enum VideoNoteContentCodec {
+enum VideoNoteEditorContentCodec {
     static func decode(title: String, content: String) -> VideoNoteEditorDocument {
-        var blocks: [VideoNoteBlock] = []
+        var blocks: [VideoNoteEditorBlock] = []
         if let data = content.data(using: .utf8), let array = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
             for object in array {
                 if let block = decodeBlock(object) { blocks.append(block) }
@@ -30,7 +30,7 @@ enum VideoNoteContentCodec {
         return VideoNoteEditorDocument(title: title, blocks: blocks)
     }
 
-    static func encode(document: VideoNoteEditorDocument) -> EncodedVideoNoteContent {
+    static func encode(document: VideoNoteEditorDocument) -> EncodedVideoNoteEditorContent {
         let ops = document.blocks.enumerated().map { encodeBlock(index: $0.offset, block: $0.element) }
         let data = (try? JSONSerialization.data(withJSONObject: ops, options: [])) ?? Data()
         let content = String(data: data, encoding: .utf8) ?? "[]"
@@ -41,7 +41,7 @@ enum VideoNoteContentCodec {
         let tags = VideoNoteTagPolicy.encodeTags(blocks: timestampBlocks)
         let plainText = toPlainText(document)
         let summary = String(plainText.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespacesAndNewlines).prefix(80))
-        return EncodedVideoNoteContent(content: content, tags: tags, summary: summary, contentLength: plainText.count)
+        return EncodedVideoNoteEditorContent(content: content, tags: tags, summary: summary, contentLength: plainText.count)
     }
 
     static func toPlainText(_ document: VideoNoteEditorDocument) -> String {
@@ -54,17 +54,17 @@ enum VideoNoteContentCodec {
         return joined.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    private static func decodeBlock(_ object: [String: Any]) -> VideoNoteBlock? {
+    private static func decodeBlock(_ object: [String: Any]) -> VideoNoteEditorBlock? {
         guard let insert = object["insert"] else { return nil }
         let attributes = object["attributes"] as? [String: Any]
         if let quote = attributes?["blockquote"] as? Bool, quote == true, let textValue = insert as? String {
             let text = textValue.hasSuffix("\n") ? String(textValue.dropLast()) : textValue
             if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return nil }
-            return VideoNoteBlock(kind: .quote, text: text)
+            return VideoNoteEditorBlock(kind: .quote, text: text)
         }
         if let text = insert as? String {
             if text.isEmpty { return nil }
-            var block = VideoNoteBlock(kind: .text, text: text)
+            var block = VideoNoteEditorBlock(kind: .text, text: text)
             block.bold = attributes?["bold"] as? Bool == true
             block.highlight = (attributes?["background"] as? String) == VIDEO_NOTE_HIGHLIGHT_COLOR
             block.unorderedList = (attributes?["list"] as? String) == "bullet"
@@ -80,10 +80,10 @@ enum VideoNoteContentCodec {
         let cidCount = (tag["cidCount"] as? NSNumber)?.intValue ?? Int((tag["cidCount"] as? String) ?? "") ?? 1
         let rawTitle = (tag["title"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let label = rawTitle.isEmpty ? formatVideoNoteTimestamp(seconds) : rawTitle
-        return VideoNoteBlock(kind: .timestamp, text: "", seconds: seconds, cid: cid, index: index, cidCount: cidCount, label: label)
+        return VideoNoteEditorBlock(kind: .timestamp, text: "", seconds: seconds, cid: cid, index: index, cidCount: cidCount, label: label)
     }
 
-    private static func encodeBlock(index: Int, block: VideoNoteBlock) -> [String: Any] {
+    private static func encodeBlock(index: Int, block: VideoNoteEditorBlock) -> [String: Any] {
         switch block.kind {
         case .text:
             var attributes: [String: Any] = [:]

@@ -1,14 +1,14 @@
 import Foundation
 
 /// 上游 LiveAreaScreenPolicy.kt 的 Swift 对照：直播分区子项排序、收藏标签与父分区 Tab 宽度。
-struct LiveAreaChild: Equatable { let id: String; let parentId: String; let name: String; let pic: String; let parentName: String; let hotStatus: Int }
-struct LiveAreaParent: Equatable { let id: Int; let name: String }
+struct LiveAreaPolicyChild: Equatable { let id: String; let parentId: String; let name: String; let pic: String; let parentName: String; let hotStatus: Int }
+struct LiveAreaPolicyParent: Equatable { let id: Int; let name: String }
 struct LiveFavoriteTagEntry: Equatable { let parentAreaId: Int; let areaId: Int; let title: String; let coverUrl: String; let parentTitle: String }
 
 enum LiveAreaScreenPolicy {
     static let favoriteTagLimit = Int.max
 
-    static func sortChildrenForDisplay(_ children: [LiveAreaChild]) -> [LiveAreaChild] {
+    static func sortChildrenForDisplay(_ children: [LiveAreaPolicyChild]) -> [LiveAreaPolicyChild] {
         children.enumerated().sorted { lhs, rhs in
             let lHot = lhs.element.hotStatus == 1 ? 0 : 1
             let rHot = rhs.element.hotStatus == 1 ? 0 : 1
@@ -17,7 +17,7 @@ enum LiveAreaScreenPolicy {
         }.map { $0.element }
     }
 
-    static func toFavoriteTagEntry(child: LiveAreaChild, parentArea: LiveAreaParent) -> LiveFavoriteTagEntry {
+    static func toFavoriteTagEntry(child: LiveAreaPolicyChild, parentArea: LiveAreaPolicyParent) -> LiveFavoriteTagEntry {
         let areaId = Int(child.id) ?? 0
         let parentId = Int(child.parentId) ?? parentArea.id
         let parentName = child.parentName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? parentArea.name : child.parentName

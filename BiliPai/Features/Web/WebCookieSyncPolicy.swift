@@ -12,17 +12,17 @@ func resolveWebCookieManagerSelection(browserAvailable: Bool, multiProfileSuppor
     browserAvailable && multiProfileSupported ? .profileCookieManager : .sharedCookieManager
 }
 
-struct BilibiliWebCookieEntry: Equatable {
+struct WebCookieSyncEntry: Equatable {
     var targetUrl: String
     var header: String
 }
 
 /// 从主账号 Cookie 映射中按登录 Cookie 名称构造写入条目（名称:值；跳过空值）。
-func buildBilibiliWebCookieEntries(cookies: [String: String?], loginCookieNames: [String] = WEB_LOGIN_COOKIE_NAMES, targetUrl: String = BILIBILI_WEB_COOKIE_TARGET) -> [BilibiliWebCookieEntry] {
-    var entries: [BilibiliWebCookieEntry] = []
+func buildBilibiliWebCookieEntries(cookies: [String: String?], loginCookieNames: [String] = WEB_LOGIN_COOKIE_NAMES, targetUrl: String = BILIBILI_WEB_COOKIE_TARGET) -> [WebCookieSyncEntry] {
+    var entries: [WebCookieSyncEntry] = []
     for name in loginCookieNames {
         guard let value = cookies[name] ?? nil, !value.isEmpty else { continue }
-        entries.append(BilibiliWebCookieEntry(targetUrl: targetUrl, header: "\(name)=\(value)"))
+        entries.append(WebCookieSyncEntry(targetUrl: targetUrl, header: "\(name)=\(value)"))
     }
     return entries
 }

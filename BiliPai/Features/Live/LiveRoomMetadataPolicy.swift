@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 LiveRoomMetadataPolicy.kt 的 Swift 对照：合并实时标题/观看数/高能榜与首帧方向，避免旧快照覆盖。
-struct LiveRoomInfo: Equatable {
+struct LiveRoomMetadataInfo: Equatable {
     var title: String = ""
     var watchedText: String = ""
     var onlineRankText: String = ""
@@ -10,7 +10,7 @@ struct LiveRoomInfo: Equatable {
 }
 
 enum LiveRoomMetadataPolicy {
-    static func mergeLiveRoomMetadata(current: LiveRoomInfo, published: LiveRoomInfo, loaded: LiveRoomInfo) -> LiveRoomInfo {
+    static func mergeLiveRoomMetadata(current: LiveRoomMetadataInfo, published: LiveRoomMetadataInfo, loaded: LiveRoomMetadataInfo) -> LiveRoomMetadataInfo {
         var result = loaded
         result.title = current.title != published.title ? current.title : loaded.title
         result.watchedText = current.watchedText != published.watchedText ? current.watchedText : loaded.watchedText

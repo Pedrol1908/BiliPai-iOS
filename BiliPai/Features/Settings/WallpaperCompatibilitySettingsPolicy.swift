@@ -16,4 +16,4 @@ func resolveWallpaperCompatibilitySettingsSpec(autoSeed: Bool, manualSeed: UInt3
 }
 
 func shouldRetryWallpaperPaletteWithSoftwareDecode(failedWithHardwareBitmap: Bool) -> Bool { failedWithHardwareBitmap }
-func shouldPropagateWallpaperPaletteCancellation() -> Bool { true }
+func shouldWallpaperCompatibilityPropagateCancellation() -> Bool { true }

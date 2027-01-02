@@ -7,7 +7,7 @@ let GRID_COMPACT_SETTING_ID = "appearance.grid_column_count_compact"
 let GRID_WIDE_PORTRAIT_SETTING_ID = "appearance.grid_column_count_wide_portrait"
 let PROGRESSIVE_BLUR_RENDERER_SETTING_ID = "animation.progressive_blur_renderer"
 let CARD_REMOVAL_DISSOLVE_SETTING_ID = "animation.card_removal_dissolve_enabled"
-let SETTINGS_ASSISTANT_SETTING_ID = "settings.ai_assistant"
+let SETTINGS_ADDITIONAL_DIR_ASSISTANT_SETTING_ID = "settings.ai_assistant"
 let HAPTIC_TEXTURE_SETTING_ID = "animation.haptic_texture"
 let OFFICIAL_VIBRATION_TRACK_SETTING_ID = "animation.official_vibration_track_enabled"
 let OFFICIAL_VIBRATION_TRACK_TITLE = "官方振动轨"
@@ -42,7 +42,7 @@ func homeCardBackgroundModeLabelSpec(_ mode: String) -> String {
 }
 
 let ADDITIONAL_SETTING_DIRECTORY_SPEC: [AdditionalSettingDirectoryEntrySpec] = [
-    AdditionalSettingDirectoryEntrySpec(settingId: SETTINGS_ASSISTANT_SETTING_ID, title: "BiliPai AI", page: "PLUGINS_EXTENSIONS", sectionKey: "plugins", aliases: ["AI", "BiliPai AI", "AI助手", "AI 助手", "AI 设置助手", "问设置", "智能助手", "自由对话", "自定义提示词", "视频 AI", "模型配置", "AI 配置", "导入模型", "API Key", "Magpie", "CC Switch", "中转站", "Ollama", "LM Studio", "DeepSeek", "OpenAI", "Claude", "Anthropic", "Gemini", "OpenRouter", "Kimi", "Grok", "GLM", "通义千问", "硅基流动"], target: "PLUGINS", openCategory: true),
+    AdditionalSettingDirectoryEntrySpec(settingId: SETTINGS_ADDITIONAL_DIR_ASSISTANT_SETTING_ID, title: "BiliPai AI", page: "PLUGINS_EXTENSIONS", sectionKey: "plugins", aliases: ["AI", "BiliPai AI", "AI助手", "AI 助手", "AI 设置助手", "问设置", "智能助手", "自由对话", "自定义提示词", "视频 AI", "模型配置", "AI 配置", "导入模型", "API Key", "Magpie", "CC Switch", "中转站", "Ollama", "LM Studio", "DeepSeek", "OpenAI", "Claude", "Anthropic", "Gemini", "OpenRouter", "Kimi", "Grok", "GLM", "通义千问", "硅基流动"], target: "PLUGINS", openCategory: true),
     AdditionalSettingDirectoryEntrySpec(settingId: "animation.pager_swipe_sensitivity", title: "左右滑动切页", page: "ANIMATION_HAPTICS", sectionKey: "animation_page", aliases: ["左右滑动", "滑动切页", "标签切换", "翻页灵敏度", "简介评论", "关闭滑动切页"], target: "ANIMATION", openCategory: false),
     AdditionalSettingDirectoryEntrySpec(settingId: "appearance.ui_style", title: "界面风格", page: "APPEARANCE_THEME", sectionKey: "appearance_display_mode", aliases: ["Material 3", "MD3", "Miuix", "澎湃", "UI style"], target: "APPEARANCE", openCategory: false),
     AdditionalSettingDirectoryEntrySpec(settingId: "content.focus_viewing_hide_stats", title: "专注观赏（隐藏互动数字）", page: "HOME_RECOMMENDATION", sectionKey: "home_options", aliases: ["隐藏点赞数", "隐藏播放量", "Focus viewing"], target: "HOME_FEED", openCategory: true),

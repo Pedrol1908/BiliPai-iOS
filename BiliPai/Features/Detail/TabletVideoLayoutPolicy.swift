@@ -2,7 +2,7 @@ import Foundation
 
 /// 上游 TabletVideoLayoutPolicy.kt 的 Swift 对照：平板/折叠屏播放器布局比例、影院模式、次级面板模式与标签测量。
 enum TabletSecondaryTab: Equatable { case related, comments, queue }
-enum TabletCommentPanelWidthPreset: Equatable { case compact, standard, wide, ultraWide }
+enum TabletLayoutCommentPanelWidthPreset: Equatable { case compact, standard, wide, ultraWide }
 enum AppFoldPosture: Equatable { case none, tabletop, book }
 
 struct TabletVideoLayoutPolicy: Equatable {
@@ -113,7 +113,7 @@ enum TabletVideoLayoutPolicyResolver {
     }
 }
 
-extension TabletCommentPanelWidthPreset {
+extension TabletLayoutCommentPanelWidthPreset {
     func scaleWidth(widthDp: Float) -> Float {
         switch self {
         case .compact: return widthDp * 0.85

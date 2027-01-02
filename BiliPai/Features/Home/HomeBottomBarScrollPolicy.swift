@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 HomeBottomBarScrollPolicy.kt 的 Swift 对照：首页底栏滚动显隐意图、采样门槛与 chrome 偏移。
-enum BottomBarVisibilityIntent: Equatable {
+enum HomeBottomBarScrollVisibilityIntent: Equatable {
     case show, hide
 }
 
@@ -12,7 +12,7 @@ struct HomeBottomBarScrollState: Equatable {
 
 struct HomeBottomBarScrollUpdate: Equatable {
     let state: HomeBottomBarScrollState
-    let visibilityIntent: BottomBarVisibilityIntent?
+    let visibilityIntent: HomeBottomBarScrollVisibilityIntent?
 }
 
 enum HomeBottomBarScrollPolicy {
@@ -21,7 +21,7 @@ enum HomeBottomBarScrollPolicy {
         if isVideoNavigating && !contentInteractionRestored {
             return HomeBottomBarScrollUpdate(state: nextState, visibilityIntent: nil)
         }
-        let intent: BottomBarVisibilityIntent?
+        let intent: HomeBottomBarScrollVisibilityIntent?
         if firstVisibleItem == 0 && scrollOffset < topRevealThresholdPx { intent = .show }
         else if firstVisibleItem > previousState.firstVisibleItem { intent = .hide }
         else if firstVisibleItem < previousState.firstVisibleItem { intent = .show }

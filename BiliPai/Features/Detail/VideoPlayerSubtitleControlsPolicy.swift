@@ -10,7 +10,7 @@ struct VideoPlayerSubtitleControlsSpec: Equatable {
     var canOpenMenu: Bool
 }
 
-func normalizeSubtitleDisplayMode(_ raw: String) -> String {
+func normalizePlayerSubtitleControlsDisplayMode(_ raw: String) -> String {
     switch raw {
     case "OFF", "PRIMARY_ONLY", "SECONDARY_ONLY", "BILINGUAL": return raw
     default: return "OFF"
@@ -22,7 +22,7 @@ func resolveSubtitleDisplayModeByAutoPreference(currentMode: String, autoPrefere
     switch autoPreference {
     case "AUTO_BILINGUAL": return hasBilingual ? "BILINGUAL" : "PRIMARY_ONLY"
     case "AUTO_PRIMARY": return "PRIMARY_ONLY"
-    default: return normalizeSubtitleDisplayMode(currentMode)
+    default: return normalizePlayerSubtitleControlsDisplayMode(currentMode)
     }
 }
 

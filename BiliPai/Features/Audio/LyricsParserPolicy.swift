@@ -7,7 +7,7 @@ let LYRIC_TIMESTAMP_PATTERN = #"\[(-?\d{1,3}):(-?\d{1,2})(?:\.(\d{1,6}))?]"#
 let LYRIC_SPAN_TIMESTAMP_PATTERN = #"<(-?\d{1,3}):(-?\d{1,2})(?:\.(\d{1,6}))?>"#
 let LYRIC_DEFAULT_LINE_DURATION_MS: Int64 = 10_000
 
-struct LyricSpanSpec: Equatable {
+struct LyricsParserSpanSpec: Equatable {
     let text: String
     let startTimeMs: Int64
     let endTimeMs: Int64
@@ -16,13 +16,13 @@ struct LyricSpanSpec: Equatable {
 struct ParsedLyricRawLineSpec: Equatable {
     let startTimeMs: Int64
     let text: String
-    let spans: [LyricSpanSpec]
+    let spans: [LyricsParserSpanSpec]
     let explicitEndTimeMs: Int64?
 }
 
 struct ParsedLyricSpansSpec: Equatable {
     let text: String
-    let spans: [LyricSpanSpec]
+    let spans: [LyricsParserSpanSpec]
     let explicitEndTimeMs: Int64?
 }
 

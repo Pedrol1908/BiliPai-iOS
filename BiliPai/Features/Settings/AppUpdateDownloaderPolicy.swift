@@ -25,7 +25,7 @@ func isValidAppUpdateDownloadUrl(_ raw: String) -> Bool {
     return (scheme == "https" || scheme == "http") && url.host?.isEmpty == false
 }
 
-struct AppUpdateDownloadState: Equatable {
+struct AppUpdateDownloaderDownloadState: Equatable {
     var totalBytes: Int64
     var downloadedBytes: Int64 = 0
     var isComplete: Bool = false
@@ -37,11 +37,11 @@ struct AppUpdateDownloadState: Equatable {
     }
 }
 
-func startAppUpdateDownload(totalBytes: Int64) -> AppUpdateDownloadState {
-    AppUpdateDownloadState(totalBytes: max(totalBytes, 0))
+func startAppUpdateDownload(totalBytes: Int64) -> AppUpdateDownloaderDownloadState {
+    AppUpdateDownloaderDownloadState(totalBytes: max(totalBytes, 0))
 }
 
-func updateAppUpdateDownloadProgress(current: AppUpdateDownloadState, downloadedBytes: Int64, totalBytesFromResponse: Int64? = nil) -> AppUpdateDownloadState {
+func updateAppUpdateDownloadProgress(current: AppUpdateDownloaderDownloadState, downloadedBytes: Int64, totalBytesFromResponse: Int64? = nil) -> AppUpdateDownloaderDownloadState {
     var copy = current
     if let total = totalBytesFromResponse, total > 0 { copy.totalBytes = total }
     copy.downloadedBytes = max(downloadedBytes, 0)

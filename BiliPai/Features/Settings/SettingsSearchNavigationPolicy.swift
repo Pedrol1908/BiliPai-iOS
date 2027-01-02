@@ -43,9 +43,9 @@ struct SettingsSearchResultInput: Equatable {
     var sceneDetailFocusId: String? = nil
 }
 
-let SETTINGS_ASSISTANT_SETTING_ID = "assistant"
+let SETTINGS_SEARCH_NAV_ASSISTANT_SETTING_ID = "assistant"
 let PROCESS_MEMORY_SETTING_ID = "process_memory"
-let PERFORMANCE_HISTORY_SETTING_ID = "performance_history"
+let SETTINGS_SEARCH_PERF_HISTORY_ID = "performance_history"
 
 private let sceneSearchTargets: Set<SettingsSearchTarget> = [.fullscreenGesture, .interactionComment, .diagnostics]
 
@@ -72,9 +72,9 @@ func isSceneSettingsSearchTarget(_ target: SettingsSearchTarget) -> Bool {
 
 /// 解析父级导航目标；返回 nil 表示无父级。
 func resolveSettingsSearchParent(_ result: SettingsSearchResultInput) -> SettingsSearchNavResult? {
-    if result.settingId == SETTINGS_ASSISTANT_SETTING_ID { return .assistant }
+    if result.settingId == SETTINGS_SEARCH_NAV_ASSISTANT_SETTING_ID { return .assistant }
     if result.settingId == PROCESS_MEMORY_SETTING_ID { return .processMemory }
-    if result.settingId == PERFORMANCE_HISTORY_SETTING_ID { return .performanceHistory }
+    if result.settingId == SETTINGS_SEARCH_PERF_HISTORY_ID { return .performanceHistory }
     if result.settingId == "privacy.comment_fraud_history" { return .commentFraudHistory }
     if result.settingId == "appearance.theme_skins" { return .themeSkins }
     // 场景内具体条目已指定分类时，不再被通用入口映射到其他子页。

@@ -63,7 +63,7 @@ func filterDynamicFeedItems(items: [DynamicFeedFilterItem], filter: DynamicFeedF
     return items.filter { shouldKeepDynamicFeedItem(item: $0, filter: filter, selectedGroupMemberMids: selectedGroupMemberMids) }
 }
 
-func extractDynamicFilterText(item: DynamicFeedFilterItem) -> String {
+func extractDynamicFeedFilterText(item: DynamicFeedFilterItem) -> String {
     func ownText(_ values: [String]) -> String {
         values.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.joined(separator: "\n")
     }

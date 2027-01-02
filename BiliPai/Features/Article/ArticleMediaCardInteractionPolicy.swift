@@ -29,7 +29,7 @@ struct OpusLinkCard: Equatable {
     var reserve: ArticleReserveInfo? = nil
 }
 
-let LINK_CARD_TYPE_RESERVE = "LINK_CARD_TYPE_RESERVE"
+let ARTICLE_MEDIA_CARD_TYPE_RESERVE = "ARTICLE_MEDIA_CARD_TYPE_RESERVE"
 
 enum ArticleMediaCardInteractionPolicy {
     static func resolveArticleUnavailableTargets(contentId: String) -> [ArticleUnavailableTarget] {
@@ -69,7 +69,7 @@ enum ArticleMediaCardInteractionPolicy {
     }
 
     static func resolveArticleReserveNotice(card: OpusLinkCard, dynamicId: String) -> String? {
-        if card.type != LINK_CARD_TYPE_RESERVE { return nil }
+        if card.type != ARTICLE_MEDIA_CARD_TYPE_RESERVE { return nil }
         guard let reserve = card.reserve else { return "预约信息暂不可用" }
         if reserve.state == -1 { return "预约已结束" }
         if reserve.rid <= 0 { return "预约信息暂不可用" }

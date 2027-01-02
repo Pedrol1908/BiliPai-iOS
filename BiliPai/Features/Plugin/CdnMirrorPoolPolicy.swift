@@ -1,8 +1,8 @@
 import Foundation
 
 /// 上游 plugin/CdnMirrorPoolPolicy.kt 的 Swift 对照：CDN 加速模式/并行镜像池/并发预设枚举与存储值解析、线程上限。
-let CDN_MAX_CONNECTIONS = 4
-let CDN_ENHANCED_MAX_CONNECTIONS = 8
+let CDN_MIRROR_POOL_MAX_CONNECTIONS = 4
+let CDN_MIRROR_POOL_ENHANCED_MAX_CONNECTIONS = 8
 
 enum CdnAccelerationMode: String, CaseIterable, Equatable {
     case off = "off"
@@ -68,13 +68,13 @@ enum CdnConcurrencyPreset: String, CaseIterable, Equatable {
 
     var storageValue: Int { Int(rawValue) ?? 0 }
     var label: String { switch self { case .conservative: return "保守"; case .auto: return "自动"; case .threads8: return "8 线程" } }
-    var maxConnections: Int { switch self { case .conservative: return CDN_MAX_CONNECTIONS; case .auto: return CDN_ENHANCED_MAX_CONNECTIONS; case .threads8: return 8 } }
+    var maxConnections: Int { switch self { case .conservative: return CDN_MIRROR_POOL_MAX_CONNECTIONS; case .auto: return CDN_MIRROR_POOL_ENHANCED_MAX_CONNECTIONS; case .threads8: return 8 } }
     var isAuto: Bool { self == .auto }
 
     static func fromStorageValue(_ value: Int?) -> CdnConcurrencyPreset {
         guard let value = value else { return .auto }
         if value == 0 { return .auto }
-        if value <= CDN_MAX_CONNECTIONS { return .conservative }
+        if value <= CDN_MIRROR_POOL_MAX_CONNECTIONS { return .conservative }
         if value >= 8 { return .threads8 }
         return .auto
     }

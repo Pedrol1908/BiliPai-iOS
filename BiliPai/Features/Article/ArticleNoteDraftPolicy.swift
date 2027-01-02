@@ -3,9 +3,9 @@ import Foundation
 /// 上游 ArticleNoteDraftPolicy.kt 的 Swift 对照：文章摘录/提取式摘要生成视频笔记文档。
 enum ArticleNoteDraftPolicy {
     static func buildArticleExcerptDocument(articleTitle: String, excerpts: [String]) -> VideoNoteEditorDocument {
-        let blocks = excerpts.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }.map { VideoNoteBlock.makeQuote(text: $0) }
-        if blocks.isEmpty { return VideoNoteEditorDocument(title: articleTitle, blocks: [VideoNoteBlock.makeText("")]) }
-        return VideoNoteEditorDocument(title: articleTitle, blocks: blocks + [VideoNoteBlock.makeText("\n")])
+        let blocks = excerpts.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }.map { VideoNoteEditorBlock.makeQuote(text: $0) }
+        if blocks.isEmpty { return VideoNoteEditorDocument(title: articleTitle, blocks: [VideoNoteEditorBlock.makeText("")]) }
+        return VideoNoteEditorDocument(title: articleTitle, blocks: blocks + [VideoNoteEditorBlock.makeText("\n")])
     }
 
     static func extractArticleSummarySentences(_ plainText: String, maxChars: Int = 160) -> [String] {
@@ -39,8 +39,8 @@ enum ArticleNoteDraftPolicy {
         if sentences.isEmpty { return nil }
         let body = sentences.map { $0 + "\n" }.joined()
         return VideoNoteEditorDocument(title: articleTitle, blocks: [
-            VideoNoteBlock.makeText("摘要\n", bold: true),
-            VideoNoteBlock.makeText(body)
+            VideoNoteEditorBlock.makeText("摘要\n", bold: true),
+            VideoNoteEditorBlock.makeText(body)
         ])
     }
 }

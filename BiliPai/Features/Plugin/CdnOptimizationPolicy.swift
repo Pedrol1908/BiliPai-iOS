@@ -38,7 +38,7 @@ struct CdnAuthorizedCandidate: Equatable {
     }
 }
 
-struct CdnCandidateHealth: Equatable {
+struct CdnOptimizationCandidateHealth: Equatable {
     var latencyMs: Int64 = 0
     var successRate: Double = 1
     var cooldownUntilMs: Int64 = 0
@@ -89,14 +89,14 @@ func buildAuthorizedCdnCandidates(_ urls: [String]) -> [CdnAuthorizedCandidate] 
     return result
 }
 
-func scoreCdnCandidate(_ health: CdnCandidateHealth?, nowMs: Int64 = Int64(Date().timeIntervalSince1970 * 1000)) -> Double {
+func scoreCdnCandidate(_ health: CdnOptimizationCandidateHealth?, nowMs: Int64 = Int64(Date().timeIntervalSince1970 * 1000)) -> Double {
     guard let health = health else { return 0.5 }
     if health.cooldownUntilMs > nowMs { return 0 }
     let latencyScore = health.latencyMs > 0 ? max(0, 1 - Double(health.latencyMs) / 5000) : 0.6
     return latencyScore * 0.6 + min(max(health.successRate, 0), 1) * 0.4
 }
 
-func sortAuthorizedCdnCandidates(_ candidates: [CdnAuthorizedCandidate], healthByHost: [String: CdnCandidateHealth], pinnedHost: String? = nil) -> [CdnAuthorizedCandidate] {
+func sortAuthorizedCdnCandidates(_ candidates: [CdnAuthorizedCandidate], healthByHost: [String: CdnOptimizationCandidateHealth], pinnedHost: String? = nil) -> [CdnAuthorizedCandidate] {
     let normalizedPin = pinnedHost?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ?? ""
     return candidates.sorted { a, b in
         let pinA = !normalizedPin.isEmpty && a.host == normalizedPin
@@ -113,7 +113,7 @@ func isRiskyPlaybackCdnCandidate(_ candidate: CdnPlaybackCandidateInput) -> Bool
     return false
 }
 
-func sortSafeSignedPlaybackCandidates(_ candidates: [CdnPlaybackCandidateInput], healthByHost: [String: CdnCandidateHealth], measuredHost: String? = nil) -> [CdnPlaybackCandidateInput] {
+func sortSafeSignedPlaybackCandidates(_ candidates: [CdnPlaybackCandidateInput], healthByHost: [String: CdnOptimizationCandidateHealth], measuredHost: String? = nil) -> [CdnPlaybackCandidateInput] {
     let measured = measuredHost?.lowercased() ?? ""
     return candidates.sorted { a, b in
         let riskA = isRiskyPlaybackCdnCandidate(a), riskB = isRiskyPlaybackCdnCandidate(b)

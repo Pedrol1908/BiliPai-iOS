@@ -34,7 +34,7 @@ func ambientIntervalMs(glow: Bool, saving: Bool, static: Bool, glass: Bool = fal
     return 125
 }
 
-struct AmbientCrop: Equatable {
+struct AmbientFrameCrop: Equatable {
     var left: Int
     var top: Int
     var right: Int
@@ -57,9 +57,9 @@ final class AmbientFrameAnalyzer {
     private var unchangedSince: Int64 = -1
     var isStatic: Bool = false
     private var lastDetection: Int64 = -1000
-    private var candidate: AmbientCrop? = nil
+    private var candidate: AmbientFrameCrop? = nil
     private var agreements = 0
-    private var crop: AmbientCrop? = nil
+    private var crop: AmbientFrameCrop? = nil
     private var horizontal: [Float] = []
     private let kernel: [Float]
 
@@ -73,8 +73,8 @@ final class AmbientFrameAnalyzer {
         kernel = values.map { $0 / sum }
     }
 
-    func analyze(pixels: [Int32], width: Int, height: Int, now: Int64) -> AmbientCrop {
-        if width <= 0 || height <= 0 { return AmbientCrop(left: 0, top: 0, right: width, bottom: height) }
+    func analyze(pixels: [Int32], width: Int, height: Int, now: Int64) -> AmbientFrameCrop {
+        if width <= 0 || height <= 0 { return AmbientFrameCrop(left: 0, top: 0, right: width, bottom: height) }
         if previous.count == pixels.count && !pixels.isEmpty {
             var total = 0
             for i in pixels.indices {
@@ -100,7 +100,7 @@ final class AmbientFrameAnalyzer {
             transitionMs = 120
         }
         previous = pixels
-        let full = AmbientCrop(left: 0, top: 0, right: width, bottom: height)
+        let full = AmbientFrameCrop(left: 0, top: 0, right: width, bottom: height)
         if now - lastDetection >= 1000 {
             lastDetection = now
             func luma(_ x: Int, _ y: Int) -> Int {
@@ -147,7 +147,7 @@ final class AmbientFrameAnalyzer {
                     if !darkColumn(right - 1, hold ? 18 : 12, hold ? 0.92 : 0.95) { break }
                     right -= 1
                 }
-                let detected = AmbientCrop(left: left, top: top, right: right, bottom: bottom)
+                let detected = AmbientFrameCrop(left: left, top: top, right: right, bottom: bottom)
                 if detected == candidate { agreements += 1 } else { candidate = detected; agreements = 1 }
                 if agreements >= 3 { crop = detected }
             } else {
@@ -158,7 +158,7 @@ final class AmbientFrameAnalyzer {
         return crop ?? full
     }
 
-    func blur(pixels: [Int32], width: Int, height: Int, crop: AmbientCrop) -> [Int32] {
+    func blur(pixels: [Int32], width: Int, height: Int, crop: AmbientFrameCrop) -> [Int32] {
         if width <= 0 || height <= 0 { return pixels }
         if horizontal.count != pixels.count * 3 { horizontal = Array(repeating: 0, count: pixels.count * 3) }
         let left = crop.left; let right = max(crop.right - 1, crop.left)

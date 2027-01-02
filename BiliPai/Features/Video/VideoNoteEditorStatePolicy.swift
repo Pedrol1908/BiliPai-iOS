@@ -45,7 +45,7 @@ func resolveVideoNoteEditableDocument(noteState: VideoNoteUiState, defaultTitle:
         return copy
     }
     if let privateDocument = noteState.privateNoteDocument { return privateDocument }
-    return VideoNoteEditorDocument(title: defaultTitle, blocks: [VideoNoteBlock.makeText("")])
+    return VideoNoteEditorDocument(title: defaultTitle, blocks: [VideoNoteEditorBlock.makeText("")])
 }
 
 /// 草稿追加的最新起点文档：优先未保存的本地编辑文档，其次已保存远端私有笔记，皆无返回 nil。
@@ -59,7 +59,7 @@ struct VideoNoteAppendUndoState: Equatable {
     let previousDocument: VideoNoteEditorDocument
     let previousHasLocalDraftEdit: Bool
     let previousEditorFromAiSummary: Bool
-    let appendedBlocks: [VideoNoteBlock]
+    let appendedBlocks: [VideoNoteEditorBlock]
     let expectedMergedDocument: VideoNoteEditorDocument
 }
 
@@ -69,7 +69,7 @@ enum VideoNoteAppendOutcome: Equatable {
 }
 
 /// 纯函数式草稿追加：保留未保存编辑与已有标题，保证同一次 appendToken 幂等，并生成可撤销快照。
-func appendBlocksToVideoNoteDraft(noteState: VideoNoteUiState, defaultTitle: String, appendedBlocks: [VideoNoteBlock], appendToken: Int64, bannerText: String? = nil, markFromAiSummary: Bool = false, feedbackMessage: String? = nil) -> VideoNoteAppendOutcome {
+func appendBlocksToVideoNoteDraft(noteState: VideoNoteUiState, defaultTitle: String, appendedBlocks: [VideoNoteEditorBlock], appendToken: Int64, bannerText: String? = nil, markFromAiSummary: Bool = false, feedbackMessage: String? = nil) -> VideoNoteAppendOutcome {
     if noteState.appliedAppendTokens.contains(appendToken) { return .alreadyApplied }
     let baseDocument = resolveVideoNoteDraftBaseDocument(noteState: noteState)
     let previousDocument = baseDocument ?? noteState.editorDocument
@@ -82,9 +82,9 @@ func appendBlocksToVideoNoteDraft(noteState: VideoNoteUiState, defaultTitle: Str
     } else {
         resolvedTitle = "视频笔记"
     }
-    var actualAppendedBlocks: [VideoNoteBlock] = []
+    var actualAppendedBlocks: [VideoNoteEditorBlock] = []
     if hasBaseBody, let bannerText = bannerText, !bannerText.isEmpty {
-        actualAppendedBlocks.append(VideoNoteBlock.makeText(bannerText, bold: true, highlight: true))
+        actualAppendedBlocks.append(VideoNoteEditorBlock.makeText(bannerText, bold: true, highlight: true))
     }
     actualAppendedBlocks.append(contentsOf: appendedBlocks)
     let mergedBlocks = hasBaseBody ? (baseDocument!.blocks + actualAppendedBlocks) : actualAppendedBlocks

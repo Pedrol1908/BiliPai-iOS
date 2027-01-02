@@ -15,7 +15,7 @@ let DANMAKU_DEFAULT_DUPLICATE_MERGE_COUNT_THRESHOLD = 2
 private let DANMAKU_BASE_TEXT_SIZE_DP: Float = 15
 private let DANMAKU_FULLSCREEN_TEXT_SIZE_DP: Float = 18
 
-struct DanmakuViewport: Equatable {
+struct DanmakuConfigViewport: Equatable {
     var widthPx: Int = 1080
     var heightPx: Int = 1920
     var density: Float = 3
@@ -76,7 +76,7 @@ struct DanmakuPlayerConfig: Equatable {
     var topMarginPx: Int = 0
     var hotBarReservedHeightPx: Float = 0
 
-    func resolveRenderConfig(viewport: DanmakuViewport, isFullscreen: Bool) -> DanmakuResolvedRenderConfig {
+    func resolveRenderConfig(viewport: DanmakuConfigViewport, isFullscreen: Bool) -> DanmakuResolvedRenderConfig {
         let viewHeight = viewport.heightPx
         let resolvedTextSize = resolveDanmakuTextSizePx(density: viewport.density, fontScale: fontScale, isFullscreen: isFullscreen)
         let resolvedStrokeWidth = strokeEnabled ? resolveDanmakuStrokeWidthPx(density: viewport.density, strokeWidth: strokeWidth) : 0

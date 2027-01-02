@@ -12,7 +12,7 @@ enum TodayWatchMode: Equatable {
     case relax, learn
 }
 
-struct TodayWatchPlan: Equatable {
+struct TodayWatchRecommendationPlan: Equatable {
     let mode: TodayWatchMode
     let upRanks: [TodayUpRank]
     let videoQueue: [String]
@@ -64,7 +64,7 @@ enum TodayWatchRecommendationBuilder {
         }
     }
 
-    static func buildTodayWatchRecommendation(_ result: RecommendationResult) -> TodayWatchPlan {
+    static func buildTodayWatchRecommendation(_ result: RecommendationResult) -> TodayWatchRecommendationPlan {
         let creatorGroup = result.groups.first(where: { $0.id == "preferred_creators" })
         var explanationByBvid: [String: String] = [:]
         var scoreByBvid: [String: Double] = [:]
@@ -74,6 +74,6 @@ enum TodayWatchRecommendationBuilder {
             scoreByBvid[item.videoBvid] = item.score
             confidenceByBvid[item.videoBvid] = item.confidence
         }
-        return TodayWatchPlan(mode: toTodayWatchMode(result.mode), upRanks: toTodayUpRanks(creatorGroup), videoQueue: result.items.map { $0.videoBvid }, explanationByBvid: explanationByBvid, scoreByBvid: scoreByBvid, confidenceByBvid: confidenceByBvid, historySampleCount: result.historySampleCount, nightSignalUsed: result.eyeCareNightActive, generatedAt: result.generatedAt)
+        return TodayWatchRecommendationPlan(mode: toTodayWatchMode(result.mode), upRanks: toTodayUpRanks(creatorGroup), videoQueue: result.items.map { $0.videoBvid }, explanationByBvid: explanationByBvid, scoreByBvid: scoreByBvid, confidenceByBvid: confidenceByBvid, historySampleCount: result.historySampleCount, nightSignalUsed: result.eyeCareNightActive, generatedAt: result.generatedAt)
     }
 }

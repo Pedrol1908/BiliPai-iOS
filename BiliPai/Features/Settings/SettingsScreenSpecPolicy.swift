@@ -27,11 +27,11 @@ func shouldGateSettingsEntranceSpec(ready: Bool) -> Bool {
     ready
 }
 
-func resolveSettingsAnalyticsDefaultSpec() -> Bool {
+func resolveSettingsScreenSpecAnalyticsDefault() -> Bool {
     SETTINGS_SCREEN_DEFAULT_ANALYTICS_ENABLED
 }
 
-func resolveSettingsCrashTrackingDefaultSpec() -> Bool {
+func resolveSettingsScreenSpecCrashTrackingDefault() -> Bool {
     SETTINGS_SCREEN_DEFAULT_CRASH_TRACKING_ENABLED
 }
 
@@ -68,7 +68,7 @@ func shouldShowSettingsEasterEggEntrySpec(tapCount: Int, threshold: Int) -> Bool
     tapCount >= threshold
 }
 
-func shouldExportSettingsLogsSpec(hasLogs: Bool) -> Bool {
+func shouldExportSettingsScreenSpecLogs(hasLogs: Bool) -> Bool {
     hasLogs
 }
 
@@ -253,7 +253,7 @@ func shouldResetSettingsSearchOnCloseSpec() -> Bool {
 func shouldUseSettingsSearchFocusControllerSpec() -> Bool {
     true
 }
-func shouldTrackSettingsSearchQuerySpec() -> Bool {
+func shouldTrackSettingsScreenSpecSearchQuery() -> Bool {
     true
 }
 func shouldKeepSettingsScrollOnToggleSpec() -> Bool {
@@ -316,7 +316,7 @@ func shouldKeepSettingsStateOnRotationSpec() -> Bool {
 func shouldClearSettingsSearchOnExitSpec() -> Bool {
     true
 }
-func shouldUseSettingsStateFlowSpec() -> Bool {
+func shouldUseSettingsScreenSpecStateFlow() -> Bool {
     true
 }
 func shouldShowSettingsToastOnErrorSpec() -> Bool {

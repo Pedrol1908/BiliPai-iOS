@@ -2,7 +2,7 @@ import Foundation
 
 /// 上游 CdnAutoConcurrencyController.kt 的 Swift 对照：CDN 并发线程阶梯自适应（起播加速、首包慢/低缓冲爬坡、吞吐试验回退与 412/429 限流保护）。
 let CDN_AUTO_CONCURRENCY_LADDER = [4, 6, 8, 12, 16, 24, 32]
-let CDN_ENHANCED_MAX_CONNECTIONS = 32
+let CDN_AUTO_CONCURRENCY_ENHANCED_MAX_CONNECTIONS = 32
 
 final class CdnAutoConcurrencyController {
     private struct Bucket { let atMs: Int64; var bytes: Int64 }
@@ -125,7 +125,7 @@ final class CdnAutoConcurrencyController {
     func resolveTargetConnections(bufferMs: Int64, bitrateBps: Int64, maxCap: Int, isAuto: Bool) -> (Int, String) {
         lock.lock(); defer { lock.unlock() }
         let now = nowMs()
-        let clampedCap = min(max(maxCap, 1), CDN_ENHANCED_MAX_CONNECTIONS)
+        let clampedCap = min(max(maxCap, 1), CDN_AUTO_CONCURRENCY_ENHANCED_MAX_CONNECTIONS)
         let hardCapIdx = hardCapIndex(now)
         let hardCapThreads = min(CDN_AUTO_CONCURRENCY_LADDER[hardCapIdx], clampedCap)
         if !isAuto {

@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 CdnTransferPolicy.kt 的 Swift 对照：CDN 区间解析/分段/自适应切片/对冲判定与健康度衰减。
-let CDN_WINDOW_BYTES: Int64 = 1024 * 1024
+let CDN_TRANSFER_WINDOW_BYTES: Int64 = 1024 * 1024
 let CDN_MIN_PARALLEL_BYTES: Int64 = 256 * 1024
 let CDN_MAX_CONNECTIONS = 4
 let CDN_ENHANCED_MAX_CONNECTIONS = 32
@@ -87,7 +87,7 @@ enum CdnTransferPolicy {
             if desiredCount <= 1 {
                 var offset: Int64 = 0
                 while offset < segLen {
-                    let chunk = min(CDN_WINDOW_BYTES, segLen - offset)
+                    let chunk = min(CDN_TRANSFER_WINDOW_BYTES, segLen - offset)
                     result.append(CdnByteRange(start: segStart + offset, endInclusive: segStart + offset + chunk - 1))
                     offset += chunk
                 }

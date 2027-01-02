@@ -1,7 +1,7 @@
 import Foundation
 
 /// 上游 MineSideDrawerVisualPolicy.kt 的 Swift 对照：侧边抽屉玻璃调色板与遮罩透明度。
-enum DrawerMotionBudget: Equatable {
+enum MineSideDrawerMotionBudget: Equatable {
     case full, reduced
 }
 
@@ -15,7 +15,7 @@ struct DrawerGlassPalette: Equatable {
 }
 
 enum MineSideDrawerVisualPolicy {
-    static func resolveDrawerGlassPalette(isDark: Bool, blurEnabled: Bool, budget: DrawerMotionBudget = .full) -> DrawerGlassPalette {
+    static func resolveDrawerGlassPalette(isDark: Bool, blurEnabled: Bool, budget: MineSideDrawerMotionBudget = .full) -> DrawerGlassPalette {
         if !blurEnabled {
             if isDark {
                 return DrawerGlassPalette(drawerBaseAlpha: 0.94, itemSurfaceAlpha: 0.22, itemBorderAlpha: 0.28, dividerAlpha: 0.30, hazeBackgroundAlpha: 0.60, hazeTintAlpha: 0.40)
