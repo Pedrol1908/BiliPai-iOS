@@ -42,7 +42,7 @@ final class SearchModel: ObservableObject {
         page = 1
         hasMore = true
         if shouldRecordSearchHistorySpec(privacyMode: IncognitoSettings.shared.enabled, recordEnabled: true) {
-            history = ([q] + history.filter { $0 != q }).prefix(8).map { $0 }
+            history = resolveSearchHistoryImport(candidates: [q], existing: history, maxEntries: 8)
             UserDefaults.standard.set(history, forKey: historyKey)
         }
         do {
@@ -167,6 +167,16 @@ final class SearchModel: ObservableObject {
     func reloadForFilter() async {
         guard !keyword.isEmpty else { return }
         await submit()
+    }
+
+    /// 搜索历史导入导出能力（剪贴板是否有文本 + 可导出/可导入判定由 `SearchHistoryTransferPolicy` 给出）
+    var historyTransferSpec: SearchHistoryTransferSpec {
+        resolveSearchHistoryTransferSpec(history: history, clipboardHasText: UIPasteboard.general.hasStrings, maxEntries: 8)
+    }
+
+    /// 导出当前搜索历史为按行文本（用于复制到剪贴板）
+    func exportHistoryText() -> String {
+        resolveSearchHistoryExportText(history: history)
     }
 
     func clearHistory() {

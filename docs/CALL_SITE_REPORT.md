@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**259**
-- 业务 App 中直接调用策略函数的文件：**150** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**260**
+- 业务 App 中直接调用策略函数的文件：**151** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -981,7 +981,7 @@
 | `search/SearchContentStatePolicy.kt` | `Features/Discover/SearchContentStatePolicy.swift` | 0 |
 | `search/SearchEmptyStatePolicy.kt` | `Features/Discover/SearchEmptyStatePolicy.swift` | 0 |
 | `search/SearchEntryMotionPolicy.kt` | `Features/Discover/SearchEntryMotionPolicy.swift` | 0 |
-| `search/SearchHistoryTransfer.kt` | `Features/Discover/SearchHistoryTransferPolicy.swift` | 0 |
+| `search/SearchHistoryTransfer.kt` | `Features/Discover/SearchHistoryTransferPolicy.swift` | 1 |
 | `search/SearchLandingUi.kt` | `Features/Discover/SearchLandingUiPolicy.swift` | 0 |
 | `search/SearchMotionBudgetPolicy.kt` | `Features/Discover/SearchMotionBudgetPolicy.swift` | 0 |
 | `search/SearchPagingSession.kt` | `Features/Discover/SearchPagingPolicy.swift` | 0 |

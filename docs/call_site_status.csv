@@ -967,7 +967,7 @@ search/SearchContentFilterProjection.kt,Features/Discover/SearchContentFilterPro
 search/SearchContentStatePolicy.kt,Features/Discover/SearchContentStatePolicy.swift,9,yes,no,0,,0,
 search/SearchEmptyStatePolicy.kt,Features/Discover/SearchEmptyStatePolicy.swift,9,yes,no,0,,0,
 search/SearchEntryMotionPolicy.kt,Features/Discover/SearchEntryMotionPolicy.swift,5,yes,no,0,,0,
-search/SearchHistoryTransfer.kt,Features/Discover/SearchHistoryTransferPolicy.swift,5,yes,no,0,,0,
+search/SearchHistoryTransfer.kt,Features/Discover/SearchHistoryTransferPolicy.swift,5,yes,yes,3,resolveSearchHistoryExportText;resolveSearchHistoryImport;resolveSearchHistoryTransferSpec,1,Features/Discover/SearchScreen.swift
 search/SearchLandingUi.kt,Features/Discover/SearchLandingUiPolicy.swift,8,yes,no,0,,0,
 search/SearchMotionBudgetPolicy.kt,Features/Discover/SearchMotionBudgetPolicy.swift,16,yes,yes,0,,0,
 search/SearchPagingSession.kt,Features/Discover/SearchPagingPolicy.swift,8,yes,no,0,,0,
