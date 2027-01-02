@@ -1843,6 +1843,18 @@ VERIFIED_PORTS = {
     "settings/screen/IconSettingsScreen.kt": ("Features/Settings/IconSettingsScreenPolicy.swift", "应用图标设置（9 图标键、容器色 30% 混色、主题图标与明暗 3D/雪未来变体资源）"),
     "plugin/bpx/BpxWorkshopComponents.kt": ("Features/Plugin/BpxWorkshopComponentsPolicy.swift", "BPX 扩展工坊（14 槽位筛选中文标签、去重以 · 连接与安全模式横幅门控）"),
     "plugin/SponsorBlockServerDialog.kt": ("Features/Plugin/SponsorBlockServerDialogPolicy.swift", "空降服务器选择（主备自定义判定、官方节点合并、镜像过滤、延迟排序取前 3 与节点元信息）"),
+    "settings/AssistantPersonalContextPolicy.kt": ("Features/Settings/AssistantPersonalContextPolicy.swift", "助手个人上下文（3600 字符/30 样本上限、5 来源、2 粒度、7/30 天窗口、隐私门控、端点提示与附件芯片）"),
+    "video/subtitle/PiliSubtitleTools.kt": ("Features/Subtitle/PiliSubtitleToolsPolicy.swift", "Pili 字幕工具（外部选中、SAF 保存门控与 bvid_cid_lang.srt 文档名）"),
+    "plugin/SubscriptionFeedPlugin.kt": ("Features/Plugin/SubscriptionFeedPluginPolicy.swift", "订阅源插件（SUBSCRIPTION_FEED v1.0.0 能力清单、BOM/UTF-16/UTF-8 解码与 OPML/单行 URL 判定）"),
+    "video/ui/section/VideoPlayerSurfaceRecoveryEffects.kt": ("Features/Detail/VideoPlayerSurfaceRecoveryEffectsPolicy.swift", "播放器输出恢复（40×50ms 重绑、2×750ms 重试、450/180ms 纹理宽限与冗余重绑/恢复判定）"),
+    "home/components/FloatingDockChrome.kt": ("Features/Home/FloatingDockChromePolicy.swift", "悬浮坞装饰（指示器光学缩放钳制 0..1 与色散边缘带 22%×进展、gapOnly/横向返回规则）"),
+    "plugin/SponsorBlockInsightSection.kt": ("Features/Plugin/SponsorBlockInsightSectionPolicy.swift", "空降洞察面板（周期跳过率 0.08 下限钳制与记录 yyyy-MM-dd HH:mm:ss 时间格式）"),
+    "home/components/LiquidIndicator.kt": ("Features/Home/LiquidIndicatorPolicy.swift", "液态指示器（顶部宽度比例/0.72/52 与液态 1.18×/88..120、平移边界钳制、镜头折射 58+54 与色散 0.06 上限）"),
+    "audio/lyrics/halcyon/AppleMusicLyricLine.kt": ("Features/Audio/AppleMusicLyricLinePolicy.swift", "Apple Music 歌词行（副行 5dp、120f/110ms 提升、对唱 v1/v2 对齐与背景词时间窗）"),
+    "video/ui/components/DanmakuPoolSheet.kt": ("Features/Detail/DanmakuPoolSheetPolicy.swift", "弹幕池面板（12/8dp 行内边距、40dp 最小高、0.5dp 搜索边框与时间/热度排序筛选）"),
+    "profile/SplashWallpaperPickerSheet.kt": ("Features/Profile/SplashWallpaperPickerSheetPolicy.swift", "开屏壁纸选择（SPLASH/HOME/HOME_DARK 三目标、主页目标判定与选中保存门控）"),
+    "video/ui/pager/PortraitDetailSheet.kt": ("Features/Detail/PortraitDetailSheetPolicy.swift", "竖屏详情抽屉（合集芯片分组、选中 0.14 强调色透明度与空分组隐藏）"),
+    "settings/screen/CommentFraudHistoryScreen.kt": ("Features/Settings/CommentFraudHistoryScreenPolicy.swift", "评论查重历史（7 状态标签与 bilibili:// 评论跳转 scheme 的 4 种参数拼接）"),
 }
 
 FEATURE_AREA = {
