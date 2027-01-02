@@ -1243,6 +1243,18 @@ VERIFIED_PORTS = {
     "video/ui/components/CommentFraudFeedbackHost.kt": ("Features/Detail/CommentFraudFeedbackHostPolicy.swift", "评论欺诈/可见性结果反馈宿主（enabled 才收集；仅 shadow banned 且有回调可删）"),
     "plugin/PluginEntryIcons.kt": ("Features/Plugin/PluginEntryIconsPolicy.swift", "插件入口矢量图标规格（SponsorBlock 降落伞 / 内容过滤卡片，24dp、1.75 描边）"),
     "space/SpaceMainTabsHost.kt": ("Features/Discover/SpaceMainTabsPolicy.swift", "空间主页 Tab 根节点同帧同步锚点（onPlaced/onDetach 触发同级玻璃主栏重放）"),
+    "web/AnnualReportChild.kt": ("Features/Web/AnnualReportChildPolicy.swift", "年度报告子窗口配置（JS/DOM 开、文件/内容访问关、主帧白名单与仅 https 子帧）"),
+    "video/ui/pager/PortraitCommentSheet.kt": ("Features/Detail/PortraitCommentSheetPolicy.swift", "竖屏评论 Sheet 可见性（active 门控、评论面板与楼中楼可见性合并、宿主主面板显示）"),
+    "dynamic/components/ImagePreviewPlaceholder.kt": ("Features/Dynamic/ImagePreviewPlaceholderPolicy.swift", "预览占位图缓存键候选：来源宽度桶优先、无尺寸键、其余宽度桶按高到低回退"),
+    "video/ocr/OnDeviceFrameOcrEngine.kt": ("Features/Detail/OnDeviceFrameOcrEnginePolicy.swift", "端侧画面 OCR 错误文案归一化、识别块清洗去重、取消透传且不上传截图"),
+    "video/screen/VideoDetailCommonOverlayAdapter.kt": ("Features/Detail/VideoDetailCommonOverlayAdapterPolicy.swift", "详情通用浮层挂载（互动选择、投币弹窗内容键、外部播放队列 Sheet 展示）"),
+    "settings/ThemeStylePalettePreview.kt": ("Features/Settings/ThemeStylePalettePreviewPolicy.swift", "色彩风格三色小样版式（22dp 圆形、主色/第三色/主色容器三区与描边）"),
+    "space/SpaceCollectionPreview.kt": ("Features/Discover/SpaceCollectionPreviewPolicy.swift", "合集预览仅对可见项触发回调；季度归档迟到短结果不覆盖较长列表，空结果记为已加载"),
+    "video/screen/PlayerCollapsePlaybackEffect.kt": ("Features/Detail/PlayerCollapsePlaybackPolicy.swift", "收起/展开播放器自动暂停与恢复，手势代次防迟到恢复"),
+    "list/PersonalRecapUpsViewModel.kt": ("Features/Discover/PersonalRecapUpsStatePolicy.swift", "年度回顾 UP 统计按时间窗缓存、重复选择同窗不重载、失败仅记错误"),
+    "video/ui/components/CommentThreadNavigationBlur.kt": ("Features/Detail/CommentThreadNavigationBlurPolicy.swift", "楼中楼导航返回只模糊被覆盖评论内容，深浅主题 scrim 上限 0.22/0.12"),
+    "video/ui/components/CompatibleVideoSurface.kt": ("Features/Detail/CompatibleVideoSurfacePolicy.swift", "HDR 输出由画质与 colorTransfer 决定；翻转时按 HDR/普通输出选择 Surface 类型"),
+    "settings/webdav/WebDavAutoBackupWorker.kt": ("Features/Settings/WebDavAutoBackupPolicy.swift", "WebDAV 自动备份跳过/成功/IO 重试/其他失败结果与唯一任务名、网络约束"),
 }
 
 FEATURE_AREA = {
