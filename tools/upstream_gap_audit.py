@@ -1915,6 +1915,18 @@ VERIFIED_PORTS = {
     "plugin/bpx/BpxVideoDetailSlots.kt": ("Features/Plugin/BpxVideoDetailSlotsPolicy.swift", "BPX 详情槽位（回调 12 轮上限、mm:ss 秒标签、三级标题 17/16/15sp 与四类行内 Markdown 正则）"),
     "live/components/LiveChatSection.kt": ("Features/Live/LiveChatSectionPolicy.swift", "直播聊天区（窗口注册回调、弹幕正文 trim 非空可复制与输入栏/点赞显隐）"),
     "video/VideoActivity.kt": ("Features/Detail/VideoActivityPolicy.swift", "视频播放页窗口（导航卡托管条件、相邻窗口标记、官方卡会话 extra 与根返回三条件）"),
+    "video/usecase/VideoPlaybackUseCase.kt": ("Features/Detail/VideoPlaybackUseCasePolicy.swift", "播放用例（时长回退、看完缓存归零、并行引导条件、相关推荐 BV 回退、DASH 四条件与 seek 后恢复）"),
+    "settings/SettingsAssistantPlugin.kt": ("Features/Settings/SettingsAssistantPluginPolicy.swift", "设置助手插件入口（启用查询与 11 助手错误/5 配置错误的消息键映射）"),
+    "settings/LiquidGlassLivePreview.kt": ("Features/Settings/LiquidGlassLivePreviewPolicy.swift", "液态玻璃预览（三锚点 0/0.5/1 与 0.001 吸附、6 参数插值与 CUSTOM 两段投影距离）"),
+    "search/SearchLandingUi.kt": ("Features/Discover/SearchLandingUiPolicy.swift", "搜索落地页（隐藏/显示切换文案、§hl§ 高亮包裹、紧凑操作阈值与列数）"),
+    "video/ui/components/CommentSearchSheet.kt": ("Features/Detail/CommentSearchSheetPolicy.swift", "评论搜索抽屉（最热/最新、全部/只看UP主/充电评论三范围与条目过滤排序）"),
+    "audio/lyrics/halcyon/AppleMusicLyricsView.kt": ("Features/Detail/AppleMusicLyricsViewPolicy.swift", "Apple Music 歌词视图（开头元数据 frac 跳转、首尾内边距/焦点偏移公式、间奏映射与平滑推进）"),
+    "audio/lyrics/halcyon/AppleMusicKaraokeText.kt": ("Features/Audio/AppleMusicKaraokeTextPolicy.swift", "逐字卡拉 OK（1.25em 软边、暗部 0.36/0.35、羽化 0.12..0.72、七彩虹 7 色与 HDR 1.5 倍）"),
+    "dynamic/components/VideoCards.kt": ("Features/Dynamic/VideoCardsPolicy.swift", "动态视频卡（封面 URL 四种规范化分支、Referer 与两尺寸卡片）"),
+    "home/components/LinkedBottomDock.kt": ("Features/Home/LinkedBottomDockPolicy.swift", "联动底栏（紧凑主页按钮、正在播放槽位与搜索胶囊三段显隐）"),
+    "nearby/NearbyDevicesPanel.kt": ("Features/Discover/NearbyDevicesPanelPolicy.swift", "附近设备面板（在线设备/传输/飞行卡片与空态/浮层判定）"),
+    "video/ui/section/VideoNoteSection.kt": ("Features/Detail/VideoNoteSectionPolicy.swift", "视频笔记区（已有+待加时间戳合并与草稿脏检查）"),
+    "video/ui/section/VideoPlayerGestureFeedback.kt": ("Features/Detail/VideoPlayerGestureFeedbackPolicy.swift", "手势反馈（长按解锁 3.5s 自动隐藏与预览/取消/方向/恢复画面/倍速门控）"),
 }
 
 FEATURE_AREA = {
