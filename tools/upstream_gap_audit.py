@@ -2083,6 +2083,18 @@ VERIFIED_PORTS = {
     "settings/screen/PermissionSettingsScreen.kt": ("Features/Settings/PermissionSettingsScreenPolicy.swift", "权限管理页（必要/自动授予分组、API37 本地网络文案与自定义检查、存储 scoped_storage 恒授予、授权状态计算式、三类设置跳转与状态文案键）"),
     "settings/screen/TipsSettingsScreen.kt": ("Features/Settings/TipsSettingsScreenPolicy.swift", "使用小贴士页（基础 4/隐藏 6/进阶 4 条目与动作资源键、动作搜索焦点与目标映射表、底部安全区 +32dp、配方引导默认开启）"),
     "home/WeeklySeriesScreen.kt": ("Features/Home/WeeklySeriesScreenPolicy.swift", "每周必看页（期号文案切换与按钮门控、滚回顶部、内容宽与列数、卡片宽公式下限 120dp、行对齐、模糊/渐进/淡出三开关与卡片关闭动效玻璃）"),
+    "web/InstantArticleScreen.kt": ("Features/Web/InstantArticleScreenPolicy.swift", "即时文章页（VM 键 instant-article:url、三种状态路由与回退、文本缩放 1.0/1.15/0.9 三档与菜单文案、分享文本、复制与失败提示键）"),
+    "video/ambient/AmbientFrameController.kt": ("Features/Player/AmbientFrameControllerPolicy.swift", "环境光帧控制器（源捕获与 PixelCopy 不取消、失败 3 次退避 2000ms 否则 100ms、移动重采 16ms、GPU 模糊 API34 锁回退、透明度 0.30 与转场 120ms、绑定释放门控）"),
+    "video/danmaku/CommandDanmakuPolicy.kt": ("Features/Detail/CommandDanmakuPolicySpec.swift", "指令弹幕（类型与投票种类、星级 2/4/6/8/10 首项保留、时长 3000/5000/8000、非可见指令忽略、旧版高级参数 0.5/0.1/20/0xFFD700/0.9、兜底文案与位置比例钳制）"),
+    "live/LiveSearchScreen.kt": ("Features/Live/LiveSearchScreenPolicy.swift", "直播搜索页（用户键 uid 否则 -roomid、提交去空白、清空/重载/回顶、数字关键词开房、页签同页回顶、输入最小高 48dp 与状态栏回顶门控）"),
+    "personal/MealtimeGachaSheet.kt": ("Features/Profile/MealtimeGachaSheetPolicy.swift", "饭点抽签弹层（默认筛选优先饭点、88dp 阈值与 ±260 拖动限幅、旋转 /48 钳 ±6°、透明度 3.2 衰减下限 0.65、入场 0.94 退场 0.96、16:9 封面与底栏角标）"),
+    "widget/WatchLaterBangumiWidgetProvider.kt": ("Features/WatchLater/WatchLaterBangumiWidgetProviderPolicy.swift", "稍后再看番剧小组件（标签键、删除清理、8s 超时与世代号丢弃、切换标签需合法 id、隐私/登录/标签快照一致性、API31+ 滚动集合、空列表早退）"),
+    "video/postcard/VideoPostcardRenderer.kt": ("Features/Video/VideoPostcardRendererPolicy.swift", "明信片渲染（宽 1200 与解码 1440、三模板分派、文件名清洗 40 字与时间戳、PNG 保存 PENDING 流程与 Pictures 路径、分享保留最近 4 个与 fileprovider 授权）"),
+    "live/LiveMatchScreen.kt": ("Features/Live/LiveMatchScreenPolicy.swift", "赛事列表页（选中评分/赛季弹层、游戏或日期变化回顶、分类含全部 0、赛季按钮门控与三态文案、日期前后一天与今天按钮、失败分类提示）"),
+    "settings/screen/OpenSourceLicensesScreen.kt": ("Features/Settings/OpenSourceLicensesScreenPolicy.swift", "开源许可证页（14 项核心库清单与许可证/URL/16b 描述键、GPL/BSD/MIT/Apache 分类、按名查询与计数、点击外部打开）"),
+    "video/postcard/VideoPostcardSheet.kt": ("Features/Video/VideoPostcardSheetPolicy.swift", "明信片提示胶囊与编辑弹层（4500ms 自动消失、0.96 底色与 6dp 抬升、52x34 预览、三动作与 34/30 按钮、渲染防抖 160ms、0.88 屏高弹层、保存门控与成功/失败提示键）"),
+    "video/annotation/VideoFrameAnnotationSheet.kt": ("Features/Detail/VideoFrameAnnotationSheetPolicy.swift", "画面批注弹层（默认线宽比 0.011、图片变更清笔画与回收位图、撤销/清空、保存与写入笔记门控、笔压线宽公式、橡皮擦与手写笔侧键切换）"),
+    "video/ui/overlay/PortraitProgressBar.kt": ("Features/Detail/PortraitProgressBarSpecPolicy.swift", "竖屏进度条（触摸高与底部内边距按全屏缩放、空闲 2dp 拖动 8dp、轨道 0.3/0.55/0.9、提交进度钳 0..1、点击换算毫秒、duration<=0 禁手势、拖动禁用精细与吸附）"),
 }
 
 FEATURE_AREA = {
