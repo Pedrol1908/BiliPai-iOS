@@ -1159,6 +1159,18 @@ VERIFIED_PORTS = {
     "nearby/NearbyConnectionFailure.kt": ("Features/Live/NearbyConnectionFailurePolicy.swift", "附近设备连接失败分类文案（只输出已知分类，不回显异常文本/配对码/令牌/证书）"),
     "settings/ThemePresentationQuickBar.kt": ("Features/Settings/ThemePresentationQuickBarPolicy.swift", "界面风格（Material 3 / Miuix）选项、当前激活映射与切换目标"),
     "home/components/LinkedDockBehavior.kt": ("Features/Home/LinkedDockBehaviorPolicy.swift", "听视频小横条与底栏联动滚动累计、播放存在态动画状态与槽位保留"),
+    "matchinfo/MatchInfoViewModel.kt": ("Features/Discover/MatchInfoStatePolicy.swift", "比赛详情加载/刷新状态机（同 cid 已有结果不重载、过期请求丢弃）"),
+    "space/SpaceShopCard.kt": ("Features/Discover/SpaceShopCardPolicy.swift", "空间商品卡片标题/标签/价格可见性、6dp 圆角与外部 Web 跳转门控"),
+    "video/playback/loader/PlaybackLoader.kt": ("Features/Player/PlaybackLoaderPolicy.swift", "播放加载请求配置与结果映射（默认画质/音质/编码偏好、起播意图、HDR/杜比支持）"),
+    "video/ui/pager/PortraitVideoEngagementSeed.kt": ("Features/Detail/PortraitVideoEngagementSeedPolicy.swift", "详情→竖屏交接保留公开计数与已确认互动关系字段"),
+    "article/ArticleRichTextRenderer.kt": ("Features/Article/ArticleRichTextRendererPolicy.swift", "专栏正文行内富文本样式解析与可读文字色回退"),
+    "home/components/BottomBarLiveIcons.kt": ("Features/Home/BottomBarLiveIconPolicy.swift", "直播信号波纹底栏图标几何参数（24dp 网格、中心圆点 + 双层信号弧）"),
+    "dynamic/visibility/DynamicVisibilityNoticeHost.kt": ("Features/Dynamic/DynamicVisibilityNoticeHostPolicy.swift", "发布结果提示仅展示当前账号、前台 RESUMED 第一条通知，手动检查允许点外关闭"),
+    "article/ArticleMoreMenu.kt": ("Features/Article/ArticleMoreMenuPolicy.swift", "专栏更多菜单（目录/阅读设置/从头读/复制链接/浏览器打开）与链接门控"),
+    "video/ui/components/RelatedVideoList.kt": ("Features/Detail/RelatedVideoListLayoutPolicy.swift", "相关推荐列表按真实窗格宽度统一计算卡片布局（内容/行 padding 分别像素取整）"),
+    "web/WebCookieSync.kt": ("Features/Web/WebCookieSyncPolicy.swift", "B 站登录 Cookie 同步策略（多 Profile WebView 选择、登录 Cookie 名称、目标 URL）"),
+    "dynamic/notification/LiveReserveReminderScheduler.kt": ("Features/Dynamic/LiveReserveReminderPolicy.swift", "预约开播提醒（提前 10 分钟调度、无效/过期取消、唯一任务覆盖）"),
+    "video/danmaku/DanmakuSessionFactory.kt": ("Features/Detail/DanmakuSessionFactoryPolicy.swift", "按播放身份复用弹幕会话、引用计数、空闲 15 秒释放与最多保留 2 个空闲会话"),
 }
 
 FEATURE_AREA = {
