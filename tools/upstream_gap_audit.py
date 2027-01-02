@@ -1171,6 +1171,18 @@ VERIFIED_PORTS = {
     "web/WebCookieSync.kt": ("Features/Web/WebCookieSyncPolicy.swift", "B 站登录 Cookie 同步策略（多 Profile WebView 选择、登录 Cookie 名称、目标 URL）"),
     "dynamic/notification/LiveReserveReminderScheduler.kt": ("Features/Dynamic/LiveReserveReminderPolicy.swift", "预约开播提醒（提前 10 分钟调度、无效/过期取消、唯一任务覆盖）"),
     "video/danmaku/DanmakuSessionFactory.kt": ("Features/Detail/DanmakuSessionFactoryPolicy.swift", "按播放身份复用弹幕会话、引用计数、空闲 15 秒释放与最多保留 2 个空闲会话"),
+    "article/ArticleReadingSettingsDialog.kt": ("Features/Article/ArticleReadingSettingsPolicy.swift", "文章阅读设置（字号档位/行距档位/选中标记与预览文案）"),
+    "following/FanManagementViewModel.kt": ("Features/Profile/FanManagementStatePolicy.swift", "粉丝管理状态（当前账号身份、是否粉丝、移除中）与加载/移除门控"),
+    "home/components/cards/HomeCoverRegistration.kt": ("Features/Home/HomeCoverRegistrationPolicy.swift", "可见卡片封面登记与点击冻结图源继承（仅实际点击卡片来源实例可继承）"),
+    "video/ui/components/AudioQualitySelectionMenu.kt": ("Features/Detail/AudioQualitySelectionMenuPolicy.swift", "音质菜单与 Hi-Res/杜比徽章配色、选中判定与条目摘要"),
+    "list/WatchLaterDestinationDialog.kt": ("Features/Discover/WatchLaterDestinationPolicy.swift", "稍后再看存放位置选择（官方/收藏夹、读取/保存失败文案、账号切换丢弃旧结果）"),
+    "settings/update/AppUpdateDownloader.kt": ("Features/Settings/AppUpdateDownloaderPolicy.swift", "APK 更新下载缓存目录、URL/文件名校验、超时参数、进度与结果状态"),
+    "settings/AiProviderLogoBadge.kt": ("Features/Settings/AiProviderLogoBadgePolicy.swift", "AI 厂商官方 Logo 徽章规格（圆角 0.28*size、品牌底色、暗色描边透明度）"),
+    "anime4k/gl/FboManager.kt": ("Features/Player/FboManagerPolicy.swift", "Anime4K 多 Pass 离屏目标复用（尺寸/精度匹配且未被命名纹理保护）"),
+    "settings/diagnostics/PerformanceCaptureConsentContent.kt": ("Features/Settings/PerformanceCaptureConsentPolicy.swift", "性能采集知情说明（采集时长/标记锁定/记录范围/隐私边界与排版规格）"),
+    "live/LiveRoomPanels.kt": ("Features/Live/LiveRoomPanelsPolicy.swift", "直播间面板开关状态、超聊/聊天菜单窗口焦点跟踪与播放器输入屏蔽判定"),
+    "video/ui/pager/PortraitAudioPlaybackController.kt": ("Features/Detail/PortraitAudioPlaybackControllerPolicy.swift", "竖屏播放器仅替换音频轨、保留视频轨/进度/播放状态，附音质选择与 CDN 偏好"),
+    "video/screen/TabletOwnerUploadsViewModel.kt": ("Features/Detail/TabletOwnerUploadsPolicy.swift", "平板 UP 主投稿列表加载状态、账号切换取消与每页 30 条分页去重"),
 }
 
 FEATURE_AREA = {
