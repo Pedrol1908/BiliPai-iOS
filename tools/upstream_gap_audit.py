@@ -1903,6 +1903,18 @@ VERIFIED_PORTS = {
     "login/LoginComponents.kt": ("Features/Login/LoginComponentsPolicy.swift", "登录页调色板（深浅 0.28/0.16 遮罩、0.46/0.58 叠加、三色光球与 0.42 禁用透明度）"),
     "video/screen/VideoDetailStateHolderSections.kt": ("Features/Detail/VideoDetailStateHolderSectionsPolicy.swift", "详情状态宿主分段（自动旋转/横屏评论面板/平板双栏与错误重试可见性）"),
     "audio/local/LocalAudioLibraryPage.kt": ("Features/Audio/LocalAudioLibraryPagePolicy.swift", "本地音频库页（权限提示/引导卡/扫描横幅/空态与 4 子页签）"),
+    "onboarding/FirstLaunchSetupStages.kt": ("Features/Onboarding/FirstLaunchSetupStagesPolicy.swift", "首次引导阶段（玻璃预览 4 项、主题模式顺序与 5 个引导步骤）"),
+    "audio/screen/ExternalPlaylistImportDialog.kt": ("Features/Audio/ExternalPlaylistImportDialogPolicy.swift", "外部歌单导入（收藏间隔 300ms、进行中可停止且禁关闭选择框）"),
+    "video/companion/VideoFreeAiChatController.kt": ("Features/Detail/VideoFreeAiChatControllerPolicy.swift", "视频伴读自由聊天（4 态回合、10000 字符/10 轮/4 条裁剪、5 分钟锚点、时间戳最多 8 个与居中字幕节选）"),
+    "video/viewmodel/VideoEngagementViewModel.kt": ("Features/Detail/VideoEngagementViewModelPolicy.swift", "视频互动状态（账号作用域相等、种子默认值、authoritativeSnapshot 三条件与 followingMids 单元素）"),
+    "video/screen/VideoDetailPhoneInlineLayout.kt": ("Features/Detail/VideoDetailPhoneInlineLayoutPolicy.swift", "手机详情内联布局（同父全屏条件与 player/backdrop/body 三槽位）"),
+    "nearby/NearbyHandoffHost.kt": ("Features/Discover/NearbyHandoffHostPolicy.swift", "附近接力宿主（飞行条 incoming 判定与顶栏入口/在线点/浮层门控）"),
+    "settings/SkinDetailPreviewOverlay.kt": ("Features/Settings/SkinDetailPreviewOverlayPolicy.swift", "皮肤详情预览设备规格（0.43..0.68 比例、1.55 开孔判定、圆角/开孔/状态栏分数钳制与最多 5 底栏项）"),
+    "audio/screen/AudioNowPlayingBar.kt": ("Features/Detail/AudioNowPlayingBarPolicy.swift", "音频正在播放条（封面抓帧 500ms 超时、状态倍速默认 1 与封面缓存键）"),
+    "video/ui/section/VideoPlayerSectionHosts.kt": ("Features/Detail/VideoPlayerSectionHostsPolicy.swift", "播放器宿主段（锁屏/画中画/文本输入阻断键盘动作、覆盖优先与首帧浮层门控）"),
+    "plugin/bpx/BpxVideoDetailSlots.kt": ("Features/Plugin/BpxVideoDetailSlotsPolicy.swift", "BPX 详情槽位（回调 12 轮上限、mm:ss 秒标签、三级标题 17/16/15sp 与四类行内 Markdown 正则）"),
+    "live/components/LiveChatSection.kt": ("Features/Live/LiveChatSectionPolicy.swift", "直播聊天区（窗口注册回调、弹幕正文 trim 非空可复制与输入栏/点赞显隐）"),
+    "video/VideoActivity.kt": ("Features/Detail/VideoActivityPolicy.swift", "视频播放页窗口（导航卡托管条件、相邻窗口标记、官方卡会话 extra 与根返回三条件）"),
 }
 
 FEATURE_AREA = {
