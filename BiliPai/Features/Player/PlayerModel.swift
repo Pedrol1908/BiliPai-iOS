@@ -231,7 +231,7 @@ final class PlayerModel: ObservableObject {
     func setLoopPointB() {
         let t = engine.currentTime
         guard let a = loopA, t - a >= 0.5 else {
-            danmakuToast = "请先设置 A 点，且 B 点需晚于 A 点至少 0.5 秒"
+            danmakuToast = PlayerToastPolicy.buildPlayerToastMessage("请先设置 A 点，且 B 点需晚于 A 点至少 0.5 秒").message
             return
         }
         loopB = t
@@ -313,14 +313,14 @@ final class PlayerModel: ObservableObject {
         do {
             _ = try await api.sendDanmaku(cid: cid, aid: aid, text: text, color: color, mode: mode)
             danmakuDraft = ""
-            danmakuToast = "弹幕已发送"
+            danmakuToast = PlayerToastPolicy.buildPlayerToastMessage("弹幕已发送").message
             let item = DanmakuItem(id: Int64(Date().timeIntervalSince1970 * 1000), progress: Int(engine.currentTime * 1000),
                                    mode: mode, fontSize: 25, color: color, content: text)
             rawDanmaku.append(item)
             rawDanmaku.sort { $0.progress < $1.progress }
             rebuildLanes()
         } catch {
-            danmakuToast = error.localizedDescription
+            danmakuToast = PlayerToastPolicy.buildQualityToastMessage(error.localizedDescription).message
         }
     }
 

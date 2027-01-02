@@ -1316,7 +1316,7 @@ video/danmaku/DanmakuClickPolicy.kt,Features/Player/DanmakuClickPolicy.swift,1,y
 video/danmaku/DanmakuCloudRuleSyncPolicy.kt,Features/Detail/DanmakuCloudRuleSyncPolicy.swift,4,yes,no,0,,0,
 video/danmaku/DanmakuConfig.kt,Features/Detail/DanmakuConfigPolicy.swift,26,yes,no,0,,0,
 video/danmaku/DanmakuContentSegments.kt,Features/Detail/DanmakuContentSegments.swift,2,yes,no,0,,0,
-video/danmaku/DanmakuExportCodec.kt,Features/Player/DanmakuExportCodecPolicy.swift,28,yes,no,0,,0,
+video/danmaku/DanmakuExportCodec.kt,Features/Player/DanmakuExportCodecPolicy.swift,28,yes,yes,11,allocateAssTrackSpec;escapeDanmakuXmlSpec;formatAssTimestampSpec;resolveDanmakuAssColorTagSpec;resolveDanmakuAssDurationMsSpec;resolveDanmakuAssEstimatedWidthSpec;resolveDanmakuAssMaxTrackCountSpec;resolveDanmakuExportTimeSecondsSpec;resolveDanmakuRgb24Spec;resolveDanmakuUserHashSpec;resolveDanmakuXmlModeSpec,1,Features/Player/DanmakuExportCodec.swift
 video/danmaku/DanmakuKeywordFilterPolicy.kt,Features/Detail/DanmakuKeywordFilterPolicy.swift,10,yes,no,1,matches,0,
 video/danmaku/DanmakuManager.kt,Core/Danmaku/DanmakuManagerPolicy.swift,11,yes,yes,1,shouldApplyDanmakuManagerSpecLoadResult,1,Features/Player/PlayerModel.swift
 video/danmaku/DanmakuMerger.kt,Features/Detail/DanmakuMerger.swift,2,yes,no,0,,0,
@@ -1831,7 +1831,7 @@ video/viewmodel/CommentSearchWorkGate.kt,Features/Detail/CommentSearchWorkGate.s
 video/viewmodel/FavoriteSaveUiPolicy.kt,Features/Player/FavoriteSaveUiPolicy.swift,2,yes,no,0,,0,
 video/viewmodel/PlaybackCompletionPolicy.kt,Features/Player/PlaybackCompletionPolicy.swift,3,yes,no,0,,0,
 video/viewmodel/PlaybackResumeNoticePolicy.kt,Features/Detail/PlaybackResumeNoticePolicy.swift,3,yes,no,0,,0,
-video/viewmodel/PlayerToastPolicy.kt,Features/Player/PlayerToastPolicy.swift,3,yes,no,0,,0,
+video/viewmodel/PlayerToastPolicy.kt,Features/Player/PlayerToastPolicy.swift,3,yes,yes,0,,1,Features/Player/PlayerModel.swift
 video/viewmodel/RelatedVideoFilter.kt,Features/Detail/RelatedVideoFilter.swift,2,yes,no,0,,0,
 video/viewmodel/RelatedVideoPublicationGate.kt,Features/Player/RelatedVideoPublicationGate.swift,2,yes,no,0,,0,
 video/viewmodel/ReplyPreviewReactionViewModel.kt,Features/Detail/ReplyPreviewReactionViewModel.swift,4,yes,no,1,reaction,0,

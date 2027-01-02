@@ -11,7 +11,7 @@ enum DanmakuExportFormat: String, CaseIterable, Identifiable {
 enum DanmakuExportCodec {
     static func encodeXML(cid: Int, items: [DanmakuItem]) -> String {
         var out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<i>\n"
-        out += "  <chatserver>chat.bilibili.com</chatserver>\n"
+        out += "  <chatserver>\(DANMAKU_XML_CHAT_SERVER)</chatserver>\n"
         out += "  <chatid>\(cid)</chatid>\n"
         out += "  <mission>0</mission>\n"
         out += "  <maxlimit>\(items.count)</maxlimit>\n"
@@ -21,16 +21,11 @@ enum DanmakuExportCodec {
         for item in items.sorted(by: { $0.progress < $1.progress }) {
             let raw = item.content.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !raw.isEmpty else { continue }
-            let time = String(format: "%.3f", Double(max(0, item.progress)) / 1000.0)
-            let mode: Int
-            switch item.mode {
-            case 4: mode = 4
-            case 5: mode = 5
-            case 6: mode = 6
-            default: mode = 1
-            }
-            let rgb = Int(item.color & 0xFFFFFF)
-            out += "  <d p=\"\(time),\(mode),\(item.fontSize),\(rgb),0,0,0,\(item.id)\">\(escapeXML(raw))</d>\n"
+            let time = resolveDanmakuExportTimeSecondsSpec(showAtTimeMs: Int64(max(0, item.progress)))
+            let mode = resolveDanmakuXmlModeSpec(layerType: layerType(for: item.mode))
+            let rgb = Int(resolveDanmakuRgb24Spec(UInt32(item.color)))
+            let userHash = resolveDanmakuUserHashSpec(String(item.id))
+            out += "  <d p=\"\(time),\(mode),\(item.fontSize),\(rgb),0,0,0,\(userHash)\">\(escapeDanmakuXmlSpec(raw))</d>\n"
         }
         out += "</i>\n"
         return out
@@ -38,12 +33,12 @@ enum DanmakuExportCodec {
 
     static func encodeASS(title: String, items: [DanmakuItem], width: Int = 1920, height: Int = 1080) -> String {
         let sorted = items.sorted { $0.progress < $1.progress }
-        let baseFont = 46
-        let lineHeight = 54
-        let maxTracks = max(1, height / 2 / lineHeight)
-        var scrollEnds = [Int](repeating: 0, count: maxTracks)
-        var topEnds = [Int](repeating: 0, count: maxTracks)
-        var bottomEnds = [Int](repeating: 0, count: maxTracks)
+        let baseFont = DANMAKU_EXPORT_ASS_BASE_FONT_SIZE
+        let lineHeight = DANMAKU_EXPORT_ASS_LINE_HEIGHT
+        let maxTracks = resolveDanmakuAssMaxTrackCountSpec(height: height)
+        var scrollEnds = [Int64](repeating: 0, count: maxTracks)
+        var topEnds = [Int64](repeating: 0, count: maxTracks)
+        var bottomEnds = [Int64](repeating: 0, count: maxTracks)
         var out = "[Script Info]\n"
         out += "Title: \(title.replacingOccurrences(of: "\n", with: " "))\n"
         out += "ScriptType: v4.00+\nPlayResX: \(width)\nPlayResY: \(height)\nScaledBorderAndShadow: yes\n\n"
@@ -55,16 +50,10 @@ enum DanmakuExportCodec {
             let raw = item.content.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !raw.isEmpty else { continue }
             let start = max(0, item.progress)
-            let duration = (item.mode == 4 || item.mode == 5) ? 4000 : 8000
+            let layer = layerType(for: item.mode)
+            let duration = Int(resolveDanmakuAssDurationMsSpec(layerType: layer))
             let end = start + duration
-            let rgb = Int(item.color & 0xFFFFFF)
-            var colorTag = ""
-            if rgb != 0xFFFFFF {
-                let r = (rgb >> 16) & 0xFF
-                let g = (rgb >> 8) & 0xFF
-                let b = rgb & 0xFF
-                colorTag = String(format: "\\c&H%02X%02X%02X&", b, g, r)
-            }
+            let colorTag = resolveDanmakuAssColorTagSpec(rgb24: resolveDanmakuRgb24Spec(UInt32(item.color)))
             let escaped = escapeASS(raw)
             let overrideTag: String
             switch item.mode {
@@ -79,12 +68,12 @@ enum DanmakuExportCodec {
             case 6:
                 let track = allocate(&scrollEnds, start: start, end: end)
                 let y = 24 + track * lineHeight
-                let estWidth = max(baseFont, Int(Double(raw.count) * Double(baseFont) * 0.65))
+                let estWidth = resolveDanmakuAssEstimatedWidthSpec(text: raw)
                 overrideTag = "{\\an7\\move(\(-estWidth),\(y),\(width),\(y))\(colorTag)}"
             default:
                 let track = allocate(&scrollEnds, start: start, end: end)
                 let y = 24 + track * lineHeight
-                let estWidth = max(baseFont, Int(Double(raw.count) * Double(baseFont) * 0.65))
+                let estWidth = resolveDanmakuAssEstimatedWidthSpec(text: raw)
                 overrideTag = "{\\an7\\move(\(width),\(y),\(-estWidth),\(y))\(colorTag)}"
             }
             out += "Dialogue: 0,\(assTime(start)),\(assTime(end)),Default,,0,0,0,,\(overrideTag)\(escaped)\n"
@@ -92,33 +81,21 @@ enum DanmakuExportCodec {
         return out
     }
 
-    private static func allocate(_ ends: inout [Int], start: Int, end: Int) -> Int {
-        if let idx = ends.firstIndex(where: { $0 <= start }) {
-            ends[idx] = end
-            return idx
+    private static func layerType(for mode: Int) -> String {
+        switch mode {
+        case 4: return "BOTTOM"
+        case 5: return "TOP"
+        case 6: return "REVERSE"
+        default: return "NORMAL"
         }
-        if let minIdx = ends.indices.min(by: { ends[$0] < ends[$1] }) {
-            ends[minIdx] = end
-            return minIdx
-        }
-        return 0
+    }
+
+    private static func allocate(_ ends: inout [Int64], start: Int, end: Int) -> Int {
+        allocateAssTrackSpec(endTimes: &ends, startMs: Int64(start), endMs: Int64(end))
     }
 
     private static func assTime(_ ms: Int) -> String {
-        let cs = max(0, ms) / 10
-        let h = cs / 360000
-        let m = (cs / 6000) % 60
-        let s = (cs / 100) % 60
-        let c = cs % 100
-        return String(format: "%d:%02d:%02d.%02d", h, m, s, c)
-    }
-
-    private static func escapeXML(_ text: String) -> String {
-        text.replacingOccurrences(of: "&", with: "&amp;")
-            .replacingOccurrences(of: "<", with: "&lt;")
-            .replacingOccurrences(of: ">", with: "&gt;")
-            .replacingOccurrences(of: "\"", with: "&quot;")
-            .replacingOccurrences(of: "'", with: "&apos;")
+        formatAssTimestampSpec(Int64(ms))
     }
 
     private static func escapeASS(_ text: String) -> String {

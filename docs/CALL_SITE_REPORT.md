@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**64**
-- 业务 App 中直接调用策略函数的文件：**97** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**66**
+- 业务 App 中直接调用策略函数的文件：**98** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -1330,7 +1330,7 @@
 | `video/danmaku/DanmakuCloudRuleSyncPolicy.kt` | `Features/Detail/DanmakuCloudRuleSyncPolicy.swift` | 0 |
 | `video/danmaku/DanmakuConfig.kt` | `Features/Detail/DanmakuConfigPolicy.swift` | 0 |
 | `video/danmaku/DanmakuContentSegments.kt` | `Features/Detail/DanmakuContentSegments.swift` | 0 |
-| `video/danmaku/DanmakuExportCodec.kt` | `Features/Player/DanmakuExportCodecPolicy.swift` | 0 |
+| `video/danmaku/DanmakuExportCodec.kt` | `Features/Player/DanmakuExportCodecPolicy.swift` | 1 |
 | `video/danmaku/DanmakuKeywordFilterPolicy.kt` | `Features/Detail/DanmakuKeywordFilterPolicy.swift` | 0 |
 | `video/danmaku/DanmakuManager.kt` | `Core/Danmaku/DanmakuManagerPolicy.swift` | 1 |
 | `video/danmaku/DanmakuMerger.kt` | `Features/Detail/DanmakuMerger.swift` | 0 |
@@ -1845,7 +1845,7 @@
 | `video/viewmodel/FavoriteSaveUiPolicy.kt` | `Features/Player/FavoriteSaveUiPolicy.swift` | 0 |
 | `video/viewmodel/PlaybackCompletionPolicy.kt` | `Features/Player/PlaybackCompletionPolicy.swift` | 0 |
 | `video/viewmodel/PlaybackResumeNoticePolicy.kt` | `Features/Detail/PlaybackResumeNoticePolicy.swift` | 0 |
-| `video/viewmodel/PlayerToastPolicy.kt` | `Features/Player/PlayerToastPolicy.swift` | 0 |
+| `video/viewmodel/PlayerToastPolicy.kt` | `Features/Player/PlayerToastPolicy.swift` | 1 |
 | `video/viewmodel/RelatedVideoFilter.kt` | `Features/Detail/RelatedVideoFilter.swift` | 0 |
 | `video/viewmodel/RelatedVideoPublicationGate.kt` | `Features/Player/RelatedVideoPublicationGate.swift` | 0 |
 | `video/viewmodel/ReplyPreviewReactionViewModel.kt` | `Features/Detail/ReplyPreviewReactionViewModel.swift` | 0 |
