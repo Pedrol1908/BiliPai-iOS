@@ -1375,6 +1375,18 @@ VERIFIED_PORTS = {
     "home/HomeBatchDownload.kt": ("Features/Home/HomeBatchDownloadPolicy.swift", "首页批量下载（选择模式、已选计数、开始下载门控、报告对话框与撤销提示、返回退出选择）"),
     "nearby/NearbyGlassSurface.kt": ("Features/Discover/NearbyGlassSurfacePolicy.swift", "附近设备接力浮层玻璃材质（严格跟随弹窗玻璃开关而非全局液态玻璃；低预算与降动效降级）"),
     "video/ui/components/PlaybackCdnDiagnostics.kt": ("Features/Detail/PlaybackCdnDiagnosticsPolicy.swift", "播放 CDN 诊断（插件启用才显示；刷新防重入；失败保留上次结果；取消透传）"),
+    "home/components/MiuixBottomBarSelection.kt": ("Features/Home/MiuixBottomBarSelectionPolicy.swift", "Miuix 底栏拖动选择（横向拖动接管、选中索引随拖动更新、松手提交与高亮移动）"),
+    "profile/WallpaperImageImport.kt": ("Features/Profile/WallpaperImageImportPolicy.swift", "壁纸图片导入（授权期内复制、解码 MIME 定扩展名、宽高校验、失败清理半成品）"),
+    "video/ui/overlay/CenterPlaybackControl.kt": ("Features/Detail/CenterPlaybackControlPolicy.swift", "播放器中央播放/暂停控制（播放中显示暂停、暂停显示播放；圆形表面与淡入淡出）"),
+    "dynamic/DynamicDetailViewModel.kt": ("Features/Dynamic/DynamicDetailStatePolicy.swift", "动态详情状态机（Loading/Success/Error；导航条目持有不随子页重启；Opus 按需补拉）"),
+    "video/ui/components/ChapterListPanel.kt": ("Features/Detail/ChapterListPanelPolicy.swift", "视频章节面板（章节条顶部/底部、展开收起、当前章节高亮、点击跳转与触感）"),
+    "settings/AssistantDynamicDigest.kt": ("Features/Settings/AssistantDynamicDigestPolicy.swift", "助手动态摘要（单账号单条缓存、过滤规则筛选、粒度与敏感密钥检查、空态文案）"),
+    "audio/player/BackgroundAudioConnection.kt": ("Features/Audio/BackgroundAudioConnectionPolicy.swift", "后台音频独立进程连接（等待超时视为远端失败可恢复而非取消；连接超时与会话调用）"),
+    "video/ui/section/PortraitExitFrame.kt": ("Features/Detail/PortraitExitFramePolicy.swift", "竖屏退出帧交接（同会话仅一张 SDR 帧；84ms 超时；失败不阻塞返回；bvid/cid 匹配）"),
+    "video/screen/TabletOwnerUploadsPane.kt": ("Features/Detail/TabletOwnerUploadsPanePolicy.swift", "平板 UP 主投稿分页（按 mid 加载、当前播放高亮、加载/错误重试/空态、每页 30 条）"),
+    "space/SpaceBannerPullConnection.kt": ("Features/Discover/SpaceBannerPullConnectionPolicy.swift", "空间轮播头图下拉（橡胶系数 0.78、超 50% 最大下拉展开全图预览、220ms 交接保持、回弹）"),
+    "personal/PersonalCardVideoTransition.kt": ("Features/Profile/PersonalCardVideoTransitionPolicy.swift", "个人卡片视频转场（源锚点/壳共享边界条件、封面解码宽度钳制、返回落地样式）"),
+    "home/components/MaterialSideBar.kt": ("Features/Home/MaterialSideBarPolicy.swift", "Material 侧栏（窄栏/永久抽屉按宽度切换、选中项、工具提示、调换位置入口）"),
 }
 
 FEATURE_AREA = {
