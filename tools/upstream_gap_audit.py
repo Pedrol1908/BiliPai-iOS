@@ -1495,6 +1495,18 @@ VERIFIED_PORTS = {
     "video/ui/components/CommentAvatarPush.kt": ("Features/Detail/CommentAvatarPushPolicy.swift", "评论头像上推（上推头像进入下一行顶部内边距、边界透明防遮挡、关闭时保留整行背景）"),
     "message/ForegroundMessageSync.kt": ("Features/Message/ForegroundMessageSyncPolicy.swift", "前台消息同步（前台 RESUMED 且窗口聚焦才轮询、按会话键过滤新私信、超时与失败重试）"),
     "video/ui/overlay/BiliTvBufferingIndicator.kt": ("Features/Detail/BiliTvBufferingIndicatorPolicy.swift", "缓冲指示器（缓冲中显示动画与网速文本、B/s 到 MB/s 格式化、播放即隐藏）"),
+    "bangumi/ui/player/BangumiLargeScreenLayout.kt": ("Features/Bangumi/BangumiLargeScreenLayoutPolicy.swift", "番剧播放页大屏布局（宽屏双栏/折叠铰链判定、铰链视差、回退磨砂面板与内容深色主题）"),
+    "live/components/LiveSuperChatStrip.kt": ("Features/Live/LiveSuperChatStripPolicy.swift", "醒目留言横条（按过期时间移除、按金额取前 6 条、未读计数与点击定位）"),
+    "space/SpaceLoadingSkeleton.kt": ("Features/Discover/SpaceLoadingSkeletonPolicy.swift", "空间主页加载骨架（头部比例、头像占位、投稿网格条数与身份锚点对齐）"),
+    "home/HomeRefreshFeedbackHost.kt": ("Features/Home/HomeRefreshFeedbackHostPolicy.swift", "首页刷新反馈宿主（成功/失败重试/撤销/阻塞时长策略与独立作用域隔离）"),
+    "settings/HomePreviewVisuals.kt": ("Features/Settings/HomePreviewVisualsPolicy.swift", "首页预览视觉（壁纸模糊/压暗、省流降配、卡片圆角与预览宽度）"),
+    "video/screen/VideoDetailTopOverscrollZoom.kt": ("Features/Detail/VideoDetailTopOverscrollZoomPolicy.swift", "顶部过度滚动缩放（仅顶部下拉生效、缩放 1..1.12、松手弹簧复位与阈值触感）"),
+    "settings/LiquidGlassSavedPresets.kt": ("Features/Settings/LiquidGlassSavedPresetsPolicy.swift", "液态玻璃预设管理（命名校验与长度上限、保存/重命名/删除/应用/导出与重复名拦截）"),
+    "settings/ui/AboutCardShapeEditor.kt": ("Features/Settings/AboutCardShapeEditorPolicy.swift", "关于卡片形状编辑（圆角与内边距范围钳制、重置条件、保存与 IME 适配）"),
+    "video/ui/overlay/ImmersiveStatusBarBackdrop.kt": ("Features/Detail/ImmersiveStatusBarBackdropPolicy.swift", "沉浸式状态栏背景（帧模糊、高度裁切、低版本降级、无帧回退纯色与滚动冻结）"),
+    "video/ui/components/EpisodeSelectionSheet.kt": ("Features/Detail/EpisodeSelectionSheetPolicy.swift", "选集面板（剧集列表、当前集高亮、倒序开关、展开状态与选后关闭）"),
+    "video/ui/components/InteractiveChoiceOverlay.kt": ("Features/Detail/InteractiveChoiceOverlayPolicy.swift", "互动选择浮层（选项列表、选中提交 edgeId/cid、倒计时关闭与折叠为结果态）"),
+    "login/BiliPaiTransferSession.kt": ("Features/Login/BiliPaiTransferSessionPolicy.swift", "扫码迁移会话状态（接收/发送模式与 7 态机、信封分片非空校验、取消透传与确认超时）"),
 }
 
 FEATURE_AREA = {
