@@ -1723,6 +1723,18 @@ VERIFIED_PORTS = {
     "settings/SettingsOptionPreviewThumb.kt": ("Features/Settings/SettingsOptionPreviewThumbPolicy.swift", "设置选项 44x30 装饰小样（信息流列数 1..6、标签/顶栏参数、列表项 0..2 与图标 0..4 档）"),
     "message/feed/SystemNoticeScreen.kt": ("Features/Message/SystemNoticeScreenPolicy.swift", "系统通知流（首条 cursor 回写已读、末条 cursor 续页、刷新/加载错误文案与移除单项）"),
     "settings/SettingsFeaturePreview.kt": ("Features/Settings/SettingsFeaturePreviewPolicy.swift", "设置功能预览动画（时长、低模糊预算 0dp、降动效静态帧、循环与滚动偏移）"),
+    "settings/ContentDisplayPreferencesUi.kt": ("Features/Settings/ContentDisplayPreferencesUiPolicy.swift", "内容显示偏好（13 个设置键、图片质量 0/40/70/90 档位、深色减亮与弹幕刷新率文案）"),
+    "video/ui/overlay/PortraitSubtitleOverlay.kt": ("Features/Detail/PortraitSubtitleOverlayPolicy.swift", "竖屏字幕浮层（88/40/36dp 内边距、字幕轨可用与归属页 bvid/cid 判定）"),
+    "settings/update/AppUpdateChecker.kt": ("Features/Settings/AppUpdateCheckerPolicy.swift", "应用更新检查（Release API、6/8/15s 超时、APK/元数据资产、版本号优先与预发布过滤）"),
+    "live/components/LiveRoomMedalPanel.kt": ("Features/Live/LiveRoomMedalPanelPolicy.swift", "直播勋章面板（is_light/is_lighted 点亮、1500/2500ms 轻量刷新与背景色变化停轮询）"),
+    "settings/AiChatSharedComponents.kt": ("Features/Settings/AiChatSharedComponentsPolicy.swift", "AI 聊天共用组件（token 用量 M/k 格式化、上下文窗口占比、输入框可发送门控）"),
+    "video/ui/section/VideoSupplementSection.kt": ("Features/Detail/VideoSupplementSectionPolicy.swift", "视频补充区（AI 总结与笔记入口、笔记保存门控、空态与错误文案）"),
+    "live/components/LiveSuperChatSection.kt": ("Features/Live/LiveSuperChatSectionPolicy.swift", "醒目留言区（卡片 key 组合、倒计时时钟运行条件、空态与持久显示）"),
+    "settings/screen/SettingsTabletShell.kt": ("Features/Settings/SettingsTabletShellPolicy.swift", "平板设置双栏外壳（详情显示门控、搜索激活隐藏空详情与分类数量）"),
+    "plugin/CdnTransferPanel.kt": ("Features/Plugin/CdnTransferPanelPolicy.swift", "CDN 加速面板（活跃/缓冲/吞吐聚合、30s 缓冲进度、Mbps/MiB 格式化与冷却节点标记）"),
+    "settings/screen/SettingsSearchUi.kt": ("Features/Settings/SettingsSearchUiPolicy.swift", "设置搜索行布局（值超过 10 字或含顿号移到摘要行、短状态值留右侧、空态条件）"),
+    "list/FavoriteFolderCardList.kt": ("Features/Discover/FavoriteFolderCardListPolicy.swift", "收藏文件夹双栏（>=840dp 与 0.36 主栏比例、详情列数 1-4、空态判定）"),
+    "video/ui/components/PlayerAudioBluetoothDialog.kt": ("Features/Detail/PlayerAudioBluetoothDialogPolicy.swift", "播放器音频与蓝牙弹窗（音量 1..3 增益百分比、AV 同步 10ms 吸附、单声道等开关）"),
 }
 
 FEATURE_AREA = {
