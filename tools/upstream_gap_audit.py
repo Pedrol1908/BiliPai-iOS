@@ -1579,6 +1579,18 @@ VERIFIED_PORTS = {
     "video/ui/overlay/PlayerControlGlass.kt": ("Features/Detail/PlayerControlGlassPolicy.swift", "播放器控制玻璃（胶囊尺寸/圆角、拖动位移、动效与降动效、低模糊预算降级与透明度）"),
     "settings/update/AppUpdateMirrorUi.kt": ("Features/Settings/AppUpdateMirrorUiPolicy.swift", "更新镜像设置（镜像列表、选中项、自定义地址 http(s) 校验、测速与保存）"),
     "home/components/OfficialProgressiveTopBlur.kt": ("Features/Home/OfficialProgressiveTopBlurPolicy.swift", "官方渐进顶部模糊（Android 31+ RuntimeShader 门槛、起止比例与曲线、低性能降级为遮罩）"),
+    "video/OplusVideoCardTransition.kt": ("Features/Detail/OplusVideoCardTransitionPolicy.swift", "OPPO 旧无缝窗口协议适配（管理器存在性判定、view_seamless_open、卡片像素与几何提供、反射失败回退）"),
+    "audio/lyrics/LyricsNetworkProviders.kt": ("Features/Audio/LyricsNetworkProvidersPolicy.swift", "歌词网络源（网易云搜索 URL 关键词编码 title+artist、limit 10、候选解析与源优先级）"),
+    "home/subscription/SubscriptionBottomTabScreen.kt": ("Features/Home/SubscriptionBottomTabScreenPolicy.swift", "订阅底栏页（搜索/新建/文件夹/编辑/全已读/刷新动作、编辑模式多选与批量删除）"),
+    "onboarding/OnboardingScreen.kt": ("Features/Onboarding/OnboardingScreenPolicy.swift", "引导页六页主题与导航（跳过/返回/最后一页完成、底部导航栏内边距与动效降级）"),
+    "video/companion/CompanionInsightLoader.kt": ("Features/Detail/CompanionInsightLoaderPolicy.swift", "伴侣洞察加载（分段并发上限 4、内容过滤规则、账号作用域缓存与取消透传）"),
+    "video/ui/overlay/HotDanmakuBar.kt": ("Features/Detail/HotDanmakuBarPolicy.swift", "高能弹幕条（热门弹幕列表、当前项循环、收藏点赞切换、最大宽度与单行省略）"),
+    "settings/LiquidGlassScenePreference.kt": ("Features/Settings/LiquidGlassScenePreferencePolicy.swift", "液态玻璃场景偏好（逐场景开关、全局开关联动、有效状态与切换映射）"),
+    "video/ui/overlay/VideoPlayerProgressContent.kt": ("Features/Detail/VideoPlayerProgressContentPolicy.swift", "播放进度内容（当前/总时长/剩余文案、拖动进度预览、进度百分比与等宽数字）"),
+    "video/ui/section/VideoPlayerSubtitleControls.kt": ("Features/Detail/VideoPlayerSubtitleControlsPolicy.swift", "播放器字幕控制（自动偏好解析显示模式、可用性、字号档位、轨道标签与菜单入口）"),
+    "settings/SettingsDestinationCopy.kt": ("Features/Settings/SettingsDestinationCopyPolicy.swift", "设置目的地文案单一来源（分类入口、分组行与搜索索引共用标题与摘要）"),
+    "settings/ThemeHomePreview.kt": ("Features/Settings/ThemeHomePreviewPolicy.swift", "主题首页预览小卡（选中态、主题色采样、16:9 比例、圆角与无障碍描述）"),
+    "dynamic/components/DynamicCreateVoteDialog.kt": ("Features/Dynamic/DynamicCreateVoteDialogPolicy.swift", "创建动态投票（问题与 2..10 选项校验、多选开关、时长档位、选项增删与提交禁用）"),
 }
 
 FEATURE_AREA = {
