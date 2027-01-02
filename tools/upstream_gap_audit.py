@@ -2119,6 +2119,18 @@ VERIFIED_PORTS = {
     "search/TopicDetailScreen.kt": ("Features/Discover/TopicDetailScreenSpecPolicy.swift", "话题详情页（骨架/错误/空/列表四态判定、加载更多门控、头图 16:9 与底部安全区叠加、液态 dock 门控、双页签 ALL/HOT 与关注/发布按钮门控）"),
     "audio/bgm/BgmDetailScreen.kt": ("Features/Audio/BgmDetailScreenPolicy.swift", "BGM 详情页（评论 VM 键 bgm-comments-id、初始化键四元组、评论初始化四条件、表情包懒加载、草稿会话推进、分享文本、登录门控与三类页签）"),
     "video/ui/components/PlayerEpisodeMenu.kt": ("Features/Video/PlayerEpisodeMenuSpecPolicy.swift", "播放器选集菜单（三放置策略 ANCHOR_END/END_BOTTOM/CENTER、两个来源项与 w9v_part_list、页签角色 SECONDARY、反向排序与选中态语义、Popup 定位与关闭行为）"),
+    "home/components/HomeHeroCarousel.kt": ("Features/Home/HomeHeroCarouselSpecPolicy.swift", "首页主视觉轮播（共享元素转场锚点、弹簧按压反馈 0.97、横向 Pager 与指示点 8/6dp、自动播放 5000ms 暂停条件、封面解码与 crossfade 关闭、轮播循环与键盘/点击组合）"),
+    "bangumi/BangumiReviewScreen.kt": ("Features/Bangumi/BangumiReviewScreenPolicy.swift", "番剧评论页（LONG/SHORT 双列表与各自折叠进度、mediaId 排序表、缓存项 items/nextCursor/hasMore/count、默认排序 0、表头折叠比例公式、加载更多门控与空/错误条件）"),
+    "bangumi/BangumiViewModel.kt": ("Features/Bangumi/BangumiViewModelPolicy.swift", "番剧 ViewModel（五类状态密封态、显示模式默认 LIST、分页/刷新互斥与取消、搜索空词跳过、追番会话保持、时间线与详情态判定、错误回退 w15_load_failed）"),
+    "video/ui/components/UpPreviewSheet.kt": ("Features/Detail/UpPreviewSheetSpecPolicy.swift", "UP 预览弹层（关注二次确认、预测性返回、嵌套滚动表头折叠、网格键 index:bvid、标题 2 行、三态分支、底部安全区与 sheet 动效）"),
+    "home/components/SideBar.kt": ("Features/Home/SideBarPolicy.swift", "平板侧边导航栏（点击 LIGHT 触感与 300ms 防抖、展开判定与宽度 72/200dp、水波与壁纸保护色开关、指示器位移与颜色过渡、安全区左右）"),
+    "video/screen/VideoDetailTransitionPolicy.kt": ("Features/Detail/VideoDetailTransitionPolicySpec.swift", "详情转场策略（源路由归一比较、视觉资产消费与源 chrome 绘制条件、原生封面覆盖 >1px、强制仅封面返回、封面接管延迟 0ms 与深度 0.82、评论页签索引 1、穿透恒 false）"),
+    "settings/webdav/WebDavBackupScreen.kt": ("Features/Settings/WebDavBackupScreenPolicy.swift", "WebDAV 设置页（配置就绪 isComplete、三编辑模式、五文案键、忙碌禁用、作用域至少 1 项、列表空/错误条件、恢复与删除后刷新）"),
+    "dynamic/DynamicScreenStatePolicy.kt": ("Features/Dynamic/DynamicScreenStateSpecPolicy.swift", "动态页状态投影（不感兴趣 id 去重保留末 500、用户流与时间线投影判定、页签 1/2/3 过滤、顶部额外间距公式含 96dp 用户列保留、可见与屏蔽过滤）"),
+    "video/screen/AudioModeScreen.kt": ("Features/Detail/AudioModeScreenPolicy.swift", "听视频页（四播放模式标签键与中文兜底、液态模式控件仅原生玻璃、模式轮转顺序、PiP 宽高比、睡眠定时起止与剩余、进度比例与 15s 跳转）"),
+    "list/PersonalRecapScreen.kt": ("Features/Profile/PersonalRecapScreenPolicy.swift", "观看与阅读统计页（日期格式 yyyy.MM.dd、纪念短评过滤与按月分组、来源筛选片 ALL 前缀、完成率公式、三窗口键与三纪念类型、加载/错误/空态判定）"),
+    "settings/screen/MessageNotificationSettingsScreen.kt": ("Features/Settings/MessageNotificationSettingsScreenPolicy.swift", "消息通知设置页（权限请求两种来源、四条状态流与默认值、回前台重查权限、API33+ POST_NOTIFICATIONS、渠道模式与通知模式键、预览运行标志与保存失败提示）"),
+    "onboarding/FirstLaunchSetupScreen.kt": ("Features/Onboarding/FirstLaunchSetupScreenPolicy.swift", "首次启动配置页（分页索引与边界、下一步/上一步/完成判定、减动效 crossfade 替代滑动、步骤键含玻璃条件、30/31 动态取色门槛、草稿字段选项值与底部按钮 40/48dp）"),
 }
 
 FEATURE_AREA = {
