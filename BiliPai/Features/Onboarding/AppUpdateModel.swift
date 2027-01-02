@@ -24,14 +24,14 @@ final class AppUpdateModel: ObservableObject {
         result = nil
         latestURL = nil
         defer { checking = false }
-        guard let url = URL(string: "https://api.github.com/repos/Pedrol1908/BiliPai-iOS/releases/latest") else {
+        guard let url = URL(string: APP_UPDATE_RELEASES_API + "/latest") else {
             result = "更新地址无效"
             return
         }
         var req = URLRequest(url: url)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         req.setValue("BiliPai-iOS", forHTTPHeaderField: "User-Agent")
-        req.timeoutInterval = 15
+        req.timeoutInterval = Double(APP_UPDATE_CALL_TIMEOUT_MS) / 1000.0
         do {
             let (data, response) = try await URLSession.shared.data(for: req)
             guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
@@ -44,11 +44,13 @@ final class AppUpdateModel: ObservableObject {
                 return
             }
             if let html = json["html_url"] as? String { latestURL = URL(string: html) }
-            let latest = tag.trimmingCharacters(in: CharacterSet(charactersIn: "vV"))
-            if latest == currentVersion {
-                result = "已是最新版本 \(currentVersion)"
-            } else {
+            let latest = normalizeAppVersionTag(tag)
+            if isAppPrereleaseVersion(latest) {
+                result = "发现预发布版本 v\(latest)（当前 \(currentVersion)）"
+            } else if isRemoteAppVersionNewer(localVersion: currentVersion, remoteVersion: latest) {
                 result = "发现新版本 \(latest)（当前 \(currentVersion)）"
+            } else {
+                result = "已是最新版本 \(currentVersion)"
             }
         } catch {
             result = "检查更新失败：\(error.localizedDescription)"

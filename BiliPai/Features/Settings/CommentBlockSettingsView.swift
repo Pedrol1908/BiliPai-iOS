@@ -8,6 +8,13 @@ struct CommentBlockSettingsView: View {
     @State private var draft = ""
     @State private var hint: String?
 
+    /// 把页面状态归一为上游 `CommentBlockPreferenceSpec`（等级 0/1..10、@ 策略、规则统计与启用判定）。
+    private var preferenceSpec: CommentBlockPreferenceSpec {
+        let level = store.maxBlockedLevel <= 0 ? COMMENT_BLOCK_LEVEL_OFF : resolveCommentBlockLevelIncrease(current: store.maxBlockedLevel, delta: 0)
+        let ruleCount = CommentBlockRuleType.allCases.reduce(0) { $0 + store.entries(for: $1).count }
+        return resolveCommentBlockPreferenceSpec(level: level, mentionMode: String(store.mentionMode), ruleType: editingType.title, ruleCount: ruleCount)
+    }
+
     var body: some View {
         Form {
             Section("总开关") {
@@ -78,7 +85,7 @@ struct CommentBlockSettingsView: View {
                 }
             }
             Section {
-                Text("规则仅在本机生效，用于过滤评论列表与楼中楼；与 JS 插件过滤同时生效。")
+                Text(preferenceSpec.isEnabled ? "规则仅在本机生效，用于过滤评论列表与楼中楼；与 JS 插件过滤同时生效。" : "当前未启用任何屏蔽条件（等级屏蔽关闭且规则为空）。")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }

@@ -77,27 +77,66 @@ def main():
             for d in refs.get(f, ()):
                 if d not in reachable:
                     reachable.add(d); changed = True
+    REGISTRY_FILE = 'App/PolicyIntegrationRegistry.swift'
+    business_app = [f for f in app_files if f != REGISTRY_FILE]
+    business_reachable = set(business_app)
+    changed = True
+    while changed:
+        changed = False
+        for f in list(business_reachable):
+            for d in refs.get(f, ()):
+                if d == REGISTRY_FILE:
+                    continue
+                if d not in business_reachable:
+                    business_reachable.add(d); changed = True
+    # 函数调用检测：某个策略文件声明的函数是否在业务 App 文件中以 name(...) 形式被调用
+    func_symbols = {}
+    for f in all_files:
+        fs = set()
+        for line in texts[f].splitlines():
+            s = line.lstrip()
+            if s.startswith('func '):
+                m = re.match(r'func\s+([A-Za-z_][A-Za-z0-9_]*)', s)
+                if m: fs.add(m.group(1))
+        func_symbols[f] = fs
+    called_identifiers = set()
+    for f in business_app:
+        called_identifiers.update(re.findall(r'([A-Za-z_][A-Za-z0-9_]*)\s*\(', texts[f]))
+    called_funcs = set()
+    for f, fs in func_symbols.items():
+        called_funcs.update(fn for fn in fs if fn in called_identifiers)
     app_direct = collections.defaultdict(set)
-    for f in app_files:
+    for f in business_app:
         for d in refs.get(f, ()):
             if d in verified_files:
                 app_direct[d].add(f)
     out_rows = []
     wired = []
+    business_wired = []
+    called_files = []
     for r in verified:
         f = r['swift_counterpart']
         is_wired = f in reachable
+        is_business = f in business_reachable
         direct_app = sorted(app_direct.get(f, ()))
+        called = sorted(fn for fn in func_symbols.get(f, ()) if fn in called_funcs)
         out_rows.append({
             'upstream_file': r['upstream_file'],
             'swift_counterpart': f,
             'declared_symbol_count': len(symbols.get(f, ())),
             'call_site_verified': 'yes' if is_wired else 'no',
+            'business_wired': 'yes' if is_business else 'no',
+            'called_function_count': len(called),
+            'called_functions': ';'.join(called),
             'direct_app_file_count': len(direct_app),
             'direct_app_files': ';'.join(direct_app),
         })
         if is_wired:
             wired.append((r['upstream_file'], f, len(direct_app)))
+        if is_business:
+            business_wired.append(f)
+        if called:
+            called_files.append((f, called))
     csv_path = os.path.join(out_dir, 'call_site_status.csv')
     with open(csv_path, 'w', encoding='utf-8-sig', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(out_rows[0].keys()))
@@ -110,8 +149,10 @@ def main():
     md.append('> 在文件级 `ported_verified` 基础上，进一步检查策略文件是否被真实 App 文件（205 个非策略文件）直接或经策略链传递引用。仅表示静态可达，不等于运行时已验证。')
     md.append('')
     md.append(f'- 已核销策略文件总数：**{total}**')
-    md.append(f'- 调用点已接通（可达自 App 文件）：**{wired_n}**')
-    md.append(f'- 仍为仅策略文件（App 未引用/被整模块优化剥离）：**{total - wired_n}**')
+    md.append(f'- 调用点已接通（可达自 App 文件，含注册表）：**{wired_n}**')
+    md.append(f'- 仍为仅策略文件：**{total - wired_n}**')
+    md.append(f'- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**{len(business_wired)}**')
+    md.append(f'- 业务 App 中直接调用策略函数的文件：**{len(called_files)}** 个策略文件有函数被 `name(...)` 调用')
     md.append(f'- 真实 App 文件数：**{len(app_files)}**')
     md.append('')
     md.append('## 已接通调用点的策略文件')
@@ -123,7 +164,7 @@ def main():
     md.append('')
     with open(os.path.join(out_dir, 'CALL_SITE_REPORT.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(md) + '\n')
-    print(f'total_verified={total} call_site_wired={wired_n} policy_only={total - wired_n} app_files={len(app_files)}')
+    print(f'total_verified={total} call_site_wired={wired_n} policy_only={total - wired_n} business_wired={len(business_wired)} called_files={len(called_files)} app_files={len(app_files)}')
     print('wired files:')
     for up, f, n in sorted(wired):
         print('  ', f, '<=', n, 'app files')

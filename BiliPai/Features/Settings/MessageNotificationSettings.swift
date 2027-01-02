@@ -34,6 +34,15 @@ final class NotificationSettingsStore: ObservableObject {
         }
     }
 
+    /// 通知模式归一（沿用设置页 "timely"/"batch" 文案，映射到策略层 `MessageNotificationModeSpec`）。
+    var resolvedModeSpec: MessageNotificationModeSpec {
+        switch mode {
+        case "timely": return resolveMessageNotificationModeSpec(raw: MessageNotificationModeSpec.moreTimely.rawValue)
+        case "batch": return resolveMessageNotificationModeSpec(raw: MessageNotificationModeSpec.powerSaving.rawValue)
+        default: return resolveMessageNotificationModeSpec(raw: mode)
+        }
+    }
+
     func reload() {
         let u = UserDefaults.standard
         enabled = u.object(forKey: "bilipai.notify.enabled") as? Bool ?? false
@@ -64,7 +73,7 @@ struct MessageNotificationSettingsView: View {
                 }
                 if authStatus == .notDetermined {
                     Button("请求通知权限") { Task { await requestPermission() } }
-                } else if authStatus == .denied {
+                } else if shouldOpenSystemNotificationSettingsSpec(permissionRowClick: authStatus == .denied) {
                     Button("前往系统设置开启") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                     }
@@ -82,7 +91,7 @@ struct MessageNotificationSettingsView: View {
                 }
                 .pickerStyle(.segmented)
                 .disabled(!store.enabled)
-                Text(store.mode == "batch" ? "定时汇总：集中推送未读消息摘要。" : "及时通知：收到消息后尽快提醒。")
+                Text(store.resolvedModeSpec == .powerSaving ? "定时汇总：集中推送未读消息摘要。" : "及时通知：收到消息后尽快提醒。")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("通知范围") {
