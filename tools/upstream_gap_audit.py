@@ -1399,6 +1399,18 @@ VERIFIED_PORTS = {
     "home/components/cards/VideoCardCoverMetadataLayout.kt": ("Features/Home/VideoCardCoverMetadataLayoutPolicy.swift", "封面元数据布局（先测统计宽度决定单行/两行；时长靠右或下移不重叠）"),
     "video/ui/components/PlayerDetailPanelMotion.kt": ("Features/Detail/PlayerDetailPanelMotionPolicy.swift", "详情面板拖拽与返回手势（进度映射、预测性返回兼容、键盘返回拦截、动效开关）"),
     "video/ui/components/AnimatedGesturePercentText.kt": ("Features/Detail/AnimatedGesturePercentTextPolicy.swift", "手势百分比文本动效（0..100 增减方向判定、触感、上下滑入淡出与弹簧）"),
+    "message/ChatSettingsScreen.kt": ("Features/Message/ChatSettingsScreenPolicy.swift", "聊天设置页（按 talkerId 加载用户与会话控制信息、离开清理错误、屏蔽/拦截确认与返回）"),
+    "download/DownloadDanmakuAssetService.kt": ("Features/Download/DownloadDanmakuAssetServicePolicy.swift", "下载弹幕资产（本地弹幕清单字段、标准/特殊分片拆分、分片数解析、强制重下与结果路径）"),
+    "video/ui/components/ReplyRichTextGestures.kt": ("Features/Detail/ReplyRichTextGesturesPolicy.swift", "评论富文本点击（剥离 LinkAnnotation 避免触控扩展区吞点击，保留基础样式；链接命中按范围判定）"),
+    "video/VideoDetailOpeningSeed.kt": ("Features/Detail/VideoDetailOpeningSeedPolicy.swift", "详情开场种子（复用整卡像素但播放器只读封面区域；标题/信息面仅属窗口转场；bvid 与点击时间窗口匹配）"),
+    "plugin/GamepadControlPlugin.kt": ("Features/Plugin/GamepadControlPluginPolicy.swift", "多型号手柄全局操控插件（Xbox/PS/Switch/通用、隐藏键位显示、虚拟光标、自定义映射与配置互斥）"),
+    "nearby/NearbyDiscovery.kt": ("Features/Discover/NearbyDiscoveryPolicy.swift", "附近设备 NSD 发现（仅提供候选地址、连接时校验 TLS 身份、世代队列逐个解析、关闭停止）"),
+    "plugin/bpx/BpxPlayerControlHost.kt": ("Features/Plugin/BpxPlayerControlHostPolicy.swift", "BPX 播放器控制宿主（仅启用中的 v2 js player.control 扩展；按扩展冷却、派发节流与结果消息）"),
+    "video/screen/VideoDetailRenderContracts.kt": ("Features/Detail/VideoDetailRenderContractsPolicy.swift", "详情渲染动作契约（清晰度、重载、CDN 切换/探测、音频模式、睡眠定时、切集意图与续播提示）"),
+    "settings/AppearanceRecipeDialog.kt": ("Features/Settings/AppearanceRecipeDialogPolicy.swift", "外观配方应用确认弹窗（配方预览主题、已应用禁用、内容滚动与对话框布局策略）"),
+    "video/ui/components/TwoFingerSpeedFeedbackOverlay.kt": ("Features/Detail/TwoFingerSpeedFeedbackOverlayPolicy.swift", "双指倍速手势反馈浮层（目标倍速标签、快进/快退方向、缩放淡入淡出、玻璃圆角与最大宽度）"),
+    "settings/WallpaperPaletteEditor.kt": ("Features/Settings/WallpaperPaletteEditorPolicy.swift", "壁纸取色调色板编辑（按色彩角色覆盖、十六进制文本、亮度前景判定、恢复默认）"),
+    "settings/ui/MaterialAboutContent.kt": ("Features/Settings/MaterialAboutContentPolicy.swift", "Material 关于页（版本号与复制、开源许可/项目主页入口、圆形图标与自适应宽度）"),
 }
 
 FEATURE_AREA = {
