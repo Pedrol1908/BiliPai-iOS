@@ -1351,6 +1351,18 @@ VERIFIED_PORTS = {
     "space/SpaceRealNameDialog.kt": ("Features/Discover/SpaceRealNameDialogPolicy.swift", "空间实名认证弹窗（从 bilibili://space/realname/<mid> 解析 ID，类型回退与加载状态）"),
     "home/components/cards/HorizontalVideoCardStats.kt": ("Features/Home/HorizontalVideoCardStatsPolicy.swift", "横向视频卡数据行（播放/字幕图标、FlowRow 自适应换行、文本测量缓存按字体密度方向取键）"),
     "video/ui/components/CollectionRow.kt": ("Features/Detail/CollectionRowPolicy.swift", "视频合集展示行（合集名、当前集/总集数、播放中标记、沉浸式；按 bvid 或 cid 定位）"),
+    "live/components/LiveVotePanel.kt": ("Features/Live/LiveVotePanelPolicy.swift", "直播投票面板（选项票数百分比取整、总票数 0 时全 0、结束状态、我的已投选项）"),
+    "download/DownloadQualityDialog.kt": ("Features/Download/DownloadQualityDialogPolicy.swift", "下载清晰度选择弹窗（VIP 清晰度判定、选项选中与确认回传）"),
+    "settings/screen/SettingsSearchHistorySection.kt": ("Features/Settings/SettingsSearchHistorySectionPolicy.swift", "设置搜索历史区（12 个快捷主题、历史去重上限、单条移除与清空、点击回填查询）"),
+    "share/ShareImagePreviewContainer.kt": ("Features/Detail/ShareImagePreviewContainerPolicy.swift", "分享图片预览容器（锚点相对边界、双页进度矩形插值、点击收起、裁切到视口）"),
+    "video/screen/StackedPlayerViewport.kt": ("Features/Detail/StackedPlayerViewportPolicy.swift", "平板详情堆叠播放器视口（折叠状态、暂停/全屏或画中画、嵌套滚动、动效门控）"),
+    "home/components/GlassGravitySensor.kt": ("Features/Home/GlassGravitySensorPolicy.swift", "玻璃重力高光方位量化（3° 一档 120 档、投影不足回退正上方、共享订阅引用计数）"),
+    "plugin/googlecast/GoogleCastPlaybackController.kt": ("Features/Plugin/GoogleCastPlaybackControllerPolicy.swift", "投屏播放状态轮询（500ms 一次、远端媒体缺失宽限 10s 共 20 次；无远端客户端即停）"),
+    "video/ui/section/VideoDanmakuRenderSurface.kt": ("Features/Detail/VideoDanmakuRenderSurfacePolicy.swift", "弹幕渲染表面规格（被动覆盖层、视口、全屏字号、暂停保留帧、亮度、目标帧率、可见性）"),
+    "video/ui/components/Anime4KSettingsUi.kt": ("Features/Detail/Anime4KSettingsUiPolicy.swift", "Anime4K 画质增强设置（算法选项、预设标签、FSR 锐度滑杆步数取整、旁路原因提示）"),
+    "nearby/NearbyDuplexConnection.kt": ("Features/Discover/NearbyDuplexConnectionPolicy.swift", "附近设备双工连接（单一 TLS 流双向请求、读循环不等待确认、写互斥、超时与关闭清理）"),
+    "home/components/cards/VideoRecommendationBadge.kt": ("Features/Home/VideoRecommendationBadgePolicy.swift", "视频卡内联强调标签（浅底圆角、单行省略、最大宽度；统一点赞/推荐理由与已关注形态）"),
+    "home/HomeFeedReturnEffects.kt": ("Features/Home/HomeFeedReturnEffectsPolicy.swift", "首页 feed 返回效果（离开顶层冻结锚点且不覆盖已同步快照；返回后重新对齐 Pager 与锚点）"),
 }
 
 FEATURE_AREA = {
