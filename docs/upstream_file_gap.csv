@@ -138,7 +138,7 @@ bangumi,bangumi/BangumiEntryNavigation.kt,478,ported_verified,Features/Bangumi/B
 bangumi,bangumi/BangumiHubBlurPolicy.kt,1161,ported_verified,Features/Bangumi/BangumiHubBlurPolicy.swift,Features/Bangumi,,追番 Hub 顶栏/底栏磨砂捕获时机（骨架屏分支不捕获）
 bangumi,bangumi/BangumiHubContent.kt,76657,ported_verified,Features/Bangumi/BangumiHubContentPolicy.swift,Features/Bangumi,,番剧中心（海报 0.75 宽高比、网格滚动三元组编解码与频道 pager 初始/切换判定）
 bangumi,bangumi/BangumiHubSkeletons.kt,10410,ported_verified,Features/Bangumi/BangumiHubSkeletonsPolicy.swift,Features/Bangumi,,番剧中心骨架（横幅、标签行、网格卡片数与标题行、静态占位块）
-bangumi,bangumi/BangumiHubViewModel.kt,42119,name_match_candidate,Features/Bangumi/BangumiHubPolicy.swift,Features/Bangumi,,stem 文件名/词干匹配；仅作候选，未逐行核验
+bangumi,bangumi/BangumiHubViewModel.kt,42119,ported_verified,Features/Bangumi/BangumiHubViewModelPolicy.swift,Features/Bangumi,,番剧中心 ViewModel（六类分页/主页/索引/追番管理/搜索状态、频道与分类映射 BANGUMI/CINEMA_ALL、分页守卫与页码递增、账号代数重置、搜索页回溯、追番选择与变更门控）
 bangumi,bangumi/BangumiPlayerFactory.kt,1564,ported_verified,Features/Bangumi/BangumiPlayerFactoryPolicy.swift,Features/Bangumi,,番剧播放器工厂（主线程 Looper、扩展渲染 ON、音频渲染器/解码偏好/诊断、动态调度与主线程绑定）
 bangumi,bangumi/BangumiPlayerOverlayPolicy.kt,9875,ported_verified,Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,,番剧播放浮层：快进 90s、画质标签/选项、选集分页、待播态与控制栏/进度保存门控
 bangumi,bangumi/BangumiPlayerScreen.kt,124704,name_match_candidate,Features/Bangumi/BangumiPlayerFactoryPolicy.swift;Features/Bangumi/BangumiPlayerOverlayHostPolicy.swift;Features/Bangumi/BangumiPlayerOverlayPolicy.swift,Features/Bangumi,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -188,7 +188,7 @@ cast,cast/SsdpDiscovery.kt,12897,ported_verified,Features/Plugin/SsdpDiscoveryPo
 cast,cast/SsdpLocalNetworkPolicy.kt,3647,ported_verified,Features/Settings/SsdpLocalNetworkPolicy.swift,系统 AirPlay/ShareSheet（无独立投屏实现）,android_media,SSDP/DLNA 本地网络评分、候选绑定选择与发现消息判定
 category,category/CategoryScreen.kt,23058,ported_verified,Features/Category/CategoryScreenSpecPolicy.swift,Features/Category,android_compose_ui,分区视频页（LRU 4 分类缓存、同 tid 跳过门控、刷新页码重置、请求拦截组合条件、generation 递增、空态与错误判定、骨架条件）
 comment,comment/CommentDetailScreen.kt,14654,ported_verified,Features/Comment/CommentDetailScreenPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,android_compose_ui,评论详情页（根评论定位、加载错误态、浏览器打开链接、返回处理与子回复计数）
-comment,comment/CommentDetailViewModel.kt,41218,name_match_candidate,Features/Comment/CommentDetailScreenPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,stem 文件名/词干匹配；仅作候选，未逐行核验
+comment,comment/CommentDetailViewModel.kt,41218,ported_verified,Features/Comment/CommentDetailViewModelPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,评论详情 ViewModel（子回复过滤/排序/分页、点赞与点踩集合、输入与草稿与发送态、风控检查门控 oid/rpid>0 与参数、发送后按会话合并与总数回写、不可用楼层判定）
 comment,comment/CommentLikeFeedback.kt,2114,ported_verified,Features/Comment/CommentLikeFeedbackPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,失败始终提示、成功按提示条开关显示；已接入 CommentModel.toggleLike、评论页提示与评论屏蔽设置开关
 comment,comment/CommentPagingSession.kt,3207,ported_verified,Features/Detail/CommentPagingPolicy.swift,Features/Comment + BiliAPI+CommentTranslate,,评论分页请求推进、防环与分页状态发布
 comment,comment/SentCommentReplyStore.kt,6491,ported_verified,Features/Detail/SentCommentReplyStore.swift,Features/Comment + BiliAPI+CommentTranslate,,按评论主体暂存已发送根评论/楼中楼预览、计数与删除/反应合并
@@ -593,7 +593,7 @@ list,list/CommonListScreen.kt,304373,ported_verified,Features/Profile/CommonList
 list,list/CommonListSearchPolicy.kt,816,ported_verified,Features/Home/CommonListSearchPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,列表视频按标题/UP 主过滤与空结果继续加载条件
 list,list/CommonListVideoNavigationPolicy.kt,1304,ported_verified,Features/Profile/CommonListVideoNavigationPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表视频点击 lookupKey/bvid/cid/封面/竖屏导航请求解析
 list,list/FavoriteCategoryPolicy.kt,3901,ported_verified,Features/Profile/FavoriteCategoryPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,收藏分区列数/批量选择/原生页面/搜索范围与卡片形态
-list,list/FavoriteCategoryScreen.kt,49743,name_match_candidate,Features/Profile/FavoriteCategoryPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+list,list/FavoriteCategoryScreen.kt,49743,ported_verified,Features/Profile/FavoriteCategoryScreenPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,收藏分类页（瀑布流列数与 16:9 封面、长按进多选与批量删除/移动门控、分页游标与加载更多、分区键与状态恢复键、空/错误判定与工具条显隐）
 list,list/FavoriteCollectionPolicy.kt,10762,ported_verified,Features/Discover/FavoriteCollectionPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,收藏夹路由/媒体 ID/预览封面/标签、订阅夹合并去重、查询过滤与重试请求
 list,list/FavoriteCoverCropPolicy.kt,3740,ported_verified,Features/Profile/FavoriteCoverCropPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,收藏夹封面裁剪变换/裁剪矩形与回填封面优先级
 list,list/FavoriteDragSelection.kt,8808,ported_verified,Features/Discover/FavoriteDragSelectionPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,收藏夹拖动选择（锚点区间并集上次选区、反向恢复、边缘自动滚动阈值）
@@ -744,7 +744,7 @@ login,login/LoginPhonePolicy.kt,6892,ported_verified,Features/Login/LoginPhonePo
 login,login/LoginRiskPolicy.kt,3234,ported_verified,Features/Settings/LoginRiskPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,密码登录风控挑战识别、风控 URL 解析、安全中心短信与 OAuth 参数
 login,login/LoginScreen.kt,77182,ported_verified,Features/Login/LoginScreenPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,android_compose_ui,登录页（6 登录方式与传输开关、TV 扫码推荐理由与 Sms/Password 验证码请求类型）
 login,login/LoginUtils.kt,981,ported_verified,Features/Login/LoginUtils.swift,Features/Login + Features/Profile/QRLoginSheet,,Web 登录页布局优化注入 JS 常量
-login,login/LoginViewModel.kt,52574,name_match_candidate,Features/Login/LoginComponentsPolicy.swift;Features/Login/LoginScreenPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,stem 文件名/词干匹配；仅作候选，未逐行核验
+login,login/LoginViewModel.kt,52574,ported_verified,Features/Login/LoginViewModelPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,登录 ViewModel（13 种 LoginState、默认 Loading、默认 TV 二维码以取 access_token、轮询门控与扫码转态、密码登录 status=2 风险分流、验证码请求键与错误文案、512px 二维码与 1500ms 轮询间隔）
 login,login/OfficialQrAuthorizationContent.kt,7857,ported_verified,Features/Login/OfficialQrAuthorizationContentPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,官方扫码授权内容（状态分支、方形二维码比例、重试与取消、错误弹窗）
 login,login/OfficialQrAuthorizationService.kt,9282,ported_verified,Features/Login/OfficialQrAuthorizationServicePolicy.swift,Features/Login + Features/Profile/QRLoginSheet,android_service,官方扫码授权（会话仅比 sessData/csrf/mid、6 条错误、有效性/账号不一致/会话变化/缺 access_key/缺详情门控与 Web 码场景）
 login,login/OfficialQrAuthorizationViewModel.kt,5283,ported_verified,Features/Login/OfficialQrAuthorizationStatePolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,官方扫码授权（授权他机绝不登录本机；检查/授权中/成功/失败状态；地点不同提示）
@@ -763,7 +763,7 @@ message,message/ChatTimelinePolicy.kt,1665,ported_verified,Features/Message/Chat
 message,message/ChatViewModel.kt,30876,ported_verified,Features/Message/ChatViewModelPolicy.swift,Features/Message + Features/Share,,私信会话状态（图片 15MiB 上限、视频预览缓存 128 条、最小 seqno 与错误字段清洗）
 message,message/ForegroundMessageRefreshRequests.kt,1210,ported_verified,Features/Message/ForegroundMessageRefreshRequests.swift,Features/Message + Features/Share,android_service,前台消息刷新目标绑定/解绑、在途状态与身份匹配请求转交
 message,message/ForegroundMessageSync.kt,8850,ported_verified,Features/Message/ForegroundMessageSyncPolicy.swift,Features/Message + Features/Share,android_service,前台消息同步（前台 RESUMED 且窗口聚焦才轮询、按会话键过滤新私信、超时与失败重试）
-message,message/InboxScreen.kt,43747,name_match_candidate,Features/Message/InboxViewModelPolicy.swift,Features/Message + Features/Share,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+message,message/InboxScreen.kt,43747,ported_verified,Features/Message/InboxScreenPolicy.swift,Features/Message + Features/Share,android_compose_ui,私信收件箱（RESUMED 刷新、多选切换与删除门控、未读角标 99+、空/错误/刷新分支、顶部四入口键、BackHandler 退出多选、会话点击目标三元组）
 message,message/InboxSessionPaginationPolicy.kt,4382,ported_verified,Features/Message/InboxSessionPaginationPolicy.swift,Features/Message + Features/Share,,私信会话 key/排序去重/已读回执/游标推进与分页合并
 message,message/InboxUserInfoResolver.kt,4444,ported_verified,Features/Message/InboxUserInfoResolver.swift,Features/Message + Features/Share,,私信会话用户信息展示/拉取判定/缺失 mid 选择与合并
 message,message/InboxViewModel.kt,13961,ported_verified,Features/Message/InboxViewModelPolicy.swift,Features/Message + Features/Share,,消息收件箱状态（私信会话列表、未读汇总、IM 菜单项、账号隔离与已读本地扣减）
@@ -988,7 +988,7 @@ search,search/SearchTrendingViewModel.kt,2542,ported_verified,Features/Discover/
 search,search/SearchUiModels.kt,7857,ported_verified,Features/Discover/SearchUiModels.swift,Features/Discover,,搜索热词/联想模型、本地历史与远端联想合并、HTML 标记清理与紧凑计数格式化
 search,search/SearchVideoFilterPolicy.kt,10622,ported_verified,Features/Discover/SearchVideoFilterPolicy.swift,Features/Discover,,搜索视频筛选选项/分区/发布时间范围、时长选择与筛选条/类型标签滚动布局
 search,search/SearchVideoFilterSheet.kt,27201,ported_verified,Features/Discover/SearchVideoFilterSheetPolicy.swift,Features/Discover,android_compose_ui,搜索视频筛选（排序条 12dp 水平内边距与 4dp 底部、Miuix 紧凑高度与 40dp 最小高、平板居中判定、排序/时长/日期三组选项与重置）
-search,search/SearchViewModel.kt,49837,name_match_candidate,Features/Discover/SearchScreen.swift;Features/Discover/SearchScreenStatePolicy.swift,Features/Discover,,stem 文件名/词干匹配；仅作候选，未逐行核验
+search,search/SearchViewModel.kt,49837,ported_verified,Features/Discover/SearchViewModelPolicy.swift,Features/Discover,,搜索 ViewModel（提交词去空白、隐私模式不写历史、会话号递增与响应校验、类型/排序/时长键、视频合并键、建议延迟 300ms、错误回退与分页门控）
 search,search/TopicDetailScreen.kt,29517,ported_verified,Features/Discover/TopicDetailScreenSpecPolicy.swift,Features/Discover,android_compose_ui,话题详情页（骨架/错误/空/列表四态判定、加载更多门控、头图 16:9 与底部安全区叠加、液态 dock 门控、双页签 ALL/HOT 与关注/发布按钮门控）
 search,search/TopicDetailViewModel.kt,9754,ported_verified,Features/Discover/TopicDetailStatePolicy.swift,Features/Discover,,话题详情状态（详情/条目/偏移/是否更多/排序切换/发布中与错误；切换排序重置偏移重载）
 search,search/TopicDetailVisualPolicy.kt,1083,ported_verified,Features/Discover/TopicDetailVisualPolicy.swift,Features/Discover,,话题详情参与按钮样式/尺寸、排序控件宽度与骨架显示条件
@@ -1153,7 +1153,7 @@ settings,settings/screen/CustomPushSettingsScreen.kt,37118,ported_verified,Featu
 settings,settings/screen/DarkThemeSchedulePreference.kt,7044,ported_verified,Features/Settings/DarkThemeSchedulePreferencePolicy.swift,Features/Settings,,深色模式定时开关（起止时间、跨午夜区间判定、时间选择弹窗确认与 HH:mm 格式化）
 settings,settings/screen/FoldableUnfoldDiagnosticsSheet.kt,44306,ported_verified,Features/Settings/FoldableUnfoldDiagnosticsSheetPolicy.swift,Features/Settings,android_compose_ui,折叠屏诊断（cont/onChange/oneShot/special 模式、传感器摘要格式与探针结论判定）
 settings,settings/screen/FoldableUnfoldLivePreviewCard.kt,26785,ported_verified,Features/Settings/FoldableUnfoldLivePreviewCardPolicy.swift,Features/Settings,android_compose_ui,折叠屏铰链预览卡（初始 98°、Flat 判定、Flip 悬停区与手动形态优先）
-settings,settings/screen/GamepadControlSettingsScreen.kt,52135,name_match_candidate,Features/Settings/GamepadControlSettingsPolicy.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+settings,settings/screen/GamepadControlSettingsScreen.kt,52135,ported_verified,Features/Settings/GamepadControlSettingsScreenPolicy.swift,Features/Settings,android_compose_ui,手柄控制设置页（三模式与光标预览 64dp、冲突槽取首个与确认、自定义清除与全部重置、按键显示优先级与触发器组合、5s 捕获超时、四品牌配置档与作用域键）
 settings,settings/screen/IconSettingsScreen.kt,29418,ported_verified,Features/Settings/IconSettingsScreenPolicy.swift,Features/Settings,android_compose_ui,应用图标设置（9 图标键、容器色 30% 混色、主题图标与明暗 3D/雪未来变体资源）
 settings,settings/screen/JsonPluginEditorScreen.kt,12694,ported_verified,Features/Settings/JsonPluginEditorScreenPolicy.swift,Features/Settings,android_compose_ui,JSON 规则插件编辑页（规则列表、启停开关、删除确认、校验失败提示与导入导出）
 settings,settings/screen/JsonRuleSourceEditorScreen.kt,10693,ported_verified,Features/Settings/JsonRuleSourceEditorScreenPolicy.swift,Features/Settings,android_compose_ui,JSON 规则源码编辑页（源码校验、错误信息、脏状态、保存禁用与返回确认）
@@ -1457,12 +1457,12 @@ video,video/screen/VideoDetailInlineCollapseMotion.kt,6894,ported_verified,Featu
 video,video/screen/VideoDetailInlineCollapseState.kt,25636,ported_verified,Features/Detail/VideoDetailInlineCollapseStatePolicy.swift,Features/Detail + Features/Player + Features/Video,,详情内联折叠（120ms 信号空闲超时、评论隐藏暂停播放器开关与松手吸附）
 video,video/screen/VideoDetailInlineScrollRecovery.kt,1940,ported_verified,Features/Detail/VideoDetailInlineScrollRecovery.swift,Features/Detail + Features/Player + Features/Video,,全屏退出停止残留滚动与空闲半页错位修正
 video,video/screen/VideoDetailInputOverlayAdapter.kt,15453,ported_verified,Features/Detail/VideoDetailInputOverlayAdapterPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情输入浮层适配（状态栏内边距含隐藏场景、横竖屏、草稿发送与 IME 联动）
-video,video/screen/VideoDetailOverlayHost.kt,51082,name_match_candidate,Features/Detail/VideoDetailModel.swift;Features/Detail/VideoDetailView.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/screen/VideoDetailOverlayHost.kt,51082,ported_verified,Features/Detail/VideoDetailOverlayHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频详情覆盖层宿主（两页签 INTRO/COMMENTS、顶栏折叠 96dp 渐变范围、控制与锁屏门控、三态转场淡入滑入、长按倍速门控、亮度/音量手势分类、手势与面板高度比例）
 video,video/screen/VideoDetailParentUiSnapshot.kt,7363,ported_verified,Features/Detail/VideoDetailParentUiSnapshotPolicy.swift,Features/Detail + Features/Player + Features/Video,,推荐行锚点重排恢复、父页 UI 快照与嵌套返回导航释放门控
 video,video/screen/VideoDetailPhoneContent.kt,47952,ported_verified,Features/Detail/VideoDetailPhoneContentPolicy.swift,Features/Detail + Features/Player + Features/Video,,手机详情正文可见性（导航入场/返回预览保活、竖屏直达抑制与骨架交接规则）
 video,video/screen/VideoDetailPhoneInlineLayout.kt,55032,ported_verified,Features/Detail/VideoDetailPhoneInlineLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,手机详情内联布局（同父全屏条件与 player/backdrop/body 三槽位）
 video,video/screen/VideoDetailPlatformEffectsHost.kt,12672,ported_verified,Features/Detail/VideoDetailPlatformEffectsHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情平台效果宿主（画中画安全纵横比与 Android 26+ 门槛、系统栏图标明暗、屏幕常亮）
-video,video/screen/VideoDetailPlatformPolicy.kt,52877,name_match_candidate,Features/Detail/VideoDetailPlatformEffectsHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/screen/VideoDetailPlatformPolicy.kt,52877,ported_verified,Features/Detail/VideoDetailPlatformPolicy.swift,Features/Detail + Features/Player + Features/Video,,视频详情平台策略（共享元素形态 Book/Tabletop 排除与进入折叠后不再挂载、全屏保留播放位置 READY/BUFFERING、系统栏快照缺省回退与隐藏策略三态、方向请求与 API29 边到边）
 video,video/screen/VideoDetailPlaybackErrorNotice.kt,2459,ported_verified,Features/Detail/VideoDetailPlaybackErrorNoticePolicy.swift,Features/Detail + Features/Player + Features/Video,,播放错误重试按钮可用性与文案选择
 video,video/screen/VideoDetailPlaybackSessionEffects.kt,4803,ported_verified,Features/Detail/VideoDetailPlaybackEventPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器 Toast 路由（恢复提示/点赞公告/2 秒弹窗）与本地弹幕回执校验
 video,video/screen/VideoDetailPlayerSettingsOverlayAdapter.kt,5049,ported_verified,Features/Detail/VideoDetailPlayerSettingsOverlayPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情播放设置浮层适配（画质失败弹窗开关、诊断日志、全屏/竖屏/平板弹幕样式作用域）
@@ -1499,7 +1499,7 @@ video,video/share/VideoShareCoverService.kt,3345,ported_verified,Features/Detail
 video,video/share/VideoShareFeedbackEvents.kt,606,ported_verified,Features/Share/VideoShareFeedbackEvents.swift,Features/Detail + Features/Player + Features/Video,,视频分享准备完成反馈事件通知
 video,video/share/VideoShareMoreTargetsSheet.kt,8537,ported_verified,Features/Detail/VideoShareMoreTargetsSheetPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,视频分享更多目标面板（枚举可分享应用、排除自身、去重、导航栏内边距）
 video,video/share/VideoSharePolicy.kt,8593,ported_verified,Features/Share/VideoSharePolicy.swift,Features/Detail + Features/Player + Features/Video,,视频分享负载/文案/卡片文件名/元信息行/目标应用/Activity 候选评分与首选好友入口
-video,video/share/VideoShareSheet.kt,47223,name_match_candidate,Features/Share/VideoSharePolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/share/VideoShareSheet.kt,47223,ported_verified,Features/Share/VideoShareSheetPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,视频分享弹层（八分享目标键、分段控件玻璃/Miuix 判定、0.85 屏高、联系人上限 8 与全选、同时评论勾选、外部拖拽与 chooser 失败捕获、复制链接文案）
 video,video/share/VideoShareSheetMotion.kt,593,ported_verified,Features/Share/VideoShareSheetMotion.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,横屏宽屏视频分享使用侧边弹层
 video,video/share/VideoShareToDynamicDialog.kt,503,ported_verified,Features/Detail/VideoShareToDynamicDialogPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,视频分享到动态时的内容分享载荷映射、呈现覆盖与反馈事件
 video,video/share/VideoShareToFollowingDialog.kt,510,ported_verified,Features/Detail/VideoShareToFollowingDialogPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,视频分享给关注的人/私信好友的呈现覆盖与成功回调
@@ -1679,7 +1679,7 @@ video,video/ui/overlay/BottomControlBar.kt,40525,ported_verified,Features/Detail
 video,video/ui/overlay/BottomRightControls.kt,4823,ported_verified,Features/Player/BottomRightControlsSpecPolicy.swift,Features/Detail + Features/Player + Features/Video,,横屏右下控制组（倍速/画质/比例三按钮、菜单互斥与画质收起、TopStart/TopEnd 对齐与居中倍速菜单）
 video,video/ui/overlay/BottomRightControlsLayoutPolicy.kt,1526,ported_verified,Features/Player/BottomRightControlsLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,右下角控制区按 4 档宽度返回间距/偏移/圆角/字号/内边距
 video,video/ui/overlay/CenterPlaybackControl.kt,5847,ported_verified,Features/Detail/CenterPlaybackControlPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器中央播放/暂停控制（播放中显示暂停、暂停显示播放；圆形表面与淡入淡出）
-video,video/ui/overlay/CommandDanmakuOverlay.kt,48442,name_match_candidate,Features/Detail/CommandDanmakuOverlayState.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/ui/overlay/CommandDanmakuOverlay.kt,48442,ported_verified,Features/Detail/CommandDanmakuOverlayHostPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,指令弹幕覆盖层（五类卡片显隐、显示窗口与滑动过期、投票比例与选中高亮、5 星档位 2/4/6/8/10 阈值、位置比例钳制与最大宽 280dp、触摸消费）
 video,video/ui/overlay/CommandDanmakuOverlayState.kt,3267,ported_verified,Features/Detail/CommandDanmakuOverlayState.swift,Features/Detail + Features/Player + Features/Video,,互动弹幕投票/评分会话状态（已关闭、选择、提交中与评分汇总）
 video,video/ui/overlay/FineScrubbingGuide.kt,2365,ported_verified,Features/Detail/FineScrubbingGuide.swift,Features/Detail + Features/Player + Features/Video,,精细拖动首次引导进程内只展示一次（不持久化用户偏好）
 video,video/ui/overlay/FullscreenDoubleTapPolicy.kt,1733,ported_verified,Features/Detail/FullscreenDoubleTapPolicy.swift,Features/Detail + Features/Player + Features/Video,,全屏双击左右快退/快进/暂停动作与递增代次秒数提示事件
@@ -1744,7 +1744,7 @@ video,video/ui/overlay/VideoPlayerOverlayContracts.kt,27687,ported_verified,Feat
 video,video/ui/overlay/VideoPlayerOverlayProgressState.kt,4971,ported_verified,Features/Player/VideoPlayerOverlayProgressState.swift,Features/Detail + Features/Player + Features/Video,,播放器进度快照解析（结束态补齐时长）
 video,video/ui/overlay/VideoPlayerOverlayVisualPolicy.kt,7084,ported_verified,Features/Detail/VideoPlayerOverlayVisualPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器覆盖层按窗口宽度尺寸规格、竖屏精简/全屏模式与底部全屏按钮判定
 video,video/ui/overlay/VideoPlayerProgressContent.kt,11687,ported_verified,Features/Detail/VideoPlayerProgressContentPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放进度内容（当前/总时长/剩余文案、拖动进度预览、进度百分比与等宽数字）
-video,video/ui/overlay/VideoProgressBar.kt,50594,name_match_candidate,Features/Detail/VideoProgressBarLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
+video,video/ui/overlay/VideoProgressBar.kt,50594,ported_verified,Features/Detail/VideoProgressBarPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,视频进度条（触感 24/150ms、摆锤闲置 85ms 与摆角渐近公式、分段与高能峰脊、赞助区间高亮、缩略图气泡高度与偏移钳制、玻璃胶囊与皮肤着色）
 video,video/ui/overlay/VideoProgressBarLayoutPolicy.kt,3898,ported_verified,Features/Detail/VideoProgressBarLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,进度条按窗口宽度分段尺寸与预览区高度
 video,video/ui/overlay/VideoProgressScrubbingPolicy.kt,25646,ported_verified,Features/Detail/VideoProgressScrubbingPolicy.swift,Features/Detail + Features/Player + Features/Video,,进度条精准拖动（上滑阈值/4 倍精度）、相对拖动锚点、边界重锚与吸附点解析
 video,video/ui/overlay/ViewPointSegmentBar.kt,9959,ported_verified,Features/Detail/ViewPointSegmentBarSpecPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,章节分段条（15dp/10sp、灰底 0.45 与填充 0.48/0.74、播放头 1.5dp、分隔 2/1dp、点击换算章节命中与标签超宽等比缩放）

@@ -2131,6 +2131,18 @@ VERIFIED_PORTS = {
     "list/PersonalRecapScreen.kt": ("Features/Profile/PersonalRecapScreenPolicy.swift", "观看与阅读统计页（日期格式 yyyy.MM.dd、纪念短评过滤与按月分组、来源筛选片 ALL 前缀、完成率公式、三窗口键与三纪念类型、加载/错误/空态判定）"),
     "settings/screen/MessageNotificationSettingsScreen.kt": ("Features/Settings/MessageNotificationSettingsScreenPolicy.swift", "消息通知设置页（权限请求两种来源、四条状态流与默认值、回前台重查权限、API33+ POST_NOTIFICATIONS、渠道模式与通知模式键、预览运行标志与保存失败提示）"),
     "onboarding/FirstLaunchSetupScreen.kt": ("Features/Onboarding/FirstLaunchSetupScreenPolicy.swift", "首次启动配置页（分页索引与边界、下一步/上一步/完成判定、减动效 crossfade 替代滑动、步骤键含玻璃条件、30/31 动态取色门槛、草稿字段选项值与底部按钮 40/48dp）"),
+    "comment/CommentDetailViewModel.kt": ("Features/Comment/CommentDetailViewModelPolicy.swift", "评论详情 ViewModel（子回复过滤/排序/分页、点赞与点踩集合、输入与草稿与发送态、风控检查门控 oid/rpid>0 与参数、发送后按会话合并与总数回写、不可用楼层判定）"),
+    "bangumi/BangumiHubViewModel.kt": ("Features/Bangumi/BangumiHubViewModelPolicy.swift", "番剧中心 ViewModel（六类分页/主页/索引/追番管理/搜索状态、频道与分类映射 BANGUMI/CINEMA_ALL、分页守卫与页码递增、账号代数重置、搜索页回溯、追番选择与变更门控）"),
+    "message/InboxScreen.kt": ("Features/Message/InboxScreenPolicy.swift", "私信收件箱（RESUMED 刷新、多选切换与删除门控、未读角标 99+、空/错误/刷新分支、顶部四入口键、BackHandler 退出多选、会话点击目标三元组）"),
+    "video/share/VideoShareSheet.kt": ("Features/Share/VideoShareSheetPolicy.swift", "视频分享弹层（八分享目标键、分段控件玻璃/Miuix 判定、0.85 屏高、联系人上限 8 与全选、同时评论勾选、外部拖拽与 chooser 失败捕获、复制链接文案）"),
+    "video/ui/overlay/CommandDanmakuOverlay.kt": ("Features/Detail/CommandDanmakuOverlayHostPolicy.swift", "指令弹幕覆盖层（五类卡片显隐、显示窗口与滑动过期、投票比例与选中高亮、5 星档位 2/4/6/8/10 阈值、位置比例钳制与最大宽 280dp、触摸消费）"),
+    "list/FavoriteCategoryScreen.kt": ("Features/Profile/FavoriteCategoryScreenPolicy.swift", "收藏分类页（瀑布流列数与 16:9 封面、长按进多选与批量删除/移动门控、分页游标与加载更多、分区键与状态恢复键、空/错误判定与工具条显隐）"),
+    "search/SearchViewModel.kt": ("Features/Discover/SearchViewModelPolicy.swift", "搜索 ViewModel（提交词去空白、隐私模式不写历史、会话号递增与响应校验、类型/排序/时长键、视频合并键、建议延迟 300ms、错误回退与分页门控）"),
+    "video/ui/overlay/VideoProgressBar.kt": ("Features/Detail/VideoProgressBarPolicy.swift", "视频进度条（触感 24/150ms、摆锤闲置 85ms 与摆角渐近公式、分段与高能峰脊、赞助区间高亮、缩略图气泡高度与偏移钳制、玻璃胶囊与皮肤着色）"),
+    "video/screen/VideoDetailOverlayHost.kt": ("Features/Detail/VideoDetailOverlayHostPolicy.swift", "视频详情覆盖层宿主（两页签 INTRO/COMMENTS、顶栏折叠 96dp 渐变范围、控制与锁屏门控、三态转场淡入滑入、长按倍速门控、亮度/音量手势分类、手势与面板高度比例）"),
+    "settings/screen/GamepadControlSettingsScreen.kt": ("Features/Settings/GamepadControlSettingsScreenPolicy.swift", "手柄控制设置页（三模式与光标预览 64dp、冲突槽取首个与确认、自定义清除与全部重置、按键显示优先级与触发器组合、5s 捕获超时、四品牌配置档与作用域键）"),
+    "login/LoginViewModel.kt": ("Features/Login/LoginViewModelPolicy.swift", "登录 ViewModel（13 种 LoginState、默认 Loading、默认 TV 二维码以取 access_token、轮询门控与扫码转态、密码登录 status=2 风险分流、验证码请求键与错误文案、512px 二维码与 1500ms 轮询间隔）"),
+    "video/screen/VideoDetailPlatformPolicy.kt": ("Features/Detail/VideoDetailPlatformPolicy.swift", "视频详情平台策略（共享元素形态 Book/Tabletop 排除与进入折叠后不再挂载、全屏保留播放位置 READY/BUFFERING、系统栏快照缺省回退与隐藏策略三态、方向请求与 API29 边到边）"),
 }
 
 FEATURE_AREA = {
