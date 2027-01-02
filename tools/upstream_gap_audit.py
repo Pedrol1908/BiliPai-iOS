@@ -1879,6 +1879,18 @@ VERIFIED_PORTS = {
     "nearby/NearbyRemotePlaybackBanner.kt": ("Features/Discover/NearbyRemotePlaybackBannerPolicy.swift", "附近远端播放浮条（跳秒 1000/speed 钳制 400..1000ms、5 类浮条 key 与设备/媒体图标语义）"),
     "web/IsolatedWebBrowserActivity.kt": ("Features/Web/IsolatedWebBrowserActivityPolicy.swift", "隔离网页浏览器（10 位 handler 标志位组合、允许判定与目标回退动作）"),
     "settings/screen/ThemeSkinScreen.kt": ("Features/Settings/ThemeSkinScreenPolicy.swift", "主题皮肤管理页（FULL_SKIN 导入默认、导入预览/错误与删除/管理弹窗状态）"),
+    "plugin/LocalSponsorDetector.kt": ("Features/Plugin/LocalSponsorDetectorPolicy.swift", "本地空降检测（时间戳解析、5 类标签、评论 ±4s 聚类共识与 0.85/0.72/0.70 置信度 POI 标记）"),
+    "settings/AssistantIntelligentUi.kt": ("Features/Settings/AssistantIntelligentUiPolicy.swift", "助手智能 UI 规范（<=6000 字符、8 项上限、7 动作类型、bvid 正则、色调同义词与 7 类默认标题）"),
+    "video/screen/VideoDetailReturnMediaLayout.kt": ("Features/Detail/VideoDetailReturnMediaLayoutPolicy.swift", "详情返回媒体布局（(morphDepth-0.9)/0.1 顶内边距、堆叠信息顶、槽位交接平移与 cover 变换）"),
+    "download/FeedBatchDownload.kt": ("Features/Download/FeedBatchDownloadPolicy.swift", "信息流批量下载（BV 开头且非番剧/图集/剧集才可批量、失败项与报告结构）"),
+    "settings/ui/CacheClearAnimation.kt": ("Features/Settings/CacheClearAnimationPolicy.swift", "缓存清理进度（已完成/总数钳制、完成标记、释放容量与正在准备清理文案）"),
+    "nearby/NearbySendStageOverlay.kt": ("Features/Discover/NearbySendStageOverlayPolicy.swift", "接力发送舞台（0.62 柔和区橡皮筋、甩动触发、210..310ms 收束、360ms 按钮蓄力与 7% 胶囊回弹）"),
+    "home/components/VideoPreviewDialog.kt": ("Features/Detail/VideoPreviewDialogPolicy.swift", "视频长按预览弹窗（封面保存门控、屏蔽 UP mid>0 与仅本地/本地+远端两模式）"),
+    "audio/screen/Music3DCoverFlow.kt": ("Features/Audio/Music3DCoverFlowPolicy.swift", "3D 封面流（拖动目标四舍五入与右到左翻转、预览位移与点击目标归位）"),
+    "home/components/BottomBarLiquidSegmentedControl.kt": ("Features/Home/BottomBarLiquidSegmentedControlPolicy.swift", "底栏液态分段控件（58dp 高、1.6..3.2 指示器比、4dp 内缩、禁用 0.42 透明度与拖动/扫过判定）"),
+    "anime4k/gl/Anime4KPipelineRenderer.kt": ("Features/Player/Anime4KPipelineRendererPolicy.swift", "Anime4K GL 渲染管线计划（9 属性程序句柄、FBO 步骤链尺寸与程序缓存键）"),
+    "settings/screen/FoldableUnfoldDiagnosticsSheet.kt": ("Features/Settings/FoldableUnfoldDiagnosticsSheetPolicy.swift", "折叠屏诊断（cont/onChange/oneShot/special 模式、传感器摘要格式与探针结论判定）"),
+    "home/components/LiquidGlassSideBar.kt": ("Features/Home/LiquidGlassSideBarPolicy.swift", "液态玻璃侧栏（选中索引钳制、横纵向判定与指示器中心比例）"),
 }
 
 FEATURE_AREA = {
