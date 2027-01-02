@@ -1123,6 +1123,18 @@ VERIFIED_PORTS = {
     "video/screen/VideoDetailEntryWorkHandoff.kt": ("Features/Detail/VideoDetailEntryWorkHandoffPolicy.swift", "转场后按帧错峰放行播放/评论/推荐；评论与推荐不等待视频首帧"),
     "nearby/NearbyIdentity.kt": ("Features/Live/NearbyIdentityPolicy.swift", "设备独立 EC 身份参数、配对码指纹与证书信任校验"),
     "video/player/AudioModePlaybackDiagnostics.kt": ("Features/Player/AudioModePlaybackDiagnosticsPolicy.swift", "音频模式播放诊断格式与事件日志字段拼装"),
+    "video/ui/components/DanmakuSettingsPanelAppearance.kt": ("Features/Detail/DanmakuSettingsPanelAppearancePolicy.swift", "弹幕设置面板表面/文字/强调色 token 解析"),
+    "plugin/TodayWatchControls.kt": ("Features/Live/TodayWatchControls.swift", "今日推荐插件宿主侧配置控制（模式/折叠/推荐策略）"),
+    "video/screen/VideoDetailCommentStateScope.kt": ("Features/Detail/VideoDetailCommentStateGate.swift", "仅当评论区 surface 已挂载时才读取完整评论/楼中楼载荷"),
+    "plugin/GamepadControlSettings.kt": ("Features/Settings/GamepadControlSettingsPolicy.swift", "插件中心复用「设置 → 手柄控制」完整设置体，主开关由设置页统一管理"),
+    "video/ui/components/PlayerPanelPopupBackHandler.kt": ("Features/Detail/PlayerPanelPopupBackHandlerPolicy.swift", "播放器与其他独立弹窗共用当前窗口的返回手势回调注册与清理"),
+    "plugin/CdnTransferControls.kt": ("Features/Plugin/CdnTransferControls.swift", "CDN 传输插件宿主控制（并行下载开关/加速模式/镜像池/并发/蜂窝网络许可）"),
+    "dynamic/DynamicSidebarAvatarPrefetch.kt": ("Features/Dynamic/DynamicSidebarAvatarPrefetchPolicy.swift", "关注侧栏可见用户相邻头像预取（空可见身份不发起预取）"),
+    "home/components/cards/VideoCardCoverDurationText.kt": ("Features/Home/VideoCardCoverDurationTextPolicy.swift", "封面时长叠字样式（白字+柔和阴影，无黑底胶囊）"),
+    "settings/screen/SettingsCategoryBreadcrumb.kt": ("Features/Settings/SettingsCategoryBreadcrumbPolicy.swift", "Miuix 设置分类面包屑（设置 / 分类标题），仅 Miuix 风格显示"),
+    "video/screen/VideoOnlineCountVisibilityEffect.kt": ("Features/Detail/VideoOnlineCountVisibilityPolicy.swift", "详情/竖屏页分别持有在线人数可见消费者，保留页退出不撤销当前页需求"),
+    "plugin/ContentFilterHistoryPreference.kt": ("Features/Plugin/ContentFilterHistoryPreferencePolicy.swift", "已过滤内容历史入口标题/副标题/路由与导航容器跳转语义"),
+    "video/ui/overlay/PlayerControlSizing.kt": ("Features/Detail/PlayerControlSizingPolicy.swift", "播放器控件垂直点击扩展限制在 chrome 槽位内，水平触控策略不变"),
 }
 
 FEATURE_AREA = {
