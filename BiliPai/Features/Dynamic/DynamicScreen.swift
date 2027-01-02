@@ -423,10 +423,6 @@ struct DynamicScreen: View {
     }
 
     private static func relativeTime(_ ts: Int) -> String {
-        let delta = Int(Date().timeIntervalSince1970) - ts
-        if delta < 60 { return "刚刚" }
-        if delta < 3600 { return "\(delta / 60)分钟前" }
-        if delta < 86400 { return "\(delta / 3600)小时前" }
-        return "\(delta / 86400)天前"
+        DynamicTimePolicy.formatPublishTime(timestampSeconds: ts)
     }
 }
