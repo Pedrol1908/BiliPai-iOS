@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**66**
-- 业务 App 中直接调用策略函数的文件：**98** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**69**
+- 业务 App 中直接调用策略函数的文件：**99** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -1758,7 +1758,7 @@
 | `video/ui/overlay/VideoPlayerOverlayProgressState.kt` | `Features/Player/VideoPlayerOverlayProgressState.swift` | 0 |
 | `video/ui/overlay/VideoPlayerOverlayVisualPolicy.kt` | `Features/Detail/VideoPlayerOverlayVisualPolicy.swift` | 0 |
 | `video/ui/overlay/VideoPlayerProgressContent.kt` | `Features/Detail/VideoPlayerProgressContentPolicy.swift` | 0 |
-| `video/ui/overlay/VideoProgressBar.kt` | `Features/Detail/VideoProgressBarPolicy.swift` | 0 |
+| `video/ui/overlay/VideoProgressBar.kt` | `Features/Detail/VideoProgressBarPolicy.swift` | 1 |
 | `video/ui/overlay/VideoProgressBarLayoutPolicy.kt` | `Features/Detail/VideoProgressBarLayoutPolicy.swift` | 0 |
 | `video/ui/overlay/VideoProgressScrubbingPolicy.kt` | `Features/Detail/VideoProgressScrubbingPolicy.swift` | 0 |
 | `video/ui/overlay/ViewPointSegmentBar.kt` | `Features/Detail/ViewPointSegmentBarSpecPolicy.swift` | 0 |

@@ -96,4 +96,11 @@
   - `HapticScenePreferencePolicy.swift` → `Features/Settings/HapticSettings.swift`：`resolveHapticScenePreferenceSpec`（场景有效开关）、`resolveHapticSceneToggle`（`setScene`）、`resolveHapticScenesEffective`（`effectiveScenes`）。
   - `MessageNotificationSettingsStorePolicy.swift` / `MessageNotificationSettingsScreenPolicy.swift` → `Features/Settings/MessageNotificationSettings.swift`：`resolveMessageNotificationModeSpec`（`resolvedModeSpec`）、`shouldOpenSystemNotificationSettingsSpec`（跳转系统设置按钮门控）。
   - `CommentBlockPreferencePolicy.swift` → `Features/Settings/CommentBlockSettingsView.swift`：`resolveCommentBlockLevelIncrease`、`resolveCommentBlockPreferenceSpec`（启用判定与规则统计）。
-- 目前 `called_function_count > 0` 的策略文件共 19 个（含上述与第一批 6 个模块）。
+- 目前 `business_wired = 69`，`called_function_count > 0` 的策略文件约 99 个（含误报，仅作趋势指标）。
+
+### 第三批（播放/弹幕）业务接线（提交 `452d532` / `fa164bf`）
+
+- `DanmakuExportCodecPolicy.swift` → `Features/Player/DanmakuExportCodec.swift`：XML 导出改用 `DANMAKU_XML_CHAT_SERVER`、`resolveDanmakuExportTimeSecondsSpec`、`resolveDanmakuXmlModeSpec`、`resolveDanmakuRgb24Spec`、`resolveDanmakuUserHashSpec`、`escapeDanmakuXmlSpec`；ASS 导出改用 `DANMAKU_EXPORT_ASS_BASE_FONT_SIZE`/`DANMAKU_EXPORT_ASS_LINE_HEIGHT`、`resolveDanmakuAssMaxTrackCountSpec`、`resolveDanmakuAssDurationMsSpec`、`resolveDanmakuAssColorTagSpec`、`resolveDanmakuAssEstimatedWidthSpec`、`allocateAssTrackSpec`、`formatAssTimestampSpec`（被调用约 10 个策略函数）。
+- `VideoProgressBarPolicy.swift` → `Features/Player/VideoPlayerScreen.swift`：进度 Slider 取值改用 `resolveProgressBarFractionSpec(positionMs:durationMs:)`，拖动定位改用 `resolveSeekTargetFromFractionSpec(fraction:durationMs:)`。
+- `PlayerToastPolicy.swift` → `Features/Player/PlayerModel.swift`：弹幕发送/越界提示/失败提示的 toast 文案改由 `buildPlayerToastMessage` / `buildQualityToastMessage` 产出（嵌套静态函数，审计的 called_functions 暂未计入，但 business_wired 已接通）。
+- 当前 `business_wired = 69 / 1888`；其余策略仍主要靠 `PolicyIntegrationRegistry` 保持运行时链接，后续轮次继续按模块把判定函数下沉到业务文件。

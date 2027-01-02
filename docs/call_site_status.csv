@@ -1401,7 +1401,7 @@ video/policy/VideoDetailScrollCoordinator.kt,Features/Detail/VideoDetailScrollCo
 video/postcard/VideoPostcardModels.kt,Features/Video/VideoPostcardModels.swift,4,yes,yes,0,,1,Features/Video/PostcardStudio.swift
 video/postcard/VideoPostcardRenderer.kt,Features/Video/VideoPostcardRendererPolicy.swift,32,yes,no,0,,0,
 video/postcard/VideoPostcardSheet.kt,Features/Video/VideoPostcardSheetPolicy.swift,47,yes,no,0,,0,
-video/progress/PbpProgressPolicy.kt,Features/Detail/PbpProgressPolicy.swift,4,yes,no,0,,0,
+video/progress/PbpProgressPolicy.kt,Features/Detail/PbpProgressPolicy.swift,4,yes,yes,0,,0,
 video/screen/AudioModeCoverLayoutPolicy.kt,Features/Detail/AudioModeCoverLayoutPolicy.swift,15,yes,no,0,,0,
 video/screen/AudioModeMusicPlayer.kt,Features/Detail/AudioModeMusicPlayerPolicy.swift,12,yes,no,0,,0,
 video/screen/AudioModeRenderPolicy.kt,Features/Player/AudioModeRenderPolicy.swift,2,yes,no,0,,0,
@@ -1626,7 +1626,7 @@ video/ui/components/ReplyMenuContract.kt,Features/Detail/ReplyMenuContract.swift
 video/ui/components/ReplyPreviewState.kt,Features/Detail/ReplyPreviewCache.swift,3,yes,no,1,clear,0,
 video/ui/components/ReplyRichTextGestures.kt,Features/Detail/ReplyRichTextGesturesPolicy.swift,5,yes,no,0,,0,
 video/ui/components/ReportReasonDialog.kt,Features/Detail/ReportReasonPolicy.swift,3,yes,no,0,,0,
-video/ui/components/SeekPreviewBubble.kt,Features/Detail/SeekPreviewBubblePolicy.swift,9,yes,no,0,,0,
+video/ui/components/SeekPreviewBubble.kt,Features/Detail/SeekPreviewBubblePolicy.swift,9,yes,yes,0,,0,
 video/ui/components/SeekPreviewFilmstrip.kt,Features/Detail/SeekPreviewFilmstripPolicy.swift,7,yes,no,0,,0,
 video/ui/components/SkeletonComponents.kt,Features/Detail/SkeletonComponentsPolicy.swift,3,yes,no,0,,0,
 video/ui/components/SleepTimerWindDownComponents.kt,Features/Detail/SleepTimerWindDownComponentsPolicy.swift,3,yes,no,0,,0,
@@ -1744,7 +1744,7 @@ video/ui/overlay/VideoPlayerOverlayContracts.kt,Features/Detail/VideoPlayerOverl
 video/ui/overlay/VideoPlayerOverlayProgressState.kt,Features/Player/VideoPlayerOverlayProgressState.swift,2,yes,no,0,,0,
 video/ui/overlay/VideoPlayerOverlayVisualPolicy.kt,Features/Detail/VideoPlayerOverlayVisualPolicy.swift,4,yes,no,0,,0,
 video/ui/overlay/VideoPlayerProgressContent.kt,Features/Detail/VideoPlayerProgressContentPolicy.swift,3,yes,no,0,,0,
-video/ui/overlay/VideoProgressBar.kt,Features/Detail/VideoProgressBarPolicy.swift,50,yes,no,0,,0,
+video/ui/overlay/VideoProgressBar.kt,Features/Detail/VideoProgressBarPolicy.swift,50,yes,yes,2,resolveProgressBarFractionSpec;resolveSeekTargetFromFractionSpec,1,Features/Player/VideoPlayerScreen.swift
 video/ui/overlay/VideoProgressBarLayoutPolicy.kt,Features/Detail/VideoProgressBarLayoutPolicy.swift,2,yes,no,0,,0,
 video/ui/overlay/VideoProgressScrubbingPolicy.kt,Features/Detail/VideoProgressScrubbingPolicy.swift,18,yes,no,4,cancel;finish;start;update,0,
 video/ui/overlay/ViewPointSegmentBar.kt,Features/Detail/ViewPointSegmentBarSpecPolicy.swift,20,yes,no,0,,0,
