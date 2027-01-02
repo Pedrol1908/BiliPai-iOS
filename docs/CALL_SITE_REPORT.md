@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**260**
-- 业务 App 中直接调用策略函数的文件：**151** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**261**
+- 业务 App 中直接调用策略函数的文件：**152** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -1753,7 +1753,7 @@
 | `video/ui/overlay/TopControlBarLayoutPolicy.kt` | `Features/Player/TopControlBarLayoutPolicy.swift` | 0 |
 | `video/ui/overlay/VideoMiniPlayerMotion.kt` | `Features/Detail/VideoMiniPlayerMotionPolicy.swift` | 1 |
 | `video/ui/overlay/VideoOverlayChromeMotion.kt` | `Features/Player/VideoOverlayChromeMotion.swift` | 0 |
-| `video/ui/overlay/VideoPlayerOverlay.kt` | `Features/Player/VideoPlayerOverlayPolicy.swift` | 0 |
+| `video/ui/overlay/VideoPlayerOverlay.kt` | `Features/Player/VideoPlayerOverlayPolicy.swift` | 1 |
 | `video/ui/overlay/VideoPlayerOverlayContracts.kt` | `Features/Detail/VideoPlayerOverlayContractsPolicy.swift` | 0 |
 | `video/ui/overlay/VideoPlayerOverlayProgressState.kt` | `Features/Player/VideoPlayerOverlayProgressState.swift` | 0 |
 | `video/ui/overlay/VideoPlayerOverlayVisualPolicy.kt` | `Features/Detail/VideoPlayerOverlayVisualPolicy.swift` | 0 |

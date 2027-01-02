@@ -1739,7 +1739,7 @@ video/ui/overlay/TopControlBar.kt,Features/Player/TopControlBarPolicy.swift,84,y
 video/ui/overlay/TopControlBarLayoutPolicy.kt,Features/Player/TopControlBarLayoutPolicy.swift,10,yes,no,0,,0,
 video/ui/overlay/VideoMiniPlayerMotion.kt,Features/Detail/VideoMiniPlayerMotionPolicy.swift,17,yes,yes,1,lerp,1,Core/Models/AppRGBA.swift
 video/ui/overlay/VideoOverlayChromeMotion.kt,Features/Player/VideoOverlayChromeMotion.swift,5,yes,no,0,,0,
-video/ui/overlay/VideoPlayerOverlay.kt,Features/Player/VideoPlayerOverlayPolicy.swift,18,yes,no,0,,0,
+video/ui/overlay/VideoPlayerOverlay.kt,Features/Player/VideoPlayerOverlayPolicy.swift,18,yes,yes,1,resolveDisplayedOnlineCount,1,Features/Player/VideoPlayerScreen.swift
 video/ui/overlay/VideoPlayerOverlayContracts.kt,Features/Detail/VideoPlayerOverlayContractsPolicy.swift,5,yes,no,0,,0,
 video/ui/overlay/VideoPlayerOverlayProgressState.kt,Features/Player/VideoPlayerOverlayProgressState.swift,3,yes,no,0,,0,
 video/ui/overlay/VideoPlayerOverlayVisualPolicy.kt,Features/Detail/VideoPlayerOverlayVisualPolicy.swift,7,yes,no,0,,0,

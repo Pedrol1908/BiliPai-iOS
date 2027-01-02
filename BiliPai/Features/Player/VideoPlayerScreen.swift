@@ -396,6 +396,10 @@ struct PlayerContent: View {
         }
     }
 
+    private func onlineCountLabel(_ online: Int) -> String {
+        resolveDisplayedOnlineCount(onlineCount: "\(compactCount(online))人在看", showOnlineCount: true)
+    }
+
     private var controlsOverlay: some View {
         VStack {
             HStack(spacing: 12) {
@@ -404,7 +408,7 @@ struct PlayerContent: View {
                 }
                 Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
                 if let online = model.onlineCount {
-                    Text("\(compactCount(online))人在看").font(.caption2).foregroundStyle(.white.opacity(0.75))
+                    Text(onlineCountLabel(online)).font(.caption2).foregroundStyle(.white.opacity(0.75))
                 }
                 if hasNext {
                     Button { onNext() } label: {
