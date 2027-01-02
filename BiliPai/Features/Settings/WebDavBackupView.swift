@@ -21,7 +21,7 @@ final class WebDavBackupStore: ObservableObject {
         baseUrl = u.string(forKey: "bilipai.webdav.baseUrl") ?? ""
         username = u.string(forKey: "bilipai.webdav.username") ?? ""
         password = u.string(forKey: "bilipai.webdav.password") ?? ""
-        remoteDir = u.string(forKey: "bilipai.webdav.remoteDir") ?? "BiliPai"
+        remoteDir = u.string(forKey: "bilipai.webdav.remoteDir") ?? WEBDAV_DEFAULT_REMOTE_DIR_SPEC.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         enabled = u.object(forKey: "bilipai.webdav.enabled") as? Bool ?? false
     }
 
@@ -74,7 +74,7 @@ enum WebDavBackupManager {
         guard let dirURL = directoryURL(config: config) else { throw WebDavBackupError.invalidConfiguration }
         var req = URLRequest(url: dirURL)
         req.httpMethod = "OPTIONS"
-        req.timeoutInterval = 15
+        req.timeoutInterval = TimeInterval(WEBDAV_CONNECT_TIMEOUT_SEC)
         authorize(&req, config: config)
         let (_, response) = try await URLSession.shared.data(for: req)
         guard let http = response as? HTTPURLResponse else { throw WebDavBackupError.http(-1) }
@@ -89,11 +89,13 @@ enum WebDavBackupManager {
         // 尝试创建远程目录（已存在会返回 405/301 等，忽略即可）
         var mkcol = URLRequest(url: dirURL)
         mkcol.httpMethod = "MKCOL"
+        mkcol.timeoutInterval = TimeInterval(WEBDAV_WRITE_TIMEOUT_SEC)
         authorize(&mkcol, config: config)
         _ = try? await URLSession.shared.data(for: mkcol)
 
         var req = URLRequest(url: fileURL)
         req.httpMethod = "PUT"
+        req.timeoutInterval = TimeInterval(WEBDAV_WRITE_TIMEOUT_SEC)
         authorize(&req, config: config)
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = data
@@ -106,6 +108,7 @@ enum WebDavBackupManager {
         guard let fileURL = targetURL(config: config) else { throw WebDavBackupError.invalidConfiguration }
         var req = URLRequest(url: fileURL)
         req.httpMethod = "GET"
+        req.timeoutInterval = TimeInterval(WEBDAV_READ_TIMEOUT_SEC)
         authorize(&req, config: config)
         let (data, response) = try await URLSession.shared.data(for: req)
         guard let http = response as? HTTPURLResponse else { throw WebDavBackupError.http(-1) }

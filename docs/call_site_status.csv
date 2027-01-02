@@ -1219,9 +1219,9 @@ settings/update/Material3AppUpdateDialog.kt,Features/Settings/Material3AppUpdate
 settings/update/MiuixAppUpdateDialog.kt,Features/Settings/MiuixAppUpdateDialogPolicy.swift,3,yes,no,0,,0,
 settings/webdav/WebDavAutoBackupWorker.kt,Features/Settings/WebDavAutoBackupPolicy.swift,7,yes,no,0,,0,
 settings/webdav/WebDavBackupAutoSchedulePolicy.kt,Features/Settings/WebDavBackupAutoSchedulePolicy.swift,4,yes,no,0,,0,
-settings/webdav/WebDavBackupPolicy.kt,Features/Settings/WebDavBackupPolicySpec.swift,18,yes,no,0,,0,
+settings/webdav/WebDavBackupPolicy.kt,Features/Settings/WebDavBackupPolicySpec.swift,18,yes,yes,0,,1,Features/Settings/WebDavBackupView.swift
 settings/webdav/WebDavBackupScreen.kt,Features/Settings/WebDavBackupScreenPolicy.swift,46,yes,no,0,,0,
-settings/webdav/WebDavBackupService.kt,Features/Settings/WebDavBackupServicePolicy.swift,34,yes,no,0,,0,
+settings/webdav/WebDavBackupService.kt,Features/Settings/WebDavBackupServicePolicy.swift,34,yes,yes,0,,1,Features/Settings/WebDavBackupView.swift
 settings/webdav/WebDavBackupStore.kt,Features/Settings/WebDavBackupStorePolicy.swift,12,yes,no,0,,0,
 settings/webdav/WebDavBackupViewModel.kt,Features/Settings/WebDavBackupViewModelPolicy.swift,27,yes,no,0,,0,
 share/ContentDynamicShareSheet.kt,Features/Share/ContentDynamicShareSheetPolicy.swift,4,yes,no,0,,0,

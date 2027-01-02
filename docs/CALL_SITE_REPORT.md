@@ -5,7 +5,7 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**254**
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**256**
 - 业务 App 中直接调用策略函数的文件：**148** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
@@ -1233,9 +1233,9 @@
 | `settings/update/MiuixAppUpdateDialog.kt` | `Features/Settings/MiuixAppUpdateDialogPolicy.swift` | 0 |
 | `settings/webdav/WebDavAutoBackupWorker.kt` | `Features/Settings/WebDavAutoBackupPolicy.swift` | 0 |
 | `settings/webdav/WebDavBackupAutoSchedulePolicy.kt` | `Features/Settings/WebDavBackupAutoSchedulePolicy.swift` | 0 |
-| `settings/webdav/WebDavBackupPolicy.kt` | `Features/Settings/WebDavBackupPolicySpec.swift` | 0 |
+| `settings/webdav/WebDavBackupPolicy.kt` | `Features/Settings/WebDavBackupPolicySpec.swift` | 1 |
 | `settings/webdav/WebDavBackupScreen.kt` | `Features/Settings/WebDavBackupScreenPolicy.swift` | 0 |
-| `settings/webdav/WebDavBackupService.kt` | `Features/Settings/WebDavBackupServicePolicy.swift` | 0 |
+| `settings/webdav/WebDavBackupService.kt` | `Features/Settings/WebDavBackupServicePolicy.swift` | 1 |
 | `settings/webdav/WebDavBackupStore.kt` | `Features/Settings/WebDavBackupStorePolicy.swift` | 0 |
 | `settings/webdav/WebDavBackupViewModel.kt` | `Features/Settings/WebDavBackupViewModelPolicy.swift` | 0 |
 | `share/ContentDynamicShareSheet.kt` | `Features/Share/ContentDynamicShareSheetPolicy.swift` | 0 |
