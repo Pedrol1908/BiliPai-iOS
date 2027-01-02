@@ -2,7 +2,7 @@
 
 上游 `jay3-yy/BiliPai` 共 8171 个条目、5477 个 Kotlin 文件、18 个 Gradle 模块、40 个 feature 包。本文件仅记录**功能归并覆盖**，不能作为“全量迁移完成”的证明。文件级逐项核销请以 `docs/UPSTREAM_GAP.md` 与 `docs/upstream_file_gap.csv` 为准。
 
-- 构建验证状态：**2026-01-02 全量构建通过**，GitHub Actions run `741`（提交 `3dbe8e4`，2093 个 Swift 文件约 122723 行，含 1888 个上游核销策略文件）——`Build for device (unsigned)`、未签名 IPA 打包、`Build for iOS Simulator` 与模拟器安装启动 smoke test 全部成功；此前 2026-12-31 的 run 536（`c005682`，222 文件）已过期。
+- 构建验证状态：**2026-01-02 全量构建通过**，最新 GitHub Actions run `743`（提交 `b2cf7bc`，2093 个 Swift 文件约 122781 行，含 1888 个上游核销策略文件 + 6 个策略模块接入真实调用点）——`Build for device (unsigned)`、未签名 IPA 打包、`Build for iOS Simulator` 与模拟器安装启动 smoke test 全部成功；此前 run 741（`3dbe8e4`）为首次全量编译通过。
 
 ## 核心模块
 
@@ -62,11 +62,25 @@
 
 - **撤回此前“全部写完”的结论**：本表是功能归并台账，不是上游文件级迁移证明。
 - 上游 `feature/` 下 40 个包共有 **1888 个 main Kotlin 文件**；当前审计结果：**已核销 1888 个（agreement 4 + download 46 + common 2 + watchlater 3 + story 4 + web 20 + comment 11 + dynamic 100 + appfunctions 2 + bangumi 48 + aicu 4 + settings 232 + live 90 + list 48 + profile 34 + personal 10 + home 226 + search 32 + onboarding 10 + login 27 + matchinfo 2 + video 580 + following 11 + audio 79 + plugin 81 + article 25 + space 36 + screenshot 8 + anime4k 16 + message 40 + cast 9 + share 10 + livesite 4 + nearby 20 + privacy 2 + widget 5 + tile 3 + wear 2 + partition 1 + category 1）**、同名/词干候选 **0 个**、其余 **0 个 open**，**未核销合计 0 个**。逐文件明细见 `docs/upstream_file_gap.csv`。
-- 当前 iOS 工程 **2093 个 Swift 文件、约 122723 行**（含上述 1888 个已核销策略文件）；此后每次新增/核销都需同步更新 `UPSTREAM_GAP.md`，不能再以粗粒度 ◐ 宣称完成。
+- 当前 iOS 工程 **2093 个 Swift 文件、约 122781 行**（含上述 1888 个已核销策略文件）；此后每次新增/核销都需同步更新 `UPSTREAM_GAP.md`，不能再以粗粒度 ◐ 宣称完成。
 - 剩余按缺口优先级推进：先处理与用户路径直接相关的功能文件（download/live/dynamic/video/settings/home/profile 等），再处理平台专属等效或明确标注“不迁移”的依据。
 
 ## 编译清理与构建验证结果（2026-01-02）
 
 - 清理提交：`f5fffb7`（同名 `VideoNoteModels.swift` 合并为 `VideoNoteEditorModels.swift`，编辑器类型改名 `VideoNoteEditorBlock`/`VideoNoteEditorContentCodec`/`EncodedVideoNoteEditorContent`；批量重命名 60 个重复顶层符号；`PlaybackSettingsScreenPolicy` 补全全屏 `forSetting` 65 项映射；统一 `VideoNoteSharePolicy` 头注释）、`dc3a09f`、`0f62e85`（含移除误提交 `tools/__pycache__`）、`42c4d74`、`46220bb`、`3dbe8e4`（修复 run 740 报出的 27 条编译错误：参数标签/缺参、`PopularSubCategory` 补充 `ranking/weekly/precious`、`LiveFilterRoomItem` 增加 `uid`、`SpaceVideoItemInput` 增加 `aid`、`HomePagerTabEntry` 改用数组判断、`AppearanceSceneRecipe` 加 `CaseIterable`、`PlaybackEndResult<Identity: Equatable>`、`CollectionDetail` 洗牌改用带种子的 `RandomNumberGenerator`、`AmbientFrameControllerPolicy` 标签等）。
-- 静态复检：**2093 个 Swift 文件 / 122723 行 / Delimiter issues: NONE；顶层符号重名 0；同名 Swift 文件 0**；审计仍 1888 `ported_verified` / 0 candidate / 0 open。
+- 静态复检：**2093 个 Swift 文件 / 122781 行 / Delimiter issues: NONE；顶层符号重名 0；同名 Swift 文件 0**；审计仍 1888 `ported_verified` / 0 candidate / 0 open。
 - **CI 验证通过**：run `741`（提交 `3dbe8e4`）全部步骤成功：`Build for device (unsigned)` → 打包未签名 IPA → 上传 → `Build for iOS Simulator` → 模拟器安装启动 → 上传证据；产物：`BiliPai-unsigned-ipa`、`build-log`、`sim-smoke`。此前 run 536 成功（2026-12-31）之后连续 121 次失败/取消的历史已结束。
+
+## 调用点核销（2026-01-02）
+
+- 新增静态审计工具 `tools/call_site_audit.py`，输出 `docs/CALL_SITE_REPORT.md` 与 `docs/call_site_status.csv`：在 1888 个文件级 `ported_verified` 基础上，检查策略文件是否被真实 App 文件（205 个非策略文件）直接或经策略链传递引用。
+- 当前结果：**调用点已接通 56 个 / 1888**（其中 `Design/Palette.swift` 为共享文件映射），**仍为仅策略文件 1832 个**（编译后被整模块优化/死代码剥离，不进入 Release 二进制）。
+- 本轮首批接入真实调用点的 6 个模块：
+  - `PlaybackSettingsScreenPolicy.swift` ← `Features/Settings/PlaybackSettingsView.swift`（`navigationTitle` 取 `resolvePlaybackSettingsScreenSpecPageInfo(.playback).defaultTitle`，`accessibilityIdentifier` 取 mini-player group itemKey）
+  - `DanmakuEnhancePluginPolicy.swift` ← `Features/Settings/DanmakuFilterStore.swift` + `Features/Player/PlayerModel.swift`（新增 `blockedUserIds`/`highlightKeywords` 配置、`blocksUser`、`highlightStyle` 调用 `isDanmakuEnhancePluginSpecUserBlocked`/`resolveDanmakuEnhancePluginSpecStyle`；PlayerModel 统计 `highlightedDanmakuCount`）
+  - `DanmakuManagerPolicy.swift` ← `Features/Player/PlayerModel.swift`（弹幕加载前后以 `shouldApplyDanmakuManagerSpecLoadResult` 做 cid/代际校验，丢弃过期加载结果）
+  - `AdFilterPluginPolicy.swift` ← `Features/Plugin/RuleFilter.swift`（`FeedFilterStore` 由规则构造 `AdFilterPluginSpecConfig`，`apply(to:)` 调用 `shouldBlockAdFilterPluginSpecUp` 按 UP 主名/ID 过滤）
+  - `WatchLaterScreenSpecPolicy.swift` ← `Features/WatchLater/WatchLaterScreen.swift`（标题改用 `resolveWatchLaterScreenSpecTitle(itemCount:)`，排序图标名由 `resolveWatchLaterScreenSpecSortIconName(order:)` 映射为 SF Symbol）
+  - `HomeViewModelPolicy.swift` ← `Features/Home/HomeFeedModel.swift`（`loadMore` 受 `shouldContinueHomeViewModelSpecFeedLoading(currentCount:)` 门控，列表上限 `HOME_VIEW_MODEL_SPEC_FEED_MAX_CARDS` 截断并置 exhausted）
+- Release 二进制验证（run 743 主二进制 28,758,992 字节）：`PLAYBACK_MINI_PLAYER`、`PlayCircleOutline`、`AdFilterPluginSpecConfig`、`shouldBlockAdFilterPluginSpecUp`、`resolveWatchLaterScreenSpecSortIconName` 均已出现（run 741 时 `PLAYBACK_MINI_PLAYER` 等策略字面量不存在），证明这批策略代码已真正链接进运行时；其余 1832 个仍待按模块接入。
+- 修复编译错误 1 处：`RuleFilter.swift` 中 `upMid` 参数由 `Int` 转 `Int64`。
