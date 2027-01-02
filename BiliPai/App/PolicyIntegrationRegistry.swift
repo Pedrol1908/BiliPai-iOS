@@ -45,6 +45,11 @@ enum PolicyIntegrationRegistry {
     static let cachedSymbolSnapshot: [String] = allSymbols()
     static var totalSymbolCount: Int { cachedSymbolSnapshot.count }
 
+    private static func specializedNearbySocketReference() -> Any {
+        let fn: (NSObject, (NSObject) -> Void, () async throws -> Int) async throws -> Int = withNearbySocket
+        return fn
+    }
+
     static func allSymbols() -> [String] {
         var out: [String] = []
         out.reserveCapacity(1832)
@@ -988,7 +993,7 @@ enum PolicyIntegrationRegistry {
             String(reflecting: resolveNearbyLiveTickDelayMsSpec),
             String(reflecting: NearbyStageLaunchFrameSpec.self),
             String(reflecting: NearbySessionSpec.self),
-            String(reflecting: withNearbySocket),
+            String(reflecting: specializedNearbySocketReference()),
             String(reflecting: NearbyTlsKeyManagerPolicy.self),
         ]
     }
@@ -1195,7 +1200,7 @@ enum PolicyIntegrationRegistry {
             String(reflecting: SearchLayoutPolicy.self),
             String(reflecting: SearchTopBarSpec.self),
             String(reflecting: SEARCH_TRENDING_BANNER_ASPECT_WIDTH),
-            String(reflecting: beginSearchTrendingRefresh),
+            String(reflecting: resolveSearchTrendingFailureMessage),
             String(reflecting: SearchKeywordUiModel.self),
             String(reflecting: SearchVideoPubTimeType.self),
             String(reflecting: VIDEO_FILTER_BAR_PADDING_H_DP),
