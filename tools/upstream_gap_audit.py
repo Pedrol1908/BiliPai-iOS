@@ -2059,6 +2059,18 @@ VERIFIED_PORTS = {
     "audio/lyrics/LyricsRepository.kt": ("Features/Audio/LyricsRepositorySpecPolicy.swift", "歌词仓库（5000/6000ms 超时、缓存命中与本地/B 站优先级、候选过滤与前 5 抓取重试、结果三态与 select 手动选中）"),
     "video/screen/VideoDetailScreen.kt": ("Features/Detail/VideoDetailScreenRoutePolicy.swift", "视频详情路由（全部参数默认值、已挂载 StateHolder 复用、跳过准备条件、入场占位与全屏判定、方向策略约束与回退预览玩家绑定）"),
     "settings/share/SettingsShareViewModel.kt": ("Features/Settings/SettingsShareViewModelPolicy.swift", "设置分享 ViewModel（忙碌门控与 runAction 异常语义、14 组动作文案键、配置保存覆盖删除恢复、导出/分享/导入会话与状态文案）"),
+    "live/LiveRoomLayout.kt": ("Features/Live/LiveRoomLayoutSpecPolicy.swift", "直播间窗口布局（标题玻璃与桌面全屏门控、封面环境光条件、铰链双栏、聊天宽/高/位置与播放器高度分模式、遮罩高度 132/280dp 与背景 0.6）"),
+    "live/components/LiveMoreRoomsSheet.kt": ("Features/Live/LiveMoreRoomsSheetSpecPolicy.swift", "更多直播间弹层（横 0.92 竖 0.70 高、同分区优先回退推荐、标题按分区名切换、列表 16/8 与 10 间距、封面 136dp 16:9、角标 0.58、空态三分支）"),
+    "dynamic/components/DynamicLinkCard.kt": ("Features/Dynamic/DynamicLinkCardSpecPolicy.swift", "动态链接卡片（可点条件、封面尺寸差与占位、11 类回退标题、赛事 VS 与居中说明显隐、label 显隐与两行省略）"),
+    "video/ui/components/RelatedVideoActionSheet.kt": ("Features/Detail/RelatedVideoActionSheetPolicy.swift", "相关推荐操作弹层（0.85 屏高玻璃上限、bvid 才接 BPX 与入队项、下一首/加入队列提示成对、分隔线 0.45、玻璃延迟分发）"),
+    "audio/library/ListenVideoLibraryDataSource.kt": ("Features/Audio/ListenVideoLibraryDataSourcePolicy.swift", "听视频收藏夹源（每页 20 与 600ms 限速、LRU 64 缓存、hasMore 两算法、空页/无新增报错、风控中止索引、预览封面先 info 后随机）"),
+    "following/FollowGroupOrderDialog.kt": ("Features/Following/FollowGroupOrderDialogSpecPolicy.swift", "关注分组排序弹窗（VM 键与身份门控、保存完成回传、列表高 clamp(h-260,64,420)、上下移门控、拖动位移与 4dp 阴影、空态与忙碌门控）"),
+    "matchinfo/MatchInfoScreen.kt": ("Features/Discover/MatchInfoScreenSpecPolicy.swift", "赛事详情页（评论类型 27、标题空回退、状态副标题三分支与直播主色、比分 2..3 才显示否则 VS、按钮显隐与回放 BV 提取）"),
+    "story/StoryScreen.kt": ("Features/Story/StoryScreenSpecPolicy.swift", "竖屏故事流外壳（种子条件、偏好就绪才启动/停流、回活跃重启、事件分发与投币震动匹配、加载/筛选/错误/空/分页五态）"),
+    "list/PersonalRecapUpsScreen.kt": ("Features/Discover/PersonalRecapUpsScreenPolicy.swift", "回顾 UP 主榜页（排序模糊过渡与 descending 规则、滚动键窗+排序、摘要文案与零时长/不完整提示、空态两文案、条目 44dp 头像与占比）"),
+    "audio/local/LocalAudioPolicy.kt": ("Features/Audio/LocalAudioPolicySpec.swift", "本地音频通用策略（扩展名/MIME/封面/系统目录/未知标签集合、两类 ID、格式标签回退、标签清洗与乱码修复、文件名拆歌手歌名、元数据合并纠偏）"),
+    "live/LiveMatchGradeViewModel.kt": ("Features/Live/LiveMatchGradeViewModelPolicy.swift", "赛事评分 ViewModel（身份三元校验、局数 1..99 合并、评论分页去重与到底判定、提交门控与 -101/84088 文案、评论提交版本号与刷新回退）"),
+    "web/WebViewScreen.kt": ("Features/Web/WebViewScreenPolicy.swift", "Web 外壳（路由参数默认值、外链节流门与失败 toast w15_web_no_app、sheet 宿主条件、生命周期停启重载计数、保存态初值）"),
 }
 
 FEATURE_AREA = {
