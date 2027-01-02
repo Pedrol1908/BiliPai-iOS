@@ -1291,6 +1291,18 @@ VERIFIED_PORTS = {
     "live/LiveRoomTheme.kt": ("Features/Live/LiveRoomThemePolicy.swift", "直播间深色播放配色与用户主色；菜单材质跟随液态玻璃开关，关闭原生弹窗与顶/底栏模糊"),
     "profile/ProfileAvatarEntrance.kt": ("Features/Profile/ProfileAvatarEntrancePolicy.swift", "头像入场缩放（一次性播放；组件动效开、未降低动效、页面活跃、生命周期恢复且窗口聚焦）"),
     "home/HomePagerCoordinator.kt": ("Features/Home/HomePagerCoordinatorPolicy.swift", "首页 Tab 程序切页协调（点击同步占有切页状态、统计在途切页、保留标签身份与对齐状态）"),
+    "list/FavoriteFolderManagementActions.kt": ("Features/Discover/FavoriteFolderManagementActionsPolicy.swift", "收藏夹概览菜单（忙碌禁用；AI 解读、盲盒/选择/随机/稍后再看等入口按可用性显隐与禁用）"),
+    "message/ChatEmotePanel.kt": ("Features/Message/ChatEmotePanelPolicy.swift", "聊天表情面板（固定 260dp 高、网格随宽调列、加载/错误重试、选中后保留面板连续输入）"),
+    "message/MessageActionDialog.kt": ("Features/Message/MessageActionDialogPolicy.swift", "消息操作弹窗（点击操作先关闭再执行；鼠标右键/触屏长按/手写笔次键唤出）"),
+    "dynamic/components/OriginalImageFile.kt": ("Features/Dynamic/OriginalImageFilePolicy.swift", "原图字节先落盘再预览/分区解码/保存（复用磁盘缓存快照、临时文件结束或取消时删除）"),
+    "video/screen/VideoInputDiagnostics.kt": ("Features/Detail/VideoInputDiagnosticsPolicy.swift", "输入诊断日志（只观察不消费；层挂载/卸载摘要；尺寸日志每 250ms 一条）"),
+    "video/ui/section/SharedDetailPlayerView.kt": ("Features/Detail/SharedDetailPlayerViewPolicy.swift", "详情内联与竖屏全屏交接帧（切换前同步捕获，真实首帧前垫底，不伪造首帧）"),
+    "settings/CardMotionEditor.kt": ("Features/Settings/CardMotionEditorPolicy.swift", "卡片动效编辑器（松手才入历史；撤销上限 12 步；选预设与保存配置独立）"),
+    "video/ui/components/DanmakuSettingsPanelBody.kt": ("Features/Detail/DanmakuSettingsPanelBodyPolicy.swift", "弹幕设置面板正文（固定标题与完成操作、仅内容滚动、玻璃与原生共用几何）"),
+    "video/ui/components/DanmakuSettingsSlider.kt": ("Features/Detail/DanmakuSettingsSliderPolicy.swift", "弹幕参数滑杆（标题/当前值/恢复同排；拖动预览与松手保存独立；可选销毁时提交）"),
+    "video/ui/components/CommentCascadingContent.kt": ("Features/Detail/CommentCascadingContentPolicy.swift", "评论层叠菜单转场（近临界阻尼展开 0.45s、收起更快 0.30s；焦点语义随切换清理）"),
+    "video/ui/components/PlainLandscapeDanmakuComposer.kt": ("Features/Detail/PlainLandscapeDanmakuComposerPolicy.swift", "横屏弹幕普通发送弹窗（初始颜色/模式/字号/文本/高能命令；发送中禁用；安全区与 IME）"),
+    "audio/screen/MusicAtmosphereBackground.kt": ("Features/Audio/MusicAtmosphereBackgroundPolicy.swift", "音乐氛围背景能量平滑（上升 400ms、下降 900ms，非有限值归零防整屏闪烁）"),
 }
 
 FEATURE_AREA = {
