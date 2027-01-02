@@ -1135,6 +1135,18 @@ VERIFIED_PORTS = {
     "video/screen/VideoOnlineCountVisibilityEffect.kt": ("Features/Detail/VideoOnlineCountVisibilityPolicy.swift", "详情/竖屏页分别持有在线人数可见消费者，保留页退出不撤销当前页需求"),
     "plugin/ContentFilterHistoryPreference.kt": ("Features/Plugin/ContentFilterHistoryPreferencePolicy.swift", "已过滤内容历史入口标题/副标题/路由与导航容器跳转语义"),
     "video/ui/overlay/PlayerControlSizing.kt": ("Features/Detail/PlayerControlSizingPolicy.swift", "播放器控件垂直点击扩展限制在 chrome 槽位内，水平触控策略不变"),
+    "space/SpaceVideoPagingSource.kt": ("Features/Discover/SpaceVideoPagingPolicy.swift", "空间视频分页键/页块、按 bvid（缺省 aid）去重与首屏种子接续"),
+    "settings/SettingsTextCopyPreference.kt": ("Features/Settings/SettingsTextCopyPreferencePolicy.swift", "全局文字点击复制偏好项锚点、默认值与摘要"),
+    "video/screen/VideoDetailBodyUpdates.kt": ("Features/Detail/VideoDetailBodyUpdatesPolicy.swift", "正文壳只接收评论标题投影与下载进度；回复/分页/点赞只由评论页消费"),
+    "dynamic/components/DynamicUserAvatarRequest.kt": ("Features/Dynamic/DynamicUserAvatarRequestPolicy.swift", "动态头像解码尺寸钳制（48–256px）、精确裁剪与关闭淡入"),
+    "message/notification/MessageNotificationSync.kt": ("Features/Message/MessageNotificationSyncPolicy.swift", "消息通知同步决策（关闭清空/仅常驻无权限停服务/启动前台服务）"),
+    "message/notification/MessageNotificationTransaction.kt": ("Features/Message/MessageNotificationTransactionPolicy.swift", "跨进程通知检查锁文件、互斥重试间隔与取消门控"),
+    "video/share/VideoShareAnchor.kt": ("Features/Detail/VideoShareAnchorPolicy.swift", "同一详情页多个分享按钮各自测量并在点击时记录真实来源"),
+    "anime4k/gl/Anime4KShaderRepository.kt": ("Features/Player/Anime4KShaderRepositoryPolicy.swift", "Kazumi 效率档/质量档 shader 文件清单与资源路径解析"),
+    "bangumi/ui/player/BangumiEpisodeBadge.kt": ("Features/Bangumi/BangumiEpisodeBadgePolicy.swift", "选集权限角标样式（会员图标/免费/预告/强调色）"),
+    "video/ui/VideoDetailShapes.kt": ("Features/Detail/VideoDetailShapesPolicy.swift", "详情语义形状 token（Material 3 原生尺度 / Miuix 容器 token）"),
+    "video/ambient/PlayerAmbientLayout.kt": ("Features/Detail/PlayerAmbientLayoutPolicy.swift", "环境光宿主复用、全屏不绘制内联光晕、内联播放器窗口坐标与无底部空白"),
+    "settings/ThemePreviewCoverArt.kt": ("Features/Settings/ThemePreviewCoverArtPolicy.swift", "主题配色预览封面插画参数（城市/声波变体、渐变色与柱高序列）"),
 }
 
 FEATURE_AREA = {
