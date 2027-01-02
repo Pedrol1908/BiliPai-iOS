@@ -1093,6 +1093,16 @@ VERIFIED_PORTS = {
     "settings/SettingsRootCategoryPolicy.kt": ("Features/Settings/SettingsRootCategoryPolicy.swift", "设置根分类规范化、导航/搜索目标映射与根分类属性"),
     "home/components/HomeNavigationIconPolicy.kt": ("Features/Home/HomeNavigationIconPolicy.swift", "首页底栏/侧栏/顶部分区导航图标角色、来源与资源名解析"),
     "home/TodayWatchPolicy.kt": ("Features/Home/TodayWatchPolicy.swift", "今日推荐时长筛选、时长估算/标题、创作者/惩罚信号与对数饱和归一化"),
+    "download/BatchDownloadCandidatePolicy.kt": ("Features/Download/BatchDownloadCandidatePolicy.swift", "批量下载候选构建（番剧季/分 P/普通视频）、选择定位与已完成任务重新归组"),
+    "home/components/cards/WallpaperCardTonePolicy.kt": ("Features/Home/WallpaperCardTonePolicy.swift", "保留壁纸色相/限制色度/对比度回退的卡片衬色与中性毛玻璃衬色"),
+    "video/screen/VideoDetailSessionPolicy.kt": ("Features/Detail/VideoDetailSessionPolicy.swift", "播放器边界变化、返回/销毁状态、外部播放队列展示与评论链接路由"),
+    "plugin/CdnOptimizationPolicy.kt": ("Features/Plugin/CdnOptimizationPolicy.swift", "CDN 字节范围/候选排序/风险判定/缓存键与 DASH MPD BaseURL 重绑"),
+    "space/SpaceProfileEnhancementPolicy.kt": ("Features/Discover/SpaceProfileEnhancementPolicy.swift", "空间主/投稿/次级 Tab 结构、内容状态壳与次级切换项生成"),
+    "settings/AssistantPersonalOrganizationPolicy.kt": ("Features/Settings/AssistantPersonalOrganizationPolicy.swift", "AI 个人整理计划模型（收藏归类/关注分组）、参数解析、安全拒绝与结果判定"),
+    "settings/AppearanceThemeSegmentPolicy.kt": ("Features/Settings/AppearanceThemeSegmentPolicy.swift", "主题模式/种子色板样式选项与文案说明"),
+    "plugin/LocalSponsorStore.kt": ("Features/Plugin/LocalSponsorStorePolicy.swift", "本地 SponsorBlock 片段指纹、UP 规则生成片头/片尾段与库容量归一化"),
+    "plugin/CdnMirrorPoolPolicy.kt": ("Features/Plugin/CdnMirrorPoolPolicy.swift", "CDN 加速模式/并行镜像池/并发预设枚举与存储值解析、线程上限"),
+    "video/haptics/OfficialVibrationTrackParser.kt": ("Features/Detail/OfficialVibrationTrackParser.swift", "官方 .ahap / RichTap .he 振动轨道解析、包络/波形构建与时间线游标推进"),
 }
 
 FEATURE_AREA = {
