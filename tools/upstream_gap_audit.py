@@ -2179,6 +2179,10 @@ VERIFIED_PORTS = {
     "video/player/MiniPlayerManager.kt": ("Features/Detail/MiniPlayerManagerPolicy.swift", "小窗管理器（通知 1002、防抖/提示/延迟 1500/1500/20000ms、应用内小窗与 PiP 门控、后台音频续播含听视频宿主与 PiP 过渡、导航按 bvid 判定、后台常量 5s/10s/120s、重优化与轨道/表面/缓存门控）"),
     "home/HomeScreen.kt": ("Features/Home/HomeScreenPolicy.swift", "首页（滚动请求枚举、壁纸作用域与就绪判定、顶栏度量与滚动渐变 alpha、网格键、前台自动刷新门控、旧内容揭示、首卡绘制通知、抽屉返回关闭、dock feed 键、撤销刷新门控）"),
     "video/ui/overlay/VideoPlayerOverlay.kt": ("Features/Player/VideoPlayerOverlayPolicy.swift", "播放器覆盖层（分集入口显隐、结束抽屉消费手势、投屏 URL 失败关闭与签名重载、DASH 时长回退、轮询 100/200/1000ms、播放按钮态、缓冲圈首帧与转场门控、全屏锁定视觉、底部进度条四态、自动隐藏与取消拖动、在线人数、续播宽限 350ms）"),
+    "settings/screen/PlaybackSettingsScreen.kt": ("Features/Settings/PlaybackSettingsScreenPolicy.swift", "播放设置页（五分页与文案键、Network 子页提前返回、导航标题回退、外部滚动宿主与顶栏模糊、小窗五组与全屏十一组枚举及 itemKey/回退、小窗四模式标签与说明、蓝牙媒体键三行为、九种音乐主题色、弧形歌词倾斜与方向、省流三模式、画质 126 杜比视界映射、系统设置写权限判定）"),
+    "profile/ProfileScreen.kt": ("Features/Profile/ProfileScreenSpecPolicy.swift", "个人页（未登录才可点登录、壁纸操作列数 2/3 与两行标题条件 360..430、标题拆分前 2 字、混合带 196dp、解码尺寸 720..1440 与高>=1280、模糊或判定、沉浸只取顶图、固定顶栏渐隐 120px 与遮罩公式、状态栏浅色判定、历史入口按底栏页签、皮肤图分栏优先方形、视频循环模式）"),
+    "space/SpaceScreen.kt": ("Features/Space/SpaceScreenSpecPolicy.swift", "UP 空间页（轮播 4000ms、课堂行 contentType、粉丝管理 VM key fan_management_{mid} 与身份校验、移除粉丝确认与返回刷新标记、排序图标映射、贡献布局支持子页签、反馈空串过滤、目标视频高亮、主 Tab 内边距 6/2dp）"),
+    "video/ui/section/VideoPlayerSection.kt": ("Features/Detail/VideoPlayerSectionPolicy.swift", "播放器分区主体（环境光与控制器取宿主或自建、恢复采用条件 bvid/cid/账号作用域、诊断报告与复制提示、CompositionLocal 注入与 liquidGlass 取 playerGlassEnabled、长按倍速门控与起始决策含清除锁定、缩放 1.0..2.5、反馈码与启动状态、手势与覆盖层组件清单）"),
 }
 
 FEATURE_AREA = {

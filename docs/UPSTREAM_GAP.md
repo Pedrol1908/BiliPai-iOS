@@ -3,9 +3,9 @@
 > 本清单用于替代粗粒度 ✅ 完成宣称。只有 `ported_verified` 才是已核销文件；`name_match_candidate` 仅表示文件名/词干相似，仍需逐行核验；`open` 表示当前无直接 Swift 对照。
 
 - 上游 feature 目录下 `src/main` Kotlin 文件总数：**1888**
-- 已核销（ported_verified）：**1881**
-- 同名/词干候选（name_match_candidate）：**4**
-- 未核销缺口（open + name_match_candidate）：**7**
+- 已核销（ported_verified）：**1885**
+- 同名/词干候选（name_match_candidate）：**0**
+- 未核销缺口（open + name_match_candidate）：**3**
 - 机器可读逐文件表：`docs/upstream_file_gap.csv`（1888 行，含上游文件路径、字节数、状态、Swift 候选、平台提示）
 - 生成方式：`python tools/upstream_gap_audit.py --tree _tmp/upstream_tree.json`（tree 来自 GitHub `git/trees/main?recursive=1`）
 - 注意：上游整仓还有 tests、Danmaku/design-system/network-core 等非 feature 模块；本表只覆盖 `feature/` 下 40 个包的 1888 个 main Kotlin 文件，其他模块另表核销。
@@ -41,15 +41,15 @@
 | `personal` | 10 | 10 | 0 | 0 | 5 | Features/Profile/PersonalRecapView |
 | `plugin` | 81 | 78 | 0 | 3 | 22 | Features/Plugin |
 | `privacy` | 2 | 2 | 0 | 0 | 0 | Features/Settings/PrivacyLockManager |
-| `profile` | 34 | 33 | 1 | 1 | 10 | Features/Profile |
+| `profile` | 34 | 34 | 0 | 0 | 10 | Features/Profile |
 | `screenshot` | 8 | 8 | 0 | 0 | 2 | Features/Screenshot + Features/Video/PostcardStudio |
 | `search` | 32 | 32 | 0 | 0 | 6 | Features/Discover |
-| `settings` | 232 | 231 | 1 | 1 | 63 | Features/Settings |
+| `settings` | 232 | 232 | 0 | 0 | 63 | Features/Settings |
 | `share` | 10 | 10 | 0 | 0 | 4 | Features/Share |
-| `space` | 36 | 35 | 1 | 1 | 7 | Features/Space |
+| `space` | 36 | 36 | 0 | 0 | 7 | Features/Space |
 | `story` | 4 | 4 | 0 | 0 | 1 | Features/Story |
 | `tile` | 3 | 3 | 0 | 0 | 3 | 无（Android Quick Settings，iOS 无对应） |
-| `video` | 580 | 579 | 1 | 1 | 112 | Features/Detail + Features/Player + Features/Video |
+| `video` | 580 | 580 | 0 | 0 | 112 | Features/Detail + Features/Player + Features/Video |
 | `watchlater` | 3 | 3 | 0 | 0 | 1 | Features/WatchLater |
 | `wear` | 2 | 2 | 0 | 0 | 2 | 无（Wear OS，iOS 无对应） |
 | `web` | 20 | 20 | 0 | 0 | 4 | Features/Web + Features/Plugin |
@@ -999,6 +999,7 @@
 | `profile/ProfileLedgerNavigation.kt` | `Features/Profile/ProfileLedgerNavigationPolicy.swift` | 个人中心明细/评论入口菜单动作（按可用回调动态生成） |
 | `profile/ProfileLoadingSkeleton.kt` | `Features/Profile/ProfileLoadingSkeletonPolicy.swift` | 个人页加载骨架（状态栏/导航栏内边距、头像圆、昵称条、标签行与投稿网格占位） |
 | `profile/ProfilePageLoadEffect.kt` | `Features/Profile/ProfilePageLoadEffectPolicy.swift` | 账号会话刷新世代只在活跃页消费一次；已处理世代跨重挂载保留 |
+| `profile/ProfileScreen.kt` | `Features/Profile/ProfileScreenSpecPolicy.swift` | 个人页（未登录才可点登录、壁纸操作列数 2/3 与两行标题条件 360..430、标题拆分前 2 字、混合带 196dp、解码尺寸 720..1440 与高>=1280、模糊或判定、沉浸只取顶图、固定顶栏渐隐 120px 与遮罩公式、状态栏浅色判定、历史入口按底栏页签、皮肤图分栏优先方形、视频循环模式） |
 | `profile/ProfileSkinVideoView.kt` | `Features/Profile/ProfileSkinVideoViewPolicy.swift` | 个人页皮肤视频 TextureView 裁剪（非不透明/不可聚焦/不可点击，按比例裁剪纹理） |
 | `profile/ProfileSpacePolicy.kt` | `Features/Profile/ProfileSpaceTabPolicy.swift` | 用户空间页签（5 页签、0.24/0.18/0.72 玻璃透明度、12/28/14/24/40dp 面板、70 字签名与 IP 属地清洗） |
 | `profile/ProfileSpaceTabsHost.kt` | `Features/Profile/ProfileSpaceTabsHostPolicy.swift` | 个人页 Tab 锚点同轮测量复用（标签先测量、分页后测量、布局变化触发玻璃主栏重放） |
@@ -1220,6 +1221,7 @@
 | `settings/screen/OpenSourceLicensesScreen.kt` | `Features/Settings/OpenSourceLicensesScreenPolicy.swift` | 开源许可证页（14 项核心库清单与许可证/URL/16b 描述键、GPL/BSD/MIT/Apache 分类、按名查询与计数、点击外部打开） |
 | `settings/screen/PermissionSettingsScreen.kt` | `Features/Settings/PermissionSettingsScreenPolicy.swift` | 权限管理页（必要/自动授予分组、API37 本地网络文案与自定义检查、存储 scoped_storage 恒授予、授权状态计算式、三类设置跳转与状态文案键） |
 | `settings/screen/PlaybackNetworkSettingsScreen.kt` | `Features/Settings/PlaybackNetworkSettingsScreenPolicy.swift` | 播放网络设置页（CDN 偏好默认与反解、弹性缓冲同步初值、弱网提示默认 true、DoH 端点校验、三并发预设与三代理模式键、高级区折叠与底部导航栏内边距） |
+| `settings/screen/PlaybackSettingsScreen.kt` | `Features/Settings/PlaybackSettingsScreenPolicy.swift` | 播放设置页（五分页与文案键、Network 子页提前返回、导航标题回退、外部滚动宿主与顶栏模糊、小窗五组与全屏十一组枚举及 itemKey/回退、小窗四模式标签与说明、蓝牙媒体键三行为、九种音乐主题色、弧形歌词倾斜与方向、省流三模式、画质 126 杜比视界映射、系统设置写权限判定） |
 | `settings/screen/PluginCenterBottomDock.kt` | `Features/Settings/PluginCenterBottomDockPolicy.swift` | 插件中心底部悬浮坞（两 Tab、12+28dp 余量、236 宽×字号钳制与玻璃/模糊/无三态） |
 | `settings/screen/PluginsScreen.kt` | `Features/Settings/PluginsScreenPolicy.swift` | 插件中心（皮肤导入错误归一、33554432 上限、HTTP 码解析、8KiB 块与常用入口顺序） |
 | `settings/screen/SettingsCategoryBreadcrumb.kt` | `Features/Settings/SettingsCategoryBreadcrumbPolicy.swift` | Miuix 设置分类面包屑（设置 / 分类标题），仅 Miuix 风格显示 |
@@ -1313,6 +1315,7 @@
 | `space/SpaceProfileEnhancementPolicy.kt` | `Features/Discover/SpaceProfileEnhancementPolicy.swift` | 空间主/投稿/次级 Tab 结构、内容状态壳与次级切换项生成 |
 | `space/SpaceProfileExtras.kt` | `Features/Discover/SpaceProfileExtrasPolicy.swift` | 空间资料补充区（置顶快捷方式、头像统计展示、额外入口与确认弹窗） |
 | `space/SpaceRealNameDialog.kt` | `Features/Discover/SpaceRealNameDialogPolicy.swift` | 空间实名认证弹窗（从 bilibili://space/realname/<mid> 解析 ID，类型回退与加载状态） |
+| `space/SpaceScreen.kt` | `Features/Space/SpaceScreenSpecPolicy.swift` | UP 空间页（轮播 4000ms、课堂行 contentType、粉丝管理 VM key fan_management_{mid} 与身份校验、移除粉丝确认与返回刷新标记、排序图标映射、贡献布局支持子页签、反馈空串过滤、目标视频高亮、主 Tab 内边距 6/2dp） |
 | `space/SpaceScrollPolicy.kt` | `Features/Space/SpaceScrollPolicy.swift` | 空间顶部吸顶条件、头部收尾进度与分页头部对齐 |
 | `space/SpaceSelectionChipColorPolicy.kt` | `Features/Discover/SpaceSelectionChipColorPolicy.swift` | 空间筛选芯片与关注按钮配色（已关注/本人中性，未关注实心主色 CTA） |
 | `space/SpaceShopCard.kt` | `Features/Discover/SpaceShopCardPolicy.swift` | 空间商品卡片标题/标签/价格可见性、6dp 圆角与外部 Web 跳转门控 |
@@ -1853,6 +1856,7 @@
 | `video/ui/section/VideoPlayerDanmakuSettingsCallbacks.kt` | `Features/Detail/VideoPlayerDanmakuSettingsCallbacksPolicy.swift` | 播放器弹幕设置回调（切换取反并写作用域、关闭即清屏、事件日志、滑杆即时预览） |
 | `video/ui/section/VideoPlayerDesktopPointerHost.kt` | `Features/Detail/VideoPlayerDesktopPointerHostPolicy.swift` | 桌面指针与滚轮（0.95 步进/250ms 重置、±跳转、音量方向与 6px/250ms 悬停唤醒） |
 | `video/ui/section/VideoPlayerGestureFeedback.kt` | `Features/Detail/VideoPlayerGestureFeedbackPolicy.swift` | 手势反馈（长按解锁 3.5s 自动隐藏与预览/取消/方向/恢复画面/倍速门控） |
+| `video/ui/section/VideoPlayerSection.kt` | `Features/Detail/VideoPlayerSectionPolicy.swift` | 播放器分区主体（环境光与控制器取宿主或自建、恢复采用条件 bvid/cid/账号作用域、诊断报告与复制提示、CompositionLocal 注入与 liquidGlass 取 playerGlassEnabled、长按倍速门控与起始决策含清除锁定、缩放 1.0..2.5、反馈码与启动状态、手势与覆盖层组件清单） |
 | `video/ui/section/VideoPlayerSectionContracts.kt` | `Features/Detail/VideoPlayerSectionContractsPolicy.swift` | 详情播放器分区契约（关联视频/分段/合集/高能看点/CDN 诊断/字幕模式与就绪判定） |
 | `video/ui/section/VideoPlayerSectionEffects.kt` | `Features/Detail/VideoPlayerSectionEffectsPolicy.swift` | 播放器副作用规范（片尾倒计时五重门控、长按锁定倍速重施、0.001 阈值与锁屏清理） |
 | `video/ui/section/VideoPlayerSectionHosts.kt` | `Features/Detail/VideoPlayerSectionHostsPolicy.swift` | 播放器宿主段（锁屏/画中画/文本输入阻断键盘动作、覆盖优先与首帧浮层门控） |
@@ -1948,19 +1952,3 @@
 - `plugin/AdFilterPlugin.kt`（60646 B）
 - `plugin/DanmakuEnhancePlugin.kt`（14269 B）
 - `plugin/AdFilterInsightPolicy.kt`（12061 B）
-
-### `profile`（未核销 1 / 共 34）
-
-- `profile/ProfileScreen.kt`（342465 B） [platform_hint: android_compose_ui]
-
-### `settings`（未核销 1 / 共 232）
-
-- `settings/screen/PlaybackSettingsScreen.kt`（300210 B） [platform_hint: android_compose_ui]
-
-### `space`（未核销 1 / 共 36）
-
-- `space/SpaceScreen.kt`（362016 B） [platform_hint: android_compose_ui]
-
-### `video`（未核销 1 / 共 580）
-
-- `video/ui/section/VideoPlayerSection.kt`（391531 B）
