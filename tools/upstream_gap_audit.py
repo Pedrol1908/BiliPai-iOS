@@ -1711,6 +1711,18 @@ VERIFIED_PORTS = {
     "video/screen/VideoDetailDownloadOverlayAdapter.kt": ("Features/Detail/VideoDetailDownloadOverlayAdapterPolicy.swift", "详情下载浮层适配（视频/音频/封面/字幕/弹幕下载项、登录门槛、清晰度与重复下载禁用）"),
     "video/ui/components/CoinTossDialog.kt": ("Features/Detail/CoinTossDialogPolicy.swift", "投币对话框（1/2 枚选项、同时点赞勾选、余额与上限校验、确认载荷）"),
     "share/ContentMessageShareSheet.kt": ("Features/Share/ContentMessageShareSheetPolicy.swift", "内容分享给消息好友面板（好友列表、搜索过滤、多选上限 10、发送与登录门槛）"),
+    "list/HistoryRecapCard.kt": ("Features/Discover/HistoryRecapCardPolicy.swift", "历史回顾卡片（今日/本周/本月窗口、约 N 小时/分钟时长文案、UP 排行展开与快照缓存）"),
+    "plugin/LocalSponsorCommunityBackup.kt": ("Features/Plugin/LocalSponsorCommunityBackupPolicy.swift", "空降助手社区备份库（sponsor_block_community.db、segments 表字段、BV 号正则与 UUID 去重导入）"),
+    "bangumi/ui/player/BangumiCommentPanel.kt": ("Features/Bangumi/BangumiCommentPanelPolicy.swift", "番剧评论面板（46dp 头高、玻璃/渐进模糊/实色头三态、排序栏隐藏与标题折叠进度）"),
+    "login/CaptchaManager.kt": ("Features/Login/CaptchaManagerPolicy.swift", "极验 WebView 验证与 RSA 密码加密（Android JS 桥、salt+password、PKCS1Padding、渲染崩溃回收）"),
+    "plugin/js/ExternalMediaPlayerScreen.kt": ("Features/Plugin/ExternalMediaPlayerScreenPolicy.swift", "外部播放器画面（媒体源组装与音轨合并、外挂字幕默认轨、错误浮层与备用线路）"),
+    "plugin/bpx/BpxSheetBlocks.kt": ("Features/Plugin/BpxSheetBlocksPolicy.swift", "BPX 面板块（表单字段默认值、switch false、select 取首项、提交载荷与加载门控）"),
+    "home/HomeFeedSkeletonCard.kt": ("Features/Home/HomeFeedSkeletonCardPolicy.swift", "首页骨架卡（封面比例、2 行标题、横滑与故事样式、信息面着色容器与扫光降级）"),
+    "space/SpaceSupporterScreens.kt": ("Features/Discover/SpaceSupporterScreensPolicy.swift", "UP 主充电排行页（全部=-1 的档位标签、档位成员数、空/错态与初始总数）"),
+    "message/feed/AtMeScreen.kt": ("Features/Message/AtMeScreenPolicy.swift", "@我的消息流（游标与 isEnd 分页、刷新/加载更多/操作忙碌状态与错误文案）"),
+    "settings/SettingsOptionPreviewThumb.kt": ("Features/Settings/SettingsOptionPreviewThumbPolicy.swift", "设置选项 44x30 装饰小样（信息流列数 1..6、标签/顶栏参数、列表项 0..2 与图标 0..4 档）"),
+    "message/feed/SystemNoticeScreen.kt": ("Features/Message/SystemNoticeScreenPolicy.swift", "系统通知流（首条 cursor 回写已读、末条 cursor 续页、刷新/加载错误文案与移除单项）"),
+    "settings/SettingsFeaturePreview.kt": ("Features/Settings/SettingsFeaturePreviewPolicy.swift", "设置功能预览动画（时长、低模糊预算 0dp、降动效静态帧、循环与滚动偏移）"),
 }
 
 FEATURE_AREA = {

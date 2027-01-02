@@ -165,7 +165,7 @@ bangumi,bangumi/ui/detail/BangumiDetailComponents.kt,17048,name_match_candidate,
 bangumi,bangumi/ui/detail/BangumiDetailEpisodePanels.kt,17836,ported_verified,Features/Bangumi/BangumiDetailEpisodePanelsPolicy.swift,Features/Bangumi,,番剧详情剧集面板（正片/SP 分组、当前集高亮、倒序、可播判定与空态）
 bangumi,bangumi/ui/list/BangumiListComponents.kt,15316,ported_verified,Features/Bangumi/BangumiListComponentsPolicy.swift,Features/Bangumi,android_compose_ui,番剧列表组件（网格 3/4/5 列、卡片封面比例、评分/更新信息、空态与骨架）
 bangumi,bangumi/ui/player/BangumiCollapsedPlayerBar.kt,5580,ported_verified,Features/Bangumi/BangumiCollapsedPlayerBarPolicy.swift,Features/Bangumi,android_compose_ui,番剧折叠播放条（返回、标题、播放/暂停、展开；56dp 高度与 96dp 缩略图）
-bangumi,bangumi/ui/player/BangumiCommentPanel.kt,18489,open,,Features/Bangumi,,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/ui/player/BangumiCommentPanel.kt,18489,ported_verified,Features/Bangumi/BangumiCommentPanelPolicy.swift,Features/Bangumi,,番剧评论面板（46dp 头高、玻璃/渐进模糊/实色头三态、排序栏隐藏与标题折叠进度）
 bangumi,bangumi/ui/player/BangumiEpisodeBadge.kt,1453,ported_verified,Features/Bangumi/BangumiEpisodeBadgePolicy.swift,Features/Bangumi,,选集权限角标样式（会员图标/免费/预告/强调色）
 bangumi,bangumi/ui/player/BangumiEpisodeChoices.kt,10859,ported_verified,Features/Bangumi/BangumiEpisodeChoicesPolicy.swift,Features/Bangumi,,番剧选集（剧集列表、当前集高亮、宽屏两列、来源切换与滚动定位当前集）
 bangumi,bangumi/ui/player/BangumiIntroductionPanel.kt,12148,ported_verified,Features/Bangumi/BangumiIntroductionPanelPolicy.swift,Features/Bangumi,,番剧简介面板（介绍/详情标签、垂直优先翻页、关闭与返回拦截）
@@ -390,7 +390,7 @@ home,home/HomeFeedPinchZoomPolicy.kt,32741,open,,Features/Home,,无直接同名 
 home,home/HomeFeedPullToRefreshBox.kt,1398,ported_verified,Features/Home/HomeFeedPullToRefreshPolicy.swift,Features/Home,,顶部间距只在刷新容器重启作用域读取；指示器与 Miuix 容器共用间距，列表内容稳定插槽
 home,home/HomeFeedRequestCoordinator.kt,3099,ported_verified,Features/Home/HomeFeedRequestCoordinator.swift,Features/Home,,主线程首页请求所有权、同目标串行与取消清理协调
 home,home/HomeFeedReturnEffects.kt,5530,ported_verified,Features/Home/HomeFeedReturnEffectsPolicy.swift,Features/Home,,首页 feed 返回效果（离开顶层冻结锚点且不覆盖已同步快照；返回后重新对齐 Pager 与锚点）
-home,home/HomeFeedSkeletonCard.kt,18700,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeFeedSkeletonCard.kt,18700,ported_verified,Features/Home/HomeFeedSkeletonCardPolicy.swift,Features/Home,android_compose_ui,首页骨架卡（封面比例、2 行标题、横滑与故事样式、信息面着色容器与扫光降级）
 home,home/HomeFeedSkeletonVisualSpec.kt,929,ported_verified,Features/Home/HomeFeedSkeletonVisualSpec.swift,Features/Home,,首页初始骨架在非热门/直播且无数据无错误时显示
 home,home/HomeFeedStateCollection.kt,1794,ported_verified,Features/Home/HomeFeedStateCollectionPolicy.swift,Features/Home,,导航转场期间冻结首页显示状态；恢复收集最新值不重放中间页；不同源从各自缓存开始
 home,home/HomeFeedVideoSource.kt,4358,ported_verified,Features/Home/HomeFeedVideoSource.swift,Features/Home,,推荐刷新索引、首页分类信息流类型、flush 场景与分页大小
@@ -616,7 +616,7 @@ list,list/HistoryPaginationPolicy.kt,478,ported_verified,Features/Profile/Histor
 list,list/HistoryPagingSource.kt,2702,ported_verified,Features/Discover/HistoryPagingPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史分页游标（搜索页码 / 服务端 max+viewAt+business）与乐观删除编辑层
 list,list/HistoryPersonalCard.kt,23800,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/HistoryPlaybackPolicy.kt,895,ported_verified,Features/Profile/HistoryPlaybackPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史播放 cid 回退、秒级续播位置与显示进度
-list,list/HistoryRecapCard.kt,18322,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/HistoryRecapCard.kt,18322,ported_verified,Features/Discover/HistoryRecapCardPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,历史回顾卡片（今日/本周/本月窗口、约 N 小时/分钟时长文案、UP 排行展开与快照缓存）
 list,list/InteractionVideosPagingSource.kt,1454,ported_verified,Features/Discover/InteractionVideosPagingPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,点赞/投币列表按服务端页码加载、bvid/ID 去重与重复页终止
 list,list/ListScopedSearchPolicy.kt,1169,ported_verified,Features/Common/ListScopedSearchPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,底栏页内搜索开关与历史/收藏/稍后再看/动态通道解析
 list,list/ListViewModel.kt,87159,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -733,7 +733,7 @@ login,login/BiliPaiTransferKeyStore.kt,1438,ported_verified,Features/Login/BiliP
 login,login/BiliPaiTransferScanner.kt,22537,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
 login,login/BiliPaiTransferSession.kt,9317,ported_verified,Features/Login/BiliPaiTransferSessionPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,扫码迁移会话状态（接收/发送模式与 7 态机、信封分片非空校验、取消透传与确认超时）
 login,login/BilibiliLoginQr.kt,2191,ported_verified,Features/Login/BilibiliLoginQr.swift,Features/Login + Features/Profile/QRLoginSheet,,解析网页/TV 登录二维码链接、校验 32 位 hex key 与生成确认页/来源地址
-login,login/CaptchaManager.kt,18495,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/CaptchaManager.kt,18495,ported_verified,Features/Login/CaptchaManagerPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,极验 WebView 验证与 RSA 密码加密（Android JS 桥、salt+password、PKCS1Padding、渲染崩溃回收）
 login,login/CaptchaWebActivity.kt,3175,ported_verified,Features/Login/CaptchaWebActivityPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,android_runtime,极验 Captcha 透明宿主参数与结果键（gt/challenge 为空直接失败；NO_USER_ACTION 标记）
 login,login/GeetestConfigPolicy.kt,1451,ported_verified,Features/Login/GeetestConfigPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,解析极验配置 JSON、错误原因与补全 gt/challenge/offline/product 等字段
 login,login/LoginAppAuthPolicy.kt,3652,ported_verified,Features/Settings/LoginAppAuthPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,Android-HD 短信/密码登录参数构建（appkey/设备/预编码字段）
@@ -776,13 +776,13 @@ message,message/MessageGlassSurface.kt,4310,name_match_candidate,Features/Messag
 message,message/MessageGlassSurfacePolicy.kt,2386,ported_verified,Features/Message/MessageGlassSurfacePolicy.swift,Features/Message + Features/Share,,消息气泡/分享卡片最大宽度、玻璃 Y 比例与回退颜色
 message,message/MessagePreviewParser.kt,8973,ported_verified,Features/Message/MessagePreviewParser.swift,Features/Message + Features/Share,,私信会话预览/分享卡/视频卡/专栏卡 JSON 解析与 BV 规范化（配合 BiliIdUtils av2bv/bv2av）
 message,message/MessageUserInfoLoader.kt,5892,ported_verified,Features/Message/MessageUserInfoLoader.swift,Features/Message + Features/Share,,收件箱/分享会话选择器共享用户资料补全、账号隔离 LRU 缓存与并发请求合并
-message,message/feed/AtMeScreen.kt,18892,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/feed/AtMeScreen.kt,18892,ported_verified,Features/Message/AtMeScreenPolicy.swift,Features/Message + Features/Share,android_compose_ui,@我的消息流（游标与 isEnd 分页、刷新/加载更多/操作忙碌状态与错误文案）
 message,message/feed/LikeDetailScreen.kt,7254,ported_verified,Features/Message/LikeDetailScreenPolicy.swift,Features/Message + Features/Share,android_compose_ui,点赞详情页（按账号作用域加载、下拉刷新、列表空态、错误重试与返回）
 message,message/feed/LikeMeScreen.kt,26942,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/feed/MessageFeedCommon.kt,15057,ported_verified,Features/Message/MessageFeedCommonPolicy.swift,Features/Message + Features/Share,,消息动态流公共组件（头像/标题/时间/摘要、骨架与空态、未读标记与相对时间文案）
 message,message/feed/ReplyMeScreen.kt,20162,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/feed/SystemNoticeContentPolicy.kt,2968,ported_verified,Features/Message/SystemNoticeContentPolicy.swift,Features/Message + Features/Share,,系统通知内容 `#{label}{link}` 标记与纯文本链接分段解析
-message,message/feed/SystemNoticeScreen.kt,18987,open,,Features/Message + Features/Share,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/feed/SystemNoticeScreen.kt,18987,ported_verified,Features/Message/SystemNoticeScreenPolicy.swift,Features/Message + Features/Share,android_compose_ui,系统通知流（首条 cursor 回写已读、末条 cursor 续页、刷新/加载错误文案与移除单项）
 message,message/notification/MessageNotificationBootReceiver.kt,1537,ported_verified,Features/Message/MessageNotificationBootReceiverPolicy.swift,Features/Message + Features/Share,android_service,开机广播恢复通知（仅 BOOT_COMPLETED；按设置同步并视条件启动常驻服务）
 message,message/notification/MessageNotificationChecker.kt,28486,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
 message,message/notification/MessageNotificationNotifier.kt,9445,ported_verified,Features/Message/MessageNotificationNotifierPolicy.swift,Features/Message + Features/Share,android_service,消息通知（仅注册消息/服务两条渠道；通知带跳转路由；去重通知 ID；无权限不发送）
@@ -866,7 +866,7 @@ plugin,plugin/GamepadControlPlugin.kt,6318,ported_verified,Features/Plugin/Gamep
 plugin,plugin/GamepadControlSettings.kt,612,ported_verified,Features/Settings/GamepadControlSettingsPolicy.swift,Features/Plugin,,插件中心复用「设置 → 手柄控制」完整设置体，主开关由设置页统一管理
 plugin,plugin/GamepadOverlayHost.kt,16831,ported_verified,Features/Plugin/GamepadOverlayHostPolicy.swift,Features/Plugin,,手柄键位提示浮层（连接时显示、虚拟光标位置钳制、按键提示与导航栏内边距）
 plugin,plugin/HomeFeedAnonymizerPlugin.kt,16471,ported_verified,Features/Plugin/HomeFeedAnonymizerPluginPolicy.swift,Features/Plugin,,首页匿名化插件（隐藏 UP 主名称/头像、占位替换、开关与说明）
-plugin,plugin/LocalSponsorCommunityBackup.kt,18469,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/LocalSponsorCommunityBackup.kt,18469,ported_verified,Features/Plugin/LocalSponsorCommunityBackupPolicy.swift,Features/Plugin,,空降助手社区备份库（sponsor_block_community.db、segments 表字段、BV 号正则与 UUID 去重导入）
 plugin,plugin/LocalSponsorDetector.kt,43536,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/LocalSponsorStore.kt,26604,ported_verified,Features/Plugin/LocalSponsorStorePolicy.swift,Features/Plugin,,本地 SponsorBlock 片段指纹、UP 规则生成片头/片尾段与库容量归一化
 plugin,plugin/PluginEffectHintHost.kt,5676,ported_verified,Features/Plugin/PluginEffectHintHostPolicy.swift,Features/Plugin,,插件生效提示条（效果类型图标映射、自动消失、上下滑入淡出、安全区与最大宽度）
@@ -897,7 +897,7 @@ plugin,plugin/bpx/BpxInstallAuditSheet.kt,25560,open,,Features/Plugin,android_co
 plugin,plugin/bpx/BpxManagedAiBlock.kt,20464,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxPlayerControlHost.kt,6353,ported_verified,Features/Plugin/BpxPlayerControlHostPolicy.swift,Features/Plugin,,BPX 播放器控制宿主（仅启用中的 v2 js player.control 扩展；按扩展冷却、派发节流与结果消息）
 plugin,plugin/bpx/BpxSettingsRenderer.kt,22934,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/bpx/BpxSheetBlocks.kt,18581,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/bpx/BpxSheetBlocks.kt,18581,ported_verified,Features/Plugin/BpxSheetBlocksPolicy.swift,Features/Plugin,,BPX 面板块（表单字段默认值、switch false、select 取首项、提交载荷与加载门控）
 plugin,plugin/bpx/BpxSourceAuditSheet.kt,10169,ported_verified,Features/Plugin/BpxSourceAuditSheetPolicy.swift,Features/Plugin,android_compose_ui,BPX 源码审计面板（源码行展示、高亮行校验、复制源码、横向滚动与可见行范围）
 plugin,plugin/bpx/BpxSourceSheets.kt,22886,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxVideoDetailSlots.kt,45505,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -915,7 +915,7 @@ plugin,plugin/googlecast/Media3CastPlaybackController.kt,14338,ported_verified,F
 plugin,plugin/js/BiliPaiJsLayoutPresetStore.kt,2995,ported_verified,Features/Plugin/BiliPaiJsLayoutPresetStore.swift,Features/Plugin,,.bplayout 布局预设解析校验/编码/UserDefaults 存取
 plugin,plugin/js/BiliPaiJsPluginContentScreen.kt,43656,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/js/ExternalMediaDanmaku.kt,1853,ported_verified,Features/Plugin/ExternalMediaDanmaku.swift,Features/Plugin,,JS 插件弹幕条目映射与颜色解析
-plugin,plugin/js/ExternalMediaPlayerScreen.kt,18502,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/js/ExternalMediaPlayerScreen.kt,18502,ported_verified,Features/Plugin/ExternalMediaPlayerScreenPolicy.swift,Features/Plugin,android_compose_ui,外部播放器画面（媒体源组装与音轨合并、外挂字幕默认轨、错误浮层与备用线路）
 privacy,privacy/PrivacyAuthenticationPolicy.kt,2261,ported_verified,Features/Settings/PrivacyAuthenticationPolicy.swift,Features/Settings/PrivacyLockManager,,隐私认证原因/请求结果与受保护导航路由集合判定
 privacy,privacy/PrivacyAuthenticationPrompt.kt,4722,name_match_candidate,Features/Settings/PrivacyAuthenticationPolicy.swift,Features/Settings/PrivacyLockManager,,stem 文件名/词干匹配；仅作候选，未逐行核验
 profile,profile/AccountLedgerPolicy.kt,1672,ported_verified,Features/Profile/AccountLedgerPolicy.swift,Features/Profile,,硬币/经验明细类型标题与增减量 Decimal 格式化
@@ -1083,7 +1083,7 @@ settings,settings/SettingsDynamicDescriptionIndex.kt,8154,ported_verified,Featur
 settings,settings/SettingsEditState.kt,1465,ported_verified,Features/Settings/SettingsEditState.swift,Features/Settings,,未编辑时跟随存储、首次编辑后由本地草稿持有的通用编辑状态
 settings,settings/SettingsEntranceMotionPolicy.kt,592,ported_verified,Features/Settings/SettingsEntranceMotionPolicy.swift,Features/Settings,,设置卡片动效等级与入口启动条件
 settings,settings/SettingsEntryVisualPolicy.kt,6431,ported_verified,Features/Settings/SettingsEntryVisualPolicy.swift,Features/Settings,,设置入口图标语义样式与配色（Miuix 七彩 / Material 3 中性）
-settings,settings/SettingsFeaturePreview.kt,19006,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsFeaturePreview.kt,19006,ported_verified,Features/Settings/SettingsFeaturePreviewPolicy.swift,Features/Settings,,设置功能预览动画（时长、低模糊预算 0dp、降动效静态帧、循环与滚动偏移）
 settings,settings/SettingsFunctionIcon.kt,3845,ported_verified,Features/Settings/SettingsFunctionIconPolicy.swift,Features/Settings,android_compose_ui,设置分类图标配色索引（按根分类映射共享偏好图标调色板）
 settings,settings/SettingsItemAnchor.kt,4971,ported_verified,Features/Settings/SettingsItemAnchorPolicy.swift,Features/Settings,,设置项搜索定位高亮（命中搜索词滚动到该项并闪烁边框，固定时长，离屏不触发）
 settings,settings/SettingsItemPath.kt,3326,ported_verified,Features/Settings/SettingsItemPathPolicy.swift,Features/Settings,,设置项搜索路径（设置 / 根分类 / 页面 / 分组）用于搜索与深链定位
@@ -1092,7 +1092,7 @@ settings,settings/SettingsLocalBackHandler.kt,927,ported_verified,Features/Setti
 settings,settings/SettingsNavDestination.kt,784,ported_verified,Features/Settings/SettingsNavDestination.swift,Features/Settings,,设置导航首页/搜索/分类目的地与标题解析
 settings,settings/SettingsNavHierarchyPolicy.kt,11929,ported_verified,Features/Settings/SettingsNavHierarchyPolicy.swift,Features/Settings,,设置路由子树/层级深度/父路由/分类归属与 iOS push-pop 过渡判定
 settings,settings/SettingsNavigationContainerOrigin.kt,7181,ported_verified,Features/Settings/SettingsNavigationContainerOriginPolicy.swift,Features/Settings,,设置导航容器形变源（点击时捕获源坐标与圆角、返回落地样式、壁纸背板可见透明表面）
-settings,settings/SettingsOptionPreviewThumb.kt,18959,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsOptionPreviewThumb.kt,18959,ported_verified,Features/Settings/SettingsOptionPreviewThumbPolicy.swift,Features/Settings,,设置选项 44x30 装饰小样（信息流列数 1..6、标签/顶栏参数、列表项 0..2 与图标 0..4 档）
 settings,settings/SettingsRootCategoryCopy.kt,2185,ported_verified,Features/Settings/SettingsRootCategoryCopy.swift,Features/Settings,,设置根分类枚举及标题/副标题文案
 settings,settings/SettingsRootCategoryPolicy.kt,10970,ported_verified,Features/Settings/SettingsRootCategoryPolicy.swift,Features/Settings,,设置根分类规范化、导航/搜索目标映射与根分类属性
 settings,settings/SettingsSceneRecipesSection.kt,28870,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1263,7 +1263,7 @@ space,space/SpaceScrollPolicy.kt,2264,ported_verified,Features/Space/SpaceScroll
 space,space/SpaceSelectionChipColorPolicy.kt,1708,ported_verified,Features/Discover/SpaceSelectionChipColorPolicy.swift,Features/Space,,空间筛选芯片与关注按钮配色（已关注/本人中性，未关注实心主色 CTA）
 space,space/SpaceShopCard.kt,2844,ported_verified,Features/Discover/SpaceShopCardPolicy.swift,Features/Space,android_compose_ui,空间商品卡片标题/标签/价格可见性、6dp 圆角与外部 Web 跳转门控
 space,space/SpaceSupporterPolicy.kt,1734,ported_verified,Features/Space/SpaceSupporterPolicy.swift,Features/Space,,空间头部充电/大航海支持者分组与前 3 头像展示数据
-space,space/SpaceSupporterScreens.kt,18738,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
+space,space/SpaceSupporterScreens.kt,18738,ported_verified,Features/Discover/SpaceSupporterScreensPolicy.swift,Features/Space,,UP 主充电排行页（全部=-1 的档位标签、档位成员数、空/错态与初始总数）
 space,space/SpaceTabChromePolicy.kt,9498,ported_verified,Features/Discover/SpaceTabChromePolicy.swift,Features/Space,,空间主 Tab/投稿 Tab/次级切换段控样式、投稿工具栏自适应与拖动滚动增量
 space,space/SpaceUpowerRankViewModel.kt,7482,name_match_candidate,Features/Space/SpaceUpowerRankSheet.swift,Features/Space,,stem 文件名/词干匹配；仅作候选，未逐行核验
 space,space/SpaceVideoPagingSource.kt,1475,ported_verified,Features/Discover/SpaceVideoPagingPolicy.swift,Features/Space,,空间视频分页键/页块、按 bvid（缺省 aid）去重与首屏种子接续
