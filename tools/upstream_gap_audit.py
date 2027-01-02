@@ -1387,6 +1387,18 @@ VERIFIED_PORTS = {
     "space/SpaceBannerPullConnection.kt": ("Features/Discover/SpaceBannerPullConnectionPolicy.swift", "空间轮播头图下拉（橡胶系数 0.78、超 50% 最大下拉展开全图预览、220ms 交接保持、回弹）"),
     "personal/PersonalCardVideoTransition.kt": ("Features/Profile/PersonalCardVideoTransitionPolicy.swift", "个人卡片视频转场（源锚点/壳共享边界条件、封面解码宽度钳制、返回落地样式）"),
     "home/components/MaterialSideBar.kt": ("Features/Home/MaterialSideBarPolicy.swift", "Material 侧栏（窄栏/永久抽屉按宽度切换、选中项、工具提示、调换位置入口）"),
+    "video/state/VideoDetailPlayerFactory.kt": ("Features/Detail/VideoDetailPlayerFactoryPolicy.swift", "详情播放器统一默认策略（媒体音频属性、音频焦点、拔耳机暂停、快速 Seek、唤醒锁、解码诊断）"),
+    "video/ui/overlay/PiliCollectionMenuSession.kt": ("Features/Detail/PiliCollectionMenuSessionPolicy.swift", "Pili 合集菜单会话（订阅状态可空、加载订阅、倒序切换、当前集 aid、订阅 ID）"),
+    "home/components/HomeTopControls.kt": ("Features/Home/HomeTopControlsPolicy.swift", "首页顶栏控件（头像/搜索/扫一扫、未登录人形占位、48dp 触控与按压位移）"),
+    "live/LiveCardContainerTransition.kt": ("Features/Live/LiveCardContainerTransitionPolicy.swift", "直播卡容器转场（启用条件、切换前捕获图层、释放清理、超时回退与伴生修饰）"),
+    "video/ui/overlay/AdvancedDanmakuOverlay.kt": ("Features/Detail/AdvancedDanmakuOverlayPolicy.swift", "高级弹幕覆盖层（仅成员/数量变化重组，位移读媒体时间；热预算降级并发上限）"),
+    "download/OfflineSponsorPlayback.kt": ("Features/Download/OfflineSponsorPlaybackPolicy.swift", "离线 SponsorBlock 片段解析（数据源模式、同 serverBaseUrl 才用远端快照、跳过目标）"),
+    "home/HomeNativePagerDrawerGesture.kt": ("Features/Home/HomeNativePagerDrawerGesturePolicy.swift", "首页原生分页抽屉手势（垂直优先、横向锁定斜率、最小抛掷速度、RTL 反向与释放判定）"),
+    "settings/diagnostics/StartupRecoveryActivity.kt": ("Features/Settings/StartupRecoveryActivityPolicy.swift", "启动诊断应急界面（仅平台控件不加载主题/播放器；夜间主题；不转发外部 extra）"),
+    "video/ui/components/DanmakuColorOptions.kt": ("Features/Detail/DanmakuColorOptionsPolicy.swift", "弹幕颜色选择（12 色预设 + 自定义取色、#RRGGBB 文本、选中态与无障碍描述）"),
+    "home/components/cards/VideoCardCoverMetadataLayout.kt": ("Features/Home/VideoCardCoverMetadataLayoutPolicy.swift", "封面元数据布局（先测统计宽度决定单行/两行；时长靠右或下移不重叠）"),
+    "video/ui/components/PlayerDetailPanelMotion.kt": ("Features/Detail/PlayerDetailPanelMotionPolicy.swift", "详情面板拖拽与返回手势（进度映射、预测性返回兼容、键盘返回拦截、动效开关）"),
+    "video/ui/components/AnimatedGesturePercentText.kt": ("Features/Detail/AnimatedGesturePercentTextPolicy.swift", "手势百分比文本动效（0..100 增减方向判定、触感、上下滑入淡出与弹簧）"),
 }
 
 FEATURE_AREA = {
