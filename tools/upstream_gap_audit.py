@@ -1615,6 +1615,18 @@ VERIFIED_PORTS = {
     "space/SpaceOpusWaterfallCard.kt": ("Features/Discover/SpaceOpusWaterfallCardPolicy.swift", "空间图文瀑布流卡（封面比例、标题摘要行数、统计、文字阴影遮罩与无障碍描述）"),
     "plugin/SponsorFeedBadge.kt": ("Features/Plugin/SponsorFeedBadgePolicy.swift", "首页 SponsorBlock 标记（启用与分类过滤、页面可见才查询、缓存键与徽标标签）"),
     "profile/HomeWallpaperAdjustmentSheet.kt": ("Features/Profile/HomeWallpaperAdjustmentSheetPolicy.swift", "首页壁纸调整面板（双指缩放平移、范围钳制、可读性采样与手势结束后应用）"),
+    "settings/update/MiuixAppUpdateDialog.kt": ("Features/Settings/MiuixAppUpdateDialogPolicy.swift", "Miuix 更新弹窗兼容入口（收口统一 Material3 弹窗；按主题与弹窗玻璃开关分派 Miuix/玻璃/MD3）"),
+    "settings/SettingsAssistantHistoryStore.kt": ("Features/Settings/SettingsAssistantHistoryStorePolicy.swift", "助手历史持久化（会话上限 30、每会话 24 轮、答案/推理字符截断、敏感密钥检查与串行写入）"),
+    "settings/diagnostics/PerformanceCaptureSection.kt": ("Features/Settings/PerformanceCaptureSectionPolicy.swift", "性能采集设置区（采集/历史/预览设置键、历史上限 20、采集中状态与清空确认）"),
+    "cast/SsdpDiscovery.kt": ("Features/Plugin/SsdpDiscoveryPolicy.swift", "DLNA SSDP 发现（组播 239.255.255.250:1900、8s 超时、1.5s 重发 M-SEARCH、优选 Wi-Fi/组播锁）"),
+    "profile/ProfileIdentityHeader.kt": ("Features/Profile/ProfileIdentityHeaderPolicy.swift", "个人资料头部（昵称/UID 展示与复制文本、滚动折叠比例、文字阴影与触感）"),
+    "home/HomeWallpaperBackdrop.kt": ("Features/Home/HomeWallpaperBackdropPolicy.swift", "首页壁纸背板（壁纸 URI、全局背板可见、加载状态与变换范围钳制）"),
+    "share/ShareImagePreviewSheet.kt": ("Features/Share/ShareImagePreviewSheetPolicy.swift", "分享图片预览面板（分页预览、当前页、保存分享、预测性返回兼容与外部拖拽）"),
+    "personal/PersonalMediaCard.kt": ("Features/Profile/PersonalMediaCardPolicy.swift", "个人媒体卡（封面比例、标题、选中态、多选高亮与操作标签）"),
+    "video/ambient/AmbientPlayerBinding.kt": ("Features/Detail/AmbientPlayerBindingPolicy.swift", "环境光播放器绑定（前台/非排除/非 HDR/非 Anime4K/首帧就绪条件与捕获节流）"),
+    "live/components/LiveLandscapeInteractionWindow.kt": ("Features/Live/LiveLandscapeInteractionWindowPolicy.swift", "横屏直播互动窗口（展开收起、拖动位置钳制、全屏切换、设置与关闭入口）"),
+    "live/LiveFollowingScreen.kt": ("Features/Live/LiveFollowingScreenPolicy.swift", "直播关注页（网格列数、刷新空态、登录门槛、开播状态与排序）"),
+    "share/ContentDynamicShareSheet.kt": ("Features/Share/ContentDynamicShareSheetPolicy.swift", "内容转发到动态面板（@ 提及编辑、字数上限 1000、发送中禁用与草稿清理）"),
 }
 
 FEATURE_AREA = {
