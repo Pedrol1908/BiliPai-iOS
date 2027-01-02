@@ -37,6 +37,16 @@ def extract_public_symbols(text):
         depth += line.count('{') - line.count('}')
         if depth < 0:
             depth = 0
+    # 同时收集嵌套/静态函数名（如 enum XxxPolicy { static func ... }）
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith('//') or s.startswith('/*') or s.startswith('*'):
+            continue
+        if s.startswith('private ') or s.startswith('fileprivate '):
+            continue
+        m = re.match(r'^(?:@\w+(?:\([^)]*\))?\s*)*(?:public\s+|internal\s+|open\s+|static\s+|class\s+|override\s+|final\s+)*func\s+([A-Za-z_][A-Za-z0-9_]*)', s)
+        if m:
+            syms.add(m.group(1))
     return syms
 
 def main():
@@ -94,10 +104,11 @@ def main():
     for f in all_files:
         fs = set()
         for line in texts[f].splitlines():
-            s = line.lstrip()
-            if s.startswith('func '):
-                m = re.match(r'func\s+([A-Za-z_][A-Za-z0-9_]*)', s)
-                if m: fs.add(m.group(1))
+            s = line.strip()
+            if s.startswith('//') or s.startswith('private ') or s.startswith('fileprivate '):
+                continue
+            m = re.match(r'^(?:@\w+(?:\([^)]*\))?\s*)*(?:public\s+|internal\s+|open\s+|static\s+|class\s+|override\s+|final\s+)*func\s+([A-Za-z_][A-Za-z0-9_]*)', s)
+            if m: fs.add(m.group(1))
         func_symbols[f] = fs
     called_identifiers = set()
     for f in business_app:
