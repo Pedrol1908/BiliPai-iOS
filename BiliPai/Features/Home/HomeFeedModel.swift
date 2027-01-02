@@ -113,7 +113,18 @@ final class HomeFeedModel: ObservableObject {
 
     /// 首页卡片「不感兴趣」：本地隐藏并持久化
     func dismiss(_ item: FeedItem) {
+        let feedbackVideo = HomeNotInterestedVideo(
+            bvid: item.bvid ?? "",
+            title: item.title ?? "",
+            tname: "",
+            ownerMid: Int64(item.owner?.mid?.value ?? 0),
+            ownerName: item.owner?.name ?? "",
+            ownerFace: item.owner?.face ?? ""
+        )
+        let reasons = HomeNotInterestedPolicy.resolveHomeNotInterestedReasons(video: feedbackVideo)
+        let action = HomeNotInterestedPolicy.resolveHomeNotInterestedAction(video: feedbackVideo, reason: HomeNotInterestedPolicy.resolveDefaultHomeNotInterestedReason())
         if let bvid = item.bvid { FeedDismissStore.shared.hide(bvid) }
+        FilterHistoryStore.shared.record(kind: "视频", reason: reasons.first?.name ?? "不感兴趣", text: item.title ?? "", author: item.owner?.name ?? "", authorMid: item.owner?.mid?.value, keyword: action.keywords.first)
         items.removeAll { $0.id == item.id }
     }
 

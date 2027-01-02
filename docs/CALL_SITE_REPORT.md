@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**258**
-- 业务 App 中直接调用策略函数的文件：**149** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**259**
+- 业务 App 中直接调用策略函数的文件：**150** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -422,7 +422,7 @@
 | `home/HomeLiveTabRoutingPolicy.kt` | `Features/Home/HomeLiveTabRoutingPolicy.swift` | 0 |
 | `home/HomeMemoryRecovery.kt` | `Features/Home/HomeMemoryRecovery.swift` | 0 |
 | `home/HomeNativePagerDrawerGesture.kt` | `Features/Home/HomeNativePagerDrawerGesturePolicy.swift` | 0 |
-| `home/HomeNotInterestedPolicy.kt` | `Features/Home/HomeNotInterestedPolicy.swift` | 0 |
+| `home/HomeNotInterestedPolicy.kt` | `Features/Home/HomeNotInterestedPolicy.swift` | 1 |
 | `home/HomeOverlayMotionPolicy.kt` | `Features/Home/HomeOverlayMotionPolicy.swift` | 0 |
 | `home/HomePagerCoordinator.kt` | `Features/Home/HomePagerCoordinatorPolicy.swift` | 0 |
 | `home/HomePagerPageWork.kt` | `Features/Home/HomePagerPageWork.swift` | 0 |

@@ -408,7 +408,7 @@ home/HomeImageWorkBudget.kt,Features/Home/HomeImageWorkBudget.swift,2,yes,no,0,,
 home/HomeLiveTabRoutingPolicy.kt,Features/Home/HomeLiveTabRoutingPolicy.swift,10,yes,yes,0,,0,
 home/HomeMemoryRecovery.kt,Features/Home/HomeMemoryRecovery.swift,8,yes,no,0,,0,
 home/HomeNativePagerDrawerGesture.kt,Features/Home/HomeNativePagerDrawerGesturePolicy.swift,4,yes,no,0,,0,
-home/HomeNotInterestedPolicy.kt,Features/Home/HomeNotInterestedPolicy.swift,15,yes,no,0,,0,
+home/HomeNotInterestedPolicy.kt,Features/Home/HomeNotInterestedPolicy.swift,15,yes,yes,3,resolveDefaultHomeNotInterestedReason;resolveHomeNotInterestedAction;resolveHomeNotInterestedReasons,1,Features/Home/HomeFeedModel.swift
 home/HomeOverlayMotionPolicy.kt,Features/Home/HomeOverlayMotionPolicy.swift,3,yes,no,0,,0,
 home/HomePagerCoordinator.kt,Features/Home/HomePagerCoordinatorPolicy.swift,5,yes,no,0,,0,
 home/HomePagerPageWork.kt,Features/Home/HomePagerPageWork.swift,3,yes,no,0,,0,
