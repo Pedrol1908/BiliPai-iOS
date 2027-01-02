@@ -1113,6 +1113,16 @@ VERIFIED_PORTS = {
     "settings/SettingsItemPath.kt": ("Features/Settings/SettingsItemPathPolicy.swift", "设置项搜索路径（设置 / 根分类 / 页面 / 分组）用于搜索与深链定位"),
     "dynamic/visibility/DynamicVisibilityCheck.kt": ("Features/Dynamic/DynamicVisibilityPolicy.swift", "动态可见性状态判定、发布后检查门控与账号隔离反馈通知队列"),
     "plugin/CdnRangeRequest.kt": ("Features/Plugin/CdnRangeRequestPolicy.swift", "CDN Range 样本模型、范围合法性/响应校验、超时解析与失败恢复决策"),
+    "video/ui/components/VideoActionSuccessHaptic.kt": ("Features/Detail/VideoActionSuccessHapticPolicy.swift", "成功事件即时触感确认；页面隐藏/后台/失焦时丢弃，不在恢复后补振"),
+    "video/ui/components/CollectionAccessBadge.kt": ("Features/Detail/CollectionAccessBadgePolicy.swift", "条目权限角标只按当前条目补全，失败保留已有标签，不给整个合集推断权限"),
+    "settings/SettingsSectionFocus.kt": ("Features/Settings/SettingsSectionFocusPolicy.swift", "设置分组焦点定位与来源/目标页并存时的清除门控"),
+    "settings/PlaybackSpeedOptionsMenuPreference.kt": ("Features/Settings/PlaybackSpeedOptionsMenuPolicy.swift", "倍速选项菜单紧凑入口、编辑器最大高度 75% 与选项摘要"),
+    "dynamic/components/DynamicAuthorDecoration.kt": ("Features/Dynamic/DynamicAuthorDecorationPolicy.swift", "动态作者装饰卡可见性、粉丝等级编号显示与文本色解析"),
+    "home/HomeCoverPreloadDeviceProfile.kt": ("Features/Home/HomeCoverPreloadDeviceProfilePolicy.swift", "首页封面预取设备/网络画像与远场预取门控"),
+    "video/screen/RelatedReadingPosition.kt": ("Features/Detail/RelatedReadingPositionPolicy.swift", "简介/平板推荐列表独立测量，离开记录推荐行锚点、返回按重排后最近行恢复"),
+    "video/screen/VideoDetailEntryWorkHandoff.kt": ("Features/Detail/VideoDetailEntryWorkHandoffPolicy.swift", "转场后按帧错峰放行播放/评论/推荐；评论与推荐不等待视频首帧"),
+    "nearby/NearbyIdentity.kt": ("Features/Live/NearbyIdentityPolicy.swift", "设备独立 EC 身份参数、配对码指纹与证书信任校验"),
+    "video/player/AudioModePlaybackDiagnostics.kt": ("Features/Player/AudioModePlaybackDiagnosticsPolicy.swift", "音频模式播放诊断格式与事件日志字段拼装"),
 }
 
 FEATURE_AREA = {
