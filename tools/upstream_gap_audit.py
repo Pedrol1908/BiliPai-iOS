@@ -1735,6 +1735,18 @@ VERIFIED_PORTS = {
     "settings/screen/SettingsSearchUi.kt": ("Features/Settings/SettingsSearchUiPolicy.swift", "设置搜索行布局（值超过 10 字或含顿号移到摘要行、短状态值留右侧、空态条件）"),
     "list/FavoriteFolderCardList.kt": ("Features/Discover/FavoriteFolderCardListPolicy.swift", "收藏文件夹双栏（>=840dp 与 0.36 主栏比例、详情列数 1-4、空态判定）"),
     "video/ui/components/PlayerAudioBluetoothDialog.kt": ("Features/Detail/PlayerAudioBluetoothDialogPolicy.swift", "播放器音频与蓝牙弹窗（音量 1..3 增益百分比、AV 同步 10ms 吸附、单声道等开关）"),
+    "dynamic/components/DynamicTopBar.kt": ("Features/Dynamic/DynamicTopBarPolicy.swift", "动态页显示模式（5 种布局、横排/固定侧栏/右对齐/抽屉判定与中文标签）"),
+    "settings/AiModelSettingsSubPages.kt": ("Features/Settings/AiModelSettingsSubPagesPolicy.swift", "AI 模型设置子页（共享键、三种子页往返与 page|fromPicker|sourceKey 序列化恢复）"),
+    "message/feed/ReplyMeScreen.kt": ("Features/Message/ReplyMeScreenPolicy.swift", "回复我的消息流（游标/isEnd 分页、刷新/加载更多状态、错误文案与账号切换重置）"),
+    "article/ArticleInteractionBar.kt": ("Features/Article/ArticleInteractionBarPolicy.swift", "文章互动栏（4 动作槽、评论槽位 2、52dp 玻璃坞、4dp 行内边距与转发/点赞可用性）"),
+    "video/ui/components/PlayerNativeSettings.kt": ("Features/Detail/PlayerNativeSettingsPolicy.swift", "播放器原生设置弹窗主题（顶部快捷位标题、原生控件关玻璃、弹窗玻璃跟随开关）"),
+    "plugin/bpx/BpxManagedAiBlock.kt": ("Features/Plugin/BpxManagedAiBlockPolicy.swift", "BPX 托管 AI 摘要块（默认 180s 区间、时间标签、9 种拒绝原因文案与授权校验）"),
+    "video/ui/section/VideoPlayerZoomGestureModifier.kt": ("Features/Detail/VideoPlayerZoomGesturePolicy.swift", "播放器双指缩放（0.86..5.35 橡皮筋 0.35、1.0/5.0 磁吸撞边、双指调速竞争阈值）"),
+    "video/screen/LargeScreenVideoPlayerTransitionHost.kt": ("Features/Detail/LargeScreenVideoPlayerTransitionPolicy.swift", "大屏视频转场（透明度钳制、1px 边界门槛、0.5px 原点阈值与 0.55 状态栏遮罩）"),
+    "plugin/SponsorBlockWrappedDialog.kt": ("Features/Plugin/SponsorBlockWrappedDialogPolicy.swift", "空降助手年度总结（+500ms 四舍五入 d/h/m/s 时长、BV/av 链接校验与状态枚举）"),
+    "settings/screen/PluginCenterBottomDock.kt": ("Features/Settings/PluginCenterBottomDockPolicy.swift", "插件中心底部悬浮坞（两 Tab、12+28dp 余量、236 宽×字号钳制与玻璃/模糊/无三态）"),
+    "video/ui/components/PortraitVideoEnhancementSurface.kt": ("Features/Detail/PortraitVideoEnhancementSurfacePolicy.swift", "竖屏视频增强输出会话（预期媒体 ID、首帧确认、GL 管线与原生截图门控）"),
+    "video/screen/PortraitInWindowFullscreenMotion.kt": ("Features/Detail/PortraitInWindowFullscreenMotionPolicy.swift", "竖屏窗内全屏转场（12dp 圆角、进退场缩放、黑底/控件淡入曲线与宿主启用条件）"),
 }
 
 FEATURE_AREA = {
