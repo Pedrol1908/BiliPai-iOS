@@ -1963,6 +1963,18 @@ VERIFIED_PORTS = {
     "video/ui/overlay/FullscreenPlayerOverlay.kt": ("Features/Detail/FullscreenPlayerOverlayPolicy.swift", "全屏覆盖层（96/90dp 手势排除、0.12 退出阈值、快捷键映射、拖动门控与 450ms 旋转等待）"),
     "home/HomeCategoryPage.kt": ("Features/Home/HomeCategoryPagePolicy.swift", "首页分类页（网格/防重键、Java 标题哈希、对齐行切分、懒加载映射、预加载 4 项与游客横幅门控）"),
     "download/DownloadListScreen.kt": ("Features/Download/DownloadListScreenPolicy.swift", "下载列表存储字节格式化（B/KB/MB/GB 与 0/0/1/2 位小数）"),
+    "settings/SettingsAdditionalDirectory.kt": ("Features/Settings/SettingsAdditionalDirectoryPolicy.swift", "设置附加目录（9 个附加 setting id、卡片移除/背景模式标签、官方振动轨标题与条目别名检索）"),
+    "video/screen/VideoContentSection.kt": ("Features/Detail/VideoContentSectionPolicy.swift", "详情分段（350ms 双击、<400dp 布局、液态 Dock 复用、切换 360/300ms、折叠进度与滚动消费）"),
+    "home/components/FloatingBottomBar.kt": ("Features/Home/FloatingBottomBarPolicy.swift", "悬浮底栏（0.6 弹性/0.025 拉伸/360dp 边缘滚动/56dp 高、0.05 吸附容差与跟随抑制）"),
+    "settings/ui/SettingsSections.kt": ("Features/Settings/SettingsSectionsPolicy.swift", "设置分区（详情入口模型、57 个根分类动作键与 35 个根状态字段）"),
+    "settings/screen/PluginsScreen.kt": ("Features/Settings/PluginsScreenPolicy.swift", "插件中心（皮肤导入错误归一、33554432 上限、HTTP 码解析、8KiB 块与常用入口顺序）"),
+    "home/components/cards/VideoCard.kt": ("Features/Home/VideoCardPolicy.swift", "首页视频卡（长按菜单、锚点偏移、封面缓存键三层、元数据透明度与 35 项样式默认）"),
+    "download/OfflineVideoPlayerScreen.kt": ("Features/Download/OfflineVideoPlayerScreenPolicy.swift", "离线播放页（持久化 scope、offline:{taskId} 弹幕键、方向弹幕范围与反馈非空门控）"),
+    "home/subscription/SubscriptionFeedPage.kt": ("Features/Home/SubscriptionFeedPagePolicy.swift", "订阅源页（8dp 纵向间距、工具栏状态、文章解析模型与网格/双指默认参数）"),
+    "home/components/TopBar.kt": ("Features/Home/TopBarPolicy.swift", "首页顶栏（标签模式归一、Dock 指示器宽高/间隙、可见槽位、MD3/iOS 宽度计算与图标名映射）"),
+    "dynamic/components/DynamicCard.kt": ("Features/Dynamic/DynamicCardPolicy.swift", "动态卡（6 行正文上限、展示状态默认与 Opus 块正文拼接 1./• 列表）"),
+    "home/components/HomeHeader.kt": ("Features/Home/HomeHeaderPolicy.swift", "首页头部（0.10 玻璃 alpha、材质/渲染/表面决策、搜索位移、折叠布局与未读描述）"),
+    "dynamic/components/ImagePreviewDialog.kt": ("Features/Dynamic/ImagePreviewDialogPolicy.swift", "图片预览（5 标签、24h 缓存、URL 规范化与 MIME、实况四级匹配、8px 外扩隐藏与 Pager 键）"),
 }
 
 FEATURE_AREA = {

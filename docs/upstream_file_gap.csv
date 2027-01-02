@@ -243,7 +243,7 @@ download,download/OfflinePlaybackErrorPolicy.kt,1713,ported_verified,Features/Do
 download,download/OfflinePlaybackSessionPolicy.kt,1440,ported_verified,Features/Download/OfflinePlaybackSessionPolicy.swift,Features/Download,,离线播放会话注册条件、元数据与迷你播放器负载
 download,download/OfflineSponsorPlayback.kt,6088,ported_verified,Features/Download/OfflineSponsorPlaybackPolicy.swift,Features/Download,,离线 SponsorBlock 片段解析（数据源模式、同 serverBaseUrl 才用远端快照、跳过目标）
 download,download/OfflineVideoPlaybackPolicy.kt,5047,ported_verified,Features/Download/OfflineVideoPlaybackPolicy.swift,Features/Download,,离线播放横竖屏方向、seek 后恢复播放、进度持久化与弹幕控制可见性
-download,download/OfflineVideoPlayerScreen.kt,169305,open,,Features/Download,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+download,download/OfflineVideoPlayerScreen.kt,169305,ported_verified,Features/Download/OfflineVideoPlayerScreenPolicy.swift,Features/Download,android_compose_ui,离线播放页（持久化 scope、offline:{taskId} 弹幕键、方向弹幕范围与反馈非空门控）
 download,download/OfflineVideoRoutingPolicy.kt,593,ported_verified,Features/Download/OfflineVideoRoutingPolicy.swift,Features/Download,,无网络时按 bvid/cid 从已完成下载任务选择离线播放任务
 download,download/ResumableAssetDownloader.kt,17357,ported_verified,Features/Download/ResumableAssetDownloaderPolicy.swift,Features/Download,,可续传资源下载（8MB 并行阈值、最多 4 分片、Range 续传、EOF 重试与 SHA-256）
 dynamic,dynamic/DynamicAccountCachePolicy.kt,244,ported_verified,Features/Dynamic/DynamicAccountCachePolicy.swift,Features/Dynamic,,按账号 mid 隔离动态缓存存储名（无账号时 guest）
@@ -282,7 +282,7 @@ dynamic,dynamic/components/DynamicAdaptiveSegmentedControl.kt,1500,ported_verifi
 dynamic,dynamic/components/DynamicArchiveBadgePolicy.kt,488,ported_verified,Features/Dynamic/DynamicArchiveBadgePolicy.swift,Features/Dynamic,,动态视频角标：充电专属优先，过滤空与投稿视频
 dynamic,dynamic/components/DynamicAuthorDecoration.kt,2205,ported_verified,Features/Dynamic/DynamicAuthorDecorationPolicy.swift,Features/Dynamic,,动态作者装饰卡可见性、粉丝等级编号显示与文本色解析
 dynamic,dynamic/components/DynamicAuthorSearchDialog.kt,5434,name_match_candidate,Features/Dynamic/DynamicAuthorSearchPolicy.swift,Features/Dynamic,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
-dynamic,dynamic/components/DynamicCard.kt,173148,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/DynamicCard.kt,173148,ported_verified,Features/Dynamic/DynamicCardPolicy.swift,Features/Dynamic,android_compose_ui,动态卡（6 行正文上限、展示状态默认与 Opus 块正文拼接 1./• 列表）
 dynamic,dynamic/components/DynamicCardClickPolicy.kt,25488,ported_verified,Features/Dynamic/DynamicCardClickPolicy.swift,Features/Dynamic,,动态卡片点击（BV/av 解析、图片身份去重、非详情 9 图预览与缩略/大图切换）
 dynamic,dynamic/components/DynamicCardFoldPolicy.kt,3446,ported_verified,Features/Dynamic/DynamicCardFoldPolicy.swift,Features/Dynamic,,动态置顶标/折叠条/风险提示条与相关动态精确展开、缺失重试合并
 dynamic,dynamic/components/DynamicCommentActionPolicy.kt,1035,ported_verified,Features/Dynamic/DynamicCommentActionPolicy.swift,Features/Dynamic,,动态评论删除/举报/置顶能力与当前置顶状态解析
@@ -321,7 +321,7 @@ dynamic,dynamic/components/DynamicUserLiveBadge.kt,7987,ported_verified,Features
 dynamic,dynamic/components/DynamicVoteDialog.kt,10134,ported_verified,Features/Dynamic/DynamicVoteDialogPolicy.swift,Features/Dynamic,android_compose_ui,动态投票弹窗（单选/多选选项、选中集合、提交禁用、提交中与错误提示）
 dynamic,dynamic/components/ForwardedContent.kt,22549,ported_verified,Features/Dynamic/ForwardedContentPolicy.swift,Features/Dynamic,,转发内容图片预览（取图列表、索引越界或空列表不打开、初始索引直传）
 dynamic,dynamic/components/ImagePreviewDecodePolicy.kt,2538,ported_verified,Features/Dynamic/ImagePreviewDecodePolicy.swift,Features/Dynamic,,预览/评论/九宫格/原图解码像素上限与 ARGB8888 字节估算
-dynamic,dynamic/components/ImagePreviewDialog.kt,185959,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/ImagePreviewDialog.kt,185959,ported_verified,Features/Dynamic/ImagePreviewDialogPolicy.swift,Features/Dynamic,android_compose_ui,图片预览（5 标签、24h 缓存、URL 规范化与 MIME、实况四级匹配、8px 外扩隐藏与 Pager 键）
 dynamic,dynamic/components/ImagePreviewFeedbackPolicy.kt,364,ported_verified,Features/Dynamic/ImagePreviewFeedbackPolicy.swift,Features/Dynamic,,图片预览保存开始/成功/失败触感等级
 dynamic,dynamic/components/ImagePreviewPageMotion.kt,2630,ported_verified,Features/Dynamic/ImagePreviewPageMotionPolicy.swift,Features/Dynamic,android_compose_ui,图片预览翻页缩放（最大 +0.1、随下拉距离线性衰减、视口半高为拖拽范围）
 dynamic,dynamic/components/ImagePreviewPlaceholder.kt,2367,ported_verified,Features/Dynamic/ImagePreviewPlaceholderPolicy.swift,Features/Dynamic,,预览占位图缓存键候选：来源宽度桶优先、无尺寸键、其余宽度桶按高到低回退
@@ -477,12 +477,12 @@ home,home/components/BottomBarTypographySpec.kt,3965,ported_verified,Features/Ho
 home,home/components/BottomBarUiSkin.kt,25346,ported_verified,Features/Home/BottomBarUiSkinPolicy.swift,Features/Home,,底栏皮肤（插画底栏需背景+图标非平板、图标 slot-8 钳制 24..52dp 与 Dock 间距 Token）
 home,home/components/DrawerMotionBudgetPolicy.kt,659,ported_verified,Features/Home/DrawerMotionBudgetPolicy.swift,Features/Home,,抽屉过渡中降级运动预算、模糊开关与低预算强制关闭
 home,home/components/FeedRefreshDivider.kt,3342,ported_verified,Features/Home/FeedRefreshDividerPolicy.swift,Features/Home,,首页刷新分隔条（标题 + 摘要、Miuix 卡片容器形状、其余圆角容器、老内容容器底色）
-home,home/components/FloatingBottomBar.kt,130780,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/FloatingBottomBar.kt,130780,ported_verified,Features/Home/FloatingBottomBarPolicy.swift,Features/Home,android_compose_ui,悬浮底栏（0.6 弹性/0.025 拉伸/360dp 边缘滚动/56dp 高、0.05 吸附容差与跟随抑制）
 home,home/components/FloatingBottomBarGeometry.kt,26909,ported_verified,Features/Home/FloatingBottomBarGeometryPolicy.swift,Features/Home,,悬浮底栏几何（1.35 指示器比、64/24/16/10/14/8dp 规格、高亮半径与胶囊宽度 1..2dp）
 home,home/components/FloatingDockChrome.kt,31135,ported_verified,Features/Home/FloatingDockChromePolicy.swift,Features/Home,android_compose_ui,悬浮坞装饰（指示器光学缩放钳制 0..1 与色散边缘带 22%×进展、gapOnly/横向返回规则）
 home,home/components/GlassDockMotion.kt,2925,ported_verified,Features/Home/GlassDockMotion.swift,Features/Home,gl_renderer,玻璃底栏形变弹簧（标准/弹性）与联动底栏展开方向判定
 home,home/components/GlassGravitySensor.kt,5429,ported_verified,Features/Home/GlassGravitySensorPolicy.swift,Features/Home,gl_renderer,玻璃重力高光方位量化（3° 一档 120 档、投影不足回退正上方、共享订阅引用计数）
-home,home/components/HomeHeader.kt,173761,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/HomeHeader.kt,173761,ported_verified,Features/Home/HomeHeaderPolicy.swift,Features/Home,,首页头部（0.10 玻璃 alpha、材质/渲染/表面决策、搜索位移、折叠布局与未读描述）
 home,home/components/HomeHeroCarousel.kt,31649,name_match_candidate,Features/Home/HomeHeroCarouselPolicy.swift,Features/Home,,stem 文件名/词干匹配；仅作候选，未逐行核验
 home,home/components/HomeHeroCarouselImmersive.kt,10931,ported_verified,Features/Home/HomeHeroCarouselImmersivePolicy.swift,Features/Home,,首页头图轮播沉浸模式（自动播放间隔、拖动暂停、指示器、页数与宽高比例）
 home,home/components/HomeInteractionMotionBudgetPolicy.kt,13256,ported_verified,Features/Home/HomeInteractionMotionBudgetPolicy.swift,Features/Home,,交互动效预算、顶栏视口同步、指示条位置与弹性下划线
@@ -522,7 +522,7 @@ home,home/components/ScrollCompactNavigation.kt,12275,ported_verified,Features/H
 home,home/components/SideBar.kt,33801,name_match_candidate,Features/Home/SideBarRendererPolicy.swift,Features/Home,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 home,home/components/SideBarMotionSpec.kt,3429,ported_verified,Features/Home/SideBarMotionSpec.swift,Features/Home,,导航图标跨选缩放/抬升/摇摆与弹簧参数
 home,home/components/SideBarRendererPolicy.kt,4893,ported_verified,Features/Home/SideBarRendererPolicy.swift,Features/Home,,首页侧边栏渲染器决策、液态玻璃几何、选中进度与点击动作
-home,home/components/TopBar.kt,171840,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/TopBar.kt,171840,ported_verified,Features/Home/TopBarPolicy.swift,Features/Home,android_compose_ui,首页顶栏（标签模式归一、Dock 指示器宽高/间隙、可见槽位、MD3/iOS 宽度计算与图标名映射）
 home,home/components/TopChromeColorPolicy.kt,2067,ported_verified,Features/Home/TopChromeColorPolicy.swift,Features/Home,,顶部渐隐保留背景色，45% 背景混合与 12 次二分回退保证前景文字对比度
 home,home/components/TopTabMaterialIconPolicy.kt,1759,ported_verified,Features/Home/TopTabMaterialIconPolicy.swift,Features/Home,,顶部栏目 key/中文标签到 SF Symbol 的固定映射
 home,home/components/TopTabStylePolicy.kt,28372,ported_verified,Features/Home/TopTabStylePolicy.swift,Features/Home,,顶部标签材质与指示器（PLAIN/BLUR/LIQUID_GLASS、重复点击滚到顶、30dp/9dp 紧凑指示器与调参默认值）
@@ -539,7 +539,7 @@ home,home/components/cards/HorizontalVideoCardFrame.kt,10393,ported_verified,Fea
 home,home/components/cards/HorizontalVideoCardLayoutPolicy.kt,4265,ported_verified,Features/Home/HorizontalVideoCardLayoutPolicy.swift,Features/Home,,横向视频卡封面/行高/最小高度与比例计算
 home,home/components/cards/HorizontalVideoCardStats.kt,5342,ported_verified,Features/Home/HorizontalVideoCardStatsPolicy.swift,Features/Home,,横向视频卡数据行（播放/字幕图标、FlowRow 自适应换行、文本测量缓存按字体密度方向取键）
 home,home/components/cards/StoryVideoCard.kt,37038,ported_verified,Features/Home/StoryVideoCardPolicy.swift,Features/Home,android_compose_ui,故事样式视频卡（24dp 圆角、16:10 封面、标题 1..2 行叠底与 20 项样式默认值）
-home,home/components/cards/VideoCard.kt,167067,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/cards/VideoCard.kt,167067,ported_verified,Features/Home/VideoCardPolicy.swift,Features/Home,android_compose_ui,首页视频卡（长按菜单、锚点偏移、封面缓存键三层、元数据透明度与 35 项样式默认）
 home,home/components/cards/VideoCardAdaptiveTintPolicy.kt,12460,ported_verified,Features/Home/VideoCardAdaptiveTintPolicy.swift,Features/Home,,封面取色区域、壁纸联动卡片着色与自适应文字颜色
 home,home/components/cards/VideoCardCaptureState.kt,3918,ported_verified,Features/Home/VideoCardCaptureStatePolicy.swift,Features/Home,,卡片与封面绘制完成记录、点击冻结所有权与进场后像素捕获门控
 home,home/components/cards/VideoCardCoverColorDiskCache.kt,7122,ported_verified,Features/Home/VideoCardCoverColorDiskCache.swift,Features/Home,,封面代表色 FNV-1a 哈希、BPCC v2 二进制编解码与 LRU 文件缓存
@@ -582,7 +582,7 @@ home,home/subscription/ArticleNoteEditorSheet.kt,13819,ported_verified,Features/
 home,home/subscription/SubscriptionArticleReadingPolicy.kt,375,ported_verified,Features/Home/SubscriptionArticleReadingPolicy.swift,Features/Home,,订阅文章分享文案过滤空行与仅保留 http(s) 链接
 home,home/subscription/SubscriptionBottomTabScreen.kt,11469,ported_verified,Features/Home/SubscriptionBottomTabScreenPolicy.swift,Features/Home,android_compose_ui,订阅底栏页（搜索/新建/文件夹/编辑/全已读/刷新动作、编辑模式多选与批量删除）
 home,home/subscription/SubscriptionFeedFilterPolicy.kt,4523,ported_verified,Features/Home/SubscriptionFeedFilterPolicy.swift,Features/Home,,订阅分组摘要/分类 chip/同步后选中分组/未读计数与筛选
-home,home/subscription/SubscriptionFeedPage.kt,171412,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/subscription/SubscriptionFeedPage.kt,171412,ported_verified,Features/Home/SubscriptionFeedPagePolicy.swift,Features/Home,,订阅源页（8dp 纵向间距、工具栏状态、文章解析模型与网格/双指默认参数）
 list,list/CommonListAlignedRows.kt,1006,ported_verified,Features/Discover/CommonListAlignedRows.swift,Features/Space/FavFolderScreen + Features/Profile,,合集资源独占整行、普通视频按列数分组的列表行布局
 list,list/CommonListAppearancePolicy.kt,9281,ported_verified,Features/Profile/CommonListAppearancePolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表卡片外观/顶栏折叠位移/收藏头部布局
 list,list/CommonListBackToTopPolicy.kt,318,ported_verified,Features/Common/CommonListBackToTopPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,通用列表回到顶部按钮显示阈值
@@ -1060,7 +1060,7 @@ settings,settings/PlaybackSettingsSelectionPolicy.kt,13266,ported_verified,Featu
 settings,settings/PlaybackSpeedOptionsMenuPreference.kt,2764,ported_verified,Features/Settings/PlaybackSpeedOptionsMenuPolicy.swift,Features/Settings,,倍速选项菜单紧凑入口、编辑器最大高度 75% 与选项摘要
 settings,settings/PluginCapabilityUiPolicy.kt,15172,ported_verified,Features/Settings/PluginCapabilityUiPolicy.swift,Features/Settings,,插件能力 UI 模型（能力标签与显式授权要求、皮肤包预览字段与已安装皮肤可删条件）
 settings,settings/ProgressiveBlurComparisonPreview.kt,11833,ported_verified,Features/Settings/ProgressiveBlurComparisonPreviewPolicy.swift,Features/Settings,,渐进模糊对比预览（采样进度滑杆、左右对比布局、SDK 31 门槛与遮罩降级提示）
-settings,settings/SettingsAdditionalDirectory.kt,125586,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/SettingsAdditionalDirectory.kt,125586,ported_verified,Features/Settings/SettingsAdditionalDirectoryPolicy.swift,Features/Settings,,设置附加目录（9 个附加 setting id、卡片移除/背景模式标签、官方振动轨标题与条目别名检索）
 settings,settings/SettingsAppNavigationPolicy.kt,900,ported_verified,Features/Settings/SettingsAppNavigationPolicy.swift,Features/Settings,,设置子树/搜索路由判定与平板双栏分类解析、详情面板显示门控
 settings,settings/SettingsAssistantActionPolicy.kt,14748,ported_verified,Features/Settings/SettingsAssistantActionPolicy.swift,Features/Settings,,设置助手动作（规范化设置键、开关标题与启停后果文案、插件权限校验与串行写入）
 settings,settings/SettingsAssistantCatalogPolicy.kt,4296,ported_verified,Features/Settings/SettingsAssistantCatalogPolicy.swift,Features/Settings,,设置助手分类总览、目录分组与按分类/关键词过滤
@@ -1166,7 +1166,7 @@ settings,settings/screen/PermissionSettingsScreen.kt,17861,name_match_candidate,
 settings,settings/screen/PlaybackNetworkSettingsScreen.kt,29384,name_match_candidate,Features/Settings/PlaybackNetworkSettings.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/screen/PlaybackSettingsScreen.kt,300210,name_match_candidate,Features/Settings/PlaybackSettingsView.swift,Features/Settings,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 settings,settings/screen/PluginCenterBottomDock.kt,20642,ported_verified,Features/Settings/PluginCenterBottomDockPolicy.swift,Features/Settings,,插件中心底部悬浮坞（两 Tab、12+28dp 余量、236 宽×字号钳制与玻璃/模糊/无三态）
-settings,settings/screen/PluginsScreen.kt,160549,open,,Features/Settings,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/screen/PluginsScreen.kt,160549,ported_verified,Features/Settings/PluginsScreenPolicy.swift,Features/Settings,android_compose_ui,插件中心（皮肤导入错误归一、33554432 上限、HTTP 码解析、8KiB 块与常用入口顺序）
 settings,settings/screen/SettingsCategoryBreadcrumb.kt,1090,ported_verified,Features/Settings/SettingsCategoryBreadcrumbPolicy.swift,Features/Settings,,Miuix 设置分类面包屑（设置 / 分类标题），仅 Miuix 风格显示
 settings,settings/screen/SettingsCategoryScreen.kt,2903,ported_verified,Features/Settings/SettingsCategoryScreenPolicy.swift,Features/Settings,android_compose_ui,设置分类屏参数（根分类、返回、强制单栏内容、各分类入口回调路由）
 settings,settings/screen/SettingsNavigationIconPreviewPolicy.kt,9547,ported_verified,Features/Settings/SettingsNavigationIconPreviewPolicy.swift,Features/Settings,,底部/顶部分区导航图标角色与 Material/Phosphor/Miuix 资源名映射
@@ -1199,7 +1199,7 @@ settings,settings/ui/SettingsGlassChoicePopup.kt,1238,ported_verified,Features/S
 settings,settings/ui/SettingsOpaqueSurfaceHost.kt,1612,ported_verified,Features/Settings/SettingsOpaqueSurfaceHostPolicy.swift,Features/Settings,,设置页不透明视觉衬底（动态壁纸不叠加；静态壁纸回放根录制）
 settings,settings/ui/SettingsPageScaffold.kt,27448,ported_verified,Features/Settings/SettingsPageScaffoldPolicy.swift,Features/Settings,,设置页脚手架（滚动内边距合成、24dp/32dp 阈值与二级页返回不含父级文字胶囊）
 settings,settings/ui/SettingsPinnedChromeLayout.kt,1124,ported_verified,Features/Settings/SettingsPinnedChromeLayoutPolicy.swift,Features/Settings,android_compose_ui,顶部固定区与列表分层；留白参与列表滚动，视口仍覆盖顶部供模糊采样
-settings,settings/ui/SettingsSections.kt,139946,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/ui/SettingsSections.kt,139946,ported_verified,Features/Settings/SettingsSectionsPolicy.swift,Features/Settings,,设置分区（详情入口模型、57 个根分类动作键与 35 个根状态字段）
 settings,settings/update/AppBuildVerificationPolicy.kt,14653,ported_verified,Features/Settings/AppBuildVerificationPolicy.swift,Features/Settings,,构建校验状态（VERIFIED/LIKELY_VERIFIED/UNVERIFIED；commit/workflow/release tag/APK SHA-256/attestation）
 settings,settings/update/AppBuildVerificationRuntime.kt,2395,ported_verified,Features/Settings/AppBuildVerificationRuntime.swift,Features/Settings,,构建溯源信息、安装包 SHA-256 流式计算与按源路径缓存
 settings,settings/update/AppUpdateAssetSelectionPolicy.kt,1090,ported_verified,Features/Settings/AppUpdateAssetSelectionPolicy.swift,Features/Settings,,APK 资产优先级选择与 SHA-256 期望值解析
@@ -1437,7 +1437,7 @@ video,video/screen/VideoCommentRefreshContainer.kt,6505,ported_verified,Features
 video,video/screen/VideoCommentScrollPositionEffects.kt,2132,ported_verified,Features/Detail/VideoCommentScrollResetPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论排序切换时重置详情/横屏列表滚动位置
 video,video/screen/VideoCompanionPaneContext.kt,1564,ported_verified,Features/Detail/VideoCompanionPaneContext.swift,Features/Detail + Features/Player + Features/Video,,大屏伴随分栏当前播放卡片高亮与连续切普通视频时复用详情宿主判定
 video,video/screen/VideoContentDeferredLayout.kt,5327,ported_verified,Features/Detail/VideoContentDeferredLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,滚动驱动顶部留白/高度只在测量阶段读取；高度按父约束钳制
-video,video/screen/VideoContentSection.kt,130562,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/screen/VideoContentSection.kt,130562,ported_verified,Features/Detail/VideoContentSectionPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情分段（350ms 双击、<400dp 布局、液态 Dock 复用、切换 360/300ms、折叠进度与滚动消费）
 video,video/screen/VideoDetailBackPolicy.kt,2090,ported_verified,Features/Detail/VideoDetailBackPolicy.swift,Features/Detail + Features/Player + Features/Video,,竖屏/横屏全屏/剧场/横屏评论/连续播放阶段下详情本地返回目标决策
 video,video/screen/VideoDetailBodyUpdates.kt,1480,ported_verified,Features/Detail/VideoDetailBodyUpdatesPolicy.swift,Features/Detail + Features/Player + Features/Video,,正文壳只接收评论标题投影与下载进度；回复/分页/点赞只由评论页消费
 video,video/screen/VideoDetailCommentFraudOverlayAdapter.kt,1007,ported_verified,Features/Detail/VideoDetailCommentFraudOverlayPolicy.swift,Features/Detail + Features/Player + Features/Video,,外部评论发送事件转发至评论 ViewModel（aid 为空不订阅）并挂载欺诈反馈宿主
