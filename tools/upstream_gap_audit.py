@@ -1999,6 +1999,18 @@ VERIFIED_PORTS = {
     "profile/AccountLedgerViewModel.kt": ("Features/Profile/AccountLedgerViewModelPolicy.swift", "账号明细（分栏状态、按 kind section 读写、四条件加载门控、成功替换/失败回退文案）"),
     "settings/webdav/WebDavBackupStore.kt": ("Features/Settings/WebDavBackupStorePolicy.swift", "WebDAV 备份存储（preferences 名与 6 键、默认值、用户名 trim、密码原样与 0..100 钳制）"),
     "video/note/VideoNoteModels.kt": ("Features/Video/VideoNoteModelsPolicy.swift", "视频笔记模型（三块类型、4 加载状态、撤销/UI/公开预览默认值与 mm:ss 时间戳格式化）"),
+    "settings/LoginActivityViewModel.kt": ("Features/Settings/LoginActivityViewModelPolicy.swift", "登录活动（通用分栏、设备/记录两栏门控、成功替换与「加载登录设备失败」/「加载登录记录失败」回退）"),
+    "search/SearchScreenState.kt": ("Features/Discover/SearchScreenStatePolicy.swift", "搜索页状态（23 字段页面壳投影、hasQuery=去空白非空与 10 字段落地页状态模型）"),
+    "article/ArticleOutlineDialog.kt": ("Features/Article/ArticleOutlineDialogPolicy.swift", "文章目录弹层（clamp(屏高-200,48,420)dp、当前块初始下标回退 0 与标题/空态资源键）"),
+    "message/MessageCenterPolicy.kt": ("Features/Message/MessageCenterLogicPolicy.swift", "消息中心（4 顶部入口、7 分类与 apiSessionType、私信/总未读求和与分类未读映射）"),
+    "home/WeeklySeriesViewModel.kt": ("Features/Home/WeeklySeriesViewModelPolicy.swift", "每周必看（9 字段状态、初始期号回退最大号、weeklyNumber 键、加载重置与三类失败文案/过滤）"),
+    "audio/bgm/BgmDetailViewModel.kt": ("Features/Audio/BgmDetailViewModelPolicy.swift", "BGM 详情（请求键变化刷新、愿望 2/1 与计数 ±1 钳底 0、登录/更新/加载门控与错误文案）"),
+    "web/InstantArticleViewModel.kt": ("Features/Web/InstantArticleViewModelPolicy.swift", "即时文章（5 状态、同 URL 非强制跳过、空块不可用、回退浏览器/原生重定向与三类失败文案）"),
+    "following/FollowGroupOrderViewModel.kt": ("Features/Following/FollowGroupOrderViewModelPolicy.swift", "关注分组排序（dirty 比较、加载/移动/保存门控、成功同步草稿与失败保留排序回退文案）"),
+    "article/ArticleMediaCard.kt": ("Features/Article/ArticleMediaCardLogicPolicy.swift", "文章媒体卡（8dp 间距、点击优先级 UNAVAILABLE/VOTE/OPEN_URL/NONE 与比例存在才应用）"),
+    "article/ArticleReadingStore.kt": ("Features/Article/ArticleReadingStorePolicy.swift", "文章阅读存储（article_reading 偏好、16/100 默认值、最近 100 篇/集合滚动与位置 -1/0 解析）"),
+    "video/ui/components/VideoActionFeedbackHost.kt": ("Features/Detail/VideoActionFeedbackHostPolicy.swift", "操作反馈宿主（3 锚点对齐、强调/普通两套尺寸与底透明度、0.92/0.96 缩放与 0.98 文字 alpha）"),
+    "message/MessageGlassSurface.kt": ("Features/Message/MessageGlassSurfaceMetricsPolicy.swift", "消息玻璃气泡（动态着色+壁纸门控、y 分数钳制 0.5、2% 屏高量化与暗亮 0.25/0.40 边框）"),
 }
 
 FEATURE_AREA = {
