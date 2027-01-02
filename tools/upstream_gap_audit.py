@@ -2047,6 +2047,18 @@ VERIFIED_PORTS = {
     "message/notification/MessageNotificationService.kt": ("Features/Message/MessageNotificationServicePolicy.swift", "消息通知常驻服务（通知 5100/停止动作、前台失败回退、API34 特殊用途类型、轮询唤醒条件与停止门控）"),
     "profile/AccountLedgerScreen.kt": ("Features/Profile/AccountLedgerScreenPolicy.swift", "账号明细页（选中项随 mid/generation/初始类型重建、身份不匹配回退空状态、身份一致自动加载与刷新按钮门控）"),
     "video/danmaku/DanmakuExportCodec.kt": ("Features/Player/DanmakuExportCodecPolicy.swift", "弹幕导出（XML/ASS 格式、模式 4/5/6/1 与字号/颜色/时间戳、ASS 轨道分配/4s-8s/滚屏估宽与颜色重排、文件名清洗与转义）"),
+    "video/ui/overlay/ViewPointSegmentBar.kt": ("Features/Detail/ViewPointSegmentBarSpecPolicy.swift", "章节分段条（15dp/10sp、灰底 0.45 与填充 0.48/0.74、播放头 1.5dp、分隔 2/1dp、点击换算章节命中与标签超宽等比缩放）"),
+    "audio/local/LocalAudioRepository.kt": ("Features/Audio/LocalAudioRepositorySpecPolicy.swift", "本地音频仓库（删除四态与 API30 系统确认、SAF 只读转写权限、7 条错误文案、内存索引与清理顺序、URI 可读性与清空流程）"),
+    "message/MessageCenterScreen.kt": ("Features/Message/MessageCenterScreenSpecPolicy.swift", "消息中心导航壳（Inbox/Conversation NavKey、竖向 1 分区、紧凑高或桌面姿态横向压 1、单栏开独立窗口双栏复用详情、退出复位可见性）"),
+    "plugin/EyeProtectionOverlay.kt": ("Features/Plugin/EyeProtectionOverlayPolicy.swift", "护眼遮罩（启用或预览门控、播放削弱、夜间归零、420ms 插值、0.004 阈值、暖色渐变 1.12/0.38/0.45/0.72 与弹层 56/28/0.14/6dp）"),
+    "space/SpaceWebVideosScreen.kt": ("Features/Space/SpaceWebVideosScreenPolicy.swift", "空间网页投稿（排序图标映射、合集与非合集排序项、距尾 3 项 append、翻页三按钮门控与页码文案、360dp 自适应网格、刷新条件与排序匹配）"),
+    "screenshot/AppScreenshotRegionOverlay.kt": ("Features/Screenshot/AppScreenshotRegionOverlayPolicy.swift", "截图选区遮罩（0.34/0.40 黑幕、2dp 虚线 18/10、8 个 4dp 手柄、24dp 命中阈值、保存门控与提示条 0.54 底色）"),
+    "search/SearchTrendingScreen.kt": ("Features/Discover/SearchTrendingScreenSpecPolicy.swift", "热搜页（10 项骨架与模糊门控、空列表报错点击刷新、横幅 1125:528、行 18/18 与 78dp 分割线、右侧图标 24x18 与直播角标优先级）"),
+    "video/ocr/VideoFrameOcrSheet.kt": ("Features/Video/VideoFrameOcrSheetPolicy.swift", "视频帧 OCR 弹层（高度 clamp(屏高*0.45,140,380)、识别重置与全选/失败清空、时间戳取整、块行 10/8 与选中 0.55 底色、复制与插入笔记动作）"),
+    "live/components/LiveContributionRankSheet.kt": ("Features/Live/LiveContributionRankSheetPolicy.swift", "直播贡献榜弹层（横屏满高竖屏 0.7、初始页下标钳制、同页回顶与禁止手势 pager、列表状态按 roomId 分榜保留、玻璃指示器自适应）"),
+    "audio/lyrics/LyricsRepository.kt": ("Features/Audio/LyricsRepositorySpecPolicy.swift", "歌词仓库（5000/6000ms 超时、缓存命中与本地/B 站优先级、候选过滤与前 5 抓取重试、结果三态与 select 手动选中）"),
+    "video/screen/VideoDetailScreen.kt": ("Features/Detail/VideoDetailScreenRoutePolicy.swift", "视频详情路由（全部参数默认值、已挂载 StateHolder 复用、跳过准备条件、入场占位与全屏判定、方向策略约束与回退预览玩家绑定）"),
+    "settings/share/SettingsShareViewModel.kt": ("Features/Settings/SettingsShareViewModelPolicy.swift", "设置分享 ViewModel（忙碌门控与 runAction 异常语义、14 组动作文案键、配置保存覆盖删除恢复、导出/分享/导入会话与状态文案）"),
 }
 
 FEATURE_AREA = {
