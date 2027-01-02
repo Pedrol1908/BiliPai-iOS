@@ -1219,6 +1219,18 @@ VERIFIED_PORTS = {
     "home/HomeFeedPullToRefreshBox.kt": ("Features/Home/HomeFeedPullToRefreshPolicy.swift", "顶部间距只在刷新容器重启作用域读取；指示器与 Miuix 容器共用间距，列表内容稳定插槽"),
     "video/ui/components/ModalChildScroll.kt": ("Features/Detail/ModalChildScrollPolicy.swift", "弹窗子列表先消费手势，仅截断到达边界后的剩余位移，避免详情页跟随滚动"),
     "profile/ProfileAccountHeader.kt": ("Features/Profile/ProfileAccountHeaderPolicy.swift", "个人主页顶图解析（图片集合非空优先；否则日/夜间图按主题选择）"),
+    "dynamic/components/DynamicAdaptiveSegmentedControl.kt": ("Features/Dynamic/DynamicAdaptiveSegmentedControlPolicy.swift", "动态分段控件（空项不渲染、玻璃指示器适配标签、多选项才支持拖动选择）"),
+    "message/notification/MessageNotificationBootReceiver.kt": ("Features/Message/MessageNotificationBootReceiverPolicy.swift", "开机广播恢复通知（仅 BOOT_COMPLETED；按设置同步并视条件启动常驻服务）"),
+    "anime4k/gl/QuadRenderUtils.kt": ("Features/Player/QuadRenderUtilsPolicy.swift", "复用全屏四边形顶点/纹理坐标（TRIANGLE_STRIP，stride 16 字节）"),
+    "settings/ui/SettingsOpaqueSurfaceHost.kt": ("Features/Settings/SettingsOpaqueSurfaceHostPolicy.swift", "设置页不透明视觉衬底（动态壁纸不叠加；静态壁纸回放根录制）"),
+    "live/LiveCoverSaveDialog.kt": ("Features/Live/LiveCoverSaveDialogPolicy.swift", "直播封面保存确认弹窗（展示标题、保存中不可重复触发、结果提示后关闭）"),
+    "home/components/liquid/InnerShadow.kt": ("Features/Home/InnerShadowPolicy.swift", "内阴影默认参数与安全换算（半径/透明度钳制，空阴影回退透明零偏移）"),
+    "home/components/liquid/StableBackdrop.kt": ("Features/Home/StableBackdropPolicy.swift", "稳定 backdrop 身份并仅转发当前录制源（不混合祖先采样/不冻结旧像素）"),
+    "video/ui/components/PlayerOptionStyle.kt": ("Features/Detail/PlayerOptionStylePolicy.swift", "播放器选项自绘仅 Miuix 非玻璃路径收口；MD3 与玻璃沿用原样式"),
+    "home/HomeFeedStateCollection.kt": ("Features/Home/HomeFeedStateCollectionPolicy.swift", "导航转场期间冻结首页显示状态；恢复收集最新值不重放中间页；不同源从各自缓存开始"),
+    "settings/share/MaterialSettingsTransferActions.kt": ("Features/Settings/MaterialSettingsTransferActionsPolicy.swift", "设置迁移四操作（导出/分享/导入/保存）共享忙碌状态与 8dp 间距"),
+    "home/HomeCategoryPager.kt": ("Features/Home/HomeCategoryPagerPolicy.swift", "首页分类 Pager 原生手势时 touchSlop 乘以水平锁定系数，按页 key 隔离状态"),
+    "settings/SettingsSelectionComponents.kt": ("Features/Settings/SettingsSelectionComponentsPolicy.swift", "设置单选偏好项标题截断全角冒号前部分、选项映射与共享前导内容槽"),
 }
 
 FEATURE_AREA = {
