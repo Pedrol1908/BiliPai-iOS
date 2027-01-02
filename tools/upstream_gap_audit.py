@@ -1231,6 +1231,18 @@ VERIFIED_PORTS = {
     "settings/share/MaterialSettingsTransferActions.kt": ("Features/Settings/MaterialSettingsTransferActionsPolicy.swift", "设置迁移四操作（导出/分享/导入/保存）共享忙碌状态与 8dp 间距"),
     "home/HomeCategoryPager.kt": ("Features/Home/HomeCategoryPagerPolicy.swift", "首页分类 Pager 原生手势时 touchSlop 乘以水平锁定系数，按页 key 隔离状态"),
     "settings/SettingsSelectionComponents.kt": ("Features/Settings/SettingsSelectionComponentsPolicy.swift", "设置单选偏好项标题截断全角冒号前部分、选项映射与共享前导内容槽"),
+    "home/HomeEmbeddedPageLayout.kt": ("Features/Home/HomeEmbeddedPageLayoutPolicy.swift", "嵌入页顶部内边距按折叠偏移与最小状态栏高度计算，在独立重启作用域读取"),
+    "settings/update/AppUpdateInstaller.kt": ("Features/Settings/AppUpdateInstallerPolicy.swift", "APK 安装动作（Android O+ 未知来源权限、缺失文件提示、URI 读权限授权）"),
+    "bangumi/BangumiCardTransition.kt": ("Features/Bangumi/BangumiCardTransitionPolicy.swift", "番剧卡片/剧集封面打开播放页的来源快照目标与非玻璃列表回调保留"),
+    "home/components/liquid/CombinedBackdrop.kt": ("Features/Home/CombinedBackdropPolicy.swift", "页面 backdrop 先采样、着色 Tab 捕获后采样，作为液态指示器单一采样源"),
+    "video/ui/components/DanmakuToolbarBubbleShape.kt": ("Features/Detail/DanmakuToolbarBubbleShapePolicy.swift", "弹幕工具气泡箭头方向/圆角/半底宽与 X 坐标钳制"),
+    "profile/ProfileSkinVideoView.kt": ("Features/Profile/ProfileSkinVideoViewPolicy.swift", "个人页皮肤视频 TextureView 裁剪（非不透明/不可聚焦/不可点击，按比例裁剪纹理）"),
+    "list/FavoritePersonalCardSkeleton.kt": ("Features/Discover/FavoritePersonalCardSkeletonPolicy.swift", "收藏个人卡片骨架复用真实卡片壳/封面宽度/排版；占位文字 65% 高度骨架块"),
+    "message/notification/MessageNotificationWorker.kt": ("Features/Message/MessageNotificationSchedulerPolicy.swift", "后台消息检查策略（成功/重试/异常吞掉、周期任务唯一名/网络约束/低电量约束）"),
+    "list/PersonalRecapWindowSelector.kt": ("Features/Discover/PersonalRecapWindowSelectorPolicy.swift", "年度回顾时间窗选择器（横向可选、最小高度 48dp、12/8dp 内边距、Tab 角色）"),
+    "video/ui/components/CommentFraudFeedbackHost.kt": ("Features/Detail/CommentFraudFeedbackHostPolicy.swift", "评论欺诈/可见性结果反馈宿主（enabled 才收集；仅 shadow banned 且有回调可删）"),
+    "plugin/PluginEntryIcons.kt": ("Features/Plugin/PluginEntryIconsPolicy.swift", "插件入口矢量图标规格（SponsorBlock 降落伞 / 内容过滤卡片，24dp、1.75 描边）"),
+    "space/SpaceMainTabsHost.kt": ("Features/Discover/SpaceMainTabsPolicy.swift", "空间主页 Tab 根节点同帧同步锚点（onPlaced/onDetach 触发同级玻璃主栏重放）"),
 }
 
 FEATURE_AREA = {

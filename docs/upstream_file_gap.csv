@@ -129,7 +129,7 @@ audio,audio/screen/PodcastListenPlayerPage.kt,76232,open,,Features/Audio,android
 audio,audio/viewmodel/ListenVideoCollectionViewModel.kt,5113,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/viewmodel/ListenVideoViewModel.kt,25183,name_match_candidate,Features/Audio/ListenVideoLayoutPolicy.swift;Features/Audio/ListenVideoModel.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/viewmodel/MusicViewModel.kt,17339,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
-bangumi,bangumi/BangumiCardTransition.kt,1982,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+bangumi,bangumi/BangumiCardTransition.kt,1982,ported_verified,Features/Bangumi/BangumiCardTransitionPolicy.swift,Features/Bangumi,android_compose_ui,番剧卡片/剧集封面打开播放页的来源快照目标与非玻璃列表回调保留
 bangumi,bangumi/BangumiCurrentPlaybackTracker.kt,852,ported_verified,Features/Bangumi/BangumiCurrentPlaybackTracker.swift,Features/Bangumi,,详情与播放器共享当前番剧/剧集身份
 bangumi,bangumi/BangumiDashManifestPolicy.kt,1774,ported_verified,Features/Bangumi/BangumiDashManifestPolicy.swift,Features/Bangumi,,为 web/PUGV DASH URL 生成设备内 MPD 的参数决策（保留缺失 segment_base 的音频轨）
 bangumi,bangumi/BangumiDetailHeroBackdrop.kt,3416,open,,Features/Bangumi,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -376,7 +376,7 @@ home,home/HomeCoverRequestPolicy.kt,3058,ported_verified,Features/Home/HomeCover
 home,home/HomeDockBackdropReusePolicy.kt,3693,ported_verified,Features/Home/HomeDockBackdropReusePolicy.swift,Features/Home,,首页背景/导航 Dock 复用 Haze 的纯布尔协调规则
 home,home/HomeDrawerGesturePolicy.kt,1061,ported_verified,Features/Home/HomeDrawerGesturePolicy.swift,Features/Home,,抽屉打开状态手势启用与首分页右滑打开抽屉条件
 home,home/HomeDrawerLogoutPolicy.kt,207,ported_verified,Features/Home/HomeDrawerLogoutPolicy.swift,Features/Home,,退出回调缺失时回退个人页点击
-home,home/HomeEmbeddedPageLayout.kt,1847,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/HomeEmbeddedPageLayout.kt,1847,ported_verified,Features/Home/HomeEmbeddedPageLayoutPolicy.swift,Features/Home,android_compose_ui,嵌入页顶部内边距按折叠偏移与最小状态栏高度计算，在独立重启作用域读取
 home,home/HomeFeedCardDensityPolicy.kt,1197,ported_verified,Features/Home/HomeFeedCardDensityPolicy.swift,Features/Home,,首页卡片信息密度：官方样式或大屏多列时压缩元数据
 home,home/HomeFeedCardStylePolicy.kt,3836,ported_verified,Features/Home/HomeFeedCardStylePolicy.swift,Features/Home,,首页卡片样式、封面比例、横排单列与布局参数
 home,home/HomeFeedContentProcessor.kt,9633,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -562,7 +562,7 @@ home,home/components/cards/VideoRecommendationBadge.kt,5525,open,,Features/Home,
 home,home/components/cards/WallpaperCardBlur.kt,6711,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
 home,home/components/cards/WallpaperCardTonePolicy.kt,9255,ported_verified,Features/Home/WallpaperCardTonePolicy.swift,Features/Home,,保留壁纸色相/限制色度/对比度回退的卡片衬色与中性毛玻璃衬色
 home,home/components/cards/WallpaperPaletteStore.kt,8804,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
-home,home/components/liquid/CombinedBackdrop.kt,2000,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/liquid/CombinedBackdrop.kt,2000,ported_verified,Features/Home/CombinedBackdropPolicy.swift,Features/Home,android_compose_ui,页面 backdrop 先采样、着色 Tab 捕获后采样，作为液态指示器单一采样源
 home,home/components/liquid/InnerShadow.kt,1645,ported_verified,Features/Home/InnerShadowPolicy.swift,Features/Home,,内阴影默认参数与安全换算（半径/透明度钳制，空阴影回退透明零偏移）
 home,home/components/liquid/Lens.kt,1012,ported_verified,Features/Home/LensPolicy.swift,Features/Home,,首页液态玻璃 lens 透传参数（与设计系统控件共用同一 Kyant lens）
 home,home/components/liquid/StableBackdrop.kt,1741,ported_verified,Features/Home/StableBackdropPolicy.swift,Features/Home,android_compose_ui,稳定 backdrop 身份并仅转发当前录制源（不混合祖先采样/不冻结旧像素）
@@ -604,7 +604,7 @@ list,list/FavoriteFolderManagementActions.kt,3902,open,,Features/Space/FavFolder
 list,list/FavoriteManagementPolicy.kt,1772,ported_verified,Features/Profile/FavoriteManagementPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,收藏夹私有位、管理权限、批量操作权限与分享文案
 list,list/FavoritePagingSources.kt,1240,ported_verified,Features/Discover/FavoriteFolderPagingPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,订阅收藏夹分页去重与按总数/页大小判定下一页
 list,list/FavoritePersonalCard.kt,14670,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-list,list/FavoritePersonalCardSkeleton.kt,2091,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/FavoritePersonalCardSkeleton.kt,2091,ported_verified,Features/Discover/FavoritePersonalCardSkeletonPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,收藏个人卡片骨架复用真实卡片壳/封面宽度/排版；占位文字 65% 高度骨架块
 list,list/FavoritePlaybackPolicy.kt,1476,ported_verified,Features/Profile/FavoritePlaybackPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,收藏夹外部播放列表构建与翻页/使用条件
 list,list/HistoryDeletePolicy.kt,5974,ported_verified,Features/Profile/HistoryDeletePolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史记录 render/lookup/delete key、删除动画模式、会话与并行度
 list,list/HistoryFilterPolicy.kt,2923,ported_verified,Features/Profile/HistoryFilterPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,历史内容筛选、分页加载更多、静止页筛选回写与 Pager 同步判定
@@ -628,7 +628,7 @@ list,list/PersonalRecapShareSheet.kt,9835,open,,Features/Space/FavFolderScreen +
 list,list/PersonalRecapUpSortPolicy.kt,1606,ported_verified,Features/Profile/PersonalRecapUpSortPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,年度回顾 UP 主按视频数/估算时长排序与占比
 list,list/PersonalRecapUpsScreen.kt,13967,open,,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 list,list/PersonalRecapUpsViewModel.kt,2470,open,,Features/Space/FavFolderScreen + Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
-list,list/PersonalRecapWindowSelector.kt,2120,open,,Features/Space/FavFolderScreen + Features/Profile,android_compat,无直接同名 Swift 文件，需按功能缺口逐项核销
+list,list/PersonalRecapWindowSelector.kt,2120,ported_verified,Features/Discover/PersonalRecapWindowSelectorPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,android_compat,年度回顾时间窗选择器（横向可选、最小高度 48dp、12/8dp 内边距、Tab 角色）
 list,list/VideoProgressDisplayPolicy.kt,710,ported_verified,Features/Profile/VideoProgressDisplayPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,,移动端列表入口转发共享进度显示策略
 list,list/WatchLaterDestinationDialog.kt,3432,ported_verified,Features/Discover/WatchLaterDestinationPolicy.swift,Features/Space/FavFolderScreen + Features/Profile,android_compose_ui,稍后再看存放位置选择（官方/收藏夹、读取/保存失败文案、账号切换丢弃旧结果）
 live,live/LiveAreaDetailScreen.kt,23785,open,,Features/Live,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -793,7 +793,7 @@ message,message/notification/MessageNotificationSettingsStore.kt,6147,name_match
 message,message/notification/MessageNotificationStateStore.kt,4305,ported_verified,Features/Message/MessageNotificationStateStore.swift,Features/Message + Features/Share,android_service,账号通知基线模型与 JSON 持久化（UserDefaults 版等效 DataStore）
 message,message/notification/MessageNotificationSync.kt,1536,ported_verified,Features/Message/MessageNotificationSyncPolicy.swift,Features/Message + Features/Share,android_service,消息通知同步决策（关闭清空/仅常驻无权限停服务/启动前台服务）
 message,message/notification/MessageNotificationTransaction.kt,1602,ported_verified,Features/Message/MessageNotificationTransactionPolicy.swift,Features/Message + Features/Share,android_service,跨进程通知检查锁文件、互斥重试间隔与取消门控
-message,message/notification/MessageNotificationWorker.kt,2104,open,,Features/Message + Features/Share,android_service,无直接同名 Swift 文件，需按功能缺口逐项核销
+message,message/notification/MessageNotificationWorker.kt,2104,ported_verified,Features/Message/MessageNotificationSchedulerPolicy.swift,Features/Message + Features/Share,android_service,后台消息检查策略（成功/重试/异常吞掉、周期任务唯一名/网络约束/低电量约束）
 nearby,nearby/NearbyConnectionFailure.kt,3307,ported_verified,Features/Live/NearbyConnectionFailurePolicy.swift,无（近场互传未迁移）,,附近设备连接失败分类文案（只输出已知分类，不回显异常文本/配对码/令牌/证书）
 nearby,nearby/NearbyDevicesPanel.kt,58005,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
 nearby,nearby/NearbyDiscovery.kt,6331,open,,无（近场互传未迁移）,,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -870,7 +870,7 @@ plugin,plugin/LocalSponsorCommunityBackup.kt,18469,open,,Features/Plugin,,无直
 plugin,plugin/LocalSponsorDetector.kt,43536,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/LocalSponsorStore.kt,26604,ported_verified,Features/Plugin/LocalSponsorStorePolicy.swift,Features/Plugin,,本地 SponsorBlock 片段指纹、UP 规则生成片头/片尾段与库容量归一化
 plugin,plugin/PluginEffectHintHost.kt,5676,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
-plugin,plugin/PluginEntryIcons.kt,2210,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/PluginEntryIcons.kt,2210,ported_verified,Features/Plugin/PluginEntryIconsPolicy.swift,Features/Plugin,,插件入口矢量图标规格（SponsorBlock 降落伞 / 内容过滤卡片，24dp、1.75 描边）
 plugin,plugin/QuickContentFilterOverlay.kt,22439,name_match_candidate,Features/Plugin/QuickContentFilterPolicy.swift,Features/Plugin,android_compose_ui,stem 文件名/词干匹配；仅作候选，未逐行核验
 plugin,plugin/QuickContentFilterPolicy.kt,5923,ported_verified,Features/Plugin/QuickContentFilterPolicy.swift,Features/Plugin,,快捷内容过滤目标/动态类型快捷项与候选关键词提取
 plugin,plugin/SponsorBlockCidReplacement.kt,7789,ported_verified,Features/Plugin/SponsorBlockCidReplacementPolicy.swift,Features/Plugin,,SponsorBlock CID 替换候选（单 P、时长匹配、非互动视频）与配置允许条件
@@ -943,7 +943,7 @@ profile,profile/ProfileLedgerNavigation.kt,1147,ported_verified,Features/Profile
 profile,profile/ProfileLoadingSkeleton.kt,11180,open,,Features/Profile,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfilePageLoadEffect.kt,1262,ported_verified,Features/Profile/ProfilePageLoadEffectPolicy.swift,Features/Profile,,账号会话刷新世代只在活跃页消费一次；已处理世代跨重挂载保留
 profile,profile/ProfileScreen.kt,342465,name_match_candidate,Features/Profile/ProfileScreen.swift,Features/Profile,android_compose_ui,exact 文件名/词干匹配；仅作候选，未逐行核验
-profile,profile/ProfileSkinVideoView.kt,2074,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
+profile,profile/ProfileSkinVideoView.kt,2074,ported_verified,Features/Profile/ProfileSkinVideoViewPolicy.swift,Features/Profile,,个人页皮肤视频 TextureView 裁剪（非不透明/不可聚焦/不可点击，按比例裁剪纹理）
 profile,profile/ProfileSpacePolicy.kt,24511,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileSpaceTabsHost.kt,3464,open,,Features/Profile,,无直接同名 Swift 文件，需按功能缺口逐项核销
 profile,profile/ProfileViewModel.kt,69196,name_match_candidate,Features/Profile/ProfileModel.swift;Features/Profile/ProfileScreen.swift,Features/Profile,,stem 文件名/词干匹配；仅作候选，未逐行核验
@@ -1210,7 +1210,7 @@ settings,settings/update/AppUpdateDownloadState.kt,2004,ported_verified,Features
 settings,settings/update/AppUpdateDownloadWorker.kt,17697,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/AppUpdateDownloader.kt,3438,ported_verified,Features/Settings/AppUpdateDownloaderPolicy.swift,Features/Settings,,APK 更新下载缓存目录、URL/文件名校验、超时参数、进度与结果状态
 settings,settings/update/AppUpdateInstallPolicy.kt,468,ported_verified,Features/Settings/AppUpdateInstallPolicy.swift,Features/Settings,,Android 8+ 未知来源安装权限跳转判定
-settings,settings/update/AppUpdateInstaller.kt,1859,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
+settings,settings/update/AppUpdateInstaller.kt,1859,ported_verified,Features/Settings/AppUpdateInstallerPolicy.swift,Features/Settings,,APK 安装动作（Android O+ 未知来源权限、缺失文件提示、URI 读权限授权）
 settings,settings/update/AppUpdateMirrorPolicy.kt,1923,ported_verified,Features/Settings/AppUpdateMirrorPolicy.swift,Features/Settings,,更新镜像前缀归一化、资产 URL 镜像拼接与 SHA-256 校验
 settings,settings/update/AppUpdateMirrorUi.kt,11359,open,,Features/Settings,,无直接同名 Swift 文件，需按功能缺口逐项核销
 settings,settings/update/AppUpdateReleaseNotesPolicy.kt,1941,ported_verified,Features/Settings/AppUpdateReleaseNotesPolicy.swift,Features/Settings,,更新说明空占位与标题/分割线/无序/有序列表/段落块解析
@@ -1251,7 +1251,7 @@ space,space/SpaceDynamicNavigationPolicy.kt,3516,ported_verified,Features/Discov
 space,space/SpaceHeaderPresentationPolicy.kt,7657,ported_verified,Features/Space/SpaceHeaderPresentationPolicy.swift,Features/Space,,空间头部关注按钮文案、置顶栏渐隐、Banner 缩放/模糊与触感档位
 space,space/SpaceLoadPolicy.kt,36927,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceLoadingSkeleton.kt,8940,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-space,space/SpaceMainTabsHost.kt,2226,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
+space,space/SpaceMainTabsHost.kt,2226,ported_verified,Features/Discover/SpaceMainTabsPolicy.swift,Features/Space,,空间主页 Tab 根节点同帧同步锚点（onPlaced/onDetach 触发同级玻璃主栏重放）
 space,space/SpaceMemberGuardViewModel.kt,4786,open,,Features/Space,,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpaceOpusWaterfallCard.kt,12758,open,,Features/Space,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 space,space/SpacePlaybackPolicy.kt,10252,ported_verified,Features/Discover/SpacePlaybackPolicy.swift,Features/Space,,空间收藏管理权限、合集是否还有更多、空间视频外部播放列表与观看定位
@@ -1542,7 +1542,7 @@ video,video/ui/components/CommentContentReveal.kt,3662,ported_verified,Features/
 video,video/ui/components/CommentDockVisibility.kt,10851,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CommentEmoteTextField.kt,23682,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CommentFraudDialog.kt,7609,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/CommentFraudFeedbackHost.kt,2201,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/CommentFraudFeedbackHost.kt,2201,ported_verified,Features/Detail/CommentFraudFeedbackHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,评论欺诈/可见性结果反馈宿主（enabled 才收集；仅 shadow banned 且有回调可删）
 video,video/ui/components/CommentInputDialog.kt,97176,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/CommentMentionInsertPolicy.kt,1504,ported_verified,Features/Comment/CommentMentionInsertPolicy.swift,Features/Detail + Features/Player + Features/Video,,识别光标前 @ 查询并替换/插入单个或多个 @提及
 video,video/ui/components/CommentSearchSheet.kt,40321,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
@@ -1568,7 +1568,7 @@ video,video/ui/components/DanmakuSettingsPanelBody.kt,4153,open,,Features/Detail
 video,video/ui/components/DanmakuSettingsPanelFrame.kt,3282,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/DanmakuSettingsPanelHost.kt,8373,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/DanmakuSettingsSlider.kt,4216,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
-video,video/ui/components/DanmakuToolbarBubbleShape.kt,2001,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/DanmakuToolbarBubbleShape.kt,2001,ported_verified,Features/Detail/DanmakuToolbarBubbleShapePolicy.swift,Features/Detail + Features/Player + Features/Video,,弹幕工具气泡箭头方向/圆角/半底宽与 X 坐标钳制
 video,video/ui/components/EmotePanelSheet.kt,6910,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 video,video/ui/components/EpisodeListNavigationActions.kt,4513,ported_verified,Features/Detail/EpisodeListNavigationPolicy.swift,Features/Detail + Features/Player + Features/Video,,合集/分P 回顶回底预跳索引、边界回弹参数与按钮可用性
 video,video/ui/components/EpisodeSelectionSheet.kt,9238,open,,Features/Detail + Features/Player + Features/Video,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
