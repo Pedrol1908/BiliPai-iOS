@@ -1927,6 +1927,18 @@ VERIFIED_PORTS = {
     "nearby/NearbyDevicesPanel.kt": ("Features/Discover/NearbyDevicesPanelPolicy.swift", "附近设备面板（在线设备/传输/飞行卡片与空态/浮层判定）"),
     "video/ui/section/VideoNoteSection.kt": ("Features/Detail/VideoNoteSectionPolicy.swift", "视频笔记区（已有+待加时间戳合并与草稿脏检查）"),
     "video/ui/section/VideoPlayerGestureFeedback.kt": ("Features/Detail/VideoPlayerGestureFeedbackPolicy.swift", "手势反馈（长按解锁 3.5s 自动隐藏与预览/取消/方向/恢复画面/倍速门控）"),
+    "settings/SettingsAssistantRegistry.kt": ("Features/Settings/SettingsAssistantRegistryPolicy.swift", "设置助手原生设置注册表（5 值类型、浮点/贝塞尔规范化、单位剥离、6 档速度归一与 21 敏感关键词拦截）"),
+    "settings/PlaybackSettingDirectory.kt": ("Features/Settings/PlaybackSettingDirectoryPolicy.swift", "设置目录（3 个固定设置键、标题查找回退与 10 常用键中文标题映射）"),
+    "settings/CardTransitionMotionDialog.kt": ("Features/Settings/CardTransitionMotionDialogPolicy.swift", "卡片转场动效对话框（7 预设/6 曲线/4 模糊节奏键与 预设·时长·弹簧/曲线 摘要格式）"),
+    "settings/SettingsAssistantMotionControls.kt": ("Features/Settings/SettingsAssistantMotionControlsPolicy.swift", "动效与玻璃控件（21 个键常量与卡片转场 14 项/液态玻璃 12 项展开分组）"),
+    "dynamic/components/DynamicCommentSheet.kt": ("Features/Dynamic/DynamicCommentSheetPolicy.swift", "动态评论浮层（选中且导航可见显示浮层、排序控件复用共享分段策略与骨架条数）"),
+    "dynamic/components/DynamicPublishComposer.kt": ("Features/Dynamic/DynamicPublishComposerPolicy.swift", "动态发布编辑器（18 图上限、token 追加与按编辑区间迁移、富文本问题区间同步）"),
+    "video/screen/VideoDetailReturnSourceCardChrome.kt": ("Features/Detail/VideoDetailReturnSourceCardChromePolicy.swift", "详情返回源卡片装饰（裁剪优先录制边界、快照优先于 ViewInfo、播放 alpha 互补与密度钳制）"),
+    "settings/ui/AboutDevelopersHoneycomb.kt": ("Features/Settings/AboutDevelopersHoneycombPolicy.swift", "开发者蜂巢网格（卡片/全屏缩放边界、√3/2 行高、6 方向轴向环与中心/边缘/拉入参数）"),
+    "live/components/LivePlayerControls.kt": ("Features/Live/LivePlayerControlsPolicy.swift", "直播播放器控件（上下遮罩、字幕/弹幕/横屏发送胶囊显隐与 3.5s 自动隐藏）"),
+    "search/SearchResultPageContent.kt": ("Features/Discover/SearchResultPageContentPolicy.swift", "搜索结果页外观模型（单列/列数、动画与转场门控、返回态标记与内边距合成）"),
+    "plugin/js/BiliPaiJsPluginContentScreen.kt": ("Features/Plugin/BiliPaiJsPluginContentScreenPolicy.swift", "BiliPai JS 插件内容页（2 列网格/2..4 双指缩放、分页起始 1/0、参数优先级与 js_param_ 偏好键）"),
+    "home/components/VerticalPhoneDock.kt": ("Features/Home/VerticalPhoneDockPolicy.swift", "竖屏侧栏底栏（8/52/4dp 常量、64/56dp 宽度与水平+顶部安全边保护）"),
 }
 
 FEATURE_AREA = {
