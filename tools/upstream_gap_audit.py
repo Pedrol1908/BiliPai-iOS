@@ -1795,6 +1795,18 @@ VERIFIED_PORTS = {
     "home/components/BottomBarUiSkin.kt": ("Features/Home/BottomBarUiSkinPolicy.swift", "底栏皮肤（插画底栏需背景+图标非平板、图标 slot-8 钳制 24..52dp 与 Dock 间距 Token）"),
     "settings/AiProviderSwitchboardComponents.kt": ("Features/Settings/AiProviderSwitchboardComponentsPolicy.swift", "AI 供应商切换面板（延迟四态排序键与设置助手/视频伴读/托管摘要短标签）"),
     "video/ui/overlay/PiliPlayerMenuSession.kt": ("Features/Detail/PiliPlayerMenuSessionPolicy.swift", "Pili 播放菜单会话（首清晰度编码去重、H264/H265/AV1/DV 回退与音效回调身份校验）"),
+    "video/ui/components/LandscapeDanmakuComposer.kt": ("Features/Detail/LandscapeDanmakuComposerPolicy.swift", "横屏弹幕发送器（0x0B0B0B/0xF4F5F7 颜色、发送中禁用与 VIP 渐变颜色降级）"),
+    "plugin/bpx/BpxInstallAuditSheet.kt": ("Features/Plugin/BpxInstallAuditSheetPolicy.swift", "BPX 安装审计面板（来源中文标签与 13 类挂载槽位/菜单目标名称说明对）"),
+    "video/screen/VideoDetailInlineCollapseState.kt": ("Features/Detail/VideoDetailInlineCollapseStatePolicy.swift", "详情内联折叠（120ms 信号空闲超时、评论隐藏暂停播放器开关与松手吸附）"),
+    "video/ui/components/SponsorSkipUI.kt": ("Features/Detail/SponsorSkipUIPolicy.swift", "空降跳过 UI（SKIP/MUTE/FULL/POI 动作标签与撤销条/静音条可见性）"),
+    "settings/screen/BlockedListScreen.kt": ("Features/Settings/BlockedListScreenPolicy.swift", "黑名单页（本地/B 站双 Tab 与 UID/等级/注销/会员/粉丝/投稿元信息行拼接）"),
+    "video/ui/section/VideoPlayerDesktopPointerHost.kt": ("Features/Detail/VideoPlayerDesktopPointerHostPolicy.swift", "桌面指针与滚轮（0.95 步进/250ms 重置、±跳转、音量方向与 6px/250ms 悬停唤醒）"),
+    "profile/WallpaperAdjustmentSheet.kt": ("Features/Detail/WallpaperAdjustmentSheetPolicy.swift", "个人页壁纸调整面板（形态 Tab 与可调整门控）"),
+    "settings/screen/FoldableUnfoldLivePreviewCard.kt": ("Features/Settings/FoldableUnfoldLivePreviewCardPolicy.swift", "折叠屏铰链预览卡（初始 98°、Flat 判定、Flip 悬停区与手动形态优先）"),
+    "home/components/FloatingBottomBarGeometry.kt": ("Features/Home/FloatingBottomBarGeometryPolicy.swift", "悬浮底栏几何（1.35 指示器比、64/24/16/10/14/8dp 规格、高亮半径与胶囊宽度 1..2dp）"),
+    "message/feed/LikeMeScreen.kt": ("Features/Message/LikeMeScreenPolicy.swift", "赞我的消息流（双列表、按 id 去重合并、游标/isEnd 分页与刷新状态）"),
+    "settings/AiAdvancedSettingsComponents.kt": ("Features/Settings/AiAdvancedSettingsComponentsPolicy.swift", "AI 高级参数（7 项覆盖计数与额外 JSON 对象校验）"),
+    "video/ui/pager/PortraitVideoEngagementSession.kt": ("Features/Detail/PortraitVideoEngagementSessionPolicy.swift", "竖屏互动会话（BV/AV 身份校验、6 种动作、强制刷新清已知与收藏夹脏检测）"),
 }
 
 FEATURE_AREA = {
