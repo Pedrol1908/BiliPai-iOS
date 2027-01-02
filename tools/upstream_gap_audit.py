@@ -1555,6 +1555,18 @@ VERIFIED_PORTS = {
     "audio/local/LocalAudioArtworkCache.kt": ("Features/Audio/LocalAudioArtworkCachePolicy.swift", "本地音频封面按需提取（600px 上限、JPEG 86、48MB LRU、并发 2 与负缓存）"),
     "audio/screen/MusicWavySlider.kt": ("Features/Audio/MusicWavySliderPolicy.swift", "音乐波浪进度滑杆（点击拖动定位、进度钳制、抖动相位、松手跳转与条高规格）"),
     "plugin/CdnSpeedTest.kt": ("Features/Plugin/CdnSpeedTestPolicy.swift", "CDN 测速（示例视频采样 512KB、30 分钟结果 TTL、单测互斥与偏好应用比较）"),
+    "space/SpaceBannerFusionEffect.kt": ("Features/Discover/SpaceBannerFusionEffectPolicy.swift", "空间头图融合效果（与列表共用滚动进度、圆角裁切、窗口坐标对齐与降动效降级）"),
+    "video/danmaku/Probe.kt": ("Features/Detail/DanmakuProbePolicy.swift", "纯表情弹幕位图缓存（4MB 字节上限 LRU、按表情键复用位图、内存回收清空）"),
+    "video/ui/components/CommentDockVisibility.kt": ("Features/Detail/CommentDockVisibilityPolicy.swift", "评论停靠栏显隐（按滚动方向上滑隐藏/下滑到顶显示、动效降级与隐藏时清语义）"),
+    "bangumi/ui/player/BangumiEpisodeChoices.kt": ("Features/Bangumi/BangumiEpisodeChoicesPolicy.swift", "番剧选集（剧集列表、当前集高亮、宽屏两列、来源切换与滚动定位当前集）"),
+    "settings/ui/AboutBackgroundEditor.kt": ("Features/Settings/AboutBackgroundEditorPolicy.swift", "关于页背景编辑器（纯色/渐变/图片类型、模糊与压暗范围、实时预览、恢复默认）"),
+    "video/ui/overlay/BasDanmakuOverlay.kt": ("Features/Detail/BasDanmakuOverlayPolicy.swift", "BAS 高级弹幕覆盖层（按播放时间取目标、点击命中跳转链接、热预算降级与指针容差）"),
+    "video/VivoVideoCardTransition.kt": ("Features/Detail/VivoVideoCardTransitionPolicy.swift", "vivo/iQOO OneShot 窗口协议适配（品牌判定、窗口坐标、开始结束回调记录与反射失败回退）"),
+    "bangumi/HomeBangumiTabPage.kt": ("Features/Bangumi/BangumiHubTabPagePolicy.swift", "首页番剧 Tab 页（状态栏内边距消费、顶栏高度、标签指示位置与消息提示挂载）"),
+    "home/components/HomeHeroCarouselImmersive.kt": ("Features/Home/HomeHeroCarouselImmersivePolicy.swift", "首页头图轮播沉浸模式（自动播放间隔、拖动暂停、指示器、页数与宽高比例）"),
+    "search/SearchHistoryTransfer.kt": ("Features/Discover/SearchHistoryTransferPolicy.swift", "搜索历史导入导出（剪贴板复制读取、合并去重与上限、确认覆盖与最后错误）"),
+    "settings/DonationDialogContainer.kt": ("Features/Settings/DonationDialogContainerPolicy.swift", "赞赏弹窗容器（按锚点缩放平移、圆角裁切、弹出层表面类型与指针拦截）"),
+    "share/ShareImageRenderer.kt": ("Features/Share/ShareImageRendererPolicy.swift", "分享图片分页导出（按页高分页不截断正文、预览保存分享共用文件、页脚深色主题与临时目录）"),
 }
 
 FEATURE_AREA = {
