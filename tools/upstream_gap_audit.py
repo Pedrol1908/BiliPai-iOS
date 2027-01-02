@@ -1603,6 +1603,18 @@ VERIFIED_PORTS = {
     "aicu/AicuViewModel.kt": ("Features/Aicu/AicuStatePolicy.swift", "AICU 状态机（同意 4 态与加载 6 态、分类筛选、结果判定与超时重试判定）"),
     "anime4k/gl/Fsr1Shaders.kt": ("Features/Player/Fsr1ShadersPolicy.swift", "AMD FSR 1.0 GLES 3.0 RGB 着色器（EASU 12-tap / RCAS 5-tap、无自定义卷积核与通道顺序）"),
     "settings/HapticScenePreference.kt": ("Features/Settings/HapticScenePreferencePolicy.swift", "触感场景偏好（逐场景开关、全局联动、标签描述映射与有效场景解析）"),
+    "video/ui/components/FavoriteFolderSheet.kt": ("Features/Detail/FavoriteFolderSheetPolicy.swift", "收藏夹选择弹窗（文件夹列表、当前选中、新建入口、保存确认与私密标志）"),
+    "home/HomeFeedCoverPreload.kt": ("Features/Home/HomeFeedCoverPreloadPolicy.swift", "首页封面预加载（仅活跃页面预取后续项、高优先级动作锁定、预取数量与离开取消）"),
+    "profile/ProfileExpandedAvatar.kt": ("Features/Profile/ProfileExpandedAvatarPolicy.swift", "头像大图展开（下拉进度映射、圆角形变、渐进模糊与文字遮罩、嵌套滚动与动效降级）"),
+    "bangumi/ui/player/BangumiPlayerFeatures.kt": ("Features/Bangumi/BangumiPlayerFeaturesPolicy.swift", "番剧播放页特性（字幕轨与自动偏好、前台恢复刷新、亮度音量拖动与控制延迟隐藏）"),
+    "settings/AssistantPersonalContextLoader.kt": ("Features/Settings/AssistantPersonalContextLoaderPolicy.swift", "助手个人上下文加载（仅公开收藏夹、等待账号恢复校验稳定身份、历史点赞与取消透传）"),
+    "settings/update/Material3AppUpdateDialog.kt": ("Features/Settings/Material3AppUpdateDialogPolicy.swift", "Material3 应用更新弹窗（版本与更新日志、下载进度、安装按钮可用性、失败重试）"),
+    "plugin/ContentFilterPreferences.kt": ("Features/Plugin/ContentFilterPreferencesPolicy.swift", "共享内容过滤偏好（首页/直播/搜索/评论作用域规则计数、保存确认、清空与摘要文案）"),
+    "video/screen/VideoDetailPlatformEffectsHost.kt": ("Features/Detail/VideoDetailPlatformEffectsHostPolicy.swift", "详情平台效果宿主（画中画安全纵横比与 Android 26+ 门槛、系统栏图标明暗、屏幕常亮）"),
+    "settings/screen/JsonPluginEditorScreen.kt": ("Features/Settings/JsonPluginEditorScreenPolicy.swift", "JSON 规则插件编辑页（规则列表、启停开关、删除确认、校验失败提示与导入导出）"),
+    "space/SpaceOpusWaterfallCard.kt": ("Features/Discover/SpaceOpusWaterfallCardPolicy.swift", "空间图文瀑布流卡（封面比例、标题摘要行数、统计、文字阴影遮罩与无障碍描述）"),
+    "plugin/SponsorFeedBadge.kt": ("Features/Plugin/SponsorFeedBadgePolicy.swift", "首页 SponsorBlock 标记（启用与分类过滤、页面可见才查询、缓存键与徽标标签）"),
+    "profile/HomeWallpaperAdjustmentSheet.kt": ("Features/Profile/HomeWallpaperAdjustmentSheetPolicy.swift", "首页壁纸调整面板（双指缩放平移、范围钳制、可读性采样与手势结束后应用）"),
 }
 
 FEATURE_AREA = {
