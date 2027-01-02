@@ -62,10 +62,10 @@ audio,audio/local/LocalAudioLibraryPage.kt,42165,open,,Features/Audio,,无直接
 audio,audio/local/LocalAudioPickerSheet.kt,14154,ported_verified,Features/Audio/LocalAudioPickerSheetPolicy.swift,Features/Audio,android_compose_ui,本地音频选择面板（本地曲目列表、搜索过滤、排序、选中播放、读文件权限与空态）
 audio,audio/local/LocalAudioPolicy.kt,14064,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
 audio,audio/local/LocalAudioRepository.kt,10021,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
-audio,audio/local/LocalAudioScanner.kt,22462,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/local/LocalAudioScanner.kt,22462,ported_verified,Features/Audio/LocalAudioScannerPolicy.swift,Features/Audio,,本地音频扫描（SAF 最大深度 12、并发 3、Android 13 起 READ_MEDIA_AUDIO 权限与扫描进度）
 audio,audio/local/LocalAudioTagReader.kt,25008,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
 audio,audio/local/LocalAudioViewModel.kt,9260,name_match_candidate,Features/Audio/LocalAudioModels.swift;Features/Audio/LocalAudioStore.swift,Features/Audio,,stem 文件名/词干匹配；仅作候选，未逐行核验
-audio,audio/local/MixedPlaylistSheets.kt,22467,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/local/MixedPlaylistSheets.kt,22467,ported_verified,Features/Audio/MixedPlaylistSheetsPolicy.swift,Features/Audio,,混合歌单弹窗（新建名称 40 字上限与去空白确认、曲目操作面板可选动作与空态）
 audio,audio/lyrics/BiliSubtitleLyricsPolicy.kt,8107,ported_verified,Features/Audio/BiliSubtitleLyricsPolicy.swift,Features/Audio,,B站字幕转歌词文档、主副字幕对齐、歌词/字幕取舍与时间轴对齐评分
 audio,audio/lyrics/FileLyricsCache.kt,2574,ported_verified,Features/Audio/FileLyricsCache.swift,Features/Audio,,歌词文档内存 LRU（16 条）+ 磁盘 JSON 缓存与跨平台文件名
 audio,audio/lyrics/LyricsDisplayPolicy.kt,6412,ported_verified,Features/Audio/LyricsDisplayPolicy.swift,Features/Audio,,歌词展示投影、活跃行/稳定行、卡拉OK词尾钳制与伪副行过滤
@@ -85,7 +85,7 @@ audio,audio/lyrics/halcyon/AppleMusicLyricsView.kt,34441,open,,Features/Audio,,�
 audio,audio/lyrics/halcyon/HalcyonLyricModels.kt,11781,ported_verified,Features/Audio/HalcyonLyricModels.swift,Features/Audio,,Halcyon 歌词行/词模型、primaryEndMs、当前行索引、可见文本与装饰副歌词判定
 audio,audio/lyrics/halcyon/HalcyonLyricSettings.kt,2122,ported_verified,Features/Audio/HalcyonLyricSettings.swift,Features/Audio,,Halcyon 歌词延迟/流速度/模糊/字号/字重等默认值常量
 audio,audio/lyrics/halcyon/HalcyonLyricTextHelpers.kt,2518,ported_verified,Features/Audio/HalcyonLyricTextHelpers.swift,Features/Audio,,注音需求、RTL 方向与 CJK/假名/谚文字符判断
-audio,audio/lyrics/halcyon/PlayerBlurBackground.kt,22948,open,,Features/Audio,,无直接同名 Swift 文件，需按功能缺口逐项核销
+audio,audio/lyrics/halcyon/PlayerBlurBackground.kt,22948,ported_verified,Features/Audio/PlayerBlurBackgroundPolicy.swift,Features/Audio,,歌词动态背景（0.90 中性回退、通道差 32 严格中性、1/6 模糊与 4 色斑中心公式）
 audio,audio/lyrics/halcyon/PlayerFlowBackground.kt,3562,ported_verified,Features/Audio/PlayerFlowBackgroundPolicy.swift,Features/Audio,,沉浸歌词下流动背景层（动画门控与播放器活跃时漂移、14s 线性循环）
 audio,audio/lyrics/halcyon/PlayerLyricPerspective.kt,11359,ported_verified,Features/Audio/PlayerLyricPerspective.swift,Features/Audio,,歌词 3D 透视/弧形滚轮布局档位与逐行变换计算
 audio,audio/lyrics/halcyon/PlayerMiniLyrics.kt,7639,ported_verified,Features/Audio/PlayerMiniLyricsPolicy.swift,Features/Audio,,封面区迷你歌词预览（当前/下一行、卡拉 OK 进度插值、单行省略居中、播放且可见才刷新）
@@ -319,7 +319,7 @@ dynamic,dynamic/components/DynamicUpUpdateWindowSheet.kt,29162,name_match_candid
 dynamic,dynamic/components/DynamicUserAvatarRequest.kt,1502,ported_verified,Features/Dynamic/DynamicUserAvatarRequestPolicy.swift,Features/Dynamic,,动态头像解码尺寸钳制（48–256px）、精确裁剪与关闭淡入
 dynamic,dynamic/components/DynamicUserLiveBadge.kt,7987,ported_verified,Features/Dynamic/DynamicUserLiveBadgePolicy.swift,Features/Dynamic,,动态作者直播中徽标（脉搏圆点动画、直播中标签、最小高度、无直播不渲染）
 dynamic,dynamic/components/DynamicVoteDialog.kt,10134,ported_verified,Features/Dynamic/DynamicVoteDialogPolicy.swift,Features/Dynamic,android_compose_ui,动态投票弹窗（单选/多选选项、选中集合、提交禁用、提交中与错误提示）
-dynamic,dynamic/components/ForwardedContent.kt,22549,open,,Features/Dynamic,,无直接同名 Swift 文件，需按功能缺口逐项核销
+dynamic,dynamic/components/ForwardedContent.kt,22549,ported_verified,Features/Dynamic/ForwardedContentPolicy.swift,Features/Dynamic,,转发内容图片预览（取图列表、索引越界或空列表不打开、初始索引直传）
 dynamic,dynamic/components/ImagePreviewDecodePolicy.kt,2538,ported_verified,Features/Dynamic/ImagePreviewDecodePolicy.swift,Features/Dynamic,,预览/评论/九宫格/原图解码像素上限与 ARGB8888 字节估算
 dynamic,dynamic/components/ImagePreviewDialog.kt,185959,open,,Features/Dynamic,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 dynamic,dynamic/components/ImagePreviewFeedbackPolicy.kt,364,ported_verified,Features/Dynamic/ImagePreviewFeedbackPolicy.swift,Features/Dynamic,,图片预览保存开始/成功/失败触感等级
@@ -451,7 +451,7 @@ home,home/HomeWallpaperBackdrop.kt,12925,ported_verified,Features/Home/HomeWallp
 home,home/HomeWatchLaterPolicy.kt,224,ported_verified,Features/Home/HomeWatchLaterPolicy.swift,Features/Home,,稍后再看 aid 有效则用 aid 否则回退 id
 home,home/HomeWaterfallMotionSpec.kt,844,ported_verified,Features/Home/HomeWaterfallMotionSpec.swift,Features/Home,,瀑布流淡入/展开/淡出与横幅入场时长参数
 home,home/PopularFeedPolicy.kt,304,ported_verified,Features/Home/PopularFeedPolicy.swift,Features/Home,,热门综合分区支持加载更多与每周必看取最大期数
-home,home/RecommendationBlockEditor.kt,23172,open,,Features/Home,,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/RecommendationBlockEditor.kt,23172,ported_verified,Features/Home/RecommendationBlockEditorPolicy.swift,Features/Home,,推荐屏蔽编辑器（标题/UP 预填清洗、按行去空配词集合与撤销/失败提示）
 home,home/TodayWatchCandidatePoolPolicy.kt,1330,ported_verified,Features/Home/TodayWatchCandidatePoolPolicy.swift,Features/Home,,候选池签名、本地+扩展候选合并去重与 10 分钟缓存复用/代次校验
 home,home/TodayWatchHistorySource.kt,3263,ported_verified,Features/Home/TodayWatchHistorySource.swift,Features/Home,,单账号历史采样缓存（10 分钟 TTL、最多 3 页/20-120 条）
 home,home/TodayWatchMotionPolicy.kt,533,ported_verified,Features/Home/TodayWatchMotionPolicy.swift,Features/Home,,今日必看瀑布流非线性延迟（基准/指数/上限钳制）
@@ -567,7 +567,7 @@ home,home/components/liquid/InnerShadow.kt,1645,ported_verified,Features/Home/In
 home,home/components/liquid/Lens.kt,1012,ported_verified,Features/Home/LensPolicy.swift,Features/Home,,首页液态玻璃 lens 透传参数（与设计系统控件共用同一 Kyant lens）
 home,home/components/liquid/StableBackdrop.kt,1741,ported_verified,Features/Home/StableBackdropPolicy.swift,Features/Home,android_compose_ui,稳定 backdrop 身份并仅转发当前录制源（不混合祖先采样/不冻结旧像素）
 home,home/components/liquid/Vibrancy.kt,354,ported_verified,Features/Home/Vibrancy.swift,Features/Home,,玻璃背景饱和度控制（钳制 0...2，亮度 0/对比度 1）
-home,home/components/miuix/DampedDragAnimation.kt,22498,open,,Features/Home,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
+home,home/components/miuix/DampedDragAnimation.kt,22498,ported_verified,Features/Home/DampedDragAnimationPolicy.swift,Features/Home,android_compose_ui,悬浮坞阻尼拖拽（速度按跨度归一、主/交叉轴阈值与 WAIT/START/CANCEL 三态）
 home,home/components/miuix/DragGestureInspector.kt,3409,ported_verified,Features/Home/DragGestureInspectorPolicy.swift,Features/Home,android_compat,主 pass 手势检查（首 down 立即回调起点与零位移，抬起结束、取消回调取消）
 home,home/components/miuix/InteractiveHighlight.kt,5324,ported_verified,Features/Home/InteractiveHighlightPolicy.swift,Features/Home,android_compat,Miuix 交互高亮（按压与位置动画、连续圆角；可复用外部按压弹簧；指针光与动效光叠加）
 home,home/components/miuix/InteractiveHighlightMotionSpec.kt,515,ported_verified,Features/Home/InteractiveHighlightMotionSpec.swift,Features/Home,android_compat,交互高亮按压/位置弹簧参数
@@ -730,7 +730,7 @@ login,login/BiliPaiTransferChunks.kt,3043,ported_verified,Features/Login/BiliPai
 login,login/BiliPaiTransferContent.kt,21175,ported_verified,Features/Login/BiliPaiTransferContentPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,互传内容清单（六类选择、空选择校验、按 ID 排序导出与缺失项错误文案）
 login,login/BiliPaiTransferCrypto.kt,7901,ported_verified,Features/Login/BiliPaiTransferCryptoPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,扫码迁移加密信封（RSA-OAEP-SHA256 包裹 AES 密钥、AES-GCM、GZIP、SHA256withRSA 与有效期校验）
 login,login/BiliPaiTransferKeyStore.kt,1438,ported_verified,Features/Login/BiliPaiTransferKeyStore.swift,Features/Login + Features/Profile/QRLoginSheet,android_runtime,二维码传输设备身份 RSA 2048 密钥对（安全存储、X.509 SPKI 导出与 SHA-256 指纹）
-login,login/BiliPaiTransferScanner.kt,22537,open,,Features/Login + Features/Profile/QRLoginSheet,,无直接同名 Swift 文件，需按功能缺口逐项核销
+login,login/BiliPaiTransferScanner.kt,22537,ported_verified,Features/Login/BiliPaiTransferScannerPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,扫码器相机选择（后摄优先/前摄兜底）与 EXIF 方向 90/180/270 角度映射
 login,login/BiliPaiTransferSession.kt,9317,ported_verified,Features/Login/BiliPaiTransferSessionPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,扫码迁移会话状态（接收/发送模式与 7 态机、信封分片非空校验、取消透传与确认超时）
 login,login/BilibiliLoginQr.kt,2191,ported_verified,Features/Login/BilibiliLoginQr.swift,Features/Login + Features/Profile/QRLoginSheet,,解析网页/TV 登录二维码链接、校验 32 位 hex key 与生成确认页/来源地址
 login,login/CaptchaManager.kt,18495,ported_verified,Features/Login/CaptchaManagerPolicy.swift,Features/Login + Features/Profile/QRLoginSheet,,极验 WebView 验证与 RSA 密码加密（Android JS 桥、salt+password、PKCS1Padding、渲染崩溃回收）
@@ -896,10 +896,10 @@ plugin,plugin/bpx/BpxDiagnosticsSheet.kt,25184,open,,Features/Plugin,android_com
 plugin,plugin/bpx/BpxInstallAuditSheet.kt,25560,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxManagedAiBlock.kt,20464,ported_verified,Features/Plugin/BpxManagedAiBlockPolicy.swift,Features/Plugin,,BPX 托管 AI 摘要块（默认 180s 区间、时间标签、9 种拒绝原因文案与授权校验）
 plugin,plugin/bpx/BpxPlayerControlHost.kt,6353,ported_verified,Features/Plugin/BpxPlayerControlHostPolicy.swift,Features/Plugin,,BPX 播放器控制宿主（仅启用中的 v2 js player.control 扩展；按扩展冷却、派发节流与结果消息）
-plugin,plugin/bpx/BpxSettingsRenderer.kt,22934,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/bpx/BpxSettingsRenderer.kt,22934,ported_verified,Features/Plugin/BpxSettingsRendererPolicy.swift,Features/Plugin,,BPX 声明式设置项渲染（10 种字段类型识别、secret 掩码、保存门控与未知类型收集）
 plugin,plugin/bpx/BpxSheetBlocks.kt,18581,ported_verified,Features/Plugin/BpxSheetBlocksPolicy.swift,Features/Plugin,,BPX 面板块（表单字段默认值、switch false、select 取首项、提交载荷与加载门控）
 plugin,plugin/bpx/BpxSourceAuditSheet.kt,10169,ported_verified,Features/Plugin/BpxSourceAuditSheetPolicy.swift,Features/Plugin,android_compose_ui,BPX 源码审计面板（源码行展示、高亮行校验、复制源码、横向滚动与可见行范围）
-plugin,plugin/bpx/BpxSourceSheets.kt,22886,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
+plugin,plugin/bpx/BpxSourceSheets.kt,22886,ported_verified,Features/Plugin/BpxSourceSheetsPolicy.swift,Features/Plugin,,BPX 频道/搜索源入口（暂停为空、js/v2/channel.feed 过滤与 priority 降序）
 plugin,plugin/bpx/BpxVideoDetailSlots.kt,45505,open,,Features/Plugin,,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/BpxWorkshopComponents.kt,29599,open,,Features/Plugin,android_compose_ui,无直接同名 Swift 文件，需按功能缺口逐项核销
 plugin,plugin/bpx/PluginActivitySheet.kt,3656,ported_verified,Features/Plugin/PluginActivitySheetPolicy.swift,Features/Plugin,android_compose_ui,插件活动记录 Sheet（监听生命周期日志事件流、中等时间格式、空记录空态）
@@ -1597,7 +1597,7 @@ video,video/ui/components/PlayerDetailPanelMotion.kt,6154,ported_verified,Featur
 video,video/ui/components/PlayerEpisodeMenu.kt,30986,name_match_candidate,Features/Video/PlayerEpisodeMenuPolicy.swift,Features/Detail + Features/Player + Features/Video,,stem 文件名/词干匹配；仅作候选，未逐行核验
 video,video/ui/components/PlayerEpisodeMenuPolicy.kt,11224,ported_verified,Features/Video/PlayerEpisodeMenuPolicy.swift,Features/Detail + Features/Player + Features/Video,,详情/音频/播放器选集菜单投影、分组、元数据文案与浮窗定位
 video,video/ui/components/PlayerFeedbackGlass.kt,5320,ported_verified,Features/Detail/PlayerFeedbackGlassPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放手势反馈玻璃胶囊（液态玻璃 + 组件动效 + 未降动效才滚动数字；固定无障碍描述）
-video,video/ui/components/PlayerMenuEditor.kt,23122,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/PlayerMenuEditor.kt,23122,ported_verified,Features/Detail/PlayerMenuEditorPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器自定义菜单（三种放置文案、顺序合并去重、可见性判定与退出拦截）
 video,video/ui/components/PlayerMenuValues.kt,727,ported_verified,Features/Player/PlayerMenuValues.swift,Features/Detail + Features/Player + Features/Video,,播放器菜单开关文案与定时分钟/未设置格式化
 video,video/ui/components/PlayerNativeSettings.kt,20336,ported_verified,Features/Detail/PlayerNativeSettingsPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器原生设置弹窗主题（顶部快捷位标题、原生控件关玻璃、弹窗玻璃跟随开关）
 video,video/ui/components/PlayerOptionStyle.kt,1786,ported_verified,Features/Detail/PlayerOptionStylePolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器选项自绘仅 Miuix 非玻璃路径收口；MD3 与玻璃沿用原样式
@@ -1606,7 +1606,7 @@ video,video/ui/components/PlayerPanelViewport.kt,2563,ported_verified,Features/D
 video,video/ui/components/PlayerPipEntryAction.kt,806,ported_verified,Features/Player/PlayerPipEntryAction.swift,Features/Detail + Features/Player + Features/Video,android_media,按迷你播放器模式/系统 PiP 支持/后台播放选择系统 PiP 或应用内迷你窗
 video,video/ui/components/PlayerPopupGeometry.kt,4244,ported_verified,Features/Player/PlayerPopupGeometry.swift,Features/Detail + Features/Player + Features/Video,,弹窗锚点收回安全区、视口高度与按布局方向/锚点计算偏移
 video,video/ui/components/PlayerPopupHostState.kt,1938,ported_verified,Features/Player/PlayerPopupHostPolicy.swift,Features/Detail + Features/Player + Features/Video,,宿主退场/脱离窗口/非活跃时停止创建原生弹窗
-video,video/ui/components/PlayerSelectionPopup.kt,22498,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/components/PlayerSelectionPopup.kt,22498,ported_verified,Features/Detail/PlayerSelectionPopupPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器选项弹窗（5 种定位、440/120/288dp 尺寸约束与玻璃宿主判定）
 video,video/ui/components/PlayerSettingsMenuLayoutPolicy.kt,781,ported_verified,Features/Player/PlayerSettingsMenuLayoutPolicy.swift,Features/Detail + Features/Player + Features/Video,,按横竖屏计算设置菜单最大宽高
 video,video/ui/components/PlayerSleepTimerPolicy.kt,211,ported_verified,Features/Player/PlayerSleepTimerPolicy.swift,Features/Detail + Features/Player + Features/Video,,睡眠定时预设分钟去重排序
 video,video/ui/components/PlayerSleepTimerSettings.kt,6613,ported_verified,Features/Detail/PlayerSleepTimerSettingsPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器睡眠定时设置（预设档位、播放完当前视频停、深夜建议、关闭定时）
@@ -1668,7 +1668,7 @@ video,video/ui/gesture/GestureLevelOverlay.kt,73927,name_match_candidate,Feature
 video,video/ui/gesture/GestureLevelOverlayPolicy.kt,9191,ported_verified,Features/Detail/GestureLevelOverlayPolicy.swift,Features/Detail + Features/Player + Features/Video,,亮度/音量手势反馈三种皮肤、布局对齐、颜色规格与图标档位
 video,video/ui/gesture/GlassGestureLevelHapticPolicy.kt,2592,ported_verified,Features/Detail/GlassGestureLevelHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,gl_renderer,液态玻璃手势 21 格/4 格大刻度触感、44/64ms 间隔与边界锁存
 video,video/ui/gesture/Md3GestureLevelHapticPolicy.kt,2079,ported_verified,Features/Detail/Md3GestureLevelHapticPolicy.swift,Features/Detail + Features/Player + Features/Video,android_runtime,手势百分比 5% 档位与 0/100 边界触感、70ms 冷却与边界锁存
-video,video/ui/gesture/PlayerGestureHandler.kt,22958,open,,Features/Detail + Features/Player + Features/Video,,无直接同名 Swift 文件，需按功能缺口逐项核销
+video,video/ui/gesture/PlayerGestureHandler.kt,22958,ported_verified,Features/Detail/PlayerGestureHandlerPolicy.swift,Features/Detail + Features/Player + Features/Video,,播放器手势（左/右 30% 亮度音量、纵向 0..1 钳制、进度预览与 20px 提交阈值）
 video,video/ui/gesture/TwoFingerSpeedGesturePolicy.kt,3414,ported_verified,Features/Detail/TwoFingerSpeedGesturePolicy.swift,Features/Detail + Features/Player + Features/Video,,双指速度手势开关互斥、轴向锁定与按拖距计算倍速档位
 video,video/ui/overlay/AdvancedDanmakuOverlay.kt,6085,ported_verified,Features/Detail/AdvancedDanmakuOverlayPolicy.swift,Features/Detail + Features/Player + Features/Video,android_compose_ui,高级弹幕覆盖层（仅成员/数量变化重组，位移读媒体时间；热预算降级并发上限）
 video,video/ui/overlay/AspectRatioPanel.kt,6760,ported_verified,Features/Detail/AspectRatioPanelPolicy.swift,Features/Detail + Features/Player + Features/Video,,画面比例选择面板（左侧滑入、比例选项选中、纵向拖动收起、背景遮罩）

@@ -1759,6 +1759,18 @@ VERIFIED_PORTS = {
     "video/ui/pager/PortraitPageGestureModifier.kt": ("Features/Detail/PortraitPageGestureModifierPolicy.swift", "竖屏单页点击结果（清屏优先、TOGGLE_PLAY_PAUSE 切播放并唤出控件、其余切控件）"),
     "settings/diagnostics/ProcessMemoryScreen.kt": ("Features/Settings/ProcessMemoryScreenPolicy.swift", "实时内存占用页（diagnostics.process_memory、250dp 图例宽、7 色深浅色板与占比计算）"),
     "live/LiveRealtimeMessagePolicy.kt": ("Features/Live/LiveRealtimeMessagePolicy.swift", "直播实时消息分发（cmd 到动作类型、在线人数/标题更新、开播阻断与大航海去重键）"),
+    "audio/local/LocalAudioScanner.kt": ("Features/Audio/LocalAudioScannerPolicy.swift", "本地音频扫描（SAF 最大深度 12、并发 3、Android 13 起 READ_MEDIA_AUDIO 权限与扫描进度）"),
+    "audio/local/MixedPlaylistSheets.kt": ("Features/Audio/MixedPlaylistSheetsPolicy.swift", "混合歌单弹窗（新建名称 40 字上限与去空白确认、曲目操作面板可选动作与空态）"),
+    "home/components/miuix/DampedDragAnimation.kt": ("Features/Home/DampedDragAnimationPolicy.swift", "悬浮坞阻尼拖拽（速度按跨度归一、主/交叉轴阈值与 WAIT/START/CANCEL 三态）"),
+    "video/ui/components/PlayerSelectionPopup.kt": ("Features/Detail/PlayerSelectionPopupPolicy.swift", "播放器选项弹窗（5 种定位、440/120/288dp 尺寸约束与玻璃宿主判定）"),
+    "login/BiliPaiTransferScanner.kt": ("Features/Login/BiliPaiTransferScannerPolicy.swift", "扫码器相机选择（后摄优先/前摄兜底）与 EXIF 方向 90/180/270 角度映射"),
+    "dynamic/components/ForwardedContent.kt": ("Features/Dynamic/ForwardedContentPolicy.swift", "转发内容图片预览（取图列表、索引越界或空列表不打开、初始索引直传）"),
+    "plugin/bpx/BpxSourceSheets.kt": ("Features/Plugin/BpxSourceSheetsPolicy.swift", "BPX 频道/搜索源入口（暂停为空、js/v2/channel.feed 过滤与 priority 降序）"),
+    "plugin/bpx/BpxSettingsRenderer.kt": ("Features/Plugin/BpxSettingsRendererPolicy.swift", "BPX 声明式设置项渲染（10 种字段类型识别、secret 掩码、保存门控与未知类型收集）"),
+    "audio/lyrics/halcyon/PlayerBlurBackground.kt": ("Features/Audio/PlayerBlurBackgroundPolicy.swift", "歌词动态背景（0.90 中性回退、通道差 32 严格中性、1/6 模糊与 4 色斑中心公式）"),
+    "video/ui/gesture/PlayerGestureHandler.kt": ("Features/Detail/PlayerGestureHandlerPolicy.swift", "播放器手势（左/右 30% 亮度音量、纵向 0..1 钳制、进度预览与 20px 提交阈值）"),
+    "video/ui/components/PlayerMenuEditor.kt": ("Features/Detail/PlayerMenuEditorPolicy.swift", "播放器自定义菜单（三种放置文案、顺序合并去重、可见性判定与退出拦截）"),
+    "home/RecommendationBlockEditor.kt": ("Features/Home/RecommendationBlockEditorPolicy.swift", "推荐屏蔽编辑器（标题/UP 预填清洗、按行去空配词集合与撤销/失败提示）"),
 }
 
 FEATURE_AREA = {
