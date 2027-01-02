@@ -1083,6 +1083,16 @@ VERIFIED_PORTS = {
     "video/danmaku/DanmakuKeywordFilterPolicy.kt": ("Features/Detail/DanmakuKeywordFilterPolicy.swift", "弹幕屏蔽规则拆分（保留正则内逗号）、JSON/XML 导入、分区与关键词/正则/用户哈希匹配"),
     "settings/SettingsSearchFocusPolicy.kt": ("Features/Settings/SettingsSearchFocusPolicy.swift", "设置搜索焦点 ID 常量、滚动定位键与场景详情焦点解析"),
     "video/ui/pager/PortraitCollectionPolicy.kt": ("Features/Detail/PortraitCollectionPolicy.swift", "竖屏沉浸式合集/分 P 邻项解析、入口合集激活判定与播放信息匹配"),
+    "home/HomeUiState.kt": ("Features/Home/HomeUiStateModels.swift", "用户状态、直播子分类、今日推荐卡片配置与分类标签辅助"),
+    "video/player/PlayerKeyboardPolicy.kt": ("Features/Player/PlayerKeyboardPolicy.swift", "播放器快捷键动作、重复规则、方向键步长、百分比定位与焦点稳定流程"),
+    "video/screen/LargeScreenVideoLayoutPolicy.kt": ("Features/Detail/LargeScreenVideoLayoutPolicy.swift", "大屏横屏/分栏/三栏/近方形布局几何与评论栏宽度预设"),
+    "video/ui/pager/PortraitVideoLoadPolicy.kt": ("Features/Detail/PortraitVideoLoadPolicy.swift", "竖屏播放目标画质、画质标签/菜单、页面播放身份、owner 解析与详情信息合并"),
+    "video/ui/overlay/VideoProgressScrubbingPolicy.kt": ("Features/Detail/VideoProgressScrubbingPolicy.swift", "进度条精准拖动（上滑阈值/4 倍精度）、相对拖动锚点、边界重锚与吸附点解析"),
+    "video/danmaku/CommunityDanmakuPackPolicy.kt": ("Features/Detail/CommunityDanmakuPackPolicy.swift", "社区弹幕词包 ID 提取、JSON 解析（分页/详情/标签）与嵌套量词回溯风险拦截"),
+    "dynamic/components/DynamicLinkCardPolicy.kt": ("Features/Dynamic/DynamicLinkCardPolicy.swift", "动态附加内容统一卡片映射与预约/赛事 UI 解析"),
+    "settings/SettingsRootCategoryPolicy.kt": ("Features/Settings/SettingsRootCategoryPolicy.swift", "设置根分类规范化、导航/搜索目标映射与根分类属性"),
+    "home/components/HomeNavigationIconPolicy.kt": ("Features/Home/HomeNavigationIconPolicy.swift", "首页底栏/侧栏/顶部分区导航图标角色、来源与资源名解析"),
+    "home/TodayWatchPolicy.kt": ("Features/Home/TodayWatchPolicy.swift", "今日推荐时长筛选、时长估算/标题、创作者/惩罚信号与对数饱和归一化"),
 }
 
 FEATURE_AREA = {
