@@ -1651,6 +1651,18 @@ VERIFIED_PORTS = {
     "settings/screen/SettingsSearchScreen.kt": ("Features/Settings/SettingsSearchScreenPolicy.swift", "设置搜索页（查询状态、结果/历史/快捷主题分支、清空按钮、导航栏内边距与结果点击）"),
     "audio/local/LocalAudioPickerSheet.kt": ("Features/Audio/LocalAudioPickerSheetPolicy.swift", "本地音频选择面板（本地曲目列表、搜索过滤、排序、选中播放、读文件权限与空态）"),
     "settings/AssistantVideoTools.kt": ("Features/Settings/AssistantVideoToolsPolicy.swift", "助手视频工具（工具描述符、参数校验、敏感密钥拦截、时长排序筛选、账号缓存与结果脱敏）"),
+    "space/SpaceProfileExtras.kt": ("Features/Discover/SpaceProfileExtrasPolicy.swift", "空间资料补充区（置顶快捷方式、头像统计展示、额外入口与确认弹窗）"),
+    "article/ArticleCollectionEntry.kt": ("Features/Article/ArticleCollectionEntryPolicy.swift", "文章合集入口卡（合集名、篇数、当前文章高亮、封面与打开合集）"),
+    "plugin/googlecast/Media3CastPlaybackController.kt": ("Features/Plugin/Media3CastPlaybackControllerPolicy.swift", "Media3 Cast 播放控制（本地/远端切换、CastPlayer 会话可用性、媒体元数据与错误回退）"),
+    "video/screen/VideoDetailReturnCoverImage.kt": ("Features/Detail/VideoDetailReturnCoverImagePolicy.swift", "详情返回封面图（圆角裁切、返回时使用封面占位、抑制全局占位与降级）"),
+    "settings/update/AppBuildVerificationPolicy.kt": ("Features/Settings/AppBuildVerificationPolicy.swift", "构建校验状态（VERIFIED/LIKELY_VERIFIED/UNVERIFIED；commit/workflow/release tag/APK SHA-256/attestation）"),
+    "comment/CommentDetailScreen.kt": ("Features/Comment/CommentDetailScreenPolicy.swift", "评论详情页（根评论定位、加载错误态、浏览器打开链接、返回处理与子回复计数）"),
+    "list/FavoritePersonalCard.kt": ("Features/Discover/FavoritePersonalCardPolicy.swift", "收藏个人卡片（封面/UP 徽标/标题、移除关闭按钮、共享转场与跨页状态）"),
+    "settings/SettingsAssistantActionPolicy.kt": ("Features/Settings/SettingsAssistantActionPolicy.swift", "设置助手动作（规范化设置键、开关标题与启停后果文案、插件权限校验与串行写入）"),
+    "video/ui/components/CommentSortFilterBar.kt": ("Features/Detail/CommentSortFilterBarPolicy.swift", "评论排序/筛选栏（热门/最新、全部/UP/高能、搜索按钮与选中态）"),
+    "plugin/SponsorBlockCommunityUserDialog.kt": ("Features/Plugin/SponsorBlockCommunityUserDialogPolicy.swift", "SponsorBlock 社区用户弹窗（用户名与分段、复制用户名、投票加载提交与错误态）"),
+    "plugin/EyeProtectionPlugin.kt": ("Features/Plugin/EyeProtectionPluginPolicy.swift", "护眼提醒内建插件（提醒开关、间隔 5..120 分钟、3s 冷却、效果提示与下次提醒延迟）"),
+    "message/feed/MessageFeedCommon.kt": ("Features/Message/MessageFeedCommonPolicy.swift", "消息动态流公共组件（头像/标题/时间/摘要、骨架与空态、未读标记与相对时间文案）"),
 }
 
 FEATURE_AREA = {
