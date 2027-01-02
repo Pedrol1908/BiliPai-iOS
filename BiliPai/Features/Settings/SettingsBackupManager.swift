@@ -73,7 +73,7 @@ enum SettingsBackupError: LocalizedError {
 
 /// 本地设置备份导出/导入（适配上游 AppBackupArchiveEngine 的 iOS 等效实现：仅备份偏好与规则，不包含登录 Cookie/账号资料）
 enum SettingsBackupManager {
-    static let schemaVersion = 1
+    static let schemaVersion = APP_BACKUP_SCHEMA_VERSION
 
     static let fixedKeys: Set<String> = [
         "bilipai.agreed",
@@ -133,6 +133,7 @@ enum SettingsBackupManager {
 
     @discardableResult
     static func restore(_ data: Data) throws -> Int {
+        guard isAppBackupRestoreEntrySizeAcceptable(Int64(data.count)) else { throw SettingsBackupError.invalidArchive }
         let archive = try inspect(data)
         let defaults = UserDefaults.standard
         let existingKeys = defaults.dictionaryRepresentation().keys.filter { isBackupKey($0) }

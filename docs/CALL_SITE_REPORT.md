@@ -5,8 +5,8 @@
 - 已核销策略文件总数：**1888**
 - 调用点已接通（可达自 App 文件，含注册表）：**1888**
 - 仍为仅策略文件：**0**
-- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**246**
-- 业务 App 中直接调用策略函数的文件：**141** 个策略文件有函数被 `name(...)` 调用
+- 业务级接线（排除 `App/PolicyIntegrationRegistry.swift` 后可达自 App 文件）：**249**
+- 业务 App 中直接调用策略函数的文件：**143** 个策略文件有函数被 `name(...)` 调用
 - 真实 App 文件数：**206**
 
 ## 已接通调用点的策略文件
@@ -1140,7 +1140,7 @@
 | `settings/WallpaperCompatibilitySettings.kt` | `Features/Settings/WallpaperCompatibilitySettingsPolicy.swift` | 0 |
 | `settings/WallpaperEffectSliderControls.kt` | `Features/Settings/WallpaperEffectSliderControlsPolicy.swift` | 0 |
 | `settings/WallpaperPaletteEditor.kt` | `Features/Settings/WallpaperPaletteEditorPolicy.swift` | 0 |
-| `settings/backup/AppBackupArchiveEngine.kt` | `Features/Settings/AppBackupArchiveEnginePolicy.swift` | 0 |
+| `settings/backup/AppBackupArchiveEngine.kt` | `Features/Settings/AppBackupArchiveEnginePolicy.swift` | 1 |
 | `settings/diagnostics/PerformanceCaptureConsentContent.kt` | `Features/Settings/PerformanceCaptureConsentPolicy.swift` | 0 |
 | `settings/diagnostics/PerformanceCaptureSection.kt` | `Features/Settings/PerformanceCaptureSectionPolicy.swift` | 0 |
 | `settings/diagnostics/PerformanceHistoryChart.kt` | `Features/Settings/PerformanceHistoryChartPolicy.swift` | 0 |
@@ -1177,7 +1177,7 @@
 | `settings/screen/MessageNotificationSettingsScreen.kt` | `Features/Settings/MessageNotificationSettingsScreenPolicy.swift` | 1 |
 | `settings/screen/OpenSourceLicensesScreen.kt` | `Features/Settings/OpenSourceLicensesScreenPolicy.swift` | 0 |
 | `settings/screen/PermissionSettingsScreen.kt` | `Features/Settings/PermissionSettingsScreenPolicy.swift` | 0 |
-| `settings/screen/PlaybackNetworkSettingsScreen.kt` | `Features/Settings/PlaybackNetworkSettingsScreenPolicy.swift` | 0 |
+| `settings/screen/PlaybackNetworkSettingsScreen.kt` | `Features/Settings/PlaybackNetworkSettingsScreenPolicy.swift` | 1 |
 | `settings/screen/PlaybackSettingsScreen.kt` | `Features/Settings/PlaybackSettingsScreenPolicy.swift` | 1 |
 | `settings/screen/PluginCenterBottomDock.kt` | `Features/Settings/PluginCenterBottomDockPolicy.swift` | 0 |
 | `settings/screen/PluginsScreen.kt` | `Features/Settings/PluginsScreenPolicy.swift` | 0 |

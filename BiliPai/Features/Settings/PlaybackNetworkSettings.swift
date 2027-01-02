@@ -9,8 +9,8 @@ final class PlaybackNetworkSettings: ObservableObject {
 
     private init() {
         let u = UserDefaults.standard
-        resilientBuffer = u.object(forKey: "bilipai.playback.resilientBuffer") as? Bool ?? true
-        weakNetworkPrompt = u.object(forKey: "bilipai.playback.weakPrompt") as? Bool ?? true
+        resilientBuffer = u.object(forKey: "bilipai.playback.resilientBuffer") as? Bool ?? PLAYBACK_NETWORK_DEFAULT_RESILIENT_BUFFER
+        weakNetworkPrompt = u.object(forKey: "bilipai.playback.weakPrompt") as? Bool ?? resolvePlaybackNetworkWeakPromptDefaultSpec()
         _ = NotificationCenter.default.addObserver(forName: .settingsBackupRestored, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.reload() }
         }

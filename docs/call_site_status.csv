@@ -1126,7 +1126,7 @@ settings/UiSkinCompositionPreview.kt,Features/Settings/UiSkinCompositionPreviewP
 settings/WallpaperCompatibilitySettings.kt,Features/Settings/WallpaperCompatibilitySettingsPolicy.swift,4,yes,no,0,,0,
 settings/WallpaperEffectSliderControls.kt,Features/Settings/WallpaperEffectSliderControlsPolicy.swift,8,yes,no,0,,0,
 settings/WallpaperPaletteEditor.kt,Features/Settings/WallpaperPaletteEditorPolicy.swift,5,yes,no,0,,0,
-settings/backup/AppBackupArchiveEngine.kt,Features/Settings/AppBackupArchiveEnginePolicy.swift,16,yes,no,0,,0,
+settings/backup/AppBackupArchiveEngine.kt,Features/Settings/AppBackupArchiveEnginePolicy.swift,16,yes,yes,1,isAppBackupRestoreEntrySizeAcceptable,1,Features/Settings/SettingsBackupManager.swift
 settings/diagnostics/PerformanceCaptureConsentContent.kt,Features/Settings/PerformanceCaptureConsentPolicy.swift,11,yes,no,0,,0,
 settings/diagnostics/PerformanceCaptureSection.kt,Features/Settings/PerformanceCaptureSectionPolicy.swift,7,yes,no,0,,0,
 settings/diagnostics/PerformanceHistoryChart.kt,Features/Settings/PerformanceHistoryChartPolicy.swift,3,yes,no,0,,0,
@@ -1163,7 +1163,7 @@ settings/screen/LoginActivitySettingsScreen.kt,Features/Settings/LoginActivitySe
 settings/screen/MessageNotificationSettingsScreen.kt,Features/Settings/MessageNotificationSettingsScreenPolicy.swift,48,yes,yes,1,shouldOpenSystemNotificationSettingsSpec,1,Features/Settings/MessageNotificationSettings.swift
 settings/screen/OpenSourceLicensesScreen.kt,Features/Settings/OpenSourceLicensesScreenPolicy.swift,11,yes,no,0,,0,
 settings/screen/PermissionSettingsScreen.kt,Features/Settings/PermissionSettingsScreenPolicy.swift,29,yes,no,0,,0,
-settings/screen/PlaybackNetworkSettingsScreen.kt,Features/Settings/PlaybackNetworkSettingsScreenPolicy.swift,29,yes,no,0,,0,
+settings/screen/PlaybackNetworkSettingsScreen.kt,Features/Settings/PlaybackNetworkSettingsScreenPolicy.swift,29,yes,yes,1,resolvePlaybackNetworkWeakPromptDefaultSpec,1,Features/Settings/PlaybackNetworkSettings.swift
 settings/screen/PlaybackSettingsScreen.kt,Features/Settings/PlaybackSettingsScreenPolicy.swift,21,yes,yes,2,resolvePlaybackSettingsScreenSpecMiniPlayerGroupItemKey;resolvePlaybackSettingsScreenSpecPageInfo,1,Features/Settings/PlaybackSettingsView.swift
 settings/screen/PluginCenterBottomDock.kt,Features/Settings/PluginCenterBottomDockPolicy.swift,7,yes,no,0,,0,
 settings/screen/PluginsScreen.kt,Features/Settings/PluginsScreenPolicy.swift,13,yes,no,0,,0,
@@ -1749,7 +1749,7 @@ video/ui/overlay/VideoProgressBarLayoutPolicy.kt,Features/Detail/VideoProgressBa
 video/ui/overlay/VideoProgressScrubbingPolicy.kt,Features/Detail/VideoProgressScrubbingPolicy.swift,22,yes,yes,4,cancel;finish;start;update,34,Core/API/BiliAPI+Bgm.swift;Core/API/BiliAPI.swift;Core/Danmaku/DanmakuFilterPolicy.swift;Core/Danmaku/DanmakuLayout.swift;Core/Danmaku/ProtobufWire.swift;Core/Models/AppRGBA.swift;Core/Transport/BiliGrpcClient.swift;Core/Transport/WBISigner.swift;Features/Audio/ListenVideoModel.swift;Features/Audio/LocalAudioLibrarySheet.swift;Features/Comment/RepeatedReplyDetector.swift;Features/Download/DownloadManager.swift;Features/Download/DownloadScreen.swift;Features/Download/ResumableFileDownloader.swift;Features/Dynamic/DynamicFeedModels.swift;Features/Dynamic/DynamicScreen.swift;Features/Esports/MatchGradeSheet.swift;Features/Live/LiveDanmakuSocket.swift;Features/Onboarding/AboutView.swift;Features/Player/DanmakuExportCodec.swift;Features/Player/DanmakuListSheet.swift;Features/Player/SubtitleExportCodec.swift;Features/Player/VideoPlayerScreen.swift;Features/Profile/ProfileScreen.swift;Features/Settings/AppearanceSettings.swift;Features/Settings/BlockedUpStore.swift;Features/Settings/SettingsBackupManager.swift;Features/Settings/SleepReminderSettings.swift;Features/Space/FavFolderScreen.swift;Features/Subtitle/SubtitleParser.swift;Features/Video/ClipStudio.swift;Features/Video/PrivateVideoNotesSheet.swift;Features/WatchLater/WatchLaterScreen.swift;Features/Web/WebScreen.swift
 video/ui/overlay/ViewPointSegmentBar.kt,Features/Detail/ViewPointSegmentBarSpecPolicy.swift,20,yes,no,0,,0,
 video/ui/overlay/ViewPointSegmentBarPolicy.kt,Features/Detail/ViewPointSegmentBarPolicy.swift,19,yes,no,0,,0,
-video/ui/overlay/WeakNetworkPromptLearningPolicy.kt,Features/Detail/WeakNetworkPromptLearningPolicy.swift,19,yes,no,0,,0,
+video/ui/overlay/WeakNetworkPromptLearningPolicy.kt,Features/Detail/WeakNetworkPromptLearningPolicy.swift,19,yes,yes,0,,0,
 video/ui/overlay/WeakNetworkQualityDegradeBanner.kt,Features/Detail/WeakNetworkQualityDegradeBannerPolicy.swift,15,yes,no,0,,0,
 video/ui/pager/PortraitAudioPlaybackController.kt,Features/Detail/PortraitAudioPlaybackControllerPolicy.swift,6,yes,no,0,,0,
 video/ui/pager/PortraitCollectionPolicy.kt,Features/Detail/PortraitCollectionPolicy.swift,9,yes,no,0,,0,
