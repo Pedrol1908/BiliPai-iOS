@@ -1339,6 +1339,18 @@ VERIFIED_PORTS = {
     "audio/viewmodel/ListenVideoCollectionViewModel.kt": ("Features/Audio/ListenVideoCollectionStatePolicy.swift", "听视频合集状态（黑名单过滤、播放选中解析、后台队列每批 10 条刷新、切换合集取消旧任务）"),
     "plugin/SponsorBlockDailySummaryWorker.kt": ("Features/Plugin/SponsorBlockDailySummaryPolicy.swift", "SponsorBlock 每日摘要后台任务（配置缺失直接成功；记录为空不通知；唯一周期任务名与通知 ID）"),
     "video/usecase/SponsorBlockUseCase.kt": ("Features/Detail/SponsorBlockUseCasePolicy.swift", "SponsorBlock 片段状态机（片段匹配、自动跳过 UUID 去重、否则显示跳过按钮）"),
+    "video/screen/VideoDetailDomainEffects.kt": ("Features/Detail/VideoDetailDomainEffectsPolicy.swift", "详情跨域接线（仅可见时消费主体快照与收藏事件；稍后再看来源 bvid 携带；种子转换）"),
+    "video/companion/AiVideoCompanionHost.kt": ("Features/Detail/AiVideoCompanionHostPolicy.swift", "AI 视频伴侣宿主句柄（插件启用且有活跃播放器才可用；打开聚焦；捕获帧/跳转/追加笔记草稿）"),
+    "login/OfficialQrAuthorizationViewModel.kt": ("Features/Login/OfficialQrAuthorizationStatePolicy.swift", "官方扫码授权（授权他机绝不登录本机；检查/授权中/成功/失败状态；地点不同提示）"),
+    "home/HomeVideoReturnEffects.kt": ("Features/Home/HomeVideoReturnEffectsPolicy.swift", "首页视频返回效果（源可见判定；卡片进场保护窗与结束通知；快速返回不重复播放）"),
+    "video/companion/CompanionInsightPreview.kt": ("Features/Detail/CompanionInsightPreviewPolicy.swift", "伴侣洞察预览（端点提示、时间戳格式化、选择洞察、无障碍实时区域）"),
+    "audio/bgm/BgmHeatChart.kt": ("Features/Audio/BgmHeatChartPolicy.swift", "BGM 热度折线图数据（按时间排序去重、热度 0..1 钳制、空数据不渲染、无障碍描述）"),
+    "video/ui/components/PlayerFeedbackGlass.kt": ("Features/Detail/PlayerFeedbackGlassPolicy.swift", "播放手势反馈玻璃胶囊（液态玻璃 + 组件动效 + 未降动效才滚动数字；固定无障碍描述）"),
+    "home/components/miuix/InteractiveHighlight.kt": ("Features/Home/InteractiveHighlightPolicy.swift", "Miuix 交互高亮（按压与位置动画、连续圆角；可复用外部按压弹簧；指针光与动效光叠加）"),
+    "video/screen/VideoContentDeferredLayout.kt": ("Features/Detail/VideoContentDeferredLayoutPolicy.swift", "滚动驱动顶部留白/高度只在测量阶段读取；高度按父约束钳制"),
+    "space/SpaceRealNameDialog.kt": ("Features/Discover/SpaceRealNameDialogPolicy.swift", "空间实名认证弹窗（从 bilibili://space/realname/<mid> 解析 ID，类型回退与加载状态）"),
+    "home/components/cards/HorizontalVideoCardStats.kt": ("Features/Home/HorizontalVideoCardStatsPolicy.swift", "横向视频卡数据行（播放/字幕图标、FlowRow 自适应换行、文本测量缓存按字体密度方向取键）"),
+    "video/ui/components/CollectionRow.kt": ("Features/Detail/CollectionRowPolicy.swift", "视频合集展示行（合集名、当前集/总集数、播放中标记、沉浸式；按 bvid 或 cid 定位）"),
 }
 
 FEATURE_AREA = {
